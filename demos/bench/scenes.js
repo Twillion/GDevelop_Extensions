@@ -71,8 +71,16 @@
     }
     var api = gdjs.__cinematicPostFX3D;
     var pipeline = new api.PostProcessorPipeline(renderer);
+    // The spike knobs live on the pipeline, not in settings: nothing in the extension's properties
+    // sets them and they are deliberately not user-facing. Routed by name so a typo lands in
+    // settings and is visibly ignored, rather than being silently written onto the pipeline.
+    var PIPELINE_KNOBS = { gtaoNoiseMode: true, msaaSamples: true, gtaoBlurPasses: true };
     var keys = Object.keys(settings);
-    for (var k = 0; k < keys.length; k++) pipeline.settings[keys[k]] = settings[keys[k]];
+    for (var k = 0; k < keys.length; k++) {
+      var key = keys[k];
+      if (PIPELINE_KNOBS[key]) pipeline[key] = settings[key];
+      else pipeline.settings[key] = settings[key];
+    }
     // Truthy marker only; the pass refuses to run without one.
     pipeline.activeBehavior = { __bench: true };
 
@@ -605,6 +613,12 @@
       // no-op rather than a failure.
       postFx: !!state.postFx,
       postFxDepthAttached: !!(state.postFx && state.postFx.depthAttached),
+      // What the GTAO pass will ACTUALLY use, after the fallback that turns a missing blue-noise
+      // tile back into the interleaved-gradient hash. Requesting mode 2 and measuring mode 0 is
+      // precisely the failure this reports rather than hides.
+      gtaoNoiseMode: state.postFx ? (state.postFx.gtaoNoiseMode | 0) : 0,
+      gtaoNoiseActive: state.postFx && state.postFx.gtaoMaterial
+        ? state.postFx.gtaoMaterial.uniforms.uNoiseMode.value : 0,
       materials: built.materials.length,
       webgl2: renderer.capabilities.isWebGL2 === true,
       path: options.path === 'composer' ? 'composer' : 'canvas',
