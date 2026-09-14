@@ -6,7 +6,80 @@
 // because a gate would appear to have been evaluated.
 
 (function () {
-  var state = { renderer: null, scene: null, camera: null, size: 0, timer: null, config: null };
+  var state = { renderer: null, scene: null, camera: null, size: 0, timer: null, config: null,
+                composer: null };
+
+  /* ===================================================== The composer render path (Phase 7) ====
+   *
+   * GDevelop does not render a 3D layer straight to the canvas. It builds
+   *
+   *     EffectComposer(renderer) -> RenderPass -> [SMAAPass] -> OutputPass
+   *
+   * and CinematicPostFX3D inserts itself into that chain. Phase 7 asks whether multisampling the
+   * composer's ping-pong targets is worth it, so the measurement has to happen in that chain: MSAA
+   * on a render target and MSAA on the default framebuffer are different mechanisms, and the
+   * canvas one is not available to a layer that is being post-processed at all.
+   *
+   * The canvas path is kept as the default so every number recorded before Phase 7 still comes out
+   * of the same code. Composer-path configurations are compared against a composer-path reference,
+   * never against a canvas-path one — OutputPass's tone mapping and colour conversion are a
+   * systematic difference, and differencing across it would be measuring the chain, not the AA.
+   */
+
+  /**
+   * Set the sample count on both ping-pong targets.
+   *
+   * The dispose-then-assign order is the load-bearing part and it mirrors
+   * CinematicPostFX3D.ensureComposerDepth: three only runs setupRenderTarget when
+   * __webglFramebuffer is undefined, so assigning `samples` to a target whose framebuffer already
+   * exists is silently a no-op. Disposing first is what makes the assignment take effect.
+   *
+   * Both targets, because RenderPass has needsSwap=false and the passes after it swap: rt1 and rt2
+   * alternate as the scene buffer from frame to frame, so multisampling one of them would sample
+   * every other frame.
+   */
+  function applyComposerSamples(composer, samples) {
+    var targets = [composer.renderTarget1, composer.renderTarget2];
+    for (var i = 0; i < targets.length; i++) {
+      var rt = targets[i];
+      if (!rt || (rt.samples | 0) === samples) continue;
+      rt.dispose();
+      rt.samples = samples;
+      // A multisampled depth attachment resolves through blitFramebuffer, which is only defined
+      // when the read and draw depth formats match. See CinematicPostFX3D for the full note.
+      if (samples > 0) rt.stencilBuffer = false;
+    }
+  }
+
+  /**
+   * What the driver ACTUALLY allocated, read off the bound framebuffer.
+   *
+   * `renderTarget.samples` reports what was requested. Plan §7 is explicit that this distinction is
+   * the whole point: a configuration that quietly fell back to single-sampling would produce a
+   * "MSAA does not help" result that is really "MSAA was never on".
+   *
+   * BOTH targets are inspected, and the answer is the count on whichever one the chain actually
+   * rendered into. RenderPass writes to readBuffer, not writeBuffer, so after a single frame it is
+   * renderTarget2 that has a framebuffer and renderTarget1 may have none at all — probing only
+   * renderTarget1 reports 0 for a perfectly multisampled chain. (That is not hypothetical: this
+   * function did exactly that, and the runner's own sample-count gate is what caught it.)
+   */
+  function allocatedSamples(renderer, composer) {
+    var gl = renderer.getContext();
+    var targets = [composer.renderTarget1, composer.renderTarget2];
+    var best = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var props = targets[i] ? renderer.properties.get(targets[i]) : null;
+      var fbo = props && props.__webglMultisampledFramebuffer;
+      if (!fbo) continue;
+      renderer.state.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+      var n = gl.getParameter(gl.SAMPLES);
+      if (n > best) best = n;
+    }
+    renderer.state.bindFramebuffer(gl.FRAMEBUFFER, null);
+    renderer.setRenderTarget(null);
+    return best;
+  }
 
   /**
    * A high-frequency normal map WITH MIPMAPS, which is the whole point.
@@ -279,6 +352,17 @@
     }
     var canvas = document.getElementById('c');
     canvas.width = size; canvas.height = size;
+    // A multisampled ping-pong pair is four renderbuffers plus two textures; a sweep that builds a
+    // dozen configurations would exhaust SwiftShader's memory if they were left behind.
+    if (state.composer) {
+      if (state.composer.renderTarget1) state.composer.renderTarget1.dispose();
+      if (state.composer.renderTarget2) state.composer.renderTarget2.dispose();
+      for (var pi = 0; pi < state.composer.passes.length; pi++) {
+        var pass = state.composer.passes[pi];
+        if (pass && typeof pass.dispose === 'function') { try { pass.dispose(); } catch (e) {} }
+      }
+      state.composer = null;
+    }
     if (state.renderer) state.renderer.dispose();
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, preserveDrawingBuffer: true });
@@ -304,6 +388,26 @@
     try { ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'); } catch (e) { ext = null; }
     state.timer = ext;
 
+    // The composer chain, when asked for. Built before compile() so the warm render below sees it.
+    state.composer = null;
+    var allocated = 0;
+    if (options.path === 'composer') {
+      var composer = new THREE_ADDONS.EffectComposer(renderer);
+      applyComposerSamples(composer, options.samples | 0);
+      composer.addPass(new THREE_ADDONS.RenderPass(built.scene, built.camera));
+      if (options.smaa) composer.addPass(new THREE_ADDONS.SMAAPass(size, size));
+      // OutputPass carries tone mapping and the output colour conversion that direct-to-canvas
+      // rendering applies for free. Without it every composer-path frame comes out dark and the
+      // comparison against a canvas-path reference measures the colour pipeline instead of the AA.
+      composer.addPass(new THREE_ADDONS.OutputPass());
+      state.composer = composer;
+      // One warm render, because the framebuffer does not exist until something binds it and the
+      // allocated sample count cannot be read before then.
+      state.place(built.camera, 0, 2);
+      composer.render(0.016);
+      allocated = allocatedSamples(renderer, composer);
+    }
+
     // Confirm the injector actually reached the generated source rather than trusting that it did.
     var injected = false;
     if (options.specularAA && built.materials.length) {
@@ -322,12 +426,19 @@
       specularAAInjected: injected,
       materials: built.materials.length,
       webgl2: renderer.capabilities.isWebGL2 === true,
+      path: options.path === 'composer' ? 'composer' : 'canvas',
+      requestedSamples: options.samples | 0,
+      // From gl.getParameter(gl.SAMPLES) on the bound framebuffer, not from renderTarget.samples.
+      allocatedSamples: allocated,
+      smaa: !!options.smaa,
+      maxSamples: renderer.getContext().getParameter(renderer.getContext().MAX_SAMPLES),
     };
   };
 
   window.benchFrame = function (index, total) {
     state.place(state.camera, index, total);
-    state.renderer.render(state.scene, state.camera);
+    if (state.composer) state.composer.render(0.016);
+    else state.renderer.render(state.scene, state.camera);
     var gl = state.renderer.getContext();
     var S = state.size;
     var px = new Uint8Array(S * S * 4);
@@ -352,7 +463,8 @@
     for (var n = 0; n < frames; n++) {
       state.place(state.camera, n % 60, 60);
       var t0 = performance.now();
-      state.renderer.render(state.scene, state.camera);
+      if (state.composer) state.composer.render(0.016);
+      else state.renderer.render(state.scene, state.camera);
       // Without a fence, render() only queues work — the read forces it to complete, which is what
       // makes a wall-clock number mean anything at all here. It still measures submission plus
       // completion, NOT isolated GPU pass time, which is why section 0.4 forbids treating it as a

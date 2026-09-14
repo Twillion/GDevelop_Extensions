@@ -1402,6 +1402,8 @@
       this._lutTexture = null;
       this.depthAttached = false;
       this._loggedDiagnostics = false;
+      // Phase 7 spike knob. 0 = single-sampled, which is what ships. See ensureComposerDepth.
+      this.msaaSamples = 0;
 
       this.settings = Object.assign({}, DEFAULT_SETTINGS);
 
@@ -1754,11 +1756,20 @@
      *
      * Both ping-pong targets need it: RenderPass has needsSwap=false and there are three
      * swapping passes per frame, so rt1 and rt2 alternate as the scene buffer frame to frame.
+     *
+     * `msaaSamples` is the Phase 7 MSAA spike knob (docs/RENDERER-MODERNIZATION-PLAN.md section 7).
+     * It is 0 — single-sampled — for everything that ships; no extension property sets it. It lives
+     * here rather than in a separate code path because the sample count has to be decided at the
+     * moment the framebuffer is rebuilt: three allocates the multisampled colour renderbuffers and
+     * the multisampled depth renderbuffer inside setupRenderTarget, and reads `depthTexture.type`
+     * there to choose the depth renderbuffer's internal format. Setting `rt.samples` after the FBO
+     * exists is the same no-op as assigning `depthTexture` after it exists, for the same reason.
      */
     ensureComposerDepth(composer) {
       if (!composer || !THREE_OK) return false;
       var targets = [composer.renderTarget1, composer.renderTarget2];
       var changed = false;
+      var samples = Math.max(0, (this.msaaSamples | 0));
 
       for (var i = 0; i < targets.length; i++) {
         var rt = targets[i];
@@ -1768,7 +1779,10 @@
         var needsResize = !needsNew && rt.depthTexture.image &&
           (rt.depthTexture.image.width !== rt.width || rt.depthTexture.image.height !== rt.height);
 
-        if (!needsNew && !needsResize) continue;
+        // A sample-count change needs the same dispose-and-rebuild as a new depth attachment.
+        var needsSampleChange = (rt.samples | 0) !== samples;
+
+        if (!needsNew && !needsResize && !needsSampleChange) continue;
 
         try {
           if (rt.depthTexture) {
@@ -1792,6 +1806,13 @@
 
           rt.depthBuffer = true;
           rt.depthTexture = dt;
+          // Assigned before the next bind so setupRenderTarget sees it. A multisampled depth
+          // attachment resolves through blitFramebuffer, which requires the read and draw depth
+          // formats to match exactly; stencilBuffer must stay false or three attaches a
+          // DEPTH24_STENCIL8 renderbuffer to a framebuffer whose depth texture is
+          // DEPTH_COMPONENT24, and the depth half of the blit is then undefined.
+          rt.samples = samples;
+          if (samples > 0) rt.stencilBuffer = false;
           changed = true;
         } catch (e) {
           warnOnce('depthAttach', 'Could not attach a depth texture to the layer composer: ' +

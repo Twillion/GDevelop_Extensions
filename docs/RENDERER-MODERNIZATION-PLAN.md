@@ -31,17 +31,22 @@ built and measured.
 | **4** Fog | **Cancelled** — AdvancedWeather3D covers it | — |
 | **5** Blue noise | Not started, *may correctly end in "no"* | scene 3 |
 | **6** TAA / SSGI | Deferred by design; §6 records what reopens it | — |
-| **7** MSAA spike | Not started, *timeboxed, may end in "no"* | **unblocked — scene 4 is built** |
+| **7** MSAA spike | **Complete (§7.9)** — items 1-3 pass; **off by default**, blocked by §0.1 memory | — |
 | **8** Radiance Cascades | Not started | scenes 1 + 3, **and an offline path tracer matched per §8** |
 
 **Scene 4 is now built and validated** (`demos/bench/test-scene-foliage.mjs`). Scenes 1 and 3 remain
 absent; both gate Phase 8 only. A stub for those would be worse than their absence, because a gate
 would appear to have been evaluated (§0.2).
 
-**Recommended next step: Phase 7 (MSAA), now unblocked.** It is explicitly timeboxed with a written
-exit, and alpha-tested foliage is the aliasing §2 states it does *not* fix — so it closes a known gap
-rather than opening a new one. The check most likely to fail, and the one colour rendering cannot
-reveal, is §7's item 3: whether a multisampled depth attachment resolves correctly.
+**Phase 7 is done and its answer is recorded in §7.9.** Multisampled depth resolves correctly on
+both SwiftShader and an AMD GPU, and 4x MSAA cuts geometric-edge temporal error 71.6% on scene 4's
+slats at effectively no cost on hardware — but the ping-pong pair needs 237 MB at 1080p against
+§0.1's 128 MB ceiling, so it stays **off by default** behind `pipeline.msaaSamples` (0) until a
+per-resolution memory guard exists. Also settled there: MSAA does nothing for specular aliasing or
+for alpha-tested cutouts, and GDevelop's shipped SMAA does not improve the §0.3 temporal metric.
+
+**Recommended next step: Phase 5 (blue noise), or the memory guard §7.9 names.** Phase 5 is blocked
+on scene 3. Scenes 1 and 3 remain the only unbuilt infrastructure, and they gate Phase 8.
 
 **Hold Phase 8.** It needs a new baked albedo/emission volume — the existing SDF is single-channel
 distance and carries no radiance — and §11 states that if the offline reference cannot be matched
@@ -119,8 +124,8 @@ So:
 
 ### 0.9 What landed
 
-**Partially built.** `demos/bench/` now contains the measurement infrastructure and ONE of the four
-scenes. Scenes 1, 3 and 4 are **not built** — they gate phases not being worked on, and a stub that
+**Partially built.** `demos/bench/` now contains the measurement infrastructure and TWO of the four
+scenes. Scenes 1 and 3 are **not built** — they gate Phase 8, which is on hold, and a stub that
 rendered something plausible would be worse than an honest absence because a gate would appear to
 have been evaluated.
 
@@ -130,10 +135,13 @@ have been evaluated.
 | `test-metrics.mjs` | 34 assertions against known answers |
 | **Scene 4 — alpha-tested foliage** | **Built.** Crossed leaf cards on a procedural cutout atlas with mipmaps, plus thin geometric fence slats as the MSAA control, dolly camera. `test-scene-foliage.mjs` validates it renders, alpha-tests (RMSE 3.01 when the cutoff moves 0.5 → 0.95), aliases (temporal error delta **1.460**), and that the aliasing is attributable to the foliage (**0.849** with the leaf cards removed). Measured alongside scene 2 at **5.642** — recorded, not ranked: the two measure different artefacts. |
 | `harness.mjs` | Headless Chrome + SwiftShader, frames streamed one at a time |
-| `scenes.js` | **Scene 2 only** (rough-metal sphere array, mipmapped normal map, orbiting camera) |
+| `scenes.js` | **Scenes 2 and 4**, each with its own scripted camera path (an orbit suits the sphere array, a dolly suits foliage) |
 | `run-specular-aa.mjs` | Section 2's four-way acceptance comparison |
 | `run-sigma-sweep.mjs` | SIGMA2 sweep against the supersampled reference |
-| Scenes 1, 3, 4 | **Not built.** `benchBuild` throws by name rather than rendering a stand-in |
+| Scenes 1 and 3 | **Not built.** `benchBuild` throws by name rather than rendering a stand-in |
+| `run-msaa.mjs` | Phase 7 item 4: MSAA / SMAA / Phase 2 across scenes 2 and 4, plus the §0.1 memory arithmetic |
+| Composer render path | `path: 'composer'` builds GDevelop's actual chain (EffectComposer → RenderPass → [SMAAPass] → OutputPass) instead of rendering to the canvas. The canvas path is still the default, so every number recorded before Phase 7 comes out of unchanged code. Composer configurations are only ever compared against a composer reference — OutputPass's tone mapping and colour conversion are a systematic difference, and differencing across it would measure the chain rather than the technique. |
+| Backend switch | `CHROME_ANGLE=d3d11` runs the same page on the real GPU. SwiftShader stays the default because it is deterministic, but it is a software rasteriser and pays for multisampling per sample in a way hardware does not, so a SwiftShader cost number and a GPU cost number must never share a column. |
 
 **A blind spot found by writing the metric tests:** `temporalErrorDelta` cannot see a *perfectly
 symmetric* flicker, because `abs()` maps an alternating +/-d error to a constant. Real specular
@@ -692,6 +700,132 @@ checks, in order:
 Exit: if (1)–(3) fail or (4) exceeds budget, stop and **record the negative result here** so it is not
 re-litigated.
 
+### 7.9 What the spike found — items 1–3 PASS, item 4 says "not by default"
+
+**Run it:**
+
+```
+node 3D/CinematicPostFX3D/test-msaa-webgl.mjs          # items 1-3, framebuffer level
+CHROME_ANGLE=d3d11 node 3D/CinematicPostFX3D/test-msaa-webgl.mjs
+node demos/bench/run-msaa.mjs                          # item 4, quality and cost
+CHROME_ANGLE=d3d11 node demos/bench/run-msaa.mjs
+```
+
+Measured on two independent implementations of multisampling, never averaged together: ANGLE over
+SwiftShader (MAX_SAMPLES 4) and ANGLE over D3D11 on an AMD Radeon integrated GPU (MAX_SAMPLES 8).
+
+#### Items 1–3: the technical answer is yes
+
+| Check | SwiftShader | AMD / D3D11 |
+| :--- | :--- | :--- |
+| 1. `checkFramebufferStatus` on the multisampled FBO **and** the resolve FBO | COMPLETE | COMPLETE |
+| 2. `gl.getParameter(gl.SAMPLES)` on the bound FBO | 4 of 4 requested | 4 of 4 requested |
+| 3. Resolved depth vs known geometry distances (10 / 30 / 80 / far) | within 0.01% | within 0.01% |
+
+Depth resolves correctly. The mechanism is in three r160's `setupRenderTarget`: it allocates a
+multisampled **depth renderbuffer** alongside the multisampled colour renderbuffers, reads
+`depthTexture.type` to choose its internal format, and `updateMultisampleRenderTarget` then blits
+`DEPTH_BUFFER_BIT` into the resolve framebuffer's depth texture at the end of every `render()`. It
+works because the formats match on both sides — DEPTH_COMPONENT24, which is what CinematicPostFX3D
+was already requesting.
+
+**One line of the implementation is load-bearing and was not obvious.** `blitFramebuffer`'s depth
+copy is only defined when the read and draw depth formats are identical, and `stencilBuffer: true`
+makes three allocate DEPTH24_STENCIL8 on the multisampled side while the resolve side still carries
+a DEPTH_COMPONENT24 texture. `ensureComposerDepth` therefore forces `stencilBuffer = false` whenever
+it asks for samples. The test's falsifiability run undoes exactly that one property, and the result
+is GL_INVALID_OPERATION with every depth probe reading back as the far plane — so item 3's PASS is
+distinguishing a correct resolve from an incorrect one, not passing for free.
+
+**What items 1–3 do *not* rest on.** Interior probes cannot see a wrong resolve, only a missing one:
+every sample inside a flat plane carries the same depth, so any resolve rule returns the same
+answer. The test therefore also scans across a silhouette and requires every pixel to read either
+the plane or the background, never a value in between. (The first scan window reached two pixels
+onto a third plane, where a perfectly correct depth of 30 looked like a blend; the control's own
+guard rejected it rather than that number being read as a result.)
+
+#### Item 4: it works, it is cheap on hardware, and it still should not be on by default
+
+Temporal error delta per §0.3, 160px, 12 frames, 4× reference, composer path. Every configuration
+asserts the sample count the **driver** reports, so no row is single-sampled rendering wearing an
+MSAA label. AMD / D3D11:
+
+| Scene | no AA | MSAA 2× | MSAA 4× | SMAA | MSAA 4× + SMAA |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 4 — thin geometric slats only | 0.823 | 0.516 | **0.234** | 0.860 | 0.507 |
+| 4 — slats + alpha-tested leaves | 1.388 | 1.149 | **0.940** | 1.388 | 1.104 |
+| 2 — rough-metal sphere array | 5.352 | 5.301 | 5.185 | 5.447 | 5.295 |
+
+SwiftShader reproduces every one of these to within a few thousandths, which is the cross-check that
+matters: the quality result is not an artefact of one rasteriser. SwiftShader has no 2× mode and
+serves a 2× request with 4 samples — a reminder, recorded here because the runner had to handle it,
+that a driver can round a request **up** as readily as down, and `renderTarget.samples` would have
+shown 2 either way.
+
+**The asymmetry scene 4 was built for is exactly what appeared.** Geometric silhouettes improve
+71.6%; add the alpha-tested cutouts and the gain falls to 32.3%, because the fragment shader runs
+once per pixel and either discards or does not. That is the predicted behaviour, and it is also the
+disambiguation §0.2 wanted: since one kind of edge moved and the other did not, "MSAA does nothing
+here" and "MSAA is not on" are distinguishable, and for cutouts this is the former. Alpha-to-coverage
+is what would move the second row, and it is not enabled.
+
+**MSAA does essentially nothing for specular aliasing** — scene 2 improves 3%. Expected, and worth
+recording so it is not re-tested: multisampling raises the coverage rate, not the shading rate, and
+specular shimmer is a shading-rate problem. §2's filter and MSAA address disjoint artefacts and
+neither substitutes for the other. (Scene 2's `specaa` row is measured on the composer path against
+a composer-path reference, for comparison only. It is not a re-run of §2's own gate, which was
+measured on the canvas path, and it does not reopen it.)
+
+**GDevelop's shipped SMAA does not improve this metric at all**: 1.388 → 1.388 on scene 4,
+0.823 → 0.860 on the slats, 5.352 → 5.447 on scene 2 — marginally worse on two of the three. A
+post-process edge filter reconstructs a plausible edge from one sample per pixel; it cannot recover
+the sub-pixel coverage a thin slat needs, and its reconstruction drifts frame to frame under motion,
+which is what the temporal-error metric measures. This is not an argument for removing it. It is a
+recorded measurement that it is not the thing carrying image stability today.
+
+**Cost on hardware is near-free; on SwiftShader it is not, and that number must not be quoted.**
+AMD / D3D11 whole-frame medians barely move (scene 4: 2.90 ms → 2.30 ms at 4×, inside the noise;
+scene 2: 0.80 → 0.90). SwiftShader shows 3–4× because a software rasteriser pays per sample in a way
+hardware does not. Per §0.4 both are wall clock and **GPU-pass timing remains unavailable**, so
+neither certifies the 4.0 ms budget — an unavailable measurement is not a pass.
+
+#### What actually blocks it: §0.1's memory ceiling
+
+This is arithmetic, not a measurement, and it does not improve with a faster GPU. A multisampled
+target in three is **two** allocations, not one: multisampled colour and depth renderbuffers on the
+multisampled framebuffer, plus the single-sampled colour and depth textures on the resolve
+framebuffer that the blit writes into. Both ping-pong targets must carry it, because RenderPass has
+`needsSwap=false` and the passes after it swap, so rt1 and rt2 alternate as the scene buffer.
+
+EffectComposer pair, RGBA16F colour + DEPTH_COMPONENT24 depth, against the 128 MB ceiling:
+
+| Resolution | off | 2× | 4× | 8× |
+| :--- | ---: | ---: | ---: | ---: |
+| 1280×720 | 21 MB | 63 MB | 105 MB | **190 MB** |
+| 1920×1080 | 47 MB | **142 MB** | **237 MB** | **427 MB** |
+
+Bold is over the ceiling **on its own**, before CinematicPostFX3D's GTAO, SSR, mask, merge, streak,
+DOF and five-level bloom pyramid are counted at all. At 1080p even 2× is out. At 720p, 4× consumes
+82% of the entire budget for the ping-pong pair alone.
+
+#### Verdict
+
+**Not a "no" — a "yes, narrowly scoped, off by default."** The three checks that could have killed
+it all passed, and on hardware it is the only technique measured here that meaningfully improves
+geometric-edge stability. What it cannot be is a default, because §0.1's memory ceiling is a hard
+gate and 4× breaks it at 1080p by nearly a factor of two.
+
+What is in the tree: `ensureComposerDepth` takes a sample count through `pipeline.msaaSamples`,
+defaulting to **0**. No extension property sets it, nothing ships enabled, and the two files above
+are its only callers. Promoting it to a user-facing setting is a separate decision that needs a
+per-resolution memory guard — refuse, or step the count down, when the target pair would exceed the
+remaining budget. That guard, not the multisampling, is the real work, and it is not done.
+
+**Settled, do not re-litigate:** multisampled depth resolves correctly in this configuration; MSAA
+does not help specular aliasing; MSAA does not help alpha-tested cutouts without alpha-to-coverage;
+SMAA does not improve the §0.3 temporal metric; the blocker is memory, not correctness and not
+hardware speed.
+
 ---
 
 ## 8. Radiance Cascades — feasibility study, diffuse only
@@ -793,7 +927,7 @@ wasted.
 4.  Analytic fog               ── or deprecate-only
 
 5.  Blue noise experiment   ─┐ independent of each other,
-7.  MSAA spike              ─┘ both may terminate in "no"
+7.  MSAA spike  [DONE §7.9]  ─┘ either could have terminated in "no"; 7 did not
 
 8.  Radiance Cascades          ── 8.1 feasibility gates the rest
 ```
@@ -813,7 +947,7 @@ Three extensions, plus `demos/`. Nothing else in the repo is modified.
 | **3** LUT | **CinematicPostFX3D** | `CinematicPostFX3D.runtime.js` (LUT pass + sRGB round-trip), `build-extension.mjs`, `check-shaders.mjs`, `test-runtime.mjs` |
 | **4** Fog | **AdvancedLighting3D** | `AdvancedLighting3D.runtime.js` — new fog compositing stage, **not** the lighting injection; or deprecation-only edits to the three existing actions |
 | **5** Blue noise | **CinematicPostFX3D** | `CinematicPostFX3D.runtime.js` — GTAO slice search and SSR ray offset; embedded STBN mask |
-| **7** MSAA spike | **CinematicPostFX3D** | `CinematicPostFX3D.runtime.js:1616` target rebuild — the same code that already attaches the `DepthTexture` |
+| **7** MSAA spike | **CinematicPostFX3D** + `demos/` | **Done (§7.9).** `ensureComposerDepth` takes a sample count (`pipeline.msaaSamples`, default 0); `test-msaa-webgl.mjs` for items 1–3; `demos/bench/run-msaa.mjs` plus the composer path in `scenes.js` for item 4 |
 | **8** Radiance Cascades | **AdvancedLighting3D** | `AdvancedLighting3D.runtime.js` — new albedo/emission volume + bake, radiance march generalised from `sdfShadow`, cascade storage, probe-path integration |
 
 `WeatherFX2D` and everything under `tools/` other than `CinematicPostFX3D` are
