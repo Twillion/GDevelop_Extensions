@@ -31,7 +31,7 @@ built and measured.
 | **4** Fog | **Cancelled** — AdvancedWeather3D covers it | — |
 | **5** Blue noise | **GTAO half complete (§5.9) — the answer is "no"** | SSR half not done; §5.1 explains why it is a different question |
 | **6** TAA / SSGI | Deferred by design; §6 records what reopens it | — |
-| **7** MSAA spike | **Complete (§7.9)** — items 1-3 pass; **off by default**, blocked by §0.1 memory | — |
+| **7** MSAA spike | **Complete (§7.9)**; the memory guard it asked for is **built (§7.10)** | — |
 | **8** Radiance Cascades | Not started | scene 1, **and an offline path tracer matched per §8** |
 
 **Scenes 3 and 4 are built and validated** (`demos/bench/test-scene-emitter.mjs`,
@@ -51,8 +51,12 @@ flicker for no gain, which is what §5 predicted, and static blue noise makes no
 difference. The null is backed by a sensitivity measurement rather than asserted. Its SSR half is a
 different question (§5.1) and is not done.
 
-**Recommended next step: the §7.9 memory guard**, or scene 1. Scene 1 is the only unbuilt
-infrastructure left and it gates Phase 8 alone.
+**The §7.9 memory guard is built (§7.10)** and it surfaced something bigger than Phase 7: at 1080p
+with every pass enabled, CinematicPostFX3D alone occupies **109.4 MB of §0.1's 128 MB ceiling before
+any multisampling**, leaving 18 MB for everything else in a project. That is a budget problem in the
+shipped configuration and it is not caused by anything in this plan.
+
+**Recommended next step: scene 1**, the last unbuilt infrastructure, which gates Phase 8 alone.
 
 **Hold Phase 8.** It needs a new baked albedo/emission volume — the existing SDF is single-channel
 distance and carries no radiance — and §11 states that if the offline reference cannot be matched
@@ -937,6 +941,65 @@ remaining budget. That guard, not the multisampling, is the real work, and it is
 does not help specular aliasing; MSAA does not help alpha-tested cutouts without alpha-to-coverage;
 SMAA does not improve the §0.3 temporal metric; the blocker is memory, not correctness and not
 hardware speed.
+
+### 7.10 The memory guard §7.9 asked for — built
+
+**Run it:** `node 3D/CinematicPostFX3D/test-memory-budget.mjs`
+
+§7.9 closed by saying the guard, not the multisampling, was the real work. It exists now.
+`ensureComposerDepth` no longer takes `msaaSamples` at face value: it asks `grantMsaaSamples()` what
+the §0.1 budget can afford at this resolution with these passes enabled, and uses that.
+
+**It steps down rather than refusing.** Refusing outright would mean a project that asked for 4x at
+1080p gets nothing at all when 2x would have fitted at 720p, with no way for the author to see why.
+Stepping down honours as much of the request as the budget allows and warns once with the
+arithmetic behind the decision. It never grants more than was asked for — asserted at every
+resolution and request in the test, because a guard that "helpfully" upgrades a request is spending
+budget the caller did not ask to spend.
+
+Everything enabled, against the 128 MB ceiling:
+
+| Resolution | This extension's own passes | + ping-pong pair at 0x | + pair at 4x | Guard grants, asked 4x |
+| :--- | ---: | ---: | ---: | ---: |
+| 1280×720 | 27.5 MB | 48.6 MB | 133.0 MB | **2x** |
+| 1920×1080 | 62.0 MB | **109.4 MB** | 299.3 MB | **0x** |
+
+**A finding that is not about MSAA at all, and matters more than the guard.** At 1080p with every
+pass enabled the pipeline is already at **109.4 MB of the 128 MB ceiling before any multisampling**
+— 85% of §0.1's entire budget for render targets and volume textures combined, leaving 18 MB for
+everything else in the project including AdvancedLighting3D's shadow maps and any radiance volume
+Phase 8 would need. That is a budget problem in the shipped configuration, independent of Phase 7,
+and nothing in this plan had measured it before now.
+
+#### The half of the test that can actually catch something
+
+The Node half pins the guard's decisions, and on its own it would be worthless: it would assert
+that arithmetic in the test agrees with arithmetic in the runtime, which it will forever — including
+on the day someone adds a render target to `executeCompositing` and forgets to account for it.
+
+So the WebGL half renders a real frame in five configurations and walks the targets the pipeline
+**actually built**, summing their real width, height, texture type and depth buffer:
+
+| Configuration | Actually allocated | Estimated | Drift |
+| :--- | ---: | ---: | ---: |
+| GTAO only | 128 KB | 128 KB | 0 |
+| SSR only | 384 KB | 384 KB | 0 |
+| bloom + streaks | 469 KB | 469 KB | 0 |
+| DOF + GTAO + SSR | 1536 KB | 1536 KB | 0 |
+| everything | 2005 KB | 2005 KB | 0 |
+
+Underestimating is asserted hardest, because it is the dangerous direction: it would grant
+multisampling the budget cannot pay for. **Verified falsifiable** — deleting the streak target from
+the accounting makes the bloom case fail with "the estimate is 128 KB BELOW what was actually
+allocated", and restoring it passes. A regression test that does not fail when the fix is reverted
+is worthless, so that was checked rather than assumed.
+
+#### What this does and does not unlock
+
+`msaaSamples` still defaults to **0** and no extension property sets it. The guard removes the
+*reason* §7.9 gave for not promoting it — the budget can no longer be broken silently — but
+promoting it is still a product decision, and the 109.4 MB figure above argues for spending the
+remaining headroom on something other than anti-aliasing at 1080p.
 
 ---
 

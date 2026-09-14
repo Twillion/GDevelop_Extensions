@@ -1454,6 +1454,119 @@
 
   var BLOOM_MIPS = 5;
 
+  /* ================================================ Render-target memory budget (plan §0.1, §7.9)
+   *
+   * §0.1 fixes a ceiling of 128 MB for GPU-side render targets and volume textures combined, and
+   * §7.9 records that this — not correctness and not GPU speed — is what keeps MSAA off by default:
+   * the EffectComposer ping-pong pair alone needs 237 MB at 1080p with 4x samples.
+   *
+   * WHY THE ACCOUNTING IS EXPLICIT RATHER THAN A MULTIPLIER. Two things are easy to get wrong and
+   * both understate the answer badly:
+   *
+   *   1. A multisampled target in three is TWO allocations, not one. setupRenderTarget builds
+   *      multisampled colour and depth RENDERBUFFERS on the multisampled framebuffer and keeps the
+   *      single-sampled colour and depth TEXTURES on the resolve framebuffer the blit writes into.
+   *      Counting only `bytes * samples` misses the whole resolve pair.
+   *   2. Both ping-pong targets carry it. RenderPass has needsSwap=false and the passes after it
+   *      swap, so rt1 and rt2 alternate as the scene buffer frame to frame.
+   *
+   * The per-target numbers below mirror the _rt() calls in executeCompositing one for one. If a
+   * pass is added there and not here, the estimate silently drifts low — which is the direction
+   * that matters, so test-memory-budget.mjs checks the estimate against the targets the pipeline
+   * actually allocated after a real frame rather than trusting this table.
+   */
+  var MEMORY_CEILING_BYTES = 128 * 1024 * 1024;
+  var BYTES_RGBA16F = 8;
+  var BYTES_RGBA8 = 4;
+  var BYTES_DEPTH24 = 4;
+
+  /**
+   * Bytes the composer's ping-pong pair costs at this size and sample count.
+   * Depth is always included: ensureComposerDepth attaches a DepthTexture to both targets, because
+   * without one GTAO, SSR, DOF and motion blur have nothing to read.
+   */
+  function composerPairBytes(w, h, samples) {
+    var resolve = w * h * (BYTES_RGBA16F + BYTES_DEPTH24);
+    var multisampled = samples > 0 ? w * h * (BYTES_RGBA16F + BYTES_DEPTH24) * samples : 0;
+    return (resolve + multisampled) * 2;
+  }
+
+  /** Bytes this pipeline's own intermediates cost, for the passes the settings actually enable. */
+  function pipelineTargetBytes(w, h, settings) {
+    var s = settings || {};
+    var div = qualityDivisor(s.effectQuality);
+    var lw = Math.max(1, Math.floor(w / div));
+    var lh = Math.max(1, Math.floor(h / div));
+    var total = 0;
+
+    if (s.enableGTAO && s.gtaoIntensity > 0.0) {
+      total += lw * lh * BYTES_RGBA8 * 2;                       // gtaoTarget + gtaoBlurTarget
+    }
+    if (s.enableSSR && s.ssrIntensity > 0.0) {
+      total += lw * lh * BYTES_RGBA16F * 2;                     // ssrTarget + ssrBlurTarget
+      if (s.ssrSurfaces !== 'Everything') {
+        // The one intermediate that renders real geometry, so it carries its own depth buffer.
+        total += lw * lh * (BYTES_RGBA8 + BYTES_DEPTH24);
+      }
+    }
+    if (s.enableDOF) {
+      total += w * h * BYTES_RGBA16F;                           // dofTarget
+      if ((s.enableGTAO && s.gtaoIntensity > 0.0) || (s.enableSSR && s.ssrIntensity > 0.0)) {
+        total += w * h * BYTES_RGBA16F;                         // mergeTarget
+      }
+    }
+    if (s.enableBloom) {
+      // The pyramid starts at half resolution and halves again per level, down and up.
+      var mw = w, mh = h;
+      for (var i = 0; i < BLOOM_MIPS; i++) {
+        mw = Math.max(1, Math.floor(mw / 2));
+        mh = Math.max(1, Math.floor(mh / 2));
+        total += mw * mh * BYTES_RGBA16F * 2;
+      }
+      if (s.anamorphicFlares > 0.0) {
+        total += Math.max(1, Math.floor(w / 2)) * Math.max(1, Math.floor(h / 2)) * BYTES_RGBA16F;
+      }
+    }
+    return total;
+  }
+
+  /**
+   * The guard §7.9 asks for: the largest sample count that fits inside what is left of the ceiling.
+   *
+   * It STEPS DOWN rather than refusing outright, because refusing would mean a project that asked
+   * for 4x at 1080p gets no anti-aliasing at all when 2x would have fitted at 720p — and the author
+   * has no way to see why. Stepping down keeps the request partially honoured and reports what it
+   * did. Returns the granted count and the numbers behind the decision, so a caller can explain it.
+   */
+  function grantMsaaSamples(w, h, settings, requested, ceilingBytes) {
+    var ceiling = ceilingBytes || MEMORY_CEILING_BYTES;
+    var own = pipelineTargetBytes(w, h, settings);
+    var ladder = [8, 4, 2, 0];
+    var want = Math.max(0, requested | 0);
+    var result = {
+      requested: want, granted: 0,
+      pipelineBytes: own, composerBytes: 0, totalBytes: 0,
+      ceilingBytes: ceiling, steppedDown: false, overBudgetAtZero: false,
+    };
+    for (var i = 0; i < ladder.length; i++) {
+      var n = ladder[i];
+      if (n > want) continue;                       // never grant more than was asked for
+      var pair = composerPairBytes(w, h, n);
+      if (own + pair <= ceiling || n === 0) {
+        result.granted = n;
+        result.composerBytes = pair;
+        result.totalBytes = own + pair;
+        result.steppedDown = n < want;
+        // Zero samples can still blow the ceiling on its own at a high enough resolution with
+        // every pass on. Reported rather than silently treated as a pass: the guard's job is to
+        // keep multisampling from breaking the budget, not to certify that the budget is met.
+        result.overBudgetAtZero = (n === 0 && own + pair > ceiling);
+        return result;
+      }
+    }
+    return result;
+  }
+
   class PostProcessorPipeline {
     constructor(renderer) {
       this.renderer = renderer;
@@ -1844,7 +1957,33 @@
       if (!composer || !THREE_OK) return false;
       var targets = [composer.renderTarget1, composer.renderTarget2];
       var changed = false;
-      var samples = Math.max(0, (this.msaaSamples | 0));
+      // §7.9's guard. The request is what the caller asked for; `samples` is what the §0.1 budget
+      // can actually afford at this resolution with these passes enabled. Applied here rather than
+      // at the call site because this is the only place the sample count can take effect at all —
+      // three reads it inside setupRenderTarget, on the next bind after a dispose.
+      var requestedSamples = Math.max(0, (this.msaaSamples | 0));
+      var samples = requestedSamples;
+      if (requestedSamples > 0) {
+        var grant = grantMsaaSamples(
+          targets[0] ? targets[0].width : this._w,
+          targets[0] ? targets[0].height : this._h,
+          this.settings, requestedSamples);
+        samples = grant.granted;
+        this.msaaGrant = grant;
+        if (grant.steppedDown) {
+          warnOnce('msaaBudget',
+            'Multisampling was reduced from ' + grant.requested + 'x to ' + grant.granted + 'x: at ' +
+            (targets[0] ? targets[0].width + 'x' + targets[0].height : 'this resolution') +
+            ' the requested count would need ' +
+            Math.round(composerPairBytes(targets[0] ? targets[0].width : this._w,
+              targets[0] ? targets[0].height : this._h, grant.requested) / 1048576) +
+            ' MB for the composer buffers alone, against a ' +
+            Math.round(grant.ceilingBytes / 1048576) + ' MB budget of which this extension\'s own ' +
+            'passes already use ' + Math.round(grant.pipelineBytes / 1048576) + ' MB.');
+        }
+      } else {
+        this.msaaGrant = null;
+      }
 
       for (var i = 0; i < targets.length; i++) {
         var rt = targets[i];
@@ -2728,6 +2867,11 @@
     CinematicPostFXPass: CinematicPostFXPass,
 
     applyACESFilmic: applyACESFilmic,
+    // Exposed so the budget tests measure the shipped accounting rather than a copy of it.
+    __grantMsaaSamples: grantMsaaSamples,
+    __composerPairBytes: composerPairBytes,
+    __pipelineTargetBytes: pipelineTargetBytes,
+    __MEMORY_CEILING_BYTES: MEMORY_CEILING_BYTES,
     // Exposed so the LUT acceptance tests compile the shipped shader source rather than a copy.
     __lutGLSL: LUT_GLSL,
     __buildLutTexture: buildLutTexture,
