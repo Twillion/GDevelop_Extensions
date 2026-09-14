@@ -18,6 +18,10 @@ const threePath = path.join(repoRoot, 'tools/gdjs-harness/runtime/pixi-renderers
 // EffectComposer, RenderPass, SMAAPass and OutputPass. Phase 7 has to measure MSAA and SMAA through
 // the same chain GDevelop actually builds for a 3D layer, not through a hand-rolled substitute.
 const addonsPath = path.join(repoRoot, 'tools/gdjs-harness/runtime/pixi-renderers/ThreeAddons.js');
+// Phase 5 measures the sampling inside GTAO and SSR, which only exist in CinematicPostFX3D. The
+// bench runs the SHIPPED pipeline rather than a reimplementation of the passes, for the reason
+// test-msaa-webgl.mjs gives: a copy would pass against the very differences being measured.
+const postFxPath = path.join(repoRoot, '3D/CinematicPostFX3D/CinematicPostFX3D.runtime.js');
 const materialMaster = path.join(repoRoot, '3D/MaterialMaster');
 
 export const SCENES = fs.readFileSync(path.join(here, 'scenes.js'), 'utf8');
@@ -25,12 +29,14 @@ export const SCENES = fs.readFileSync(path.join(here, 'scenes.js'), 'utf8');
 function buildPage() {
   const chain = fs.readFileSync(path.join(materialMaster, 'ShaderChain.runtime.js'), 'utf8');
   const specAA = fs.readFileSync(path.join(materialMaster, 'SpecularAA3D.runtime.js'), 'utf8');
+  const postFx = fs.readFileSync(postFxPath, 'utf8');
   return `<canvas id=c></canvas>
 <script src="/three.js"></script>
 <script src="/ThreeAddons.js"></script>
 <script>var gdjs = {};</script>
 <script>${chain}</script>
 <script>${specAA}</script>
+<script>${postFx}</script>
 <script>${SCENES}</script>`;
 }
 
@@ -119,6 +125,15 @@ export async function openHarness() {
     },
     /** Timing samples in ms for the current scene, with the method that produced them. */
     time: (frames) => evaluate(`window.benchTime(${frames})`),
+    /**
+     * Fraction of camera rays that hit scene geometry, on a grid across the frustum.
+     * Geometry, not pixels: it is how an INTERIOR is proved to be enclosed without inferring it
+     * from a background colour that a dark corner could imitate.
+     */
+    coverage: (index, total, grid = 8) =>
+      evaluate(`window.benchRaycastCoverage(${index}, ${total}, ${grid})`),
+    /** Pixel position of the scene's declared point of interest, or null if it declares none. */
+    marker: (index, total) => evaluate(`window.benchProjectMarker(${index}, ${total})`),
     close: () => { try { ws.close(); } catch (e) {} chrome.kill(); server.close(); },
   };
 }

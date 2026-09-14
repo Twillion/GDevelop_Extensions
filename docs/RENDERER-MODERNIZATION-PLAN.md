@@ -24,19 +24,20 @@ built and measured.
 
 | Phase | State | Blocked on |
 | :--- | :--- | :--- |
-| **0** Baseline | **Partial** — metrics, harness, **scenes 2 and 4** | scenes 1 and 3 (Phase 8 only) not built; GPU-pass timing unavailable (§0.4) |
+| **0** Baseline | **Partial** — metrics, harness, **scenes 2, 3 and 4** | scene 1 (Phase 8 only) not built; GPU-pass timing unavailable (§0.4) |
 | **1** Composition | Landed (§1.9) | §1.10 still owes a GDevelop preview check and the editor re-import case |
 | **2** Specular AA | Landed (§2.9) | — |
 | **3** LUT | Landed (§3.9) | — |
 | **4** Fog | **Cancelled** — AdvancedWeather3D covers it | — |
-| **5** Blue noise | Not started, *may correctly end in "no"* | scene 3 |
+| **5** Blue noise | Not started, *may correctly end in "no"* | **unblocked — scene 3 is built** |
 | **6** TAA / SSGI | Deferred by design; §6 records what reopens it | — |
 | **7** MSAA spike | **Complete (§7.9)** — items 1-3 pass; **off by default**, blocked by §0.1 memory | — |
-| **8** Radiance Cascades | Not started | scenes 1 + 3, **and an offline path tracer matched per §8** |
+| **8** Radiance Cascades | Not started | scene 1, **and an offline path tracer matched per §8** |
 
-**Scene 4 is now built and validated** (`demos/bench/test-scene-foliage.mjs`). Scenes 1 and 3 remain
-absent; both gate Phase 8 only. A stub for those would be worse than their absence, because a gate
-would appear to have been evaluated (§0.2).
+**Scenes 3 and 4 are built and validated** (`demos/bench/test-scene-emitter.mjs`,
+`test-scene-foliage.mjs`). Only **scene 1** (Cornell box) remains absent, and it gates Phase 8 only.
+A stub for it would be worse than its absence, because a gate would appear to have been evaluated
+(§0.2).
 
 **Phase 7 is done and its answer is recorded in §7.9.** Multisampled depth resolves correctly on
 both SwiftShader and an AMD GPU, and 4x MSAA cuts geometric-edge temporal error 71.6% on scene 4's
@@ -45,8 +46,8 @@ slats at effectively no cost on hardware — but the ping-pong pair needs 237 MB
 per-resolution memory guard exists. Also settled there: MSAA does nothing for specular aliasing or
 for alpha-tested cutouts, and GDevelop's shipped SMAA does not improve the §0.3 temporal metric.
 
-**Recommended next step: Phase 5 (blue noise), or the memory guard §7.9 names.** Phase 5 is blocked
-on scene 3. Scenes 1 and 3 remain the only unbuilt infrastructure, and they gate Phase 8.
+**Recommended next step: Phase 5 (blue noise), now unblocked**, or the memory guard §7.9 names.
+Scene 1 is the only unbuilt infrastructure left and it gates Phase 8 alone.
 
 **Hold Phase 8.** It needs a new baked albedo/emission volume — the existing SDF is single-channel
 distance and carries no radiance — and §11 states that if the offline reference cannot be matched
@@ -124,10 +125,10 @@ So:
 
 ### 0.9 What landed
 
-**Partially built.** `demos/bench/` now contains the measurement infrastructure and TWO of the four
-scenes. Scenes 1 and 3 are **not built** — they gate Phase 8, which is on hold, and a stub that
-rendered something plausible would be worse than an honest absence because a gate would appear to
-have been evaluated.
+**Partially built.** `demos/bench/` now contains the measurement infrastructure and THREE of the
+four scenes. Scene 1 is **not built** — it gates Phase 8, which is on hold, and a stub that rendered
+something plausible would be worse than an honest absence because a gate would appear to have been
+evaluated.
 
 | Piece | State |
 | :--- | :--- |
@@ -138,8 +139,12 @@ have been evaluated.
 | `scenes.js` | **Scenes 2 and 4**, each with its own scripted camera path (an orbit suits the sphere array, a dolly suits foliage) |
 | `run-specular-aa.mjs` | Section 2's four-way acceptance comparison |
 | `run-sigma-sweep.mjs` | SIGMA2 sweep against the supersampled reference |
-| Scenes 1 and 3 | **Not built.** `benchBuild` throws by name rather than rendering a stand-in |
+| **Scene 3 — interior with a bright emitter** | **Built.** A closed room at GDEVELOP PIXEL SCALE (900x520x760 units), polished metal floor, pillars and a slab making floor-contact junctions, and a small bright point emitter. `test-scene-emitter.mjs` validates that it renders, that it is genuinely enclosed (**100% of camera rays hit geometry at every frame of the path**, raycast rather than inferred from background pixels — its corners are almost as dark as its background), that **GTAO does real work (RMSE 6.90 vs off, 45.6% of pixels darkened and 0.0% brightened)**, that **SSR does real work (RMSE 13.23 vs off)**, and that the emitter produces the steep radial falloff §0.3's ringing metric is sampled along (**span 98.1, collapsing to 0.4 with the emitter removed**). |
+| Scene 1 | **Not built.** `benchBuild` throws by name rather than rendering a stand-in |
 | `run-msaa.mjs` | Phase 7 item 4: MSAA / SMAA / Phase 2 across scenes 2 and 4, plus the §0.1 memory arithmetic |
+| Post-FX in the bench | `postfx: {...}` splices the **shipped** `CinematicPostFXPass` into the chain where GDevelop splices it — before SMAA and OutputPass — driven through a stub layer renderer. Phase 5 measures the sampling inside GTAO and SSR, so it has to run those passes and not a reimplementation of them. The build result reports `postFxDepthAttached` so a runner can refuse a GTAO or SSR number from a pass whose depth reads were all 0.0. |
+| Stationary camera | `stationary: true` freezes the path at its midpoint, for §5's stationary column and §0.3's raw temporal delta. |
+| `benchRaycastCoverage` | Fraction of camera rays that hit geometry, on a grid across the frustum. How "it is an interior" is proved rather than assumed: a background-colour pixel test cannot tell an opening from a dark corner. |
 | Composer render path | `path: 'composer'` builds GDevelop's actual chain (EffectComposer → RenderPass → [SMAAPass] → OutputPass) instead of rendering to the canvas. The canvas path is still the default, so every number recorded before Phase 7 comes out of unchanged code. Composer configurations are only ever compared against a composer reference — OutputPass's tone mapping and colour conversion are a systematic difference, and differencing across it would measure the chain rather than the technique. |
 | Backend switch | `CHROME_ANGLE=d3d11` runs the same page on the real GPU. SwiftShader stays the default because it is deterministic, but it is a software rasteriser and pays for multisampling per sample in a way hardware does not, so a SwiftShader cost number and a GPU cost number must never share a column. |
 
@@ -658,6 +663,24 @@ Scored with §0.3's temporal-delta and RMSE metrics. **Only after a variant wins
 may the bilateral blur radius be reduced, as a separate measured step.
 
 Plausible outcome: static blue noise wins because it does not flicker. Record that if it happens.
+
+### 5.1 One premise above does not hold — found while building scene 3
+
+**There is no "SSR ray offset" to replace.** The table says the three variants are compared "against
+the GTAO slice search and SSR ray offset". GTAO does have a noise source — one interleaved-gradient
+value per pixel, rotating the slice directions, static across frames. The SSR raymarch has **none**:
+it starts at the fragment's own UV and steps uniformly, with no per-pixel jitter anywhere in the
+loop. So for SSR the experiment is not a three-way comparison of sampling schemes, it is a two-way
+one between *no jitter* and *jittered*, and jittering is a change in behaviour rather than a change
+in noise distribution — it trades the banding a uniform march produces for noise. That has to be
+scored on its own terms; folding it into the same table as GTAO's three variants would compare two
+different questions in one column.
+
+**Scene 2 is a poor GTAO surface and that is not a defect in it.** It is a sphere array in a void at
+unit scale, built for specular aliasing. `gtaoRadius` defaults to 50 GDevelop world units, which is
+more than ten times the whole scene's extent, so the radius has to be scaled to the scene before the
+pass means anything there. Scene 3 is built at pixel scale precisely so the shipped defaults land in
+their intended range.
 
 ---
 

@@ -7,7 +7,7 @@
 
 (function () {
   var state = { renderer: null, scene: null, camera: null, size: 0, timer: null, config: null,
-                composer: null };
+                composer: null, postFx: null, postFxPass: null, frame: 0 };
 
   /* ===================================================== The composer render path (Phase 7) ====
    *
@@ -49,6 +49,42 @@
       // when the read and draw depth formats match. See CinematicPostFX3D for the full note.
       if (samples > 0) rt.stencilBuffer = false;
     }
+  }
+
+  /**
+   * Insert CinematicPostFX3D's own pass into the chain, the way GDevelop does.
+   *
+   * GDevelop calls layerRenderer.addPostProcessingPass(pass), which splices it in before SMAA and
+   * OutputPass. That ordering is reproduced here rather than approximated, because GTAO and SSR
+   * read the scene buffer's DEPTH TEXTURE and both the depth attachment and the position in the
+   * chain decide what they see.
+   *
+   * The pass is the shipped CinematicPostFXPass driven through a stub layer renderer. Two of its
+   * guards need satisfying and neither is a behaviour change: `activeBehavior` must be truthy for
+   * the pass to do anything (in a game it is the behavior instance that switched the effect on),
+   * and `_layerRenderer` supplies the camera and group. Everything measured — the GTAO slice
+   * search, the SSR raymarch, the compositing — is the extension's own code.
+   */
+  function attachPostFx(renderer, composer, built, settings) {
+    if (typeof gdjs === 'undefined' || !gdjs.__cinematicPostFX3D) {
+      throw new Error('CinematicPostFX3D runtime is not loaded in the bench page');
+    }
+    var api = gdjs.__cinematicPostFX3D;
+    var pipeline = new api.PostProcessorPipeline(renderer);
+    var keys = Object.keys(settings);
+    for (var k = 0; k < keys.length; k++) pipeline.settings[keys[k]] = settings[keys[k]];
+    // Truthy marker only; the pass refuses to run without one.
+    pipeline.activeBehavior = { __bench: true };
+
+    var pass = new api.CinematicPostFXPass(pipeline);
+    pass._layerRenderer = {
+      getThreeEffectComposer: function () { return composer; },
+      getThreeCamera: function () { return built.camera; },
+      getThreeGroup: function () { return built.scene; },
+    };
+    // GTAO, SSR, DOF and motion blur all read depth; without this they silently read 0.0.
+    pipeline.ensureComposerDepth(composer);
+    return { pipeline: pipeline, pass: pass };
   }
 
   /**
@@ -308,6 +344,120 @@
     return { scene: scene, camera: camera, materials: materials };
   }
 
+  /* ============================================ Scene 3 — interior with a small bright emitter ==
+   *
+   * Plan §0.2: "Interior with a small bright emitter — RC ringing stress case." §5 also measures
+   * blue-noise sampling here, against the GTAO slice search and the SSR ray march.
+   *
+   * WHY THIS ONE IS AT GDEVELOP PIXEL SCALE AND SCENES 2 AND 4 ARE NOT. This is the scene where
+   * CinematicPostFX3D's own passes run, and every world-space default in that extension is in
+   * GDevelop world units: gtaoRadius 50, ssrMaxDistance 400, manualFocusDistance 700. A unit-scale
+   * room would put the entire room inside one GTAO radius and beyond no SSR ray at all, so the
+   * scene would report "sampling makes no difference" for a reason that has nothing to do with
+   * sampling. A default GDevelop 3D layer sits the camera about 724 units back; this room is built
+   * to match that, so the extension's shipped defaults land in their intended range.
+   *
+   * WHAT EACH PIECE IS FOR. Nothing here is decoration:
+   *   - the room SHELL is a single box drawn from the inside, so the camera is enclosed and there
+   *     is no sky. Its twelve concave edges are where horizon-search AO has the most to do, and
+   *     enclosure is what makes the emitter a RINGING case rather than a point in a void.
+   *   - the PILLARS and the slab make contact junctions with the floor: short-range occlusion at
+   *     the scale gtaoRadius actually covers.
+   *   - the FLOOR is deliberately smooth. CinematicPostFX3D scores a fully rough dielectric as
+   *     zero reflectivity, which is GDevelop's default material, so a default floor would give the
+   *     SSR raymarch nothing to march for and Phase 5's SSR column would measure an empty pass.
+   *   - the EMITTER is small and very bright, with a point light at the same place. Small and
+   *     bright is the stress case: it produces the steep radial falloff §0.3's ringing metric
+   *     samples outward from, and the high dynamic range that makes under-sampling visible.
+   */
+  function buildEmitterInterior(THREE, options) {
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x05060a);
+
+    var ROOM_X = 900, ROOM_Y = 520, ROOM_Z = 760;
+    var materials = [];
+
+    // Drawn from the inside: BackSide, so the camera sits within a closed box.
+    var shellMaterial = new THREE.MeshStandardMaterial({
+      color: 0x8d8f96, roughness: 0.92, metalness: 0.0, side: THREE.BackSide,
+    });
+    materials.push(shellMaterial);
+    scene.add(new THREE.Mesh(new THREE.BoxGeometry(ROOM_X, ROOM_Y, ROOM_Z), shellMaterial));
+
+    // A POLISHED METAL floor, and the metalness is not decoration. CinematicPostFX3D scores a
+    // surface for SSR as smooth^2 * (0.25 + 0.75 * metalness): a smooth DIELECTRIC floor at
+    // roughness 0.16 scores only 0.18, which measured out at RMSE 0.21 against no SSR at all —
+    // an effect too weak for Phase 5 to compare two sampling schemes inside. At metalness 0.85 the
+    // same smoothness scores 0.69 and the raymarch has real work. A polished lobby floor is also a
+    // fair interior to ask for, and its reflection of the emitter adds a second radial feature.
+    var floorMaterial = new THREE.MeshStandardMaterial({
+      color: 0x7d838d, roughness: 0.12, metalness: 0.85,
+    });
+    materials.push(floorMaterial);
+    var floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM_X, ROOM_Z), floorMaterial);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -ROOM_Y / 2 + 0.5;
+    scene.add(floor);
+
+    var propMaterial = new THREE.MeshStandardMaterial({
+      color: 0xb0a89a, roughness: 0.68, metalness: 0.0,
+    });
+    materials.push(propMaterial);
+
+    // Pillars standing ON the floor, so each one makes a contact junction rather than floating.
+    var pillar = new THREE.BoxGeometry(58, 300, 58);
+    var spots = [[-250, -170], [-110, 150], [210, -120], [300, 190]];
+    for (var p = 0; p < spots.length; p++) {
+      var post = new THREE.Mesh(pillar, propMaterial);
+      post.position.set(spots[p][0], -ROOM_Y / 2 + 150, spots[p][1]);
+      scene.add(post);
+    }
+
+    // A low slab close to the emitter: the short-range occlusion gtaoRadius is actually sized for.
+    var slab = new THREE.Mesh(new THREE.BoxGeometry(240, 46, 150), propMaterial);
+    slab.position.set(40, -ROOM_Y / 2 + 23, -40);
+    scene.add(slab);
+
+    /* --- the emitter --- */
+    var EMITTER = new THREE.Vector3(-20, -40, -90);
+    if (!options.noEmitter) {
+      var bulbMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      materials.push(bulbMaterial);
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(14, 24, 24), bulbMaterial);
+      bulb.position.copy(EMITTER);
+      scene.add(bulb);
+
+      // decay 2 is physical inverse-square. At room scale that is a steep falloff, which is the
+      // point: a gentle one would not stress a radiance cascade or show up under-sampling.
+      var lamp = new THREE.PointLight(0xffd9a8, options.emitterIntensity !== undefined
+        ? options.emitterIntensity : 9.0e5, ROOM_X * 1.6, 2);
+      lamp.position.copy(EMITTER);
+      scene.add(lamp);
+    }
+
+    // Just enough ambient that the far corners are dark rather than pure black. Pure black corners
+    // would clip, and a clipped region cannot show a difference between two sampling schemes.
+    scene.add(new THREE.AmbientLight(0x2a3242, 0.35));
+
+    var camera = new THREE.PerspectiveCamera(55, 1, 1, 2500);
+    return { scene: scene, camera: camera, materials: materials, emitter: EMITTER.clone() };
+  }
+
+  /**
+   * Scene 3's moving path: a slow arc INSIDE the room, always looking at the emitter.
+   *
+   * Confined deliberately — the camera must never leave the shell, or the frame gains a sky and the
+   * scene stops being the interior case it exists to be. benchRaycastCoverage checks that rather
+   * than trusting it.
+   */
+  function placeEmitterCamera(camera, index, total) {
+    var t = total > 1 ? index / (total - 1) : 0;
+    var angle = -0.5 + t * 0.85;
+    camera.position.set(Math.sin(angle) * 250, 30 + Math.sin(t * 1.7) * 25, 250 - t * 60);
+    camera.lookAt(-20, -40, -90);
+    camera.updateMatrixWorld(true);
+  }
+
   /**
    * Scene 4's path: a slow dolly forward with a slight yaw.
    *
@@ -340,6 +490,7 @@
   var SCENES = {
     'sphere-array': { build: buildSphereArray, placeCamera: placeCamera },
     'foliage': { build: buildFoliage, placeCamera: placeFoliageCamera },
+    'emitter-interior': { build: buildEmitterInterior, placeCamera: placeEmitterCamera },
   };
 
   window.benchBuild = function (sceneName, size, options) {
@@ -354,6 +505,11 @@
     canvas.width = size; canvas.height = size;
     // A multisampled ping-pong pair is four renderbuffers plus two textures; a sweep that builds a
     // dozen configurations would exhaust SwiftShader's memory if they were left behind.
+    if (state.postFx) {
+      try { state.postFx.dispose(); } catch (e) {}
+      state.postFx = null;
+      state.postFxPass = null;
+    }
     if (state.composer) {
       if (state.composer.renderTarget1) state.composer.renderTarget1.dispose();
       if (state.composer.renderTarget2) state.composer.renderTarget2.dispose();
@@ -378,8 +534,18 @@
     state.scene = built.scene;
     state.camera = built.camera;
     state.size = size;
+    // A scene may declare a world-space point of interest. Scene 3 declares its emitter, because
+    // §0.3's ringing metric is sampled radially OUTWARD FROM THE EMITTER and a runner cannot know
+    // where that landed on screen without projecting it through the same camera that drew the frame.
+    state.marker = built.emitter || null;
     state.config = options;
-    state.place = recipe.placeCamera;
+    // Plan §5 scores every variant in BOTH camera states, and §0.3 keeps the stationary number
+    // separate: with no camera motion there is no legitimate change, so any frame-to-frame change
+    // is error and the RAW delta is the right metric. Freezing the path at its midpoint rather
+    // than at frame 0 avoids the start of the arc, which is not representative of it.
+    state.place = options.stationary
+      ? function (camera, index, total) { recipe.placeCamera(camera, 1, 2); }
+      : recipe.placeCamera;
 
     // Timer queries, per section 0.4. Availability is REPORTED, never assumed: the CPU fallback
     // cannot certify a GPU budget and must not be presented as if it could.
@@ -390,11 +556,21 @@
 
     // The composer chain, when asked for. Built before compile() so the warm render below sees it.
     state.composer = null;
+    state.postFx = null;
+    state.postFxPass = null;
+    state.frame = 0;
     var allocated = 0;
     if (options.path === 'composer') {
       var composer = new THREE_ADDONS.EffectComposer(renderer);
       applyComposerSamples(composer, options.samples | 0);
       composer.addPass(new THREE_ADDONS.RenderPass(built.scene, built.camera));
+      // Before SMAA and OutputPass, which is where GDevelop splices it in.
+      if (options.postfx) {
+        var attached = attachPostFx(renderer, composer, built, options.postfx);
+        state.postFx = attached.pipeline;
+        state.postFxPass = attached.pass;
+        composer.addPass(attached.pass);
+      }
       if (options.smaa) composer.addPass(new THREE_ADDONS.SMAAPass(size, size));
       // OutputPass carries tone mapping and the output colour conversion that direct-to-canvas
       // rendering applies for free. Without it every composer-path frame comes out dark and the
@@ -424,6 +600,11 @@
       size: size,
       timerQueryAvailable: !!ext,
       specularAAInjected: injected,
+      // Reported so a runner can refuse to believe a GTAO or SSR number from a pass that never
+      // attached a depth texture — every depth read would be 0.0 and the pass would look like a
+      // no-op rather than a failure.
+      postFx: !!state.postFx,
+      postFxDepthAttached: !!(state.postFx && state.postFx.depthAttached),
       materials: built.materials.length,
       webgl2: renderer.capabilities.isWebGL2 === true,
       path: options.path === 'composer' ? 'composer' : 'canvas',
@@ -454,6 +635,49 @@
       bin += String.fromCharCode.apply(null, lum.subarray(o, o + CHUNK));
     }
     return btoa(bin);
+  };
+
+  /**
+   * Fraction of camera rays that hit something, on a grid across the frustum.
+   *
+   * This is how "it is an interior" is PROVED rather than assumed. The tempting check — look for
+   * background-coloured pixels — cannot tell an open doorway from a corner that happens to be as
+   * dark as the background, and scene 3's far corners are deliberately nearly that dark. Rays hit
+   * geometry or they do not, and that is not a matter of shading.
+   */
+  /**
+    * Where the scene's declared point of interest lands in PIXELS for a given frame.
+    * Returned in readPixels' bottom-up row order, so a caller indexing a frame buffer does not have
+    * to flip it and silently sample a mirrored profile.
+    */
+  window.benchProjectMarker = function (index, total) {
+    if (!state.marker) return null;
+    state.place(state.camera, index, total);
+    var v = state.marker.clone().project(state.camera);
+    return {
+      x: Math.round((v.x * 0.5 + 0.5) * state.size),
+      y: Math.round((v.y * 0.5 + 0.5) * state.size),
+      ndc: [v.x, v.y, v.z],
+      onScreen: v.x >= -1 && v.x <= 1 && v.y >= -1 && v.y <= 1 && v.z < 1,
+    };
+  };
+
+  window.benchRaycastCoverage = function (index, total, grid) {
+    grid = grid || 8;
+    state.place(state.camera, index, total);
+    var raycaster = new THREE.Raycaster();
+    var hits = 0, cast = 0;
+    for (var y = 0; y < grid; y++) {
+      for (var x = 0; x < grid; x++) {
+        var ndc = new THREE.Vector2(
+          ((x + 0.5) / grid) * 2 - 1,
+          ((y + 0.5) / grid) * 2 - 1);
+        raycaster.setFromCamera(ndc, state.camera);
+        cast++;
+        if (raycaster.intersectObject(state.scene, true).length > 0) hits++;
+      }
+    }
+    return { hits: hits, cast: cast, fraction: cast ? hits / cast : 0 };
   };
 
   window.benchTime = function (frames) {
