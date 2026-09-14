@@ -29,7 +29,7 @@ built and measured.
 | **2** Specular AA | Landed (§2.9) | — |
 | **3** LUT | Landed (§3.9) | — |
 | **4** Fog | **Cancelled** — AdvancedWeather3D covers it | — |
-| **5** Blue noise | Not started, *may correctly end in "no"* | **unblocked — scene 3 is built** |
+| **5** Blue noise | **GTAO half complete (§5.9) — the answer is "no"** | SSR half not done; §5.1 explains why it is a different question |
 | **6** TAA / SSGI | Deferred by design; §6 records what reopens it | — |
 | **7** MSAA spike | **Complete (§7.9)** — items 1-3 pass; **off by default**, blocked by §0.1 memory | — |
 | **8** Radiance Cascades | Not started | scene 1, **and an offline path tracer matched per §8** |
@@ -46,8 +46,13 @@ slats at effectively no cost on hardware — but the ping-pong pair needs 237 MB
 per-resolution memory guard exists. Also settled there: MSAA does nothing for specular aliasing or
 for alpha-tested cutouts, and GDevelop's shipped SMAA does not improve the §0.3 temporal metric.
 
-**Recommended next step: Phase 5 (blue noise), now unblocked**, or the memory guard §7.9 names.
-Scene 1 is the only unbuilt infrastructure left and it gates Phase 8 alone.
+**Phase 5's GTAO half is done and the answer is "no" (§5.9)** — animated blue noise adds stationary
+flicker for no gain, which is what §5 predicted, and static blue noise makes no measurable
+difference. The null is backed by a sensitivity measurement rather than asserted. Its SSR half is a
+different question (§5.1) and is not done.
+
+**Recommended next step: the §7.9 memory guard**, or scene 1. Scene 1 is the only unbuilt
+infrastructure left and it gates Phase 8 alone.
 
 **Hold Phase 8.** It needs a new baked albedo/emission volume — the existing SDF is single-channel
 distance and carries no radiance — and §11 states that if the offline reference cannot be matched
@@ -681,6 +686,90 @@ unit scale, built for specular aliasing. `gtaoRadius` defaults to 50 GDevelop wo
 more than ten times the whole scene's extent, so the radius has to be scaled to the scene before the
 pass means anything there. Scene 3 is built at pixel scale precisely so the shipped defaults land in
 their intended range.
+
+### 5.9 What the experiment found — GTAO: no. The predicted outcome, for the predicted reason.
+
+**Run it:** `CHROME_ANGLE=d3d11 node demos/bench/run-blue-noise.mjs`
+
+Measured on an AMD Radeon integrated GPU through D3D11, scenes 2 and 3, both camera states, with
+a real void-and-cluster tile (below). The two camera columns use different metrics per §0.3 and are
+never compared against each other.
+
+| Scene | Variant | Moving: temporal error | Stationary: raw delta | RMSE | SSIM |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| 3 | interleaved gradient (ships) | 1.4310 | **0.0000** | 4.562 | 0.9914 |
+| 3 | static blue noise | 1.4315 | **0.0000** | 4.562 | 0.9914 |
+| 3 | blue noise, golden-ratio animated | 1.4313 | **0.0252** | 4.560 | 0.9914 |
+| 2 | interleaved gradient (ships) | 16.0268 | **0.0000** | 19.835 | 0.7787 |
+| 2 | static blue noise | 16.0280 | **0.0000** | 19.837 | 0.7786 |
+| 2 | blue noise, golden-ratio animated | 16.0273 | **0.0216** | 19.838 | 0.7786 |
+
+**Animated blue noise is rejected, and for exactly the reason §5 predicted.** It introduces
+stationary flicker where there was none — 0.0000 to 0.0252 on scene 3, 0.0216 on scene 2 — and buys
+nothing for it when the camera moves (1.4310 to 1.4313, which is 0.02%). §5 opens by saying STBN's
+advantage is strongest when filtered temporally and that this plan deliberately avoids a temporal
+filter; that is what the stationary column is showing.
+
+**Static blue noise is not rejected for being worse. It makes no measurable difference at all.**
+Moving temporal error moves by 0.03% on scene 3 and 0.007% on scene 2, in the losing direction on
+both but far inside any sensible noise floor. It ties exactly on the stationary metric, which is
+expected and not a coincidence: both it and the interleaved gradient are static, so neither can
+flicker. It does not meet §5's gate because the gate requires a **win**, and there is no win here.
+
+#### The null result is about the sampling, not about blind instrumentation
+
+A three-way comparison that finds nothing has to rule out the two ways it could find nothing for
+uninteresting reasons, so the runner measures both:
+
+| | RMSE |
+| :--- | ---: |
+| GTAO off vs on — the effect the sampling lives inside | 6.9078 |
+| interleaved gradient vs static blue, as shipped | 0.1424 (2.1% of it) |
+| the same, with the bilateral blur **bypassed** | 0.1612 |
+| static vs animated blue | 0.1564 |
+
+So the pass is plainly visible to the metric, and the variants plainly produce different images —
+they simply do not produce *better* ones. **The bilateral blur is not what hides the difference
+either**, which was the most likely alternative explanation and the one §5 anticipated by gating
+the blur radius behind a win: bypassing the blur entirely moves the gap only from 0.142 to 0.161.
+
+**Why the effect is inherently small here, stated so it is not re-tested hopefully.** The noise
+does one job in this shader: it rotates a set of **4** slices by a fraction of π/4 before a
+**6**-step horizon march. It is a small perturbation of an estimator that is already averaging 24
+samples per pixel and then bilaterally filtered. Blue noise pays off when the sample count is very
+low and the residual error is spread for a spatial filter to remove — neither condition holds in
+this configuration. Raising the slice or step count would not help: it would shrink the effect
+further.
+
+#### What is in the tree
+
+| Piece | Note |
+| :--- | :--- |
+| `make-blue-noise.mjs` | Void-and-cluster (Ulichney 1993), deterministic, 128×128 in about a second. Records why phases II and III collapse into one loop on a toroidal tile: ones-energy and zeros-energy sum to a constant, so "largest void" and "tightest cluster of zeros" are the same pixel. The plausible misreading — inserting at the highest-energy zero — packs the upper half of the values and yields a tile that is blue at low thresholds and white at high ones, which still looks like noise. |
+| `test-blue-noise.mjs` | Measures the radially averaged power spectrum by direct DFT. The tile scores a low/high power ratio of **0.0001** where white noise scores **0.9190** on the same measure, its histogram is exactly uniform, and 26 of 31 spectrum bins rise with frequency. **White noise is asserted to FAIL the same check**, so the threshold is known to discriminate rather than to pass everything. |
+| `blue-noise-128.json` | The tile, 16 KB raw / 22 KB base64, regenerable and verified. |
+| `pipeline.gtaoNoiseMode` | 0 = interleaved gradient (**what ships**), 1 = static blue, 2 = animated. A uniform, not a compile-time branch, so one build measures all three. Falls back to 0 if the tile fails to build — a null sampler reads as black, which is a *constant* offset, and would have been reported as a measurement of blue noise. |
+| `pipeline.gtaoBlurPasses` | Diagnostic, default 2 = ships. 0 bypasses the bilateral blur. It exists only to answer "did the blur erase the difference", and it did its job by answering no. |
+
+**An open decision, not decided here.** The tile costs **22 KB of base64 inside a 268 KB extension**
+— about 9% — and is inert at `gtaoNoiseMode` 0. Keeping it makes this result reproducible and means
+a reopened §6 could re-test immediately, since §5's whole premise is that blue noise wins *when*
+temporally filtered. Deleting it reclaims the size and the result stays recorded here. Recommend
+keeping it while §6 is merely deferred rather than cancelled, and deleting it along with §6 if that
+ever becomes a cancellation.
+
+#### Still owed
+
+**The SSR half is not done**, and §5.1 is why: there is no ray offset to replace, so it is not a
+three-way comparison of sampling schemes but a two-way question about whether to add jitter at all.
+That is a behaviour change — it trades the banding a uniform march produces for noise — and it has
+to be scored on its own terms rather than folded into the table above. Nothing in this section
+says anything about it either way.
+
+**Frame counts are reduced**, as everywhere else in this plan: 12 frames against §0.3's 120,
+because the reference pass is 16× the pixels. Printed by the runner, not hidden. Given that the
+differences here are three orders of magnitude below the measured quantity, more frames would
+sharpen the null rather than overturn it.
 
 ---
 
