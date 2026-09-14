@@ -15,6 +15,9 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '../..');
 const threePath = path.join(repoRoot, 'tools/gdjs-harness/runtime/pixi-renderers/three.js');
+// EffectComposer, RenderPass, SMAAPass and OutputPass. Phase 7 has to measure MSAA and SMAA through
+// the same chain GDevelop actually builds for a 3D layer, not through a hand-rolled substitute.
+const addonsPath = path.join(repoRoot, 'tools/gdjs-harness/runtime/pixi-renderers/ThreeAddons.js');
 const materialMaster = path.join(repoRoot, '3D/MaterialMaster');
 
 export const SCENES = fs.readFileSync(path.join(here, 'scenes.js'), 'utf8');
@@ -24,6 +27,7 @@ function buildPage() {
   const specAA = fs.readFileSync(path.join(materialMaster, 'SpecularAA3D.runtime.js'), 'utf8');
   return `<canvas id=c></canvas>
 <script src="/three.js"></script>
+<script src="/ThreeAddons.js"></script>
 <script>var gdjs = {};</script>
 <script>${chain}</script>
 <script>${specAA}</script>
@@ -34,14 +38,24 @@ export async function openHarness() {
   const page = buildPage();
   const server = http.createServer((req, res) => {
     if (req.url === '/three.js') { res.setHeader('Content-Type', 'text/javascript'); res.end(fs.readFileSync(threePath)); }
+    else if (req.url === '/ThreeAddons.js') { res.setHeader('Content-Type', 'text/javascript'); res.end(fs.readFileSync(addonsPath)); }
     else { res.setHeader('Content-Type', 'text/html'); res.end(page); }
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
 
+  // SwiftShader by default: deterministic, and every number recorded before Phase 7 came from it.
+  // CHROME_ANGLE=d3d11 runs the same page on the real GPU instead. That matters for anything
+  // measuring COST, because a software rasteriser pays for multisampling in proportion to the
+  // sample count in a way hardware does not — a SwiftShader MSAA timing is not a GPU MSAA timing
+  // and the two must never be put in the same column.
+  const angle = process.env.CHROME_ANGLE || 'swiftshader';
+  const backendFlags = angle === 'swiftshader'
+    ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    : ['--use-angle=' + angle, '--enable-gpu-rasterization', '--ignore-gpu-blocklist'];
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'gd-bench-'));
   const chrome = spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
     ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + profile, '--use-gl=angle',
-     '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-first-run',
+     ...backendFlags, '--no-first-run',
      '--no-default-browser-check', '--max-old-space-size=4096', 'about:blank'],
     { windowsHide: true, stdio: 'ignore' });
 
@@ -88,6 +102,13 @@ export async function openHarness() {
 
   return {
     errors,
+    /** Which ANGLE backend this harness booted. Recorded with every number it produces. */
+    backend: angle,
+    /** The GPU string the driver reports, so a result can never be attributed to the wrong one. */
+    gpu: () => evaluate(`(function(){var c=document.createElement('canvas');` +
+      `var g=c.getContext('webgl2');if(!g)return 'none';` +
+      `var e=g.getExtension('WEBGL_debug_renderer_info');` +
+      `return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'unknown';})()`),
     /** Build a scene at a resolution. Returns diagnostic info including timer-query availability. */
     build: (scene, size, options = {}) =>
       evaluate(`window.benchBuild(${JSON.stringify(scene)}, ${size}, ${JSON.stringify(options)})`),
