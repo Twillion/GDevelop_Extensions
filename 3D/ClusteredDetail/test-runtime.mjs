@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const ctx=vm.createContext({console,performance,gdjs:{},WeakRef});
-for(const file of ['../gdjs-harness/runtime/pixi-renderers/three.js','../../MaterialMaster/ShaderChain.runtime.js','ClusteredDetail.runtime.js'])vm.runInContext(fs.readFileSync(path.join(here,file),'utf8'),ctx);
+for(const file of ['../../tools/gdjs-harness/runtime/pixi-renderers/three.js','../MaterialMaster/ShaderChain.runtime.js','ClusteredDetail.runtime.js'])vm.runInContext(fs.readFileSync(path.join(here,file),'utf8'),ctx);
 const {THREE:T,gdjs}=ctx,CD=gdjs.__clusteredDetail;
 const root=new T.Scene();root.scale.y=-1;
 const scene={getGame:()=>({getRenderer:()=>({getThreeRenderer:()=>({capabilities:{isWebGL2:true}})})}),

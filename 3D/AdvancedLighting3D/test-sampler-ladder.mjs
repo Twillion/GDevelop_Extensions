@@ -48,6 +48,9 @@ window.measure = function (cfg) {
     maxShadowMappedLights: AL.__internals.LOCAL_SHADOW_SLOTS,
   });
   if (cfg.limit) state.__fragmentTextureUnitLimit = cfg.limit;
+  // This harness measures explicit shader permutations without constructing behavior instances.
+  // Mark local maps as demanded when the row asks for them, matching what registerLight now does.
+  if (cfg.localMaps) state.localMapsArmed = true;
   if (!cfg.autoBudget) {
     state.__textureBudgetOverride = {
       probes: !!cfg.probes, sdf: !!cfg.sdf, contact: !!cfg.contact,

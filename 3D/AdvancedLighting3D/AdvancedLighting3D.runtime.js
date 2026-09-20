@@ -34,7 +34,11 @@
   // The scene editor keeps `gdjs` alive when an extension is re-imported. A plain
   // singleton guard pins the previous runtime and its editor callback indefinitely.
   // Skip only another copy of this exact build; replace older builds during hot reload.
-  var RUNTIME_VERSION = '2026.09.13.5';
+  var RUNTIME_VERSION = '2026.09.14.2';
+  // Scene structure and material assignments change far less often than transforms. One combined
+  // maintenance pass keeps sampler budgeting and material discovery current without walking every
+  // node twice on every frame. Ten frames caps automatic discovery latency at about 167 ms at 60 Hz.
+  var SCENE_MAINTENANCE_INTERVAL = 10;
   // GDevelop r160 configures its Three.js renderer to use legacy light units. Reading
   // Three.js's deprecated legacy-lights renderer flag emits a throttled warning, so
   // preserve GDevelop's established brightness without touching that property.
@@ -105,12 +109,34 @@
 
   function localMapsEnabled(state, runtimeScene) {
     if (shadowState(state).mode !== 'Auto') return false;
+    // Keep the expensive shader permutation dormant until a compatible light asks for it. Arming is
+    // deliberately sticky for the life of the scene: removing and re-adding a light must not churn
+    // every material between program variants.
+    var forcedForTest = !!(state.__textureBudgetOverride &&
+      state.__textureBudgetOverride.localMaps === true);
+    if (!state.localMapsArmed && !forcedForTest) return false;
     // The scene manager refreshes this once before shadow work each frame. Shader injection can
     // visit hundreds of materials, so never rescan the whole scene from this hot-path accessor.
     if (!state.textureUnitBudget && (runtimeScene || state.runtimeScene)) {
       refreshTextureUnitBudget(state, runtimeScene || state.runtimeScene);
     }
     return !state.textureUnitBudget || state.textureUnitBudget.localMaps !== false;
+  }
+
+  function lightRequestsLocalMap(light) {
+    if (!light || !light.active || !light.castShadow) return false;
+    if (light.lightType !== 'Spot' && light.lightType !== 'Point') return false;
+    var technique = light.shadowTechnique || 'Auto';
+    return technique !== 'SDF' && technique !== 'None';
+  }
+
+  function armLocalMapsForLight(state, light) {
+    if (state.localMapsArmed || !lightRequestsLocalMap(light)) return false;
+    state.localMapsArmed = true;
+    // The feature signature also forces the next sampler scan, but explicit invalidation keeps the
+    // intent obvious and covers a state created by an older hot-reloaded runtime.
+    state.sceneMaintenanceFrame = -SCENE_MAINTENANCE_INTERVAL;
+    return true;
   }
 
   function disposeCSM(state) {
@@ -200,7 +226,10 @@
       mappedCount: 0,
       renderer: null,
       rendererState: null,
-      movers: []
+      movers: [],
+      candidates: [],
+      chosen: [],
+      dirty: []
     };
     return state.localShadows;
   }
@@ -236,7 +265,7 @@
     out.length = 0;
     if (!root || !root.traverse) return out;
     root.traverse(function (node) {
-      if (!node.isMesh || !node.visible || !node.geometry) return;
+      if (!node.isMesh || !node.visible || !node.castShadow || !node.geometry) return;
       if (node.__alLocalShadow) return;
       var m = node.matrixWorld.elements;
       var prev = node.__alLastWorld;
@@ -1094,7 +1123,8 @@
     root.updateMatrixWorld(true);
 
     /* ---- 1. Candidates. Phase A is spot-only; point lights need six faces. ---- */
-    var candidates = [];
+    var candidates = ls.candidates;
+    candidates.length = 0;
     state.lights.forEach(function (l) {
       if (!l.active || !l.castShadow) return;
       // AreaCapsule has no standard shadow-map formulation; it stays on the SDF path.
@@ -1134,17 +1164,29 @@
     });
 
     var capacity = Math.min(ls.maxLights, LOCAL_SHADOW_SLOTS);
-    var chosen = candidates.slice(0, capacity);
+    var chosen = ls.chosen;
+    chosen.length = 0;
+    for (var choose = 0; choose < capacity && choose < candidates.length; choose++) {
+      chosen.push(candidates[choose]);
+    }
 
     // A forced ShadowMap light that could not be served must say so rather than quietly degrading.
     for (var c = capacity; c < candidates.length; c++) {
       if ((candidates[c].shadowTechnique || 'Auto') === 'ShadowMap') {
         warnOnce('localShadowBudget',
           'More lights request ShadowTechnique "ShadowMap" than MaxShadowMappedLights allows (' +
-          capacity + '). The excess fall back to SDF, or go unshadowed in Maps mode. ' +
+          capacity + '). The excess fall back to SDF when a baked volume is available, or remain unshadowed. ' +
           'Raise the budget with SetMaxShadowMappedLights, or set some lights to Auto.');
         break;
       }
+    }
+
+    // The shader permutation stays armed, but a scene with no currently eligible lights has no
+    // shadow selection, caster traversal, slot allocation or depth work to do.
+    if (!chosen.length) {
+      releaseLocalShadowSlots(ls);
+      syncLocalShadowUniforms(state);
+      return;
     }
 
     /* ---- 2. Which casters moved this frame ---- */
@@ -1169,8 +1211,16 @@
     }
 
     /* ---- 3. Bind slots, sync the native light, decide staleness ---- */
-    var dirty = [];
-    for (var i = 0; i < capacity; i++) {
+    var dirty = ls.dirty;
+    dirty.length = 0;
+    for (var parked = chosen.length; parked < ls.slots.length; parked++) {
+      var parkedSlot = ls.slots[parked];
+      if (!parkedSlot) continue;
+      parkedSlot.live = false;
+      parkedSlot.ownerKey = '';
+      if (!parkedSlot.owned) parkSlotLight(parkedSlot);
+    }
+    for (var i = 0; i < chosen.length; i++) {
       var light = chosen[i];
       var isPoint = !!(light && light.lightType === 'Point');
       // SPOT ONLY for the owned backend, deliberately.
@@ -1186,12 +1236,6 @@
       var slot = useOwned
         ? ensureOwnedSlot(ls, i, false, light ? light.shadowMapSize : 1024)
         : ensureLocalSlot(ls, root, i, isPoint);
-      if (!light) {
-        slot.live = false; slot.ownerKey = '';
-        if (!slot.owned) parkSlotLight(slot);
-        continue;
-      }
-
       light.__alMapSlot = i;
       // Both backends need the light record later, for the update-cadence decision. The owned
       // path also keeps __ownedLight for its render call.
@@ -1668,7 +1712,7 @@
     // How the Sun is shadowed is its own choice now, independent of how local lights are.
     var wantsMaps = c.mode === 'Auto' && c.sunShadows === 'Cascades' &&
       (!state.textureUnitBudget || state.textureUnitBudget.csm !== false);
-    if (!wantsMaps && c.lights.length) disposeCSM(state);
+    if (!wantsMaps && (c.lights.length || c.cascades.length)) disposeCSM(state);
     // 'Off' deliberately means NO shadows in this scene, native Sun included - that is existing,
     // tested behaviour. 'Native' is the mode that hands shadowing back to GDevelop entirely: the
     // clustered light loop still runs, but the engine's own lights and their shadow checkboxes are
@@ -1679,7 +1723,7 @@
       if (!sun && node.isDirectionalLight && !node.__alCascade && node.visible && node.intensity > 0) sun = node;
     });
     if (c.sun && c.sun !== sun) disposeCSM(state);
-    if (!sun) { if (c.lights.length) disposeCSM(state); return; }
+    if (!sun) { if (c.lights.length || c.cascades.length) disposeCSM(state); return; }
 
     // In 'Off' the extension must leave GDevelop's own shadow system completely alone, including
     // the native Sun's castShadow flag. Disabling it here unconditionally meant 'Off' silently
@@ -1688,7 +1732,7 @@
     if (!managesSun) {
       // Restore whatever the author set, then stay out of the way.
       if (c.sun) { c.sun.castShadow = c.savedSunShadow; c.sun = null; }
-      if (c.lights.length) disposeCSM(state);
+      if (c.lights.length || c.cascades.length) disposeCSM(state);
       return;
     }
 
@@ -1800,6 +1844,16 @@
     }
     if (uniforms) write(uniforms);
     else state.hookedMaterials.forEach(function (mat) { write(mat.__alUniforms); });
+  }
+
+  function isCSMActive(runtimeScene) {
+    var state = stateOf(runtimeScene), c = shadowState(state);
+    if (!c.ready || c.cascades.length !== c.count) return false;
+    return Array.from(state.hookedMaterials).some(function (material) {
+      return !!(material && material.__alInjection && material.__alInjection.owner === state &&
+        material.__alInjection.csmCount === c.count && material.__alUniforms &&
+        material.__alUniforms.uAlCSMReady && material.__alUniforms.uAlCSMReady.value > 0.5);
+    });
   }
 
   /**
@@ -2286,15 +2340,18 @@
     return count;
   }
 
-  function scanSceneSamplerPressure(runtimeScene) {
+  function scanSceneSamplerPressure(runtimeScene, discoveredMaterials) {
     var root = getThreeScene(runtimeScene);
-    var result = { material: 0, nativeShadows: 0, hasSun: false, sunNativeShadow: 0 };
+    var result = { material: 0, nativeShadows: 0, hasSun: false, sunNativeShadow: 0, meshes: 0 };
+    if (discoveredMaterials && discoveredMaterials.clear) discoveredMaterials.clear();
     if (!root || !root.traverse) return result;
     var sceneHasEnvironment = !!root.environment;
     root.traverse(function (node) {
       if (node && node.isMesh && node.material) {
+        result.meshes++;
         var materials = Array.isArray(node.material) ? node.material : [node.material];
         for (var i = 0; i < materials.length; i++) {
+          if (discoveredMaterials && discoveredMaterials.add) discoveredMaterials.add(materials[i]);
           result.material = Math.max(
             result.material,
             materialFragmentSamplerCount(materials[i], sceneHasEnvironment)
@@ -2320,6 +2377,22 @@
     return result;
   }
 
+  function sceneMaintenanceSignature(state) {
+    var c = shadowState(state);
+    var ls = localShadowState(state);
+    var sdf = state.sdfVolume;
+    var contact = state.contact;
+    var override = state.__textureBudgetOverride;
+    return [
+      c.mode, c.sunShadows, c.count,
+      ls.backend, ls.maxLights, state.localMapsArmed ? 1 : 0,
+      state.receivers ? state.receivers.size : 0,
+      sdf && sdf.texture && sdf.isBaked ? 1 : 0,
+      contact && contact.enabled ? 1 : 0,
+      override ? JSON.stringify(override) : ''
+    ].join('|');
+  }
+
   function fragmentTextureUnitLimit(state, runtimeScene) {
     if (state.__fragmentTextureUnitLimit) return state.__fragmentTextureUnitLimit;
     var units = 16; // WebGL2's guaranteed floor is the safe fallback when the context is late.
@@ -2341,13 +2414,25 @@
    * CSM path; local maps come last because they have the largest fixed sampler block. The result is
    * graceful feature loss with a warning, never a program-link failure that blanks the scene.
    */
-  function refreshTextureUnitBudget(state, runtimeScene) {
+  function refreshTextureUnitBudget(state, runtimeScene, allowCachedScan) {
     runtimeScene = runtimeScene || state.runtimeScene;
     if (!runtimeScene) return state.textureUnitBudget || null;
     state.runtimeScene = runtimeScene;
 
     var limit = fragmentTextureUnitLimit(state, runtimeScene);
-    var pressure = scanSceneSamplerPressure(runtimeScene);
+    var signature = sceneMaintenanceSignature(state);
+    var frame = state.frameCounter || 0;
+    var cacheIsFresh = allowCachedScan && state.sceneSamplerPressure &&
+      state.sceneMaintenanceSignature === signature &&
+      frame - state.sceneMaintenanceFrame < SCENE_MAINTENANCE_INTERVAL;
+    var pressure = state.sceneSamplerPressure;
+    if (!cacheIsFresh) {
+      pressure = scanSceneSamplerPressure(runtimeScene, state.discoveredMaterials);
+      state.sceneSamplerPressure = pressure;
+      state.sceneMaintenanceSignature = signature;
+      state.sceneMaintenanceFrame = frame;
+      state.sceneMaintenanceSerial++;
+    }
     var c = shadowState(state);
     var ls = localShadowState(state);
     var override = state.__textureBudgetOverride || null; // deterministic internal test seam
@@ -2398,8 +2483,14 @@
     }
     var localCost = LOCAL_SHADOW_SLOTS +
       (ls.backend === 'Native' ? ls.maxLights : Math.min(ls.maxLights, pointCandidates));
-    var localRequested = c.mode === 'Auto' && ls.maxLights > 0;
-    var localMaps = admit('localMaps', localRequested, localCost);
+    var localRequested = c.mode === 'Auto' && ls.maxLights > 0 && !!state.localMapsArmed;
+    var localForced = !!(override && override.localMaps === true);
+    // Keep affordability meaningful even while the feature is dormant. Diagnostics and editor UI
+    // can report whether adding a shadow-mapped light would fit, without charging those samplers to
+    // `used` or compiling them before a light actually asks.
+    var localMaps = (localRequested || localForced)
+      ? admit('localMaps', localRequested, localCost)
+      : used + localCost <= limit;
 
     var next = {
       limit: limit,
@@ -2412,6 +2503,7 @@
       csm: csm,
       csmCost: csmCost,
       localMaps: localMaps,
+      localMapsRequested: localRequested,
       localCost: localCost
     };
     state.textureUnitBudget = next;
@@ -2419,9 +2511,9 @@
 
     if (requestedCsm && !csm) {
       warnOnce('textureBudgetCSM',
-        'This scene needs more than the GPU\'s ' + limit + ' fragment texture units. Sun cascades ' +
+        'This scene needs more than the GPU\'s ' + limit + ' fragment texture units. Directional-light cascades ' +
         'were disabled before shader compilation; clustered lighting and explicitly attached ' +
-        'probe/SDF/contact features remain active. Use fewer material maps, DistanceField Sun ' +
+        'probe/SDF/contact features remain active. Use fewer material maps, DistanceField directional-light ' +
         'shadows, or a GPU with a larger sampler limit.');
     }
     if (localRequested && !localMaps) {
@@ -2485,6 +2577,18 @@
         showDebugVisualizer: false,
 
         lights: new Set(),
+        // Local shadow-map declarations are expensive (four custom samplers plus native slots).
+        // They are compiled only after a compatible light appears, then kept armed to avoid churn.
+        localMapsArmed: false,
+
+        // One throttled scene walk serves both material discovery and texture-unit budgeting.
+        frameCounter: 0,
+        sceneMaintenanceFrame: -SCENE_MAINTENANCE_INTERVAL,
+        sceneMaintenanceSignature: '',
+        sceneMaintenanceSerial: 0,
+        hookedMaintenanceSerial: -1,
+        sceneSamplerPressure: null,
+        discoveredMaterials: new Set(),
 
         cachedFov: 0,
         cachedAspect: 0,
@@ -3625,7 +3729,7 @@
         shader.fragmentShader = shader.fragmentShader.replace(
           csmAnchor, csmAnchor + '\n' + csmShadowHelper());
       } else {
-        warnOnce('noPackingChunkCSM', 'Material has no packing chunk, so Sun cascades were ' +
+        warnOnce('noPackingChunkCSM', 'Material has no packing chunk, so directional-light cascades were ' +
           'skipped for it.');
       }
     }
@@ -3730,9 +3834,9 @@
     // Choosing DistanceField without a baked volume removes the Sun shadow entirely - cascades are
     // torn down and there is no field to march. Silent, and indistinguishable from a bug.
     if (csm.sunShadows === 'DistanceField' && !hasSDF) {
-      warnOnce('sunDFNoVolume', 'Sun shadow method is DistanceField, but no baked SDF volume is ' +
-        'available, so the Sun casts no shadow at all. Add an SDFVolume3D and bake it, or set the ' +
-        'Sun shadow method back to Cascades.');
+      warnOnce('sunDFNoVolume', 'Directional light shadow method is DistanceField, but no baked SDF volume is ' +
+        'available, so the directional light casts no shadow at all. Add an SDFVolume3D and bake it, or set the ' +
+        'directional light shadow method back to Cascades.');
     }
     var hasLocalMaps = localMapsEnabled(state);
     var hasContact = contactShadowsActive(state);
@@ -3775,21 +3879,29 @@
     material.__alUniforms = null;
   }
 
-  // Auto-discovery pass over the whole three scene. Receiver clones are injected at clone
-  // time and are already in hookedMaterials, so this pass leaves them alone.
+  // Public explicit hook retained for integrations that add a subtree and want it lit immediately.
+  // The automatic frame path below does not call this traversal.
   function hookObjectMaterials(object3D, state) {
     if (!object3D || !object3D.traverse) return;
     object3D.traverse(function (child) {
       if (!child.isMesh || !child.material) return;
-      if (Array.isArray(child.material)) {
-        for (var i = 0; i < child.material.length; i++) {
-          var mat = child.material[i];
-          if (!state.hookedMaterials.has(mat)) injectShaderOnMaterial(mat, state, null);
+      var materials = Array.isArray(child.material) ? child.material : [child.material];
+      for (var i = 0; i < materials.length; i++) {
+        if (!state.hookedMaterials.has(materials[i])) {
+          injectShaderOnMaterial(materials[i], state, null);
         }
-      } else if (!state.hookedMaterials.has(child.material)) {
-        injectShaderOnMaterial(child.material, state, null);
       }
     });
+  }
+
+  // Receiver clones are injected when they are made. This handles the remaining unique materials
+  // found by the same scene pass that measures sampler pressure.
+  function hookDiscoveredMaterials(state) {
+    if (!state.discoveredMaterials) return;
+    state.discoveredMaterials.forEach(function (material) {
+      if (!state.hookedMaterials.has(material)) injectShaderOnMaterial(material, state, null);
+    });
+    state.hookedMaintenanceSerial = state.sceneMaintenanceSerial;
   }
 
   /* ------------------------------------------------------------- Procedural Flicker */
@@ -4020,18 +4132,18 @@
         object: object,
         behavior: behavior,
         lightType: (options && options.lightType) || 'Point', // Point, Spot, AreaCapsule
-        intensity: options && options.intensity !== undefined ? options.intensity : 1.0,
+        intensity: options && options.intensity !== undefined ? options.intensity : 25.0,
         radius: options && options.radius !== undefined ? options.radius : 12.0,
         capsuleLength: options && options.capsuleLength !== undefined ? options.capsuleLength : 2.0,
         spotInnerAngle: options && options.spotInnerAngle !== undefined ? options.spotInnerAngle : 25.0,
         spotOuterAngle: options && options.spotOuterAngle !== undefined ? options.spotOuterAngle : 45.0,
-        colorMode: (options && options.colorMode) || 'Kelvin', // Kelvin, RGB
+        colorMode: (options && options.colorMode) || 'RGB', // Kelvin, RGB
         colorTemperature: options && options.colorTemperature !== undefined ? options.colorTemperature : 2200,
-        lightColor: parseColor(options && options.lightColor, [255, 180, 100]),
+        lightColor: parseColor(options && options.lightColor, [255, 244, 230]),
         emissiveBoost: options && options.emissiveBoost !== undefined ? options.emissiveBoost : 1.0,
         iesProfile: (options && options.iesProfile) || 'None',
         shadowBias: options && options.shadowBias !== undefined ? options.shadowBias : 0.02,
-        castShadow: options && options.castShadow !== undefined ? !!options.castShadow : false,
+        castShadow: options && options.castShadow !== undefined ? !!options.castShadow : true,
         // Local shadow maps. shadowTechnique: Auto | ShadowMap | SDF | None
         shadowTechnique: (options && options.shadowTechnique) || 'Auto',
         shadowMapSize: options && options.shadowMapSize !== undefined ? options.shadowMapSize : 1024,
@@ -4052,7 +4164,7 @@
         // Seeded from the authored intensity rather than a hardcoded 1.0: the scene editor
         // runs no events, so stepLight never fires there and this is the only value the
         // broadphase will ever see.
-        currentIntensity: options && options.intensity !== undefined ? options.intensity : 1.0,
+        currentIntensity: options && options.intensity !== undefined ? options.intensity : 25.0,
         viewDistance: 0.0,
         isInFrustum: true,
         worldPosition: THREE_OK ? new THREE.Vector3() : { x: 0, y: 0, z: 0 },
@@ -4068,12 +4180,14 @@
         muzzleFlashActive: false
       };
       state.lights.add(light);
+      armLocalMapsForLight(state, light);
       syncSpotDirectionFace(light);
     }
     return light;
   }
 
   function updateLight(runtimeScene, object, behavior, options) {
+    var state = stateOf(runtimeScene);
     var light = behavior.__alLight;
     if (!light || !options) return;
     if (options.lightType !== undefined) light.lightType = options.lightType;
@@ -4106,6 +4220,7 @@
     if (options.flickerMode !== undefined) light.flickerMode = options.flickerMode;
     if (options.flickerSpeed !== undefined) light.flickerSpeed = options.flickerSpeed;
     if (options.flickerIntensityVariation !== undefined) light.flickerIntensityVariation = options.flickerIntensityVariation;
+    armLocalMapsForLight(state, light);
     syncSpotDirectionFace(light);
   }
 
@@ -5910,6 +6025,7 @@
   function doStepPostEvents(runtimeScene) {
     var state = scenes.get(runtimeScene);
     if (!state || !THREE_OK) return;
+    state.frameCounter++;
 
     // Several runtimes — including this one and Material 3D — swap in a fresh material rather than
     // mutating the existing one. That discards onBeforeCompile, the cache key and the chain state
@@ -5948,7 +6064,7 @@
     // AdvancedWeather3D adds a non-shadowing PointLight, which legitimately recompiles stock Three
     // materials; keeping this verdict current is what makes that recompile safe instead of exposing
     // an already-over-budget AdvancedLighting variant.
-    refreshTextureUnitBudget(state, runtimeScene);
+    refreshTextureUnitBudget(state, runtimeScene, true);
 
     // Before everything else that renders: the prepass must exist by the time materials are
     // (re)injected below, or the first frame compiles the non-contact variant and then swaps.
@@ -5992,11 +6108,10 @@
       injectShaderOnMaterial(mat, state, mat.__alInjection ? mat.__alInjection.receiver : null);
     });
 
-    // Auto-discover scene materials. Receiver clones are already hooked, so they are
-    // skipped here rather than double-injected.
-    var threeScene = getThreeScene(runtimeScene);
-    if (threeScene) {
-      hookObjectMaterials(threeScene, state);
+    // The sampler-maintenance pass already discovered the unique material set. Reuse it instead of
+    // traversing the complete scene a second time; unchanged scenes do no discovery work here.
+    if (state.hookedMaintenanceSerial !== state.sceneMaintenanceSerial) {
+      hookDiscoveredMaterials(state);
     }
 
 
@@ -6777,6 +6892,7 @@
     registerShadowManager: registerShadowManager,
     destroyShadowManager: destroyShadowManager,
     shadowState: function (scene) { return shadowState(stateOf(scene)); },
+    isCSMActive: isCSMActive,
     // Math & helpers
     kelvinToRGB: kelvinToRGB,
     parseColor: parseColor,
@@ -7168,6 +7284,7 @@
       scanSceneSamplerPressure: scanSceneSamplerPressure,
       updateIntervalFor: updateIntervalFor,
       moverAffectsLight: moverAffectsLight,
+      lightRequestsLocalMap: lightRequestsLocalMap,
       sphereIntersectsFiniteCone: sphereIntersectsFiniteCone,
       refreshTextureUnitBudget: refreshTextureUnitBudget,
       updateCSM: updateCSM,

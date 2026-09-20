@@ -40,6 +40,12 @@ AL.__internals.updateCSM(scene,camera);const c=AL.shadowState(scene);
 // that duplication is back.
 assert.equal(c.cascades.length,3,'three cascades must be allocated');
 assert.equal(c.lights.length,0,'no cascade DirectionalLight may exist, or Three declares a second sampler per cascade');
+// IsCSMActive must follow owned cascade targets. The retired implementation required lights.length,
+// which is deliberately zero now and made the public condition permanently false.
+const csmProbe={__alInjection:{owner:state,csmCount:c.count},__alUniforms:{uAlCSMReady:{value:1}}};
+state.hookedMaterials.add(csmProbe);c.ready=true;
+assert.equal(AL.isCSMActive(scene),true,'owned cascades and a ready shader must report CSM active');
+c.ready=false;state.hookedMaterials.delete(csmProbe);
 // ready stays false here because the stub renderer cannot draw: an undrawn map is all zeros,
 // which reads as FULLY SHADOWED, so absent must be reported as not-ready rather than black.
 assert.equal(c.ready,false);assert.equal(sun.castShadow,false);assert.equal(sun.intensity,1);
@@ -76,9 +82,8 @@ AL.setShadowMode(scene,'Native');AL.__internals.updateCSM(scene,camera);
 assert.equal(sun.castShadow,true,'returning to Native must restore the authored flag');
 assert.equal(AL.shadowState(scene).cascades.length,0,'Native must release the cascade targets');
 
-// Auto requests every shadow path, but the sampler allocator must keep the linked program inside
-// the GPU limit. This mock has WebGL2's 16-unit floor: clustered data + CSM + four Native local
-// slots cannot coexist, so CSM wins and the local-map permutation is suppressed.
+// Auto permits every shadow path, but local maps remain dormant until a compatible light requests
+// them. The sampler allocator must then keep the linked program inside the GPU limit.
 AL.setShadowMode(scene,'Auto');AL.__internals.updateCSM(scene,camera);
 assert.equal(sun.castShadow,false,'Auto shadows the Sun with cascades');
 assert.equal(AL.shadowState(scene).cascades.length,3,'Auto must build Sun cascades');
@@ -88,6 +93,16 @@ assert.equal(AL.shadowState(scene).cascades.length,3,'Auto must build Sun cascad
 // than six - Three no longer declares a directionalShadowMap per cascade alongside ours. Those
 // three reclaimed units are exactly what lets the local-map block fit here, where it did not
 // before. This assertion is the payoff of owning the cascade pass, so it is asserted directly.
+AL.__internals.injectShaderOnMaterial(mesh.material,AL.stateOf(scene),null);
+assert.equal(mesh.material.__alInjection.localMaps,false,
+  'a scene with no compatible shadow light must not compile four unused map samplers');
+assert.doesNotMatch(mesh.material.__alInjection.key,/\|LSM/,
+  'the dormant local-map permutation must be absent from the program key');
+const demandBehavior={};
+AL.registerLight(scene,{},demandBehavior,{lightType:'Spot',castShadow:true,shadowTechnique:'ShadowMap'});
+AL.__internals.refreshTextureUnitBudget(AL.stateOf(scene),scene);
+assert.equal(AL.stateOf(scene).textureUnitBudget.localMapsRequested,true,
+  'registering a compatible light must arm local maps before shader injection');
 AL.__internals.injectShaderOnMaterial(mesh.material,AL.stateOf(scene),null);
 assert.equal(mesh.material.__alInjection.localMaps,true,'owned cascades must free enough units for local maps on a lean 16-unit scene');
 assert.match(mesh.material.__alInjection.key,/\|LSM/,'the local-map variant must compile when it fits');

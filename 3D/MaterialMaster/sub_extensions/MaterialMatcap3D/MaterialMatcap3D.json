@@ -1,0 +1,669 @@
+{
+  "name": "MaterialMatcap3D",
+  "fullName": "Material 3D: Matcap",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Spherical Matcap reflection mapping on Material 3D Core.",
+  "description": "**Material 3D: Matcap** maps spherical matcap captures across meshes using view-space normals.\n\n### Features\n- **Spherical Matcap Projection:** Real-time view-space normal mapping to 2D matcap spheres.\n- **Multiple Blend Modes:** Replace base diffuse or Multiply over authored textures.\n- **Procedural Neutral Fallback:** Features an embedded procedural sculpted clay matcap if no texture is provided.\n- **Zero-Recompile Blending:** Adjust strength smoothly without shader recompilations.\n- **ShaderChain Integration:** Injects at Band 550 alongside surface inputs.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ibWF0Y2FwR3JhZCIgY3g9IjM1JSIgY3k9IjM1JSIgcj0iNjUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjI1JSIgc3RvcC1jb2xvcj0iI2ZmOTkwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iIzk5MDAzMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjkwJSIgc3RvcC1jb2xvcj0iIzJhMDgxYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNTAwMDgiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJtYXRjYXBTaGFkb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMyIgc3RkRGV2aWF0aW9uPSIzIiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC42Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxMjExMWEiIHN0cm9rZT0iIzJhMjU0MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBTcGhlcmljYWwgbWF0Y2FwIHByZXZpZXcgYmFsbCAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMiIgZmlsbD0idXJsKCNtYXRjYXBHcmFkKSIgZmlsdGVyPSJ1cmwoI21hdGNhcFNoYWRvdykiLz4KICA8IS0tIFN0eWxpemVkIHJpbSBoaWdobGlnaHQgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjYzgwIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuNCIvPgo8L3N2Zz4K",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ibWF0Y2FwR3JhZCIgY3g9IjM1JSIgY3k9IjM1JSIgcj0iNjUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjI1JSIgc3RvcC1jb2xvcj0iI2ZmOTkwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iIzk5MDAzMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjkwJSIgc3RvcC1jb2xvcj0iIzJhMDgxYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNTAwMDgiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJtYXRjYXBTaGFkb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMyIgc3RkRGV2aWF0aW9uPSIzIiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC42Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxMjExMWEiIHN0cm9rZT0iIzJhMjU0MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBTcGhlcmljYWwgbWF0Y2FwIHByZXZpZXcgYmFsbCAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMiIgZmlsbD0idXJsKCNtYXRjYXBHcmFkKSIgZmlsdGVyPSJ1cmwoI21hdGNhcFNoYWRvdykiLz4KICA8IS0tIFN0eWxpemVkIHJpbSBoaWdobGlnaHQgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZjYzgwIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuNCIvPgo8L3N2Zz4K",
+  "tags": [
+    "3D",
+    "material",
+    "matcap",
+    "clay",
+    "stylized",
+    "lighting",
+    "sphere",
+    "shader"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// MatcapMaterial3D.runtime.js — Spherical Matcap reflection contributor for Material 3D Suite.\n// Maps view-space normals to a spherical Matcap texture via ShaderChain Band 550.\n\nif (typeof THREE !== 'undefined' && !gdjs.__matcapMaterial3D) {\n  gdjs.__matcapMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    var BLEND_MODES = {\n      'Replace': 0,\n      'Multiply': 1,\n      'Add': 2\n    };\n\n    var defaultTexture = null;\n    function getDefaultMatcapTexture() {\n      if (defaultTexture) return defaultTexture;\n      var size = 64;\n      var data = new Uint8Array(size * size * 4);\n      for (var y = 0; y < size; y++) {\n        for (var x = 0; x < size; x++) {\n          var nx = (x / (size - 1)) * 2 - 1;\n          var ny = 1 - (y / (size - 1)) * 2;\n          var r2 = nx * nx + ny * ny;\n          var idx = (y * size + x) * 4;\n          if (r2 <= 1.0) {\n            var nz = Math.sqrt(1.0 - r2);\n            var dot = nx * 0.4 + ny * 0.6 + nz * 0.7;\n            var val = Math.floor(Math.max(0, Math.min(255, (dot * 0.5 + 0.3) * 255)));\n            data[idx] = val;\n            data[idx + 1] = val;\n            data[idx + 2] = Math.min(255, val + 20);\n            data[idx + 3] = 255;\n          } else {\n            data[idx] = 0;\n            data[idx + 1] = 0;\n            data[idx + 2] = 0;\n            data[idx + 3] = 255;\n          }\n        }\n      }\n      defaultTexture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);\n      defaultTexture.needsUpdate = true;\n      return defaultTexture;\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var bStr = b._getBlendMode ? String(b._getBlendMode()) : 'Replace';\n      return {\n        enabled:        b._getEnabled       ? !!b._getEnabled() : true,\n        matcapTexture:  b._getMatcapTexture ? String(b._getMatcapTexture()) : '',\n        blendMode:      BLEND_MODES[bStr] !== undefined ? BLEND_MODES[bStr] : 0,\n        strength:       clamp(finite(b._getStrength ? b._getStrength() : 1.0, 1.0), 0.0, 1.0),\n        targetMode:     b._getTargetMode    ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:  b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\n        materialName:   b._getMaterialName  ? String(b._getMaterialName()) : '',\n        meshName:       b._getMeshName      ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__matcapState) {\n        b.__matcapState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          cachedTexture: null,\n          lastResourceName: ''\n        };\n      }\n      return b.__matcapState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    function resolveTexture(s, game) {\n      var name = s.params ? s.params.matcapTexture : '';\n      if (!name) return getDefaultMatcapTexture();\n      if (s.cachedTexture && s.lastResourceName === name) return s.cachedTexture;\n\n      var tex = null;\n      if (game && typeof game.getImageManager === 'function') {\n        var im = game.getImageManager();\n        if (im && typeof im.getThreeTexture === 'function') {\n          tex = im.getThreeTexture(name);\n        }\n      } else if (typeof gdjs !== 'undefined' && gdjs.imageManager && typeof gdjs.imageManager.getThreeTexture === 'function') {\n        tex = gdjs.imageManager.getThreeTexture(name);\n      }\n\n      if (tex) {\n        s.cachedTexture = tex;\n        s.lastResourceName = name;\n        return tex;\n      }\n      return getDefaultMatcapTexture();\n    }\n\n    // ── ShaderChain Registration (Band 550 — Surface Inputs) ───────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dMatcap;\n      if (!s || !s.uniforms) throw new Error('Matcap state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DMatcapMap') < 0) {\n        var header = [\n          'uniform sampler2D uM3DMatcapMap;',\n          'uniform int uM3DMatcapBlend;',\n          'uniform float uM3DMatcapStrength;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DMatcapStrength > 0.0) {',\n        '  vec3 _m3dMatcapVdir = normalize(-vViewPosition);',\n        '  vec3 _m3dMatcapX = normalize(vec3(_m3dMatcapVdir.z, 0.0, -_m3dMatcapVdir.x));',\n        '  vec3 _m3dMatcapY = cross(_m3dMatcapVdir, _m3dMatcapX);',\n        '  vec2 _m3dMatcapUv = vec2(dot(_m3dMatcapX, normal), dot(_m3dMatcapY, normal)) * 0.495 + 0.5;',\n        '  vec4 _m3dMatcapSample = texture2D(uM3DMatcapMap, _m3dMatcapUv);',\n        '  if (uM3DMatcapBlend == 0) {',\n        '    diffuseColor.rgb = mix(diffuseColor.rgb, _m3dMatcapSample.rgb, uM3DMatcapStrength);',\n        '  } else if (uM3DMatcapBlend == 1) {',\n        '    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * _m3dMatcapSample.rgb, uM3DMatcapStrength);',\n        '  } else {',\n        '    diffuseColor.rgb += _m3dMatcapSample.rgb * uM3DMatcapStrength;',\n        '  }',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <map_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <map_fragment>',\n          '#include <map_fragment>\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          'diffuseColor *= sampledDiffuseColor;',\n          'diffuseColor *= sampledDiffuseColor;\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var fallbackBody = body\n          .replace(/diffuseColor\\.rgb = mix\\(diffuseColor\\.rgb/g, 'gl_FragColor.rgb = mix(gl_FragColor.rgb')\n          .replace(/diffuseColor\\.rgb \\+=/g, 'gl_FragColor.rgb +=');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + fallbackBody\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'matcap',\n        chunk: 'map_fragment',\n        order: 550,\n        isActive: function (m) {\n          return !!(m && m.__m3dMatcap && m.__m3dMatcap.enabled);\n        },\n        key: function (m) {\n          return m.__m3dMatcap && m.__m3dMatcap.enabled ? 'matcap-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params, tex) {\n      return {\n        uM3DMatcapMap:      { value: tex },\n        uM3DMatcapBlend:    { value: params.blendMode },\n        uM3DMatcapStrength: { value: params.enabled ? params.strength : 0.0 }\n      };\n    }\n\n    function syncUniforms(u, params, tex) {\n      if (tex) u.uM3DMatcapMap.value = tex;\n      u.uM3DMatcapBlend.value = params.blendMode;\n      u.uM3DMatcapStrength.value = params.enabled ? params.strength : 0.0;\n    }\n\n    function attachMaterial(s, mat, ctx, tex) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dMatcap;\n      if (!mat.__m3dMatcap) {\n        mat.__m3dMatcap = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params, tex)\n        };\n      } else {\n        mat.__m3dMatcap.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dMatcap.uniforms, s.params, tex);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dMatcap) {\n        mat.__m3dMatcap.enabled = false;\n        if (mat.__m3dMatcap.uniforms) {\n          mat.__m3dMatcap.uniforms.uM3DMatcapStrength.value = 0.0;\n        }\n        delete mat.__m3dMatcap;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object, game) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n      var tex = resolveTexture(s, game);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'matcap',\n          order: 550,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx, tex);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation }, tex);\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt, game) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object, game);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n      var tex = resolveTexture(s, game);\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dMatcap && mat.__m3dMatcap.uniforms) {\n          syncUniforms(mat.__m3dMatcap.uniforms, p, tex);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      getDefaultMatcapTexture: getDefaultMatcapTexture\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "MatcapMaterial3D",
+      "fullName": "Material 3D: Matcap",
+      "description": "Projects spherical Matcap reflection textures using view-space normals for stylized clay, wax, metallic luster, and mobile-optimized lighting.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable Matcap reflection.",
+          "value": "true",
+          "group": "Matcap"
+        },
+        {
+          "name": "MatcapTexture",
+          "type": "String",
+          "label": "Matcap texture",
+          "description": "Spherical Matcap texture image from project resources (leave empty for neutral sculpted clay).",
+          "value": "",
+          "group": "Matcap"
+        },
+        {
+          "name": "BlendMode",
+          "type": "Choice",
+          "label": "Blend mode",
+          "description": "How the spherical matcap lighting combines with diffuse albedo.",
+          "value": "Replace",
+          "extraInformation": [
+            "Replace",
+            "Multiply",
+            "Add"
+          ],
+          "group": "Matcap"
+        },
+        {
+          "name": "Strength",
+          "type": "Number",
+          "label": "Strength",
+          "description": "Matcap blend intensity from 0.0 (off) to 1.0 (full effect).",
+          "value": "1.0",
+          "group": "Matcap"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object to apply to.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material slot index",
+          "description": "Used when Target mode is \"Material index\". 0 is first slot.",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Used when Target mode is \"Material name\". Matches authored .glb material name.",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Used when Target mode is \"Mesh name\". Matches authored .glb mesh node name.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// MatcapMaterial3D.runtime.js — Spherical Matcap reflection contributor for Material 3D Suite.\n// Maps view-space normals to a spherical Matcap texture via ShaderChain Band 550.\n\nif (typeof THREE !== 'undefined' && !gdjs.__matcapMaterial3D) {\n  gdjs.__matcapMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    var BLEND_MODES = {\n      'Replace': 0,\n      'Multiply': 1,\n      'Add': 2\n    };\n\n    var defaultTexture = null;\n    function getDefaultMatcapTexture() {\n      if (defaultTexture) return defaultTexture;\n      var size = 64;\n      var data = new Uint8Array(size * size * 4);\n      for (var y = 0; y < size; y++) {\n        for (var x = 0; x < size; x++) {\n          var nx = (x / (size - 1)) * 2 - 1;\n          var ny = 1 - (y / (size - 1)) * 2;\n          var r2 = nx * nx + ny * ny;\n          var idx = (y * size + x) * 4;\n          if (r2 <= 1.0) {\n            var nz = Math.sqrt(1.0 - r2);\n            var dot = nx * 0.4 + ny * 0.6 + nz * 0.7;\n            var val = Math.floor(Math.max(0, Math.min(255, (dot * 0.5 + 0.3) * 255)));\n            data[idx] = val;\n            data[idx + 1] = val;\n            data[idx + 2] = Math.min(255, val + 20);\n            data[idx + 3] = 255;\n          } else {\n            data[idx] = 0;\n            data[idx + 1] = 0;\n            data[idx + 2] = 0;\n            data[idx + 3] = 255;\n          }\n        }\n      }\n      defaultTexture = new THREE.DataTexture(data, size, size, THREE.RGBAFormat);\n      defaultTexture.needsUpdate = true;\n      return defaultTexture;\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var bStr = b._getBlendMode ? String(b._getBlendMode()) : 'Replace';\n      return {\n        enabled:        b._getEnabled       ? !!b._getEnabled() : true,\n        matcapTexture:  b._getMatcapTexture ? String(b._getMatcapTexture()) : '',\n        blendMode:      BLEND_MODES[bStr] !== undefined ? BLEND_MODES[bStr] : 0,\n        strength:       clamp(finite(b._getStrength ? b._getStrength() : 1.0, 1.0), 0.0, 1.0),\n        targetMode:     b._getTargetMode    ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:  b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\n        materialName:   b._getMaterialName  ? String(b._getMaterialName()) : '',\n        meshName:       b._getMeshName      ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__matcapState) {\n        b.__matcapState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          cachedTexture: null,\n          lastResourceName: ''\n        };\n      }\n      return b.__matcapState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    function resolveTexture(s, game) {\n      var name = s.params ? s.params.matcapTexture : '';\n      if (!name) return getDefaultMatcapTexture();\n      if (s.cachedTexture && s.lastResourceName === name) return s.cachedTexture;\n\n      var tex = null;\n      if (game && typeof game.getImageManager === 'function') {\n        var im = game.getImageManager();\n        if (im && typeof im.getThreeTexture === 'function') {\n          tex = im.getThreeTexture(name);\n        }\n      } else if (typeof gdjs !== 'undefined' && gdjs.imageManager && typeof gdjs.imageManager.getThreeTexture === 'function') {\n        tex = gdjs.imageManager.getThreeTexture(name);\n      }\n\n      if (tex) {\n        s.cachedTexture = tex;\n        s.lastResourceName = name;\n        return tex;\n      }\n      return getDefaultMatcapTexture();\n    }\n\n    // ── ShaderChain Registration (Band 550 — Surface Inputs) ───────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dMatcap;\n      if (!s || !s.uniforms) throw new Error('Matcap state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DMatcapMap') < 0) {\n        var header = [\n          'uniform sampler2D uM3DMatcapMap;',\n          'uniform int uM3DMatcapBlend;',\n          'uniform float uM3DMatcapStrength;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DMatcapStrength > 0.0) {',\n        '  vec3 _m3dMatcapVdir = normalize(-vViewPosition);',\n        '  vec3 _m3dMatcapX = normalize(vec3(_m3dMatcapVdir.z, 0.0, -_m3dMatcapVdir.x));',\n        '  vec3 _m3dMatcapY = cross(_m3dMatcapVdir, _m3dMatcapX);',\n        '  vec2 _m3dMatcapUv = vec2(dot(_m3dMatcapX, normal), dot(_m3dMatcapY, normal)) * 0.495 + 0.5;',\n        '  vec4 _m3dMatcapSample = texture2D(uM3DMatcapMap, _m3dMatcapUv);',\n        '  if (uM3DMatcapBlend == 0) {',\n        '    diffuseColor.rgb = mix(diffuseColor.rgb, _m3dMatcapSample.rgb, uM3DMatcapStrength);',\n        '  } else if (uM3DMatcapBlend == 1) {',\n        '    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * _m3dMatcapSample.rgb, uM3DMatcapStrength);',\n        '  } else {',\n        '    diffuseColor.rgb += _m3dMatcapSample.rgb * uM3DMatcapStrength;',\n        '  }',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <map_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <map_fragment>',\n          '#include <map_fragment>\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          'diffuseColor *= sampledDiffuseColor;',\n          'diffuseColor *= sampledDiffuseColor;\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var fallbackBody = body\n          .replace(/diffuseColor\\.rgb = mix\\(diffuseColor\\.rgb/g, 'gl_FragColor.rgb = mix(gl_FragColor.rgb')\n          .replace(/diffuseColor\\.rgb \\+=/g, 'gl_FragColor.rgb +=');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + fallbackBody\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'matcap',\n        chunk: 'map_fragment',\n        order: 550,\n        isActive: function (m) {\n          return !!(m && m.__m3dMatcap && m.__m3dMatcap.enabled);\n        },\n        key: function (m) {\n          return m.__m3dMatcap && m.__m3dMatcap.enabled ? 'matcap-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params, tex) {\n      return {\n        uM3DMatcapMap:      { value: tex },\n        uM3DMatcapBlend:    { value: params.blendMode },\n        uM3DMatcapStrength: { value: params.enabled ? params.strength : 0.0 }\n      };\n    }\n\n    function syncUniforms(u, params, tex) {\n      if (tex) u.uM3DMatcapMap.value = tex;\n      u.uM3DMatcapBlend.value = params.blendMode;\n      u.uM3DMatcapStrength.value = params.enabled ? params.strength : 0.0;\n    }\n\n    function attachMaterial(s, mat, ctx, tex) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dMatcap;\n      if (!mat.__m3dMatcap) {\n        mat.__m3dMatcap = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params, tex)\n        };\n      } else {\n        mat.__m3dMatcap.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dMatcap.uniforms, s.params, tex);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dMatcap) {\n        mat.__m3dMatcap.enabled = false;\n        if (mat.__m3dMatcap.uniforms) {\n          mat.__m3dMatcap.uniforms.uM3DMatcapStrength.value = 0.0;\n        }\n        delete mat.__m3dMatcap;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object, game) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n      var tex = resolveTexture(s, game);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'matcap',\n          order: 550,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx, tex);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation }, tex);\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt, game) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object, game);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n      var tex = resolveTexture(s, game);\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dMatcap && mat.__m3dMatcap.uniforms) {\n          syncUniforms(mat.__m3dMatcap.uniforms, p, tex);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      getDefaultMatcapTexture: getDefaultMatcapTexture\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__matcapMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  var g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\n  gdjs.__matcapMaterial3D.tick(b, o[0], dt, g);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__matcapMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__matcapMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set matcap enabled",
+          "sentence": "Set _PARAM0_ matcap enabled to _PARAM2_",
+          "description": "Change matcap enabled.",
+          "functionType": "Action",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "matcap enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMatcapTexture",
+          "fullName": "Set matcap texture",
+          "sentence": "Set _PARAM0_ matcap texture to _PARAM2_",
+          "description": "Change matcap texture.",
+          "functionType": "Action",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "imageResource",
+              "description": "matcap texture"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMatcapTexture(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetBlendMode",
+          "fullName": "Set blend mode",
+          "sentence": "Set _PARAM0_ blend mode to _PARAM2_",
+          "description": "Change blend mode.",
+          "functionType": "Action",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "blend mode",
+              "supplementaryInformation": "[\"Replace\",\"Multiply\",\"Add\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setBlendMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetStrength",
+          "fullName": "Set matcap strength",
+          "sentence": "Set _PARAM0_ matcap strength to _PARAM2_",
+          "description": "Change matcap strength.",
+          "functionType": "Action",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "matcap strength"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setStrength(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Change target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Change material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Change material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Change mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__matcapMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar g = (typeof runtimeScene !== 'undefined') ? runtimeScene.getGame() : null;\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__matcapMaterial3D.sync(b, o[i], g);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ matcap is enabled",
+          "description": "True if matcap shading is enabled on this object.",
+          "functionType": "Condition",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsActive",
+          "fullName": "Is actively applying matcap",
+          "sentence": "_PARAM0_ is actively applying matcap",
+          "description": "True if matcap is enabled and strength is greater than 0.",
+          "functionType": "Condition",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled && b._getEnabled() && b._getStrength) {\n    r = Number(b._getStrength()) > 0.0;\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Strength",
+          "fullName": "Matcap strength",
+          "sentence": "",
+          "description": "Current matcap blend strength (0 to 1).",
+          "functionType": "Expression",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 1.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getStrength) r = Number(b._getStrength());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "BlendMode",
+          "fullName": "Blend mode",
+          "sentence": "",
+          "description": "Current matcap blending algorithm.",
+          "functionType": "StringExpression",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Replace\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getBlendMode) r = String(b._getBlendMode());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MatcapTexture",
+          "fullName": "Matcap texture resource",
+          "sentence": "",
+          "description": "Resource name of current matcap texture.",
+          "functionType": "StringExpression",
+          "group": "Matcap",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMatcapTexture) r = String(b._getMatcapTexture());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of the matcap contributor.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialMatcap3D::MatcapMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__matcapMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__matcapMaterial3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -731,7 +731,11 @@ assert.strictEqual(
   ESA.play(libScene, model, behavior, 'Lib.glb', { index: 1 }, true, 1, 0, 'Visual root motion'),
   true);
 assert.strictEqual(pState.label, 'Lib.glb#Run', 'an index reports the name it resolved to');
-pass('index addressing plays and labels correctly end to end');
+// Fast path check: refreshRig returns cached rig reference without re-inspecting
+const initialRig = ESA.refreshRig(model, pState);
+const secondRig = ESA.refreshRig(model, pState);
+assert.strictEqual(secondRig, initialRig, 'refreshRig reuses the cached rig when mixer and root are unchanged');
+pass('refreshRig fast path reuses cached rig');
 
 ESA.dispose(behavior);
 assert.strictEqual(behavior.__esaState.action, null);

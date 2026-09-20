@@ -8,9 +8,10 @@ A collection of GDevelop extensions, runtime source code, tools, and experiments
 | --- | --- | --- |
 | [AdvancedLighting3D](AdvancedLighting3D/README.md) | Clustered dynamic 3D lighting, baked indirect light probes, and signed distance field soft shadows. | [AdvancedLighting3D.json](AdvancedLighting3D/AdvancedLighting3D.json) |
 | [AdvancedWeather3D](AdvancedWeather3D/README.md) | Volumetric 3D weather systems (rain, snow, hail, dust, embers, fog, lightning) inside sizable 3D boxes or follow-camera zones. | [AdvancedWeather3D.json](AdvancedWeather3D/AdvancedWeather3D.json) |
-| [Material 3D](3D/MaterialMaster/README.md) | Composable 3D material behaviors for PBR surfaces, glass, animation, procedural patterns, wetness, BRDF diffuse lighting, and anisotropic filtering. | [MaterialMaster.json](3D/MaterialMaster/MaterialMaster.json) |
+| [Material 3D Suite](3D/MaterialMaster/README.md) | Modular 3D material micro-extension suite centered on Material3DCore: base PBR & centralized anisotropic filtering, plus modular texture maps, physical materials, UV animation, procedural patterns, wetness, BRDF models, and specular AA. | [Material3DCore.json](3D/MaterialMaster/Material3DCore.json) |
 | [MeshDeformation](3D/MeshDeformation/README.md) | Physical 3D mesh deformation, cube subdivision, pattern relief, geological weathering, and neighbour blending. | [MeshDeformation.json](3D/MeshDeformation/MeshDeformation.json) |
 | [NavMesh 3D](NavMesh3D/README.md) | 3D navigation mesh pathfinding, live 3D editor wireframe lines, slope filtering, dynamic obstacles, elevation clamping, and off-mesh links. | [NavMesh3D.json](NavMesh3D/NavMesh3D.json) |
+| [Outline 3D](3D/Outline3D/README.md) | 3D outlines and selection highlights for 3D models and cubes, with smooth corner normals, wireframes, and X-Ray. | [Outline3D.json](3D/Outline3D/Outline3D.json) |
 | [Weather FX 2D](WeatherFX2D/README.md) | Snow, rain, fog, embers, water rings, heat effects, underwater distortion, and other screen effects. | [WeatherFX2D.json](WeatherFX2D/WeatherFX2D.json) |
 
 ## Additional extensions
@@ -69,7 +70,8 @@ Repository planning documents:
 
 ## Folder layout
 
-- `AdvancedLighting3D/`, `AdvancedWeather3D/`, `MaterialMaster/`, `NavMesh3D/`, and `WeatherFX2D/`: main extension source, builds, and documentation.
+- `AdvancedLighting3D/`, `AdvancedWeather3D/`, `NavMesh3D/`, and `WeatherFX2D/`: main extension source, builds, and documentation.
+- `3D/`: modular extensions including `MaterialMaster/` (housing base `Material3DCore` and `sub_extensions/`), `MeshDeformation/`, `Outline3D/`, etc.
 - `tools/`: additional extensions, experiments, research, and tools.
 - `docs/`: repository audits and planning documents; historical paths in these documents describe the layout at the time they were written.
 - `demos/`: standalone HTML geometry demonstrations. Open them in a browser; external libraries may require an internet connection.
@@ -93,8 +95,8 @@ node AdvancedWeather3D/build-extension.mjs
 node AdvancedWeather3D/test-runtime.mjs
 node AdvancedWeather3D/test-webgl.mjs
 
-node 3D/MaterialMaster/build-extension.mjs
-node 3D/MaterialMaster/test-materialmaster.mjs
+node 3D/test-material-suite.mjs
+node 3D/MaterialSpecularAA3D/test-specular-aa.mjs
 
 node 3D/MeshDeformation/build-extension.mjs
 node 3D/MeshDeformation/test-meshdeformation.mjs

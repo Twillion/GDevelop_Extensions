@@ -1,0 +1,1158 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: Texture Maps",
+  "name": "MaterialTextureMaps3D",
+  "version": "1.0.0",
+  "shortDescription": "Loose texture map loader and slot overrides (Albedo, Normal, Roughness, Metalness, AO, Emissive) for Material 3D Core.",
+  "description": "**Material 3D: Texture Maps** is a companion extension to **Material 3D: Core**.\n\n### What it does\n- Assigns or swaps loose 2D image maps on 3D objects:\n  - **Albedo / Base colour map**\n  - **Normal map & normal scale**\n  - **Roughness & Metalness maps**\n  - **Ambient Occlusion map & intensity** (with automatic UV1 aliasing)\n  - **Emissive glow map**\n- Texture filtering modes: Nearest (pixel-art) or Linear.\n- Automatically inherits **Anisotropic Filtering** configured on the parent **Material 3D: Core** extension.\n- Requires **Material 3D: Core** on the target object.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "tags": [
+    "3D",
+    "material",
+    "texture",
+    "normal map",
+    "albedo",
+    "PBR",
+    "maps"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "﻿// TextureMaps3D.runtime.js — loose texture map contributor for Material 3D Core.\n// Allows binding or swapping Albedo, Normal, Roughness, Metalness, AO, and Emissive maps.\n// Does NOT declare or fight over anisotropic filtering — Core is the single authority.\n\nif (typeof THREE !== 'undefined' && !gdjs.__textureMaps3D) {\n    gdjs.__textureMaps3D = (function() {\n        const clamp = (val, min, max) => Math.max(min, Math.min(max, val));\n        const finite = (val, def) => (Number.isFinite(Number(val)) ? Number(val) : def);\n\n        const TEXTURE_SLOTS = [\n            { key: 'albedo', property: 'AlbedoMap', target: 'map' },\n            { key: 'normal', property: 'NormalMap', target: 'normalMap' },\n            { key: 'roughness', property: 'RoughnessMap', target: 'roughnessMap' },\n            { key: 'metalness', property: 'MetalnessMap', target: 'metalnessMap' },\n            { key: 'ao', property: 'AOMap', target: 'aoMap' },\n            { key: 'emissive', property: 'EmissiveMap', target: 'emissiveMap' }\n        ];\n\n        function rootOf(object) {\n            if (!object || typeof object.get3DRendererObject !== 'function') return null;\n            try { return object.get3DRendererObject() || null; } catch (e) { return null; }\n        }\n\n        function readOverride(behavior, name) {\n            const st = behavior.__textureMaps3DState;\n            if (!st || !st.overrides) return undefined;\n            return Object.prototype.hasOwnProperty.call(st.overrides, name) ? st.overrides[name] : undefined;\n        }\n\n        function getString(behavior, name, def) {\n            const o = readOverride(behavior, name);\n            if (o !== undefined) return String(o);\n            const g = behavior['_get' + name];\n            if (typeof g !== 'function') return def;\n            const v = g.call(behavior);\n            return v !== undefined && v !== null ? String(v) : def;\n        }\n\n        function getNumber(behavior, name, def) {\n            const o = readOverride(behavior, name);\n            if (o !== undefined) return finite(o, def);\n            const g = behavior['_get' + name];\n            if (typeof g !== 'function') return def;\n            return finite(g.call(behavior), def);\n        }\n\n        function stateOf(behavior) {\n            if (!behavior.__textureMaps3DState) {\n                behavior.__textureMaps3DState = {\n                    state: 'Uninitialized',\n                    error: '',\n                    contributor: null,\n                    root: null,\n                    overrides: {},\n                    ownedTextures: new Map(),\n                    aoUvAliased: 0\n                };\n            }\n            return behavior.__textureMaps3DState;\n        }\n\n        function ensureAOUv(geometry, state) {\n            if (!geometry || typeof THREE === 'undefined' || !THREE.BufferAttribute) return;\n            if (geometry.attributes.uv1) return;\n            if (geometry.attributes.uv) {\n                geometry.attributes.uv1 = geometry.attributes.uv;\n                state.aoUvAliased++;\n            }\n        }\n\n        function loadTexture(game, resourceName, slotKey, filterMode, state, usedKeys) {\n            const resName = String(resourceName || '').trim();\n            if (!resName) return null;\n\n            const cacheKey = `${resName}|${slotKey}|${filterMode}`;\n            const cached = state.ownedTextures.get(cacheKey);\n            if (cached) {\n                usedKeys.add(cacheKey);\n                return cached;\n            }\n\n            const imageManager = game && typeof game.getImageManager === 'function' ? game.getImageManager() : null;\n            if (!imageManager || typeof imageManager.getThreeTexture !== 'function') return null;\n\n            let texture = null;\n            try {\n                const shared = imageManager.getThreeTexture(resName);\n                if (shared) texture = shared.clone();\n            } catch(e) {\n                return null;\n            }\n            if (!texture) return null;\n\n            texture.wrapS = THREE.RepeatWrapping;\n            texture.wrapT = THREE.RepeatWrapping;\n\n            const isColor = slotKey === 'albedo' || slotKey === 'emissive';\n            texture.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;\n\n            if (filterMode === 'Nearest') {\n                texture.magFilter = THREE.NearestFilter;\n                texture.minFilter = THREE.NearestFilter;\n                texture.generateMipmaps = false;\n            } else if (filterMode === 'Linear') {\n                texture.magFilter = THREE.LinearFilter;\n                texture.minFilter = THREE.LinearMipmapLinearFilter;\n            }\n\n            texture.needsUpdate = true;\n            state.ownedTextures.set(cacheKey, texture);\n            usedKeys.add(cacheKey);\n            return texture;\n        }\n\n        function matchesTarget(behavior, mat, context) {\n            if (!behavior) return true;\n            const mode = getString(behavior, 'TargetMode', 'All materials');\n            if (mode === 'All materials') return true;\n            if (mode === 'First material') {\n                return context && context.slot !== undefined ? context.slot === 0 : true;\n            }\n            if (mode === 'Material index') {\n                const idx = getNumber(behavior, 'MaterialIndex', 0);\n                return context && context.slot !== undefined ? context.slot === idx : true;\n            }\n            if (mode === 'Material name') {\n                const name = getString(behavior, 'MaterialName', '');\n                return mat && mat.name === name;\n            }\n            if (mode === 'Mesh name') {\n                const meshName = getString(behavior, 'MeshName', '');\n                return context && context.mesh && context.mesh.name === meshName;\n            }\n            return true;\n        }\n\n        function applyToMaterial(mat, behavior, game, state, context) {\n            if (!mat) return;\n            if (!matchesTarget(behavior, mat, context)) return;\n\n            const filterMode = getString(behavior, 'TextureFiltering', 'Keep Original');\n            const normalScale = getNumber(behavior, 'NormalScale', 1);\n            const aoIntensity = getNumber(behavior, 'AOIntensity', 1);\n\n            const usedKeys = new Set();\n            const resolved = {};\n            for (const slot of TEXTURE_SLOTS) {\n                const res = getString(behavior, slot.property, '');\n                resolved[slot.target] = loadTexture(game, res, slot.key, filterMode, state, usedKeys);\n            }\n\n            const base = mat.__m3dBaseMaps || {};\n            for (const slot of TEXTURE_SLOTS) {\n                const ownMap = resolved[slot.target];\n                if (ownMap) {\n                    mat[slot.target] = ownMap;\n                } else if (base[slot.target]) {\n                    mat[slot.target] = base[slot.target];\n                }\n            }\n\n            if (mat.normalMap && mat.normalScale && (readOverride(behavior, 'NormalScale') !== undefined || normalScale !== 1)) {\n                mat.normalScale.set(normalScale, normalScale);\n            }\n            if (mat.aoMap && mat.aoMapIntensity !== undefined && (readOverride(behavior, 'AOIntensity') !== undefined || aoIntensity !== 1)) {\n                mat.aoMapIntensity = aoIntensity;\n            }\n\n            if (mat.aoMap && context && context.mesh && context.mesh.geometry) {\n                ensureAOUv(context.mesh.geometry, state);\n            }\n\n            // Clean up unused textures in this behavior's cache\n            for (const [key, tex] of state.ownedTextures) {\n                if (!usedKeys.has(key)) {\n                    try { tex.dispose(); } catch(e) {}\n                    state.ownedTextures.delete(key);\n                }\n            }\n\n            mat.needsUpdate = true;\n        }\n\n        function sync(behavior, object, game) {\n            const state = stateOf(behavior);\n            const root = rootOf(object);\n\n            if (!root || !gdjs.__materialController3D) {\n                state.state = 'WaitingForCore';\n                state.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer available.';\n                return false;\n            }\n\n            state.root = root;\n            if (!state.contributor) {\n                state.contributor = {\n                    id: 'texture-maps',\n                    order: 150,\n                    attach: function(mat, context) {\n                        applyToMaterial(mat, behavior, game, state, context);\n                    },\n                    updateUniforms: function(mat, context) {\n                        applyToMaterial(mat, behavior, game, state, context);\n                    },\n                    detach: function(mat, context) {\n                        if (!mat) return;\n                        const base = mat.__m3dBaseMaps || {};\n                        for (const slot of TEXTURE_SLOTS) {\n                            if (base[slot.target] !== undefined) {\n                                mat[slot.target] = base[slot.target];\n                            }\n                        }\n                        mat.needsUpdate = true;\n                    },\n                    dispose: function() {\n                        for (const tex of state.ownedTextures.values()) {\n                            try { tex.dispose(); } catch(e) {}\n                        }\n                        state.ownedTextures.clear();\n                    }\n                };\n                const instanceKey = behavior.__textureMaps3DInstanceKey ||\n                    (behavior.__textureMaps3DInstanceKey = 'texture-maps:' + Math.random().toString(36).slice(2, 8));\n                gdjs.__materialController3D.registerContributor(root, instanceKey, state.contributor);\n            }\n\n            const targets = gdjs.__materialController3D.getTargets(root);\n            for (const t of targets) {\n                if (t.material) {\n                    applyToMaterial(t.material, behavior, game, state, { mesh: t.mesh, slot: t.slot });\n                }\n            }\n\n            state.state = 'Ready';\n            state.error = '';\n            return true;\n        }\n\n        function setOverride(behavior, name, value, object, game) {\n            const st = stateOf(behavior);\n            st.overrides[name] = value;\n            sync(behavior, object, game);\n        }\n\n        return {\n            sync,\n            stateOf,\n            setOverride,\n            getString,\n            getNumber\n        };\n    })();\n}\r\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "TextureMaps3D",
+      "fullName": "Texture Maps 3D",
+      "description": "Applies or overrides loose texture maps (Albedo, Normal, Roughness, Metalness, AO, Emissive) on Material 3D Core.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "AlbedoMap",
+          "type": "Resource",
+          "label": "Albedo / base colour map",
+          "description": "Base colour texture map.",
+          "value": "",
+          "extraInformation": [
+            "image"
+          ],
+          "group": "Texture Maps"
+        },
+        {
+          "name": "NormalMap",
+          "type": "Resource",
+          "label": "Normal map",
+          "description": "Tangent-space normal map.",
+          "value": "",
+          "extraInformation": [
+            "image"
+          ],
+          "group": "Texture Maps"
+        },
+        {
+          "name": "NormalScale",
+          "type": "Number",
+          "label": "Normal scale",
+          "description": "Strength of the normal map displacement.",
+          "value": "1",
+          "group": "Texture Maps"
+        },
+        {
+          "name": "RoughnessMap",
+          "type": "Resource",
+          "label": "Roughness map",
+          "description": "Per-pixel roughness map.",
+          "value": "",
+          "extraInformation": [
+            "image"
+          ],
+          "group": "Texture Maps"
+        },
+        {
+          "name": "MetalnessMap",
+          "type": "Resource",
+          "label": "Metalness map",
+          "description": "Per-pixel metalness map.",
+          "value": "",
+          "extraInformation": [
+            "image"
+          ],
+          "group": "Texture Maps"
+        },
+        {
+          "name": "AOMap",
+          "type": "Resource",
+          "label": "Ambient occlusion map",
+          "description": "Baked occlusion map (uses second UV set if present, aliases UV1 if single-UV).",
+          "value": "",
+          "extraInformation": [
+            "image"
+          ],
+          "group": "Texture Maps"
+        },
+        {
+          "name": "AOIntensity",
+          "type": "Number",
+          "label": "AO intensity",
+          "description": "How strongly the ambient occlusion map darkens crevices.",
+          "value": "1",
+          "group": "Texture Maps"
+        },
+        {
+          "name": "EmissiveMap",
+          "type": "Resource",
+          "label": "Emissive map",
+          "description": "Self-illumination / glow texture map.",
+          "value": "",
+          "extraInformation": [
+            "image"
+          ],
+          "group": "Texture Maps"
+        },
+        {
+          "name": "TextureFiltering",
+          "type": "Choice",
+          "label": "Texture filtering",
+          "description": "Nearest for pixel art, Linear for smooth.",
+          "value": "Keep Original",
+          "extraInformation": [
+            "Keep Original",
+            "Nearest",
+            "Linear"
+          ],
+          "group": "Texture Maps"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object this behavior manages.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot index to target when Target Mode is \"Material index\" (0-based).",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Material name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Mesh name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "﻿// TextureMaps3D.runtime.js — loose texture map contributor for Material 3D Core.\n// Allows binding or swapping Albedo, Normal, Roughness, Metalness, AO, and Emissive maps.\n// Does NOT declare or fight over anisotropic filtering — Core is the single authority.\n\nif (typeof THREE !== 'undefined' && !gdjs.__textureMaps3D) {\n    gdjs.__textureMaps3D = (function() {\n        const clamp = (val, min, max) => Math.max(min, Math.min(max, val));\n        const finite = (val, def) => (Number.isFinite(Number(val)) ? Number(val) : def);\n\n        const TEXTURE_SLOTS = [\n            { key: 'albedo', property: 'AlbedoMap', target: 'map' },\n            { key: 'normal', property: 'NormalMap', target: 'normalMap' },\n            { key: 'roughness', property: 'RoughnessMap', target: 'roughnessMap' },\n            { key: 'metalness', property: 'MetalnessMap', target: 'metalnessMap' },\n            { key: 'ao', property: 'AOMap', target: 'aoMap' },\n            { key: 'emissive', property: 'EmissiveMap', target: 'emissiveMap' }\n        ];\n\n        function rootOf(object) {\n            if (!object || typeof object.get3DRendererObject !== 'function') return null;\n            try { return object.get3DRendererObject() || null; } catch (e) { return null; }\n        }\n\n        function readOverride(behavior, name) {\n            const st = behavior.__textureMaps3DState;\n            if (!st || !st.overrides) return undefined;\n            return Object.prototype.hasOwnProperty.call(st.overrides, name) ? st.overrides[name] : undefined;\n        }\n\n        function getString(behavior, name, def) {\n            const o = readOverride(behavior, name);\n            if (o !== undefined) return String(o);\n            const g = behavior['_get' + name];\n            if (typeof g !== 'function') return def;\n            const v = g.call(behavior);\n            return v !== undefined && v !== null ? String(v) : def;\n        }\n\n        function getNumber(behavior, name, def) {\n            const o = readOverride(behavior, name);\n            if (o !== undefined) return finite(o, def);\n            const g = behavior['_get' + name];\n            if (typeof g !== 'function') return def;\n            return finite(g.call(behavior), def);\n        }\n\n        function stateOf(behavior) {\n            if (!behavior.__textureMaps3DState) {\n                behavior.__textureMaps3DState = {\n                    state: 'Uninitialized',\n                    error: '',\n                    contributor: null,\n                    root: null,\n                    overrides: {},\n                    ownedTextures: new Map(),\n                    aoUvAliased: 0\n                };\n            }\n            return behavior.__textureMaps3DState;\n        }\n\n        function ensureAOUv(geometry, state) {\n            if (!geometry || typeof THREE === 'undefined' || !THREE.BufferAttribute) return;\n            if (geometry.attributes.uv1) return;\n            if (geometry.attributes.uv) {\n                geometry.attributes.uv1 = geometry.attributes.uv;\n                state.aoUvAliased++;\n            }\n        }\n\n        function loadTexture(game, resourceName, slotKey, filterMode, state, usedKeys) {\n            const resName = String(resourceName || '').trim();\n            if (!resName) return null;\n\n            const cacheKey = `${resName}|${slotKey}|${filterMode}`;\n            const cached = state.ownedTextures.get(cacheKey);\n            if (cached) {\n                usedKeys.add(cacheKey);\n                return cached;\n            }\n\n            const imageManager = game && typeof game.getImageManager === 'function' ? game.getImageManager() : null;\n            if (!imageManager || typeof imageManager.getThreeTexture !== 'function') return null;\n\n            let texture = null;\n            try {\n                const shared = imageManager.getThreeTexture(resName);\n                if (shared) texture = shared.clone();\n            } catch(e) {\n                return null;\n            }\n            if (!texture) return null;\n\n            texture.wrapS = THREE.RepeatWrapping;\n            texture.wrapT = THREE.RepeatWrapping;\n\n            const isColor = slotKey === 'albedo' || slotKey === 'emissive';\n            texture.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;\n\n            if (filterMode === 'Nearest') {\n                texture.magFilter = THREE.NearestFilter;\n                texture.minFilter = THREE.NearestFilter;\n                texture.generateMipmaps = false;\n            } else if (filterMode === 'Linear') {\n                texture.magFilter = THREE.LinearFilter;\n                texture.minFilter = THREE.LinearMipmapLinearFilter;\n            }\n\n            texture.needsUpdate = true;\n            state.ownedTextures.set(cacheKey, texture);\n            usedKeys.add(cacheKey);\n            return texture;\n        }\n\n        function matchesTarget(behavior, mat, context) {\n            if (!behavior) return true;\n            const mode = getString(behavior, 'TargetMode', 'All materials');\n            if (mode === 'All materials') return true;\n            if (mode === 'First material') {\n                return context && context.slot !== undefined ? context.slot === 0 : true;\n            }\n            if (mode === 'Material index') {\n                const idx = getNumber(behavior, 'MaterialIndex', 0);\n                return context && context.slot !== undefined ? context.slot === idx : true;\n            }\n            if (mode === 'Material name') {\n                const name = getString(behavior, 'MaterialName', '');\n                return mat && mat.name === name;\n            }\n            if (mode === 'Mesh name') {\n                const meshName = getString(behavior, 'MeshName', '');\n                return context && context.mesh && context.mesh.name === meshName;\n            }\n            return true;\n        }\n\n        function applyToMaterial(mat, behavior, game, state, context) {\n            if (!mat) return;\n            if (!matchesTarget(behavior, mat, context)) return;\n\n            const filterMode = getString(behavior, 'TextureFiltering', 'Keep Original');\n            const normalScale = getNumber(behavior, 'NormalScale', 1);\n            const aoIntensity = getNumber(behavior, 'AOIntensity', 1);\n\n            const usedKeys = new Set();\n            const resolved = {};\n            for (const slot of TEXTURE_SLOTS) {\n                const res = getString(behavior, slot.property, '');\n                resolved[slot.target] = loadTexture(game, res, slot.key, filterMode, state, usedKeys);\n            }\n\n            const base = mat.__m3dBaseMaps || {};\n            for (const slot of TEXTURE_SLOTS) {\n                const ownMap = resolved[slot.target];\n                if (ownMap) {\n                    mat[slot.target] = ownMap;\n                } else if (base[slot.target]) {\n                    mat[slot.target] = base[slot.target];\n                }\n            }\n\n            if (mat.normalMap && mat.normalScale && (readOverride(behavior, 'NormalScale') !== undefined || normalScale !== 1)) {\n                mat.normalScale.set(normalScale, normalScale);\n            }\n            if (mat.aoMap && mat.aoMapIntensity !== undefined && (readOverride(behavior, 'AOIntensity') !== undefined || aoIntensity !== 1)) {\n                mat.aoMapIntensity = aoIntensity;\n            }\n\n            if (mat.aoMap && context && context.mesh && context.mesh.geometry) {\n                ensureAOUv(context.mesh.geometry, state);\n            }\n\n            // Clean up unused textures in this behavior's cache\n            for (const [key, tex] of state.ownedTextures) {\n                if (!usedKeys.has(key)) {\n                    try { tex.dispose(); } catch(e) {}\n                    state.ownedTextures.delete(key);\n                }\n            }\n\n            mat.needsUpdate = true;\n        }\n\n        function sync(behavior, object, game) {\n            const state = stateOf(behavior);\n            const root = rootOf(object);\n\n            if (!root || !gdjs.__materialController3D) {\n                state.state = 'WaitingForCore';\n                state.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer available.';\n                return false;\n            }\n\n            state.root = root;\n            if (!state.contributor) {\n                state.contributor = {\n                    id: 'texture-maps',\n                    order: 150,\n                    attach: function(mat, context) {\n                        applyToMaterial(mat, behavior, game, state, context);\n                    },\n                    updateUniforms: function(mat, context) {\n                        applyToMaterial(mat, behavior, game, state, context);\n                    },\n                    detach: function(mat, context) {\n                        if (!mat) return;\n                        const base = mat.__m3dBaseMaps || {};\n                        for (const slot of TEXTURE_SLOTS) {\n                            if (base[slot.target] !== undefined) {\n                                mat[slot.target] = base[slot.target];\n                            }\n                        }\n                        mat.needsUpdate = true;\n                    },\n                    dispose: function() {\n                        for (const tex of state.ownedTextures.values()) {\n                            try { tex.dispose(); } catch(e) {}\n                        }\n                        state.ownedTextures.clear();\n                    }\n                };\n                const instanceKey = behavior.__textureMaps3DInstanceKey ||\n                    (behavior.__textureMaps3DInstanceKey = 'texture-maps:' + Math.random().toString(36).slice(2, 8));\n                gdjs.__materialController3D.registerContributor(root, instanceKey, state.contributor);\n            }\n\n            const targets = gdjs.__materialController3D.getTargets(root);\n            for (const t of targets) {\n                if (t.material) {\n                    applyToMaterial(t.material, behavior, game, state, { mesh: t.mesh, slot: t.slot });\n                }\n            }\n\n            state.state = 'Ready';\n            state.error = '';\n            return true;\n        }\n\n        function setOverride(behavior, name, value, object, game) {\n            const st = stateOf(behavior);\n            st.overrides[name] = value;\n            sync(behavior, object, game);\n        }\n\n        return {\n            sync,\n            stateOf,\n            setOverride,\n            getString,\n            getNumber\n        };\n    })();\n}\r\n\nconst __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.sync(behavior, object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nconst root = (typeof object.get3DRendererObject === 'function') ? object.get3DRendererObject() : null;\nif (root && gdjs.__materialController3D && behavior.__textureMaps3DInstanceKey) {\n  gdjs.__materialController3D.unregisterContributor(root, behavior.__textureMaps3DInstanceKey);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAlbedoMap",
+          "fullName": "Set albedo map",
+          "sentence": "Set _PARAM0_ albedo map to _PARAM2_",
+          "description": "Set the base colour texture map.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "imageResource",
+              "description": "Set the base colour texture map."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"AlbedoMap\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetNormalMap",
+          "fullName": "Set normal map",
+          "sentence": "Set _PARAM0_ normal map to _PARAM2_",
+          "description": "Set the normal texture map.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "imageResource",
+              "description": "Set the normal texture map."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"NormalMap\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetNormalScale",
+          "fullName": "Set normal scale",
+          "sentence": "Set _PARAM0_ normal scale to _PARAM2_",
+          "description": "Set the normal map depth/strength.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Set the normal map depth/strength."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"NormalScale\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRoughnessMap",
+          "fullName": "Set roughness map",
+          "sentence": "Set _PARAM0_ roughness map to _PARAM2_",
+          "description": "Set the roughness texture map.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "imageResource",
+              "description": "Set the roughness texture map."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"RoughnessMap\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMetalnessMap",
+          "fullName": "Set metalness map",
+          "sentence": "Set _PARAM0_ metalness map to _PARAM2_",
+          "description": "Set the metalness texture map.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "imageResource",
+              "description": "Set the metalness texture map."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"MetalnessMap\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAOMap",
+          "fullName": "Set ambient occlusion map",
+          "sentence": "Set _PARAM0_ AO map to _PARAM2_",
+          "description": "Set the ambient occlusion texture map.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "imageResource",
+              "description": "Set the ambient occlusion texture map."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"AOMap\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAOIntensity",
+          "fullName": "Set AO intensity",
+          "sentence": "Set _PARAM0_ AO intensity to _PARAM2_",
+          "description": "Set the ambient occlusion intensity.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Set the ambient occlusion intensity."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"AOIntensity\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEmissiveMap",
+          "fullName": "Set emissive map",
+          "sentence": "Set _PARAM0_ emissive map to _PARAM2_",
+          "description": "Set the emissive glow texture map.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "imageResource",
+              "description": "Set the emissive glow texture map."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"EmissiveMap\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTextureFiltering",
+          "fullName": "Set texture filtering",
+          "sentence": "Set _PARAM0_ texture filtering to _PARAM2_",
+          "description": "Nearest for pixel art, Linear for smooth.",
+          "functionType": "Action",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Nearest for pixel art, Linear for smooth.",
+              "supplementaryInformation": "[\"Keep Original\",\"Nearest\",\"Linear\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"TextureFiltering\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode.",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"TargetMode\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"MaterialIndex\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"MaterialName\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\nTM.setOverride(behavior, \"MeshName\", eventsFunctionContext.getArgument(\"Value\"), object, runtimeScene.getGame());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "AlbedoMap",
+          "fullName": "Albedo map",
+          "sentence": "",
+          "description": "The active albedo map resource name.",
+          "functionType": "StringExpression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"AlbedoMap\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "NormalMap",
+          "fullName": "Normal map",
+          "sentence": "",
+          "description": "The active normal map resource name.",
+          "functionType": "StringExpression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"NormalMap\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "NormalScale",
+          "fullName": "Normal scale",
+          "sentence": "",
+          "description": "Current normal map scale.",
+          "functionType": "Expression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getNumber(behavior, \"NormalScale\", 1);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "RoughnessMap",
+          "fullName": "Roughness map",
+          "sentence": "",
+          "description": "The active roughness map resource name.",
+          "functionType": "StringExpression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"RoughnessMap\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MetalnessMap",
+          "fullName": "Metalness map",
+          "sentence": "",
+          "description": "The active metalness map resource name.",
+          "functionType": "StringExpression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"MetalnessMap\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "AOMap",
+          "fullName": "Ambient occlusion map",
+          "sentence": "",
+          "description": "The active AO map resource name.",
+          "functionType": "StringExpression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"AOMap\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "AOIntensity",
+          "fullName": "AO intensity",
+          "sentence": "",
+          "description": "Current ambient occlusion intensity.",
+          "functionType": "Expression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getNumber(behavior, \"AOIntensity\", 1);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "EmissiveMap",
+          "fullName": "Emissive map",
+          "sentence": "",
+          "description": "The active emissive map resource name.",
+          "functionType": "StringExpression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"EmissiveMap\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TextureFiltering",
+          "fullName": "Texture filtering",
+          "sentence": "",
+          "description": "Current filtering mode.",
+          "functionType": "StringExpression",
+          "group": "Texture Maps",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"TextureFiltering\", \"Keep Original\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active target mode.",
+          "functionType": "StringExpression",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"TargetMode\", \"All materials\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Material index",
+          "sentence": "",
+          "description": "Target material index.",
+          "functionType": "Expression",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getNumber(behavior, \"MaterialIndex\", 0);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"MaterialName\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.getString(behavior, \"MeshName\", \"\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active on this object",
+          "description": "True when Material 3D Core is attached and has initialized the material pipeline.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = (() => {\n  const root = (typeof object.get3DRendererObject === \"function\") ? object.get3DRendererObject() : null;\n  return !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(object, root));\n})();\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "Contributor state",
+          "sentence": "",
+          "description": "State of the texture maps contributor (\"Ready\", \"WaitingForCore\", \"Failed\").",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.stateOf(behavior).state;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "LastError",
+          "fullName": "Last error",
+          "sentence": "",
+          "description": "Last error encountered by this behavior.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialTextureMaps3D::TextureMaps3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __objs = eventsFunctionContext.getObjects(\"Object\");\nconst object = __objs.length ? __objs[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__textureMaps3D) return;\nconst TM = gdjs.__textureMaps3D;\neventsFunctionContext.returnValue = TM.stateOf(behavior).error;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

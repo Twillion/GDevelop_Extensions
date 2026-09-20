@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="rimBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#140727"/>
+      <stop offset="70%" stop-color="#1e0b38"/>
+      <stop offset="100%" stop-color="#0a0314"/>
+    </radialGradient>
+    <radialGradient id="rimGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#b414ff" stop-opacity="0"/>
+      <stop offset="88%" stop-color="#b414ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#e084ff" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="coreSphere" cx="40%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#2a164d"/>
+      <stop offset="60%" stop-color="#130829"/>
+      <stop offset="100%" stop-color="#080312"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#rimBg)"/>
+  <!-- Central 3D sphere -->
+  <circle cx="32" cy="32" r="22" fill="url(#coreSphere)"/>
+  <!-- Fresnel Rim Glow -->
+  <circle cx="32" cy="32" r="22" fill="url(#rimGlow)"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#e084ff" stroke-width="1.5" opacity="0.9"/>
+  <!-- Outer aura -->
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#b414ff" stroke-width="2" opacity="0.35"/>
+</svg>

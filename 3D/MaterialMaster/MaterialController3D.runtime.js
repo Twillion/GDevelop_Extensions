@@ -293,6 +293,13 @@ if (typeof THREE !== 'undefined' && !gdjs.__materialController3D) {
         clone.wrapS = THREE.RepeatWrapping;
         clone.wrapT = THREE.RepeatWrapping;
       }
+      if (state.appliedAnisotropy !== null && state.appliedAnisotropy !== undefined) {
+        clone.anisotropy = state.appliedAnisotropy;
+        if (state.appliedAnisotropy > 1) {
+          ensureMipmapChain(clone);
+        }
+        clone.needsUpdate = true;
+      }
       owned.set(source, clone);
       return clone;
     }
@@ -457,12 +464,12 @@ if (typeof THREE !== 'undefined' && !gdjs.__materialController3D) {
       return false;
     }
 
-    function applyAnisotropyToObject(root, rawValue, game) {
+    function applyAnisotropyToObject(root, rawValue, game, force) {
       if (!root) return 0;
       var anisotropy = resolveAnisotropy(rawValue, game);
       if (anisotropy === null) return 0;
       var state = getState(root, true);
-      if (state.appliedAnisotropy === anisotropy &&
+      if (!force && state.appliedAnisotropy === anisotropy &&
           state.appliedAnisotropyGeneration === state.generation) return 0;
       state.metrics.anisotropyScans++;
       var targets = getTargets(root);
@@ -481,6 +488,7 @@ if (typeof THREE !== 'undefined' && !gdjs.__materialController3D) {
               if (origTex && typeof origTex === 'object') {
                 if (origTex.anisotropy !== anisotropy) {
                   origTex.anisotropy = anisotropy;
+                  if (anisotropy > 1) ensureMipmapChain(origTex);
                   origTex.needsUpdate = true;
                 }
               }
@@ -494,8 +502,40 @@ if (typeof THREE !== 'undefined' && !gdjs.__materialController3D) {
       return count;
     }
 
+    function ensureObjectAnisotropy(root) {
+      if (!root) return 0;
+      var state = getState(root, false);
+      if (!state || state.appliedAnisotropy === null || state.appliedAnisotropy === undefined) return 0;
+      var aniso = state.appliedAnisotropy;
+      var targets = getTargets(root);
+      if (!targets.length) targets = findLiveTargets(root);
+      var count = 0;
+      for (var i = 0; i < targets.length; i++) {
+        var mat = targets[i].material || liveMaterial(targets[i]);
+        if (!mat) continue;
+        for (var j = 0; j < TEXTURE_MAP_PROPERTIES.length; j++) {
+          var tex = mat[TEXTURE_MAP_PROPERTIES[j]];
+          if (tex && typeof tex === 'object' && (tex.isTexture === true || typeof tex.anisotropy === 'number')) {
+            var needsMip = aniso > 1 && (tex.minFilter !== THREE.LinearMipmapLinearFilter &&
+                                         tex.minFilter !== THREE.NearestFilter &&
+                                         tex.minFilter !== THREE.NearestMipmapNearestFilter &&
+                                         tex.minFilter !== THREE.NearestMipmapLinearFilter);
+            if (tex.anisotropy !== aniso || needsMip) {
+              count += applyAnisotropyToMaterial(mat, aniso);
+              break;
+            }
+          }
+        }
+      }
+      return count;
+    }
+
     function getObjectAnisotropy(root) {
       if (!root) return 1;
+      var state = getState(root, false);
+      if (state && typeof state.appliedAnisotropy === 'number') {
+        return state.appliedAnisotropy;
+      }
       var targets = getTargets(root);
       if (!targets.length) targets = findLiveTargets(root);
       for (var i = 0; i < targets.length; i++) {
@@ -645,8 +685,23 @@ if (typeof THREE !== 'undefined' && !gdjs.__materialController3D) {
       return cloned;
     }
 
+    function hasCore(object, root) {
+      if (root && root.__m3dHasCore) return true;
+      if (object) {
+        if (typeof object.hasBehavior === 'function') {
+          if (object.hasBehavior('MaterialCore3D') || object.hasBehavior('MaterialMaster')) return true;
+        }
+        if (typeof object.get3DRendererObject === 'function') {
+          var r = object.get3DRendererObject();
+          if (r && r.__m3dHasCore) return true;
+        }
+      }
+      return false;
+    }
+
     return {
       getState: getState,
+      hasCore: hasCore,
       registerContributor: registerContributor,
       unregisterContributor: unregisterContributor,
       commitTargets: commitTargets,
@@ -675,6 +730,7 @@ if (typeof THREE !== 'undefined' && !gdjs.__materialController3D) {
       resolveAnisotropy: resolveAnisotropy,
       applyAnisotropyToMaterial: applyAnisotropyToMaterial,
       applyAnisotropyToObject: applyAnisotropyToObject,
+      ensureObjectAnisotropy: ensureObjectAnisotropy,
       getObjectAnisotropy: getObjectAnisotropy,
       ensureIsolatedMaterial: ensureIsolatedMaterial
     };

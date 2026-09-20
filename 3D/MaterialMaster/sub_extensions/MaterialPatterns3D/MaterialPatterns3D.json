@@ -1,0 +1,1698 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: Procedural Patterns",
+  "name": "MaterialPatterns3D",
+  "version": "1.0.0",
+  "shortDescription": "Synthesizes procedural tile, brick, wood, voronoi, and geometric patterns without external texture images.",
+  "description": "**Material 3D: Procedural Patterns** generates customizable, infinite-resolution procedural patterns on 3D objects using GLSL shaders without external texture images.\n\n### Features\n- **11 Pattern Types:** Solid, Grid, Brick, Checker, Stripes, Dots, Hexagons, Voronoi, Herringbone, Basketweave, Wood Planks.\n- **Curated Presets:** Red Brick, Subway Tiles, Herringbone Wood, Hexagon Mosaic, Checkerboard, Cobblestone, Noise Weathering, Vertical Stripes.\n- **Procedural PBR:** Computes primary color, border color, surface roughness, border roughness, and metalness directly in the shader.\n- **Weathering & Variation:** Built-in seedable noise and per-tile color variation for organic, non-repeating surfaces.\n- **Auto-Tiling:** Scales UV frequency automatically according to 3D object dimensions.\n- **Texture Overlay Mode:** Blend patterns with existing model textures or completely overwrite them.\n- Requires **Material 3D: Core** on the target object.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "tags": [
+    "3D",
+    "material",
+    "pattern",
+    "procedural",
+    "shader",
+    "brick",
+    "tile",
+    "voronoi",
+    "PBR"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// PatternMath3D.runtime.js — neutral shared deterministic pattern evaluator for Material3D.\r\n// Used by Tiled Custom Pattern Material 3D and Displaced Mesh 3D.\r\nif (typeof gdjs !== 'undefined' && !gdjs.__patternMath3D) {\r\n  gdjs.__patternMath3D = (function () {\r\n    'use strict';\r\n\r\n    var MODES = {\r\n      Solid: 0,\r\n      Grid: 1,\r\n      Brick: 2,\r\n      Checker: 3,\r\n      Stripes: 4,\r\n      Dots: 5,\r\n      Hexagons: 6,\r\n      Voronoi: 7,\r\n      Herringbone: 8,\r\n      Basketweave: 9,\r\n      WoodPlanks: 10\r\n    };\r\n\r\n    var MODE_NAMES = [\r\n      'Solid', 'Grid', 'Brick', 'Checker', 'Stripes', 'Dots', 'Hexagons', 'Voronoi',\r\n      'Herringbone', 'Basketweave', 'WoodPlanks'\r\n    ];\r\n\r\n    function fract(x) {\r\n      return x - Math.floor(x);\r\n    }\r\n\r\n    function clamp(x, min, max) {\r\n      return Math.max(min, Math.min(max, x));\r\n    }\r\n\r\n    function smoothstep(edge0, edge1, x) {\r\n      if (edge0 === edge1) return x < edge0 ? 0 : 1;\r\n      var t = clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);\r\n      return t * t * (3.0 - 2.0 * t);\r\n    }\r\n\r\n    function hash2(x, y, seed) {\r\n      var d = x * 127.1 + y * 311.7 + (Number(seed) || 0) * 17.17;\r\n      return fract(Math.sin(d) * 43758.5453123);\r\n    }\r\n\r\n    function valueNoise2(x, y, seed) {\r\n      var ix = Math.floor(x), iy = Math.floor(y);\r\n      var fx = fract(x), fy = fract(y);\r\n      var ux = fx * fx * (3.0 - 2.0 * fx);\r\n      var uy = fy * fy * (3.0 - 2.0 * fy);\r\n      var h00 = hash2(ix, iy, seed);\r\n      var h10 = hash2(ix + 1, iy, seed);\r\n      var h01 = hash2(ix, iy + 1, seed);\r\n      var h11 = hash2(ix + 1, iy + 1, seed);\r\n      var a = h00 + ux * (h10 - h00);\r\n      var b = h01 + ux * (h11 - h01);\r\n      return a + uy * (b - a);\r\n    }\r\n\r\n    function voronoi2(x, y, seed) {\r\n      var ix = Math.floor(x), iy = Math.floor(y);\r\n      var fx = fract(x), fy = fract(y);\r\n      var d1 = 8.0;\r\n      var d2 = 8.0;\r\n      var cellX = ix, cellY = iy;\r\n      for (var cy = -1; cy <= 1; cy++) {\r\n        for (var cx = -1; cx <= 1; cx++) {\r\n          var gx = cx, gy = cy;\r\n          var hx = hash2(ix + gx, iy + gy, seed);\r\n          var hy = hash2(ix + gx + 19.3, iy + gy + 19.3, seed);\r\n          var qx = gx + hx - fx;\r\n          var qy = gy + hy - fy;\r\n          var distSq = qx * qx + qy * qy;\r\n          if (distSq < d1) {\r\n            d2 = d1;\r\n            d1 = distSq;\r\n            cellX = ix + gx;\r\n            cellY = iy + gy;\r\n          } else if (distSq < d2) {\r\n            d2 = distSq;\r\n          }\r\n        }\r\n      }\r\n      var sqrtD1 = Math.sqrt(d1);\r\n      var sqrtD2 = Math.sqrt(d2);\r\n      return {\r\n        d: sqrtD1,\r\n        edge: (sqrtD2 - sqrtD1) * 0.5,\r\n        cellX: cellX,\r\n        cellY: cellY\r\n      };\r\n    }\r\n\r\n    // 2D Rounded Box Signed Distance Function (Inigo Quilez)\r\n    function sdBox2(px, py, bx, by, r) {\r\n      r = Math.min(r, Math.min(bx, by));\r\n      var qx = Math.abs(px) - bx + r;\r\n      var qy = Math.abs(py) - by + r;\r\n      var extX = Math.max(qx, 0.0);\r\n      var extY = Math.max(qy, 0.0);\r\n      var extLen = Math.sqrt(extX * extX + extY * extY);\r\n      return Math.min(Math.max(qx, qy), 0.0) + extLen - r;\r\n    }\r\n\r\n    // Regular Hexagon Signed Distance Function\r\n    function sdHexagon2(px, py, r) {\r\n      var kx = -0.866025404;\r\n      var ky = 0.5;\r\n      var kz = 0.577350269;\r\n      px = Math.abs(px);\r\n      py = Math.abs(py);\r\n      var dot = kx * px + ky * py;\r\n      if (dot < 0.0) {\r\n        px -= 2.0 * dot * kx;\r\n        py -= 2.0 * dot * ky;\r\n      }\r\n      px -= clamp(px, -kz * r, kz * r);\r\n      py -= r;\r\n      var len = Math.sqrt(px * px + py * py);\r\n      return (py > 0.0 ? 1.0 : -1.0) * len;\r\n    }\r\n\r\n    function numOrDefault(val, def) {\r\n      if (val === undefined || val === null || val === '') return def;\r\n      var n = Number(val);\r\n      return Number.isNaN(n) ? def : n;\r\n    }\r\n\r\n    function normalizeRecipe(raw) {\r\n      raw = raw || {};\r\n      var modeNum = typeof raw.mode === 'number' ? raw.mode : (MODES[raw.patternType || raw.type] ?? MODES.Brick);\r\n      if (modeNum < 0 || modeNum > 10) modeNum = MODES.Brick;\r\n      return {\r\n        enabled: raw.enabled !== false,\r\n        mode: modeNum,\r\n        type: MODE_NAMES[modeNum] || 'Brick',\r\n        scaleX: Math.max(0.001, numOrDefault(raw.scaleX, 8)),\r\n        scaleY: Math.max(0.001, numOrDefault(raw.scaleY, 8)),\r\n        seed: numOrDefault(raw.seed, 1),\r\n        gap: Math.max(0.0001, Math.min(0.49, numOrDefault(raw.gap ?? raw.gapWidth, 0.06))),\r\n        softness: Math.max(0.0001, numOrDefault(raw.softness ?? raw.edgeSoftness, 0.02)),\r\n        variation: Math.max(0, numOrDefault(raw.variation ?? raw.colorVariation, 0.15)),\r\n        noiseScale: Math.max(0.001, numOrDefault(raw.noiseScale, 2)),\r\n        noiseStrength: Math.max(0, numOrDefault(raw.noiseStrength, 0.15)),\r\n        bevel: Math.max(0.01, Math.min(1.0, numOrDefault(raw.bevel ?? raw.patternBevel, 0.5))),\r\n        heightVariance: Math.max(0, Math.min(1.0, numOrDefault(raw.heightVariance ?? raw.patternHeightVariance, 0.25))),\r\n        surfaceNoise: Math.max(0, Math.min(1.0, numOrDefault(raw.surfaceNoise ?? raw.patternSurfaceNoise, 0.15))),\r\n        tiltStrength: Math.max(0, Math.min(1.0, numOrDefault(raw.tiltStrength ?? raw.patternTiltStrength, 0.15))),\r\n        brickAspectRatio: Math.max(1.0, Math.min(6.0, numOrDefault(raw.brickAspectRatio, 2.85))),\r\n        rotation: numOrDefault(raw.rotation ?? raw.rotationAngle, 0)\r\n      };\r\n    }\r\n\r\n    function evalPattern(u, v, recipe) {\r\n      var r = normalizeRecipe(recipe);\r\n      var mode = r.mode;\r\n      if (r.rotation) {\r\n        var rad = r.rotation * Math.PI / 180;\r\n        var c = Math.cos(rad);\r\n        var s = Math.sin(rad);\r\n        var cu = u - 0.5;\r\n        var cv = v - 0.5;\r\n        u = c * cu - s * cv + 0.5;\r\n        v = s * cu + c * cv + 0.5;\r\n      }\r\n      var px = u * r.scaleX;\r\n      var py = v * r.scaleY;\r\n      var cellX = 0;\r\n      var cellY = 0;\r\n      var dist = 1.0;\r\n      var localX = 0.0;\r\n      var localY = 0.0;\r\n\r\n      if (mode === MODES.Solid) {\r\n        cellX = 0;\r\n        cellY = 0;\r\n        dist = -1.0;\r\n      } else if (mode === MODES.Grid) {\r\n        // Authentic ceramic/paver square tiles with flat top and beveled edge\r\n        cellX = Math.floor(px);\r\n        cellY = Math.floor(py);\r\n        localX = fract(px) - 0.5;\r\n        localY = fract(py) - 0.5;\r\n        var halfTile = 0.5 - r.gap * 0.5;\r\n        var tileR = Math.min(halfTile * 0.12, r.gap * 0.35);\r\n        dist = sdBox2(localX, localY, halfTile, halfTile, tileR);\r\n      } else if (mode === MODES.Brick) {\r\n        // True masonry brick with 2.85:1 aspect ratio, running bond, flat top, beveled edges\r\n        var aspect = r.brickAspectRatio || 2.85;\r\n        var pBx = px / aspect;\r\n        var pBy = py;\r\n        var row = Math.floor(pBy);\r\n        var shift = ((row % 2 + 2) % 2) * 0.5;\r\n        pBx += shift;\r\n        cellX = Math.floor(pBx);\r\n        cellY = row;\r\n        localX = (fract(pBx) - 0.5) * aspect;\r\n        localY = fract(pBy) - 0.5;\r\n        var halfBW = 0.5 * aspect - r.gap * 0.5;\r\n        var halfBH = 0.5 - r.gap * 0.5;\r\n        var cornerR = Math.min(Math.min(halfBW, halfBH) * 0.2, r.gap * 0.4);\r\n        dist = sdBox2(localX, localY, halfBW, halfBH, cornerR);\r\n      } else if (mode === MODES.Checker) {\r\n        // Alternating checker tiles\r\n        cellX = Math.floor(px);\r\n        cellY = Math.floor(py);\r\n        localX = fract(px) - 0.5;\r\n        localY = fract(py) - 0.5;\r\n        var halfC = 0.5 - r.gap * 0.5;\r\n        dist = sdBox2(localX, localY, halfC, halfC, 0.01);\r\n      } else if (mode === MODES.Stripes) {\r\n        // Architectural slats / fluted siding with shadow reveals\r\n        cellX = 0;\r\n        cellY = Math.floor(py);\r\n        localX = 0;\r\n        localY = fract(py) - 0.5;\r\n        var halfSlat = 0.5 - r.gap * 0.5;\r\n        dist = Math.abs(localY) - halfSlat;\r\n      } else if (mode === MODES.Dots) {\r\n        // Circular rivets / studs / penny tiles\r\n        cellX = Math.floor(px);\r\n        cellY = Math.floor(py);\r\n        localX = fract(px) - 0.5;\r\n        localY = fract(py) - 0.5;\r\n        var radius = 0.5 - r.gap * 0.5;\r\n        dist = Math.sqrt(localX * localX + localY * localY) - radius;\r\n      } else if (mode === MODES.Hexagons) {\r\n        // Regular hexagonal tiles\r\n        var hScale = 0.866025404; // sqrt(3)/2\r\n        var hy = py / hScale;\r\n        var hRow = Math.floor(hy);\r\n        var hShift = ((hRow % 2 + 2) % 2) * 0.5;\r\n        var hx = px + hShift;\r\n        cellX = Math.floor(hx);\r\n        cellY = hRow;\r\n        localX = fract(hx) - 0.5;\r\n        localY = (fract(hy) - 0.5) * hScale;\r\n        var hexR = 0.5 - r.gap * 0.5;\r\n        dist = sdHexagon2(localX, localY, hexR);\r\n      } else if (mode === MODES.Voronoi) {\r\n        // Flagstone / cobblestone masonry\r\n        var vor = voronoi2(px, py, r.seed);\r\n        cellX = vor.cellX;\r\n        cellY = vor.cellY;\r\n        localX = 0;\r\n        localY = 0;\r\n        dist = r.gap - vor.edge;\r\n      } else if (mode === MODES.Herringbone) {\r\n        // Classic 45° interlocking herringbone paver bond\r\n        var hx = (px + py) * 0.5;\r\n        var hy = (py - px) * 0.5;\r\n        cellX = Math.floor(hx);\r\n        cellY = Math.floor(hy);\r\n        localX = fract(hx) - 0.5;\r\n        localY = fract(hy) - 0.5;\r\n        var halfHB = 0.5 - r.gap * 0.5;\r\n        dist = sdBox2(localX, localY, halfHB, halfHB, 0.02);\r\n      } else if (mode === MODES.Basketweave) {\r\n        // Paired horizontal and vertical bricks in 2x2 macro blocks\r\n        var bx = px * 0.5;\r\n        var by = py * 0.5;\r\n        var blkX = Math.floor(bx);\r\n        var blkY = Math.floor(by);\r\n        var isVert = ((blkX + blkY) % 2 + 2) % 2 === 1;\r\n        var subX = fract(bx);\r\n        var subY = fract(by);\r\n        if (isVert) {\r\n          cellX = blkX * 2 + Math.floor(subX * 2);\r\n          cellY = blkY * 2;\r\n          localX = (fract(subX * 2) - 0.5) * 0.5;\r\n          localY = subY - 0.5;\r\n          dist = sdBox2(localX, localY, 0.25 - r.gap * 0.5, 0.5 - r.gap * 0.5, 0.02);\r\n        } else {\r\n          cellX = blkX * 2;\r\n          cellY = blkY * 2 + Math.floor(subY * 2);\r\n          localX = subX - 0.5;\r\n          localY = (fract(subY * 2) - 0.5) * 0.5;\r\n          dist = sdBox2(localX, localY, 0.5 - r.gap * 0.5, 0.25 - r.gap * 0.5, 0.02);\r\n        }\r\n      } else if (mode === MODES.WoodPlanks) {\r\n        // Long staggered floorboards with beveled seams\r\n        var plankRow = Math.floor(py);\r\n        var plankShift = hash2(plankRow, 11, r.seed) * 2.0;\r\n        var plankX = px / 3.0 + plankShift;\r\n        cellX = Math.floor(plankX);\r\n        cellY = plankRow;\r\n        localX = (fract(plankX) - 0.5) * 3.0;\r\n        localY = fract(py) - 0.5;\r\n        dist = sdBox2(localX, localY, 1.5 - r.gap * 0.5, 0.5 - r.gap * 0.5, 0.02);\r\n      }\r\n\r\n      // Authentic Flat-Top with Beveled Chamfer and Recessed Mortar/Grout Groove\r\n      var fill = 1.0;\r\n      var edge = 0.0;\r\n      var relief = 0.0;\r\n      var bevelZone = Math.max(0.001, r.bevel * 0.35);\r\n\r\n      if (dist <= 0.0) {\r\n        // Inside shape face\r\n        fill = 1.0;\r\n        edge = 0.0;\r\n        var dInside = -dist;\r\n        if (dInside >= bevelZone) {\r\n          // Flat top! Bricks/tiles have flat faces, not domes.\r\n          relief = 1.0;\r\n        } else {\r\n          // Beveled slope\r\n          var tBevel = dInside / bevelZone;\r\n          relief = tBevel * tBevel * (3.0 - 2.0 * tBevel);\r\n        }\r\n      } else {\r\n        // In mortar / grout / shadow groove\r\n        var tMortar = clamp(dist / Math.max(0.001, r.gap * 0.5), 0.0, 1.0);\r\n        fill = smoothstep(r.softness, 0.0, dist);\r\n        edge = 1.0 - fill;\r\n        relief = -tMortar; // recessed groove\r\n      }\r\n\r\n      // Checker pattern odd/even mask\r\n      if (mode === MODES.Checker) {\r\n        var isOdd = ((cellX + cellY) % 2 + 2) % 2 === 1;\r\n        if (!isOdd) {\r\n          fill = 1.0 - fill;\r\n          edge = 1.0 - fill;\r\n        }\r\n      }\r\n\r\n      // Per-cell deterministic height variance and planar tilt\r\n      var cellHash = hash2(cellX, cellY, r.seed);\r\n      var tileHeight = 1.0 + (cellHash - 0.5) * r.heightVariance;\r\n      var tilt = 0.0;\r\n      if (r.tiltStrength > 0) {\r\n        var tiltX = hash2(cellX + 17, cellY, r.seed) - 0.5;\r\n        var tiltY = hash2(cellX, cellY + 31, r.seed) - 0.5;\r\n        tilt = (tiltX * localX + tiltY * localY) * r.tiltStrength;\r\n      }\r\n\r\n      var surface = fill >= edge ? (relief + tilt) * tileHeight : relief;\r\n      var rnd = cellHash;\r\n      var n = valueNoise2(u * r.noiseScale, v * r.noiseScale, r.seed);\r\n      var variation = (rnd - 0.5) * r.variation + (n - 0.5) * r.noiseStrength;\r\n\r\n      return {\r\n        fill: fill,\r\n        edge: edge,\r\n        surface: surface,\r\n        height: surface,\r\n        relief: relief,\r\n        variation: variation,\r\n        cellX: cellX,\r\n        cellY: cellY,\r\n        cellHash: cellHash,\r\n        dist: dist\r\n      };\r\n    }\r\n\r\n    return {\r\n      MODES: MODES,\r\n      MODE_NAMES: MODE_NAMES,\r\n      fract: fract,\r\n      clamp: clamp,\r\n      smoothstep: smoothstep,\r\n      hash2: hash2,\r\n      valueNoise2: valueNoise2,\r\n      voronoi2: voronoi2,\r\n      sdBox2: sdBox2,\r\n      sdHexagon2: sdHexagon2,\r\n      normalizeRecipe: normalizeRecipe,\r\n      evalPattern: evalPattern\r\n    };\r\n  })();\r\n}\r\n\r\n\n// PatternMaterial3D.runtime.js — procedural pattern recipe contributor for Material 3D Core.\r\nif (typeof THREE !== 'undefined' && !gdjs.__patternMaterial3D) {\r\n  gdjs.__patternMaterial3D = (function () {\r\n    var MODES = {\r\n      Solid: 0,\r\n      Grid: 1,\r\n      Brick: 2,\r\n      Checker: 3,\r\n      Stripes: 4,\r\n      Dots: 5,\r\n      Hexagons: 6,\r\n      Voronoi: 7,\r\n      Herringbone: 8,\r\n      Basketweave: 9,\r\n      WoodPlanks: 10\r\n    };\r\n    var GLSL = [\r\n      'varying vec2 vM3DPatternUv;',\r\n      'varying vec3 vM3DPatternNormal;',\r\n      'uniform float uM3DPatternMode,uM3DPatternSeed,uM3DPatternGap,uM3DPatternSoftness,uM3DPatternVariation,uM3DPatternNoiseScale,uM3DPatternNoiseStrength,uM3DPatternStrength,uM3DPatternOverwriteTexture,uM3DPatternAutoTiling,uM3DPatternRotation;',\r\n      'uniform vec2 uM3DPatternScale;',\r\n      'uniform vec3 uM3DPatternObjectScale;',\r\n      'uniform vec3 uM3DPatternPrimary,uM3DPatternSecondary,uM3DPatternBorder,uM3DPatternOverlayColor;',\r\n      'uniform float uM3DPatternSaturation;',\r\n      'uniform float uM3DPatternRoughPrimary,uM3DPatternRoughBorder,uM3DPatternMetalness;',\r\n      'struct M3DPatternResult{vec3 color;float roughness;float metalness;float height;};',\r\n      'M3DPatternResult m3dPatternResult;',\r\n      'float m3dHash(vec2 p){vec3 p3=fract(vec3(p.xyx)*0.1031+uM3DPatternSeed*0.017);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}',\r\n      'float m3dNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(m3dHash(i),m3dHash(i+vec2(1.,0.)),f.x),mix(m3dHash(i+vec2(0.,1.)),m3dHash(i+vec2(1.,1.)),f.x),f.y);}',\r\n      'float m3dVoronoi(vec2 p){vec2 i=floor(p),f=fract(p);float d1=8.,d2=8.;for(int y=-1;y<=1;y++){for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 q=g+vec2(m3dHash(i+g),m3dHash(i+g+19.3))-f;float d=dot(q,q);if(d<d1){d2=d1;d1=d;}else if(d<d2){d2=d;}}}return(sqrt(d2)-sqrt(d1))*0.5;}',\r\n      'float m3dBoxSDF(vec2 p,vec2 b,float r){r=min(r,min(b.x,b.y));vec2 q=abs(p)-b+vec2(r);return min(max(q.x,q.y),0.0)+length(max(q,0.0))-r;}',\r\n      'float m3dHexSDF(vec2 p,float r){vec3 k=vec3(-0.866025404,0.5,0.577350269);p=abs(p);float d=dot(k.xy,p);if(d<0.0)p-=2.0*d*k.xy;p-=vec2(clamp(p.x,-k.z*r,k.z*r),r);return(p.y>0.0?1.0:-1.0)*length(p);}',\r\n      'M3DPatternResult m3dPattern(vec2 uv){',\r\n      'vec2 aspect=vec2(1.);',\r\n      'if(uM3DPatternAutoTiling>0.5){vec3 nAbs=abs(vM3DPatternNormal);if(nAbs.z>=nAbs.x&&nAbs.z>=nAbs.y)aspect=uM3DPatternObjectScale.xy;else if(nAbs.x>=nAbs.y)aspect=uM3DPatternObjectScale.zy;else aspect=uM3DPatternObjectScale.xz;}',\r\n      'vec2 p=uv;',\r\n      'if(abs(uM3DPatternRotation)>0.001){float cR=cos(uM3DPatternRotation),sR=sin(uM3DPatternRotation);p=mat2(cR,sR,-sR,cR)*(p-0.5)+0.5;}',\r\n      'p=p*uM3DPatternScale*aspect;vec2 cell=floor(p);float d=1.0;int mode=int(uM3DPatternMode+.5);',\r\n      'if(mode==1){vec2 lp=fract(p)-0.5;vec2 bs=vec2(0.5-uM3DPatternGap*0.5);d=m3dBoxSDF(lp,bs,min(bs.y*0.12,uM3DPatternGap*0.35));}',\r\n      'else if(mode==2){float asp=2.85;vec2 pB=vec2(p.x/asp,p.y);float row=floor(pB.y);pB.x+=mod(row,2.0)*0.5;cell=floor(pB);vec2 lp=vec2((fract(pB.x)-0.5)*asp,fract(pB.y)-0.5);vec2 bs=vec2(0.5*asp-uM3DPatternGap*0.5,0.5-uM3DPatternGap*0.5);d=m3dBoxSDF(lp,bs,min(min(bs.x,bs.y)*0.2,uM3DPatternGap*0.4));}',\r\n      'else if(mode==3){vec2 lp=fract(p)-0.5;vec2 bs=vec2(0.5-uM3DPatternGap*0.5);d=m3dBoxSDF(lp,bs,0.01);}',\r\n      'else if(mode==4){cell=vec2(0.0,floor(p.y));d=abs(fract(p.y)-0.5)-(0.5-uM3DPatternGap*0.5);}',\r\n      'else if(mode==5){vec2 lp=fract(p)-0.5;d=length(lp)-(0.5-uM3DPatternGap*0.5);}',\r\n      'else if(mode==6){float hs=0.866025404;float hy=p.y/hs;float hr=floor(hy);float hx=p.x+mod(hr,2.0)*0.5;cell=vec2(floor(hx),hr);vec2 lp=vec2(fract(hx)-0.5,(fract(hy)-0.5)*hs);d=m3dHexSDF(lp,0.5-uM3DPatternGap*0.5);}',\r\n      'else if(mode==7){d=uM3DPatternGap-m3dVoronoi(p);}',\r\n      'else if(mode==8){vec2 hp=vec2((p.x+p.y)*0.5,(p.y-p.x)*0.5);cell=floor(hp);d=m3dBoxSDF(fract(hp)-0.5,vec2(0.5-uM3DPatternGap*0.5),0.02);}',\r\n      'else if(mode==9){vec2 bp=p*0.5;vec2 bc=floor(bp);float isV=mod(bc.x+bc.y,2.0);vec2 sb=fract(bp);if(isV>0.5){cell=vec2(bc.x*2.0+floor(sb.x*2.0),bc.y*2.0);d=m3dBoxSDF(vec2((fract(sb.x*2.0)-0.5)*0.5,sb.y-0.5),vec2(0.25-uM3DPatternGap*0.5,0.5-uM3DPatternGap*0.5),0.02);}else{cell=vec2(bc.x*2.0,bc.y*2.0+floor(sb.y*2.0));d=m3dBoxSDF(vec2(sb.x-0.5,(fract(sb.y*2.0)-0.5)*0.5),vec2(0.5-uM3DPatternGap*0.5,0.25-uM3DPatternGap*0.5),0.02);}}',\r\n      'else if(mode==10){float pr=floor(p.y);float ps=m3dHash(vec2(pr,11.0))*2.0;float px=p.x/3.0+ps;cell=vec2(floor(px),pr);d=m3dBoxSDF(vec2((fract(px)-0.5)*3.0,fract(p.y)-0.5),vec2(1.5-uM3DPatternGap*0.5,0.5-uM3DPatternGap*0.5),0.02);}',\r\n      'float fill=1.0,edge=0.0,relief=0.0;float bz=max(0.001,uM3DPatternGap*0.5);',\r\n      'if(d<=0.0){fill=1.0;edge=0.0;float din=-d;if(din>=bz){relief=1.0;}else{float t=din/bz;relief=t*t*(3.0-2.0*t);}}else{float tm=clamp(d/max(0.001,uM3DPatternGap*0.5),0.0,1.0);float aa=max(uM3DPatternSoftness,fwidth(d)*1.5);fill=1.0-smoothstep(0.0,aa,d);edge=1.0-fill;relief=-tm;}',\r\n      'if(mode==3){float isOdd=mod(cell.x+cell.y,2.0);if(isOdd<0.5){fill=1.0-fill;edge=1.0-fill;}}',\r\n      'float rnd=m3dHash(cell),n=m3dNoise(uv*uM3DPatternNoiseScale);float variation=(rnd-.5)*uM3DPatternVariation+(n-.5)*uM3DPatternNoiseStrength;',\r\n      'vec3 surface=mix(uM3DPatternPrimary,uM3DPatternSecondary,clamp(rnd+variation,0.,1.));M3DPatternResult r;r.color=mix(uM3DPatternBorder,surface,fill);r.roughness=mix(uM3DPatternRoughBorder,uM3DPatternRoughPrimary,fill);r.metalness=uM3DPatternMetalness;r.height=fill>=edge?relief:-edge;return r;}'\r\n    ].join('\\n');\r\n    function inject(shader,mat){var s=mat.__m3dPattern;if(!s)throw new Error('pattern state missing');Object.assign(shader.uniforms,s.uniforms);if(shader.fragmentShader.indexOf('#include <common>')<0||shader.vertexShader.indexOf('#include <uv_vertex>')<0)throw new Error('required Three.js UV chunks missing');var mapAnchor=shader.fragmentShader.indexOf('#include <map_fragment>')>=0?'#include <map_fragment>':(shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;')>=0?'diffuseColor *= sampledDiffuseColor;':null);if(!mapAnchor)throw new Error('required Three.js UV/map chunks missing');shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\\nvarying vec2 vM3DPatternUv;\\nvarying vec3 vM3DPatternNormal;').replace('#include <uv_vertex>','#include <uv_vertex>\\nvM3DPatternUv=uv;\\nvM3DPatternNormal=normal;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\\n'+GLSL).replace(mapAnchor,mapAnchor+'\\nm3dPatternResult=m3dPattern(vM3DPatternUv);\\nfloat m3dPatternLuma=dot(m3dPatternResult.color,vec3(.2126,.7152,.0722));\\nm3dPatternResult.color=mix(vec3(m3dPatternLuma),m3dPatternResult.color,uM3DPatternSaturation)*uM3DPatternOverlayColor;\\nif(uM3DPatternOverwriteTexture>0.5){\\ndiffuseColor.rgb=mix(diffuseColor.rgb,m3dPatternResult.color,uM3DPatternStrength);\\n}else{\\ndiffuseColor.rgb*=mix(vec3(1.),m3dPatternResult.color,uM3DPatternStrength);\\n}').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\\nroughnessFactor=mix(roughnessFactor,m3dPatternResult.roughness,uM3DPatternStrength);').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\\nmetalnessFactor=mix(metalnessFactor,m3dPatternResult.metalness,uM3DPatternStrength);');}\r\n    if(gdjs.__m3dShaderChain)gdjs.__m3dShaderChain.register({id:'pattern-material',chunk:'map_fragment',order:420,isActive:function(m){return!!(m.__m3dPattern&&m.__m3dPattern.enabled&&m.__m3dPattern.uniforms&&m.__m3dPattern.uniforms.uM3DPatternStrength.value>0);},key:function(m){return m.__m3dPattern?m.__m3dPattern.key:'off';},inject:inject});\r\n    function n(v,d){v=Number(v);return Number.isFinite(v)?v:d;}function c(v){var p=String(v||'255;255;255').split(';'),x=new THREE.Color();x.setRGB(Math.max(0,Math.min(255,n(p[0],255)))/255,Math.max(0,Math.min(255,n(p[1],255)))/255,Math.max(0,Math.min(255,n(p[2],255)))/255,THREE.SRGBColorSpace);return x;}function rootOf(o){try{return o&&o.get3DRendererObject?o.get3DRendererObject():null;}catch(e){return null;}}\r\n    function calcScale(root,o){var sx=1,sy=1,sz=1;if(root&&root.scale){sx=Math.abs(root.scale.x)||1;sy=Math.abs(root.scale.y)||1;sz=Math.abs(root.scale.z)||1;}if(o&&typeof o.getWidth==='function'&&typeof o.getHeight==='function'&&typeof o.getDepth==='function'){var w=o.getWidth(),h=o.getHeight(),d=o.getDepth();if(w>0&&h>0&&d>0){sx=w;sy=h;sz=d;}}var maxDim=Math.max(sx,Math.max(sy,sz));var ref=maxDim<10?maxDim:100.0;if(ref>0){sx/=ref;sy/=ref;sz/=ref;}return[sx,sy,sz];}\r\n    var PATTERN_PRESETS = {\r\n      'Red Brick': {\r\n        type: 'Brick', scaleX: 8, scaleY: 8, gap: 0.06, softness: 0.02,\r\n        primary: '180;60;45', secondary: '140;45;35', border: '60;60;60',\r\n        roughPrimary: 0.8, roughBorder: 0.95, variation: 0.15\r\n      },\r\n      'Subway Tiles': {\r\n        type: 'Tiles', scaleX: 10, scaleY: 10, gap: 0.03, softness: 0.01,\r\n        primary: '240;240;240', secondary: '225;225;225', border: '80;80;80',\r\n        roughPrimary: 0.15, roughBorder: 0.85, variation: 0.05\r\n      },\r\n      'Herringbone Wood': {\r\n        type: 'Herringbone', scaleX: 6, scaleY: 6, gap: 0.025, softness: 0.015,\r\n        primary: '160;110;60', secondary: '130;85;45', border: '70;45;20',\r\n        roughPrimary: 0.5, roughBorder: 0.8, variation: 0.2\r\n      },\r\n      'Hexagon Mosaic': {\r\n        type: 'Hexagons', scaleX: 12, scaleY: 12, gap: 0.04, softness: 0.02,\r\n        primary: '200;210;220', secondary: '160;180;200', border: '50;50;50',\r\n        roughPrimary: 0.2, roughBorder: 0.85, variation: 0.1\r\n      },\r\n      'Checkerboard': {\r\n        type: 'Checker', scaleX: 8, scaleY: 8, gap: 0.01, softness: 0.01,\r\n        primary: '230;230;230', secondary: '30;30;30', border: '20;20;20',\r\n        roughPrimary: 0.3, roughBorder: 0.9, variation: 0.0\r\n      },\r\n      'Cobblestone': {\r\n        type: 'Voronoi', scaleX: 8, scaleY: 8, gap: 0.08, softness: 0.04,\r\n        primary: '130;125;120', secondary: '95;90;85', border: '40;40;40',\r\n        roughPrimary: 0.75, roughBorder: 0.95, variation: 0.2\r\n      },\r\n      'Noise Weathering': {\r\n        type: 'Noise', scaleX: 4, scaleY: 4, gap: 0.05, softness: 0.05,\r\n        primary: '150;145;140', secondary: '110;105;100', border: '50;50;50',\r\n        roughPrimary: 0.7, roughBorder: 0.9, noiseScale: 3, noiseStrength: 0.3\r\n      },\r\n      'Vertical Stripes': {\r\n        type: 'Stripes', scaleX: 10, scaleY: 10, gap: 0.03, softness: 0.01,\r\n        primary: '200;200;200', secondary: '50;50;50', border: '30;30;30',\r\n        roughPrimary: 0.4, roughBorder: 0.8, variation: 0.0\r\n      }\r\n    };\r\n\r\n    function read(b){\r\n      var presetName = b._getPreset ? String(b._getPreset()) : 'Custom';\r\n      var ps = PATTERN_PRESETS[presetName] || null;\r\n      var typeStr = ps && (!b._getPatternType || b._getPatternType() === 'Brick') ? ps.type : String(b._getPatternType ? b._getPatternType() : 'Brick');\r\n      return {\r\n        preset: presetName,\r\n        enabled: b._getEnabled ? !!b._getEnabled() : true,\r\n        mode: MODES[typeStr] ?? 0,\r\n        type: typeStr,\r\n        scaleX: Math.max(.001, n(b._getScaleX ? b._getScaleX() : (ps ? ps.scaleX : 8), ps ? ps.scaleX : 8)),\r\n        scaleY: Math.max(.001, n(b._getScaleY ? b._getScaleY() : (ps ? ps.scaleY : 8), ps ? ps.scaleY : 8)),\r\n        rotation: n(b._getRotationAngle ? b._getRotationAngle() : 0, 0),\r\n        seed: n(b._getSeed ? b._getSeed() : 1, 1),\r\n        gap: Math.max(0, Math.min(.49, n(b._getGapWidth ? b._getGapWidth() : (ps ? ps.gap : .06), ps ? ps.gap : .06))),\r\n        softness: Math.max(.0001, n(b._getEdgeSoftness ? b._getEdgeSoftness() : (ps ? ps.softness : .02), ps ? ps.softness : .02)),\r\n        primary: String(b._getPrimaryColor ? b._getPrimaryColor() : (ps ? ps.primary : '180;180;180')),\r\n        secondary: String(b._getSecondaryColor ? b._getSecondaryColor() : (ps ? ps.secondary : '130;130;130')),\r\n        border: String(b._getBorderColor ? b._getBorderColor() : (ps ? ps.border : '45;45;45')),\r\n        overlayColor: String(b._getTextureOverlayColor ? b._getTextureOverlayColor() : '255;255;255'),\r\n        saturation: Math.max(0, Math.min(2, n(b._getSaturation ? b._getSaturation() : 1, 1))),\r\n        variation: Math.max(0, n(b._getColorVariation ? b._getColorVariation() : (ps ? ps.variation : .15), ps ? ps.variation : .15)),\r\n        noiseScale: Math.max(.001, n(b._getNoiseScale ? b._getNoiseScale() : (ps ? ps.noiseScale : 2), ps ? ps.noiseScale : 2)),\r\n        noiseStrength: Math.max(0, n(b._getNoiseStrength ? b._getNoiseStrength() : (ps ? ps.noiseStrength : .15), ps ? ps.noiseStrength : .15)),\r\n        roughPrimary: Math.max(0, Math.min(1, n(b._getSurfaceRoughness ? b._getSurfaceRoughness() : (ps ? ps.roughPrimary : .6), ps ? ps.roughPrimary : .6))),\r\n        roughBorder: Math.max(0, Math.min(1, n(b._getBorderRoughness ? b._getBorderRoughness() : (ps ? ps.roughBorder : .9), ps ? ps.roughBorder : .9))),\r\n        metalness: Math.max(0, Math.min(1, n(b._getMetalness ? b._getMetalness() : 0, 0))),\r\n        strength: Math.max(0, Math.min(1, n(b._getStrength ? b._getStrength() : 1, 1))),\r\n        overwriteTexture: b._getOverwriteTexture ? !!b._getOverwriteTexture() : true,\r\n        autoTiling: b._getAutoTiling ? !!b._getAutoTiling() : true,\r\n        targetMode: b._getTargetMode ? String(b._getTargetMode()) : 'All materials',\r\n        materialIndex: b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\r\n        materialName: b._getMaterialName ? String(b._getMaterialName()) : '',\r\n        meshName: b._getMeshName ? String(b._getMeshName()) : ''\r\n      };\r\n    }\r\n    function matchesTarget(p,mat,ctx){if(!p)return true;var m=p.targetMode||'All materials';if(m==='All materials')return true;if(m==='First material')return ctx&&ctx.slot!==undefined?ctx.slot===0:true;if(m==='Material index'){var idx=Number(p.materialIndex||0);return ctx&&ctx.slot!==undefined?ctx.slot===idx:true;}if(m==='Material name'){var nm=String(p.materialName||'');return mat&&mat.name===nm;}if(m==='Mesh name'){var mn=String(p.meshName||'');return ctx&&ctx.mesh&&ctx.mesh.name===mn;}return true;}\r\n    function uniforms(p,root,o){var sc=calcScale(root,o);return{uM3DPatternMode:{value:p.mode},uM3DPatternSeed:{value:p.seed},uM3DPatternScale:{value:new THREE.Vector2(p.scaleX,p.scaleY)},uM3DPatternRotation:{value:(p.rotation||0)*Math.PI/180},uM3DPatternGap:{value:p.gap},uM3DPatternSoftness:{value:p.softness},uM3DPatternPrimary:{value:c(p.primary)},uM3DPatternSecondary:{value:c(p.secondary)},uM3DPatternBorder:{value:c(p.border)},uM3DPatternOverlayColor:{value:c(p.overlayColor)},uM3DPatternSaturation:{value:p.saturation},uM3DPatternVariation:{value:p.variation},uM3DPatternNoiseScale:{value:p.noiseScale},uM3DPatternNoiseStrength:{value:p.noiseStrength},uM3DPatternRoughPrimary:{value:p.roughPrimary},uM3DPatternRoughBorder:{value:p.roughBorder},uM3DPatternMetalness:{value:p.metalness},uM3DPatternStrength:{value:p.strength},uM3DPatternOverwriteTexture:{value:p.overwriteTexture?1:0},uM3DPatternAutoTiling:{value:p.autoTiling?1:0},uM3DPatternObjectScale:{value:new THREE.Vector3(sc[0],sc[1],sc[2])}};}\r\n    function stateOf(b){if(!b.__patternMaterial3DState)b.__patternMaterial3DState={root:null,params:null,uniforms:null,contributor:null,state:'Uninitialized',error:'',appliedGeneration:-1};return b.__patternMaterial3DState;}\r\n    function syncUniforms(u,p,root,o){var sc=calcScale(root,o);u.uM3DPatternMode.value=p.mode;u.uM3DPatternSeed.value=p.seed;u.uM3DPatternScale.value.set(p.scaleX,p.scaleY);u.uM3DPatternRotation.value=(p.rotation||0)*Math.PI/180;u.uM3DPatternGap.value=p.gap;u.uM3DPatternSoftness.value=p.softness;u.uM3DPatternPrimary.value.copy(c(p.primary));u.uM3DPatternSecondary.value.copy(c(p.secondary));u.uM3DPatternBorder.value.copy(c(p.border));u.uM3DPatternOverlayColor.value.copy(c(p.overlayColor));u.uM3DPatternSaturation.value=p.saturation;u.uM3DPatternVariation.value=p.variation;u.uM3DPatternNoiseScale.value=p.noiseScale;u.uM3DPatternNoiseStrength.value=p.noiseStrength;u.uM3DPatternRoughPrimary.value=p.roughPrimary;u.uM3DPatternRoughBorder.value=p.roughBorder;u.uM3DPatternMetalness.value=p.metalness;u.uM3DPatternStrength.value=p.strength;u.uM3DPatternOverwriteTexture.value=p.overwriteTexture?1:0;u.uM3DPatternAutoTiling.value=p.autoTiling?1:0;u.uM3DPatternObjectScale.value.set(sc[0],sc[1],sc[2]);}\r\n    function sync(b,o){var s=stateOf(b),root=rootOf(o);if(!root){s.state='WaitingForRenderer';s.error='No 3D renderer is available.';return false;}if(!gdjs.__materialController3D){s.state='Failed';s.error='Material 3D controller is not loaded.';return false;}var p=read(b);s.root=root;s.params=p;s.recipe=gdjs.__patternMath3D?gdjs.__patternMath3D.normalizeRecipe(p):null;root.__m3dPatternRecipe=s.recipe;if(!s.uniforms)s.uniforms=uniforms(p,root,o);else syncUniforms(s.uniforms,p,root,o);if(!s.contributor)s.contributor={id:'pattern-material',order:420,requiresPhysical:function(){return false;},attach:function(mat,ctx){if(!mat||!matchesTarget(s.params,mat,ctx))return;if(ctx&&ctx.mesh&&gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial({mesh:ctx.mesh,slot:ctx.slot,material:mat},ctx.root);}mat.__m3dPattern={enabled:s.params.enabled,key:'procedural-v1',uniforms:s.uniforms};if(gdjs.__m3dShaderChain)gdjs.__m3dShaderChain.install(mat);mat.needsUpdate=true;},detach:function(mat,ctx){if(mat&&matchesTarget(s.params,mat,ctx)){mat.__m3dPattern=null;mat.needsUpdate=true;}}};gdjs.__materialController3D.registerContributor(root,b,s.contributor);var ts=gdjs.__materialController3D.resolveBehaviorTargets?gdjs.__materialController3D.resolveBehaviorTargets(root,b):gdjs.__materialController3D.getTargets(root);if(!ts.length&&typeof gdjs.__materialController3D.findLiveTargets==='function'){ts=gdjs.__materialController3D.findLiveTargets(root);}for(var i=0;i<ts.length;i++){var mat=ts[i].material;if(!mat||!matchesTarget(p,mat,ts[i]))continue;if(gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial(ts[i],root);}var needsInstall=!mat.__m3dPattern||(gdjs.__m3dShaderChain&&!gdjs.__m3dShaderChain.isInstalled(mat));var enabledChanged=mat.__m3dPattern&&mat.__m3dPattern.enabled!==p.enabled;mat.__m3dPattern={enabled:p.enabled,key:'procedural-v1',uniforms:s.uniforms};if(needsInstall&&gdjs.__m3dShaderChain){gdjs.__m3dShaderChain.install(mat);mat.needsUpdate=true;}else if(enabledChanged){mat.needsUpdate=true;}}var cs=gdjs.__materialController3D.getState(root,false);s.appliedGeneration=cs?cs.generation:0;s.state=ts.length?'Ready':'WaitingForMesh';s.error=ts.length?'':'No 3D meshes found on object.';return true;}\r\n    function tick(b,o){var s=stateOf(b),root=rootOf(o);if(!root||s.state==='Uninitialized'||s.root!==root)return sync(b,o);var cs=gdjs.__materialController3D&&gdjs.__materialController3D.getState(root,false),g=cs?cs.generation:0;return g!==s.appliedGeneration?sync(b,o):true;}\r\n    function dispose(b){var s=stateOf(b);if(s.root){if(s.root.__m3dPatternRecipe)delete s.root.__m3dPatternRecipe;var ts=gdjs.__materialController3D?gdjs.__materialController3D.getTargets(s.root):[];if(!ts.length&&gdjs.__materialController3D&&typeof gdjs.__materialController3D.findLiveTargets==='function'){ts=gdjs.__materialController3D.findLiveTargets(s.root);}for(var i=0;i<ts.length;i++){if(ts[i].material&&ts[i].material.__m3dPattern){ts[i].material.__m3dPattern=null;ts[i].material.needsUpdate=true;}}if(gdjs.__materialController3D)gdjs.__materialController3D.unregisterContributor(s.root,b);}s.root=null;s.state='Uninitialized';}\r\n    function getActiveRecipe(root){return root&&root.__m3dPatternRecipe?root.__m3dPatternRecipe:null;}\r\n    return{read:read,stateOf:stateOf,sync:sync,tick:tick,dispose:dispose,inject:inject,modes:MODES,presets:PATTERN_PRESETS,getActiveRecipe:getActiveRecipe,calcScale:calcScale};\r\n  })();\r\n}\r\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "TiledCustomPatternMaterial3D",
+      "fullName": "Tiled Custom Pattern Material 3D",
+      "description": "Synthesizes repeatable shapes, seeded variation, noise, colour and PBR response with no required image textures.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Preset",
+          "type": "Choice",
+          "label": "Pattern preset",
+          "description": "Choose a procedural pattern preset.",
+          "value": "Custom",
+          "extraInformation": [
+            "Custom",
+            "Red Brick",
+            "Subway Tiles",
+            "Herringbone Wood",
+            "Hexagon Mosaic",
+            "Checkerboard",
+            "Cobblestone",
+            "Noise Weathering",
+            "Vertical Stripes"
+          ],
+          "group": "Presets & Pattern"
+        },
+        {
+          "name": "PatternType",
+          "type": "Choice",
+          "label": "Pattern type",
+          "description": "Procedural geometric pattern type.",
+          "value": "Brick",
+          "extraInformation": [
+            "Solid",
+            "Grid",
+            "Brick",
+            "Checker",
+            "Stripes",
+            "Dots",
+            "Hexagons",
+            "Voronoi",
+            "Herringbone",
+            "Basketweave",
+            "WoodPlanks"
+          ],
+          "group": "Presets & Pattern"
+        },
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Whether the procedural pattern is actively synthesized.",
+          "value": "true",
+          "group": "Presets & Pattern"
+        },
+        {
+          "name": "ScaleX",
+          "type": "Number",
+          "label": "Scale X",
+          "description": "Horizontal pattern frequency.",
+          "value": "8",
+          "group": "Structure"
+        },
+        {
+          "name": "ScaleY",
+          "type": "Number",
+          "label": "Scale Y",
+          "description": "Vertical pattern frequency.",
+          "value": "8",
+          "group": "Structure"
+        },
+        {
+          "name": "RotationAngle",
+          "type": "Number",
+          "label": "Rotation angle",
+          "description": "Pattern rotation in degrees.",
+          "value": "0",
+          "group": "Structure"
+        },
+        {
+          "name": "AutoTiling",
+          "type": "Boolean",
+          "label": "Auto tiling",
+          "description": "Scales UV frequency proportionally with 3D object dimensions.",
+          "value": "true",
+          "group": "Structure"
+        },
+        {
+          "name": "GapWidth",
+          "type": "Number",
+          "label": "Gap width",
+          "description": "Width of grout / borders / gaps between cells (0 to 0.49).",
+          "value": "0.06",
+          "group": "Structure"
+        },
+        {
+          "name": "EdgeSoftness",
+          "type": "Number",
+          "label": "Edge softness",
+          "description": "Anti-aliased transition softness at borders.",
+          "value": "0.02",
+          "group": "Structure"
+        },
+        {
+          "name": "PrimaryColor",
+          "type": "Color",
+          "label": "Primary colour",
+          "description": "Main cell / brick / tile color.",
+          "value": "180;180;180",
+          "group": "Palette"
+        },
+        {
+          "name": "SecondaryColor",
+          "type": "Color",
+          "label": "Secondary colour",
+          "description": "Alternate cell color for variation and checks.",
+          "value": "130;130;130",
+          "group": "Palette"
+        },
+        {
+          "name": "BorderColor",
+          "type": "Color",
+          "label": "Border colour",
+          "description": "Grout / seam / border color.",
+          "value": "45;45;45",
+          "group": "Palette"
+        },
+        {
+          "name": "ColorVariation",
+          "type": "Number",
+          "label": "Colour variation",
+          "description": "Per-cell color randomness (0 to 1).",
+          "value": "0.15",
+          "group": "Palette"
+        },
+        {
+          "name": "SurfaceRoughness",
+          "type": "Number",
+          "label": "Surface roughness",
+          "description": "Roughness of main pattern tiles (0 to 1).",
+          "value": "0.6",
+          "group": "Surface"
+        },
+        {
+          "name": "BorderRoughness",
+          "type": "Number",
+          "label": "Border roughness",
+          "description": "Roughness of grout / seams (0 to 1).",
+          "value": "0.9",
+          "group": "Surface"
+        },
+        {
+          "name": "Metalness",
+          "type": "Number",
+          "label": "Metalness",
+          "description": "Metalness of pattern surface (0 to 1).",
+          "value": "0",
+          "group": "Surface"
+        },
+        {
+          "name": "Strength",
+          "type": "Number",
+          "label": "Effect strength",
+          "description": "Overall pattern blend strength (0 to 1).",
+          "value": "1",
+          "group": "Surface"
+        },
+        {
+          "name": "NoiseScale",
+          "type": "Number",
+          "label": "Noise scale",
+          "description": "Weathering noise frequency.",
+          "value": "2",
+          "group": "Weathering"
+        },
+        {
+          "name": "NoiseStrength",
+          "type": "Number",
+          "label": "Noise strength",
+          "description": "Weathering noise amplitude.",
+          "value": "0.15",
+          "group": "Weathering"
+        },
+        {
+          "name": "TextureOverlayColor",
+          "type": "Color",
+          "label": "Texture overlay colour",
+          "description": "Tint color multiplier applied over pattern.",
+          "value": "255;255;255",
+          "group": "Texture Overlay"
+        },
+        {
+          "name": "Saturation",
+          "type": "Number",
+          "label": "Saturation",
+          "description": "Color saturation adjustment (0 is grayscale, 1 is normal, 2 is boosted).",
+          "value": "1",
+          "group": "Texture Overlay"
+        },
+        {
+          "name": "OverwriteTexture",
+          "type": "Boolean",
+          "label": "Overwrite texture",
+          "description": "Completely replace diffuse texture maps rather than multiplying.",
+          "value": "true",
+          "group": "Texture Overlay"
+        },
+        {
+          "name": "Seed",
+          "type": "Number",
+          "label": "Seed",
+          "description": "Deterministic random seed integer.",
+          "value": "1",
+          "group": "Recipe"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object this behavior manages.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot index to target when Target Mode is \"Material index\" (0-based).",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Material name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Mesh name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// PatternMath3D.runtime.js — neutral shared deterministic pattern evaluator for Material3D.\r\n// Used by Tiled Custom Pattern Material 3D and Displaced Mesh 3D.\r\nif (typeof gdjs !== 'undefined' && !gdjs.__patternMath3D) {\r\n  gdjs.__patternMath3D = (function () {\r\n    'use strict';\r\n\r\n    var MODES = {\r\n      Solid: 0,\r\n      Grid: 1,\r\n      Brick: 2,\r\n      Checker: 3,\r\n      Stripes: 4,\r\n      Dots: 5,\r\n      Hexagons: 6,\r\n      Voronoi: 7,\r\n      Herringbone: 8,\r\n      Basketweave: 9,\r\n      WoodPlanks: 10\r\n    };\r\n\r\n    var MODE_NAMES = [\r\n      'Solid', 'Grid', 'Brick', 'Checker', 'Stripes', 'Dots', 'Hexagons', 'Voronoi',\r\n      'Herringbone', 'Basketweave', 'WoodPlanks'\r\n    ];\r\n\r\n    function fract(x) {\r\n      return x - Math.floor(x);\r\n    }\r\n\r\n    function clamp(x, min, max) {\r\n      return Math.max(min, Math.min(max, x));\r\n    }\r\n\r\n    function smoothstep(edge0, edge1, x) {\r\n      if (edge0 === edge1) return x < edge0 ? 0 : 1;\r\n      var t = clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);\r\n      return t * t * (3.0 - 2.0 * t);\r\n    }\r\n\r\n    function hash2(x, y, seed) {\r\n      var d = x * 127.1 + y * 311.7 + (Number(seed) || 0) * 17.17;\r\n      return fract(Math.sin(d) * 43758.5453123);\r\n    }\r\n\r\n    function valueNoise2(x, y, seed) {\r\n      var ix = Math.floor(x), iy = Math.floor(y);\r\n      var fx = fract(x), fy = fract(y);\r\n      var ux = fx * fx * (3.0 - 2.0 * fx);\r\n      var uy = fy * fy * (3.0 - 2.0 * fy);\r\n      var h00 = hash2(ix, iy, seed);\r\n      var h10 = hash2(ix + 1, iy, seed);\r\n      var h01 = hash2(ix, iy + 1, seed);\r\n      var h11 = hash2(ix + 1, iy + 1, seed);\r\n      var a = h00 + ux * (h10 - h00);\r\n      var b = h01 + ux * (h11 - h01);\r\n      return a + uy * (b - a);\r\n    }\r\n\r\n    function voronoi2(x, y, seed) {\r\n      var ix = Math.floor(x), iy = Math.floor(y);\r\n      var fx = fract(x), fy = fract(y);\r\n      var d1 = 8.0;\r\n      var d2 = 8.0;\r\n      var cellX = ix, cellY = iy;\r\n      for (var cy = -1; cy <= 1; cy++) {\r\n        for (var cx = -1; cx <= 1; cx++) {\r\n          var gx = cx, gy = cy;\r\n          var hx = hash2(ix + gx, iy + gy, seed);\r\n          var hy = hash2(ix + gx + 19.3, iy + gy + 19.3, seed);\r\n          var qx = gx + hx - fx;\r\n          var qy = gy + hy - fy;\r\n          var distSq = qx * qx + qy * qy;\r\n          if (distSq < d1) {\r\n            d2 = d1;\r\n            d1 = distSq;\r\n            cellX = ix + gx;\r\n            cellY = iy + gy;\r\n          } else if (distSq < d2) {\r\n            d2 = distSq;\r\n          }\r\n        }\r\n      }\r\n      var sqrtD1 = Math.sqrt(d1);\r\n      var sqrtD2 = Math.sqrt(d2);\r\n      return {\r\n        d: sqrtD1,\r\n        edge: (sqrtD2 - sqrtD1) * 0.5,\r\n        cellX: cellX,\r\n        cellY: cellY\r\n      };\r\n    }\r\n\r\n    // 2D Rounded Box Signed Distance Function (Inigo Quilez)\r\n    function sdBox2(px, py, bx, by, r) {\r\n      r = Math.min(r, Math.min(bx, by));\r\n      var qx = Math.abs(px) - bx + r;\r\n      var qy = Math.abs(py) - by + r;\r\n      var extX = Math.max(qx, 0.0);\r\n      var extY = Math.max(qy, 0.0);\r\n      var extLen = Math.sqrt(extX * extX + extY * extY);\r\n      return Math.min(Math.max(qx, qy), 0.0) + extLen - r;\r\n    }\r\n\r\n    // Regular Hexagon Signed Distance Function\r\n    function sdHexagon2(px, py, r) {\r\n      var kx = -0.866025404;\r\n      var ky = 0.5;\r\n      var kz = 0.577350269;\r\n      px = Math.abs(px);\r\n      py = Math.abs(py);\r\n      var dot = kx * px + ky * py;\r\n      if (dot < 0.0) {\r\n        px -= 2.0 * dot * kx;\r\n        py -= 2.0 * dot * ky;\r\n      }\r\n      px -= clamp(px, -kz * r, kz * r);\r\n      py -= r;\r\n      var len = Math.sqrt(px * px + py * py);\r\n      return (py > 0.0 ? 1.0 : -1.0) * len;\r\n    }\r\n\r\n    function numOrDefault(val, def) {\r\n      if (val === undefined || val === null || val === '') return def;\r\n      var n = Number(val);\r\n      return Number.isNaN(n) ? def : n;\r\n    }\r\n\r\n    function normalizeRecipe(raw) {\r\n      raw = raw || {};\r\n      var modeNum = typeof raw.mode === 'number' ? raw.mode : (MODES[raw.patternType || raw.type] ?? MODES.Brick);\r\n      if (modeNum < 0 || modeNum > 10) modeNum = MODES.Brick;\r\n      return {\r\n        enabled: raw.enabled !== false,\r\n        mode: modeNum,\r\n        type: MODE_NAMES[modeNum] || 'Brick',\r\n        scaleX: Math.max(0.001, numOrDefault(raw.scaleX, 8)),\r\n        scaleY: Math.max(0.001, numOrDefault(raw.scaleY, 8)),\r\n        seed: numOrDefault(raw.seed, 1),\r\n        gap: Math.max(0.0001, Math.min(0.49, numOrDefault(raw.gap ?? raw.gapWidth, 0.06))),\r\n        softness: Math.max(0.0001, numOrDefault(raw.softness ?? raw.edgeSoftness, 0.02)),\r\n        variation: Math.max(0, numOrDefault(raw.variation ?? raw.colorVariation, 0.15)),\r\n        noiseScale: Math.max(0.001, numOrDefault(raw.noiseScale, 2)),\r\n        noiseStrength: Math.max(0, numOrDefault(raw.noiseStrength, 0.15)),\r\n        bevel: Math.max(0.01, Math.min(1.0, numOrDefault(raw.bevel ?? raw.patternBevel, 0.5))),\r\n        heightVariance: Math.max(0, Math.min(1.0, numOrDefault(raw.heightVariance ?? raw.patternHeightVariance, 0.25))),\r\n        surfaceNoise: Math.max(0, Math.min(1.0, numOrDefault(raw.surfaceNoise ?? raw.patternSurfaceNoise, 0.15))),\r\n        tiltStrength: Math.max(0, Math.min(1.0, numOrDefault(raw.tiltStrength ?? raw.patternTiltStrength, 0.15))),\r\n        brickAspectRatio: Math.max(1.0, Math.min(6.0, numOrDefault(raw.brickAspectRatio, 2.85))),\r\n        rotation: numOrDefault(raw.rotation ?? raw.rotationAngle, 0)\r\n      };\r\n    }\r\n\r\n    function evalPattern(u, v, recipe) {\r\n      var r = normalizeRecipe(recipe);\r\n      var mode = r.mode;\r\n      if (r.rotation) {\r\n        var rad = r.rotation * Math.PI / 180;\r\n        var c = Math.cos(rad);\r\n        var s = Math.sin(rad);\r\n        var cu = u - 0.5;\r\n        var cv = v - 0.5;\r\n        u = c * cu - s * cv + 0.5;\r\n        v = s * cu + c * cv + 0.5;\r\n      }\r\n      var px = u * r.scaleX;\r\n      var py = v * r.scaleY;\r\n      var cellX = 0;\r\n      var cellY = 0;\r\n      var dist = 1.0;\r\n      var localX = 0.0;\r\n      var localY = 0.0;\r\n\r\n      if (mode === MODES.Solid) {\r\n        cellX = 0;\r\n        cellY = 0;\r\n        dist = -1.0;\r\n      } else if (mode === MODES.Grid) {\r\n        // Authentic ceramic/paver square tiles with flat top and beveled edge\r\n        cellX = Math.floor(px);\r\n        cellY = Math.floor(py);\r\n        localX = fract(px) - 0.5;\r\n        localY = fract(py) - 0.5;\r\n        var halfTile = 0.5 - r.gap * 0.5;\r\n        var tileR = Math.min(halfTile * 0.12, r.gap * 0.35);\r\n        dist = sdBox2(localX, localY, halfTile, halfTile, tileR);\r\n      } else if (mode === MODES.Brick) {\r\n        // True masonry brick with 2.85:1 aspect ratio, running bond, flat top, beveled edges\r\n        var aspect = r.brickAspectRatio || 2.85;\r\n        var pBx = px / aspect;\r\n        var pBy = py;\r\n        var row = Math.floor(pBy);\r\n        var shift = ((row % 2 + 2) % 2) * 0.5;\r\n        pBx += shift;\r\n        cellX = Math.floor(pBx);\r\n        cellY = row;\r\n        localX = (fract(pBx) - 0.5) * aspect;\r\n        localY = fract(pBy) - 0.5;\r\n        var halfBW = 0.5 * aspect - r.gap * 0.5;\r\n        var halfBH = 0.5 - r.gap * 0.5;\r\n        var cornerR = Math.min(Math.min(halfBW, halfBH) * 0.2, r.gap * 0.4);\r\n        dist = sdBox2(localX, localY, halfBW, halfBH, cornerR);\r\n      } else if (mode === MODES.Checker) {\r\n        // Alternating checker tiles\r\n        cellX = Math.floor(px);\r\n        cellY = Math.floor(py);\r\n        localX = fract(px) - 0.5;\r\n        localY = fract(py) - 0.5;\r\n        var halfC = 0.5 - r.gap * 0.5;\r\n        dist = sdBox2(localX, localY, halfC, halfC, 0.01);\r\n      } else if (mode === MODES.Stripes) {\r\n        // Architectural slats / fluted siding with shadow reveals\r\n        cellX = 0;\r\n        cellY = Math.floor(py);\r\n        localX = 0;\r\n        localY = fract(py) - 0.5;\r\n        var halfSlat = 0.5 - r.gap * 0.5;\r\n        dist = Math.abs(localY) - halfSlat;\r\n      } else if (mode === MODES.Dots) {\r\n        // Circular rivets / studs / penny tiles\r\n        cellX = Math.floor(px);\r\n        cellY = Math.floor(py);\r\n        localX = fract(px) - 0.5;\r\n        localY = fract(py) - 0.5;\r\n        var radius = 0.5 - r.gap * 0.5;\r\n        dist = Math.sqrt(localX * localX + localY * localY) - radius;\r\n      } else if (mode === MODES.Hexagons) {\r\n        // Regular hexagonal tiles\r\n        var hScale = 0.866025404; // sqrt(3)/2\r\n        var hy = py / hScale;\r\n        var hRow = Math.floor(hy);\r\n        var hShift = ((hRow % 2 + 2) % 2) * 0.5;\r\n        var hx = px + hShift;\r\n        cellX = Math.floor(hx);\r\n        cellY = hRow;\r\n        localX = fract(hx) - 0.5;\r\n        localY = (fract(hy) - 0.5) * hScale;\r\n        var hexR = 0.5 - r.gap * 0.5;\r\n        dist = sdHexagon2(localX, localY, hexR);\r\n      } else if (mode === MODES.Voronoi) {\r\n        // Flagstone / cobblestone masonry\r\n        var vor = voronoi2(px, py, r.seed);\r\n        cellX = vor.cellX;\r\n        cellY = vor.cellY;\r\n        localX = 0;\r\n        localY = 0;\r\n        dist = r.gap - vor.edge;\r\n      } else if (mode === MODES.Herringbone) {\r\n        // Classic 45° interlocking herringbone paver bond\r\n        var hx = (px + py) * 0.5;\r\n        var hy = (py - px) * 0.5;\r\n        cellX = Math.floor(hx);\r\n        cellY = Math.floor(hy);\r\n        localX = fract(hx) - 0.5;\r\n        localY = fract(hy) - 0.5;\r\n        var halfHB = 0.5 - r.gap * 0.5;\r\n        dist = sdBox2(localX, localY, halfHB, halfHB, 0.02);\r\n      } else if (mode === MODES.Basketweave) {\r\n        // Paired horizontal and vertical bricks in 2x2 macro blocks\r\n        var bx = px * 0.5;\r\n        var by = py * 0.5;\r\n        var blkX = Math.floor(bx);\r\n        var blkY = Math.floor(by);\r\n        var isVert = ((blkX + blkY) % 2 + 2) % 2 === 1;\r\n        var subX = fract(bx);\r\n        var subY = fract(by);\r\n        if (isVert) {\r\n          cellX = blkX * 2 + Math.floor(subX * 2);\r\n          cellY = blkY * 2;\r\n          localX = (fract(subX * 2) - 0.5) * 0.5;\r\n          localY = subY - 0.5;\r\n          dist = sdBox2(localX, localY, 0.25 - r.gap * 0.5, 0.5 - r.gap * 0.5, 0.02);\r\n        } else {\r\n          cellX = blkX * 2;\r\n          cellY = blkY * 2 + Math.floor(subY * 2);\r\n          localX = subX - 0.5;\r\n          localY = (fract(subY * 2) - 0.5) * 0.5;\r\n          dist = sdBox2(localX, localY, 0.5 - r.gap * 0.5, 0.25 - r.gap * 0.5, 0.02);\r\n        }\r\n      } else if (mode === MODES.WoodPlanks) {\r\n        // Long staggered floorboards with beveled seams\r\n        var plankRow = Math.floor(py);\r\n        var plankShift = hash2(plankRow, 11, r.seed) * 2.0;\r\n        var plankX = px / 3.0 + plankShift;\r\n        cellX = Math.floor(plankX);\r\n        cellY = plankRow;\r\n        localX = (fract(plankX) - 0.5) * 3.0;\r\n        localY = fract(py) - 0.5;\r\n        dist = sdBox2(localX, localY, 1.5 - r.gap * 0.5, 0.5 - r.gap * 0.5, 0.02);\r\n      }\r\n\r\n      // Authentic Flat-Top with Beveled Chamfer and Recessed Mortar/Grout Groove\r\n      var fill = 1.0;\r\n      var edge = 0.0;\r\n      var relief = 0.0;\r\n      var bevelZone = Math.max(0.001, r.bevel * 0.35);\r\n\r\n      if (dist <= 0.0) {\r\n        // Inside shape face\r\n        fill = 1.0;\r\n        edge = 0.0;\r\n        var dInside = -dist;\r\n        if (dInside >= bevelZone) {\r\n          // Flat top! Bricks/tiles have flat faces, not domes.\r\n          relief = 1.0;\r\n        } else {\r\n          // Beveled slope\r\n          var tBevel = dInside / bevelZone;\r\n          relief = tBevel * tBevel * (3.0 - 2.0 * tBevel);\r\n        }\r\n      } else {\r\n        // In mortar / grout / shadow groove\r\n        var tMortar = clamp(dist / Math.max(0.001, r.gap * 0.5), 0.0, 1.0);\r\n        fill = smoothstep(r.softness, 0.0, dist);\r\n        edge = 1.0 - fill;\r\n        relief = -tMortar; // recessed groove\r\n      }\r\n\r\n      // Checker pattern odd/even mask\r\n      if (mode === MODES.Checker) {\r\n        var isOdd = ((cellX + cellY) % 2 + 2) % 2 === 1;\r\n        if (!isOdd) {\r\n          fill = 1.0 - fill;\r\n          edge = 1.0 - fill;\r\n        }\r\n      }\r\n\r\n      // Per-cell deterministic height variance and planar tilt\r\n      var cellHash = hash2(cellX, cellY, r.seed);\r\n      var tileHeight = 1.0 + (cellHash - 0.5) * r.heightVariance;\r\n      var tilt = 0.0;\r\n      if (r.tiltStrength > 0) {\r\n        var tiltX = hash2(cellX + 17, cellY, r.seed) - 0.5;\r\n        var tiltY = hash2(cellX, cellY + 31, r.seed) - 0.5;\r\n        tilt = (tiltX * localX + tiltY * localY) * r.tiltStrength;\r\n      }\r\n\r\n      var surface = fill >= edge ? (relief + tilt) * tileHeight : relief;\r\n      var rnd = cellHash;\r\n      var n = valueNoise2(u * r.noiseScale, v * r.noiseScale, r.seed);\r\n      var variation = (rnd - 0.5) * r.variation + (n - 0.5) * r.noiseStrength;\r\n\r\n      return {\r\n        fill: fill,\r\n        edge: edge,\r\n        surface: surface,\r\n        height: surface,\r\n        relief: relief,\r\n        variation: variation,\r\n        cellX: cellX,\r\n        cellY: cellY,\r\n        cellHash: cellHash,\r\n        dist: dist\r\n      };\r\n    }\r\n\r\n    return {\r\n      MODES: MODES,\r\n      MODE_NAMES: MODE_NAMES,\r\n      fract: fract,\r\n      clamp: clamp,\r\n      smoothstep: smoothstep,\r\n      hash2: hash2,\r\n      valueNoise2: valueNoise2,\r\n      voronoi2: voronoi2,\r\n      sdBox2: sdBox2,\r\n      sdHexagon2: sdHexagon2,\r\n      normalizeRecipe: normalizeRecipe,\r\n      evalPattern: evalPattern\r\n    };\r\n  })();\r\n}\r\n\r\n\n// PatternMaterial3D.runtime.js — procedural pattern recipe contributor for Material 3D Core.\r\nif (typeof THREE !== 'undefined' && !gdjs.__patternMaterial3D) {\r\n  gdjs.__patternMaterial3D = (function () {\r\n    var MODES = {\r\n      Solid: 0,\r\n      Grid: 1,\r\n      Brick: 2,\r\n      Checker: 3,\r\n      Stripes: 4,\r\n      Dots: 5,\r\n      Hexagons: 6,\r\n      Voronoi: 7,\r\n      Herringbone: 8,\r\n      Basketweave: 9,\r\n      WoodPlanks: 10\r\n    };\r\n    var GLSL = [\r\n      'varying vec2 vM3DPatternUv;',\r\n      'varying vec3 vM3DPatternNormal;',\r\n      'uniform float uM3DPatternMode,uM3DPatternSeed,uM3DPatternGap,uM3DPatternSoftness,uM3DPatternVariation,uM3DPatternNoiseScale,uM3DPatternNoiseStrength,uM3DPatternStrength,uM3DPatternOverwriteTexture,uM3DPatternAutoTiling,uM3DPatternRotation;',\r\n      'uniform vec2 uM3DPatternScale;',\r\n      'uniform vec3 uM3DPatternObjectScale;',\r\n      'uniform vec3 uM3DPatternPrimary,uM3DPatternSecondary,uM3DPatternBorder,uM3DPatternOverlayColor;',\r\n      'uniform float uM3DPatternSaturation;',\r\n      'uniform float uM3DPatternRoughPrimary,uM3DPatternRoughBorder,uM3DPatternMetalness;',\r\n      'struct M3DPatternResult{vec3 color;float roughness;float metalness;float height;};',\r\n      'M3DPatternResult m3dPatternResult;',\r\n      'float m3dHash(vec2 p){vec3 p3=fract(vec3(p.xyx)*0.1031+uM3DPatternSeed*0.017);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}',\r\n      'float m3dNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(m3dHash(i),m3dHash(i+vec2(1.,0.)),f.x),mix(m3dHash(i+vec2(0.,1.)),m3dHash(i+vec2(1.,1.)),f.x),f.y);}',\r\n      'float m3dVoronoi(vec2 p){vec2 i=floor(p),f=fract(p);float d1=8.,d2=8.;for(int y=-1;y<=1;y++){for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 q=g+vec2(m3dHash(i+g),m3dHash(i+g+19.3))-f;float d=dot(q,q);if(d<d1){d2=d1;d1=d;}else if(d<d2){d2=d;}}}return(sqrt(d2)-sqrt(d1))*0.5;}',\r\n      'float m3dBoxSDF(vec2 p,vec2 b,float r){r=min(r,min(b.x,b.y));vec2 q=abs(p)-b+vec2(r);return min(max(q.x,q.y),0.0)+length(max(q,0.0))-r;}',\r\n      'float m3dHexSDF(vec2 p,float r){vec3 k=vec3(-0.866025404,0.5,0.577350269);p=abs(p);float d=dot(k.xy,p);if(d<0.0)p-=2.0*d*k.xy;p-=vec2(clamp(p.x,-k.z*r,k.z*r),r);return(p.y>0.0?1.0:-1.0)*length(p);}',\r\n      'M3DPatternResult m3dPattern(vec2 uv){',\r\n      'vec2 aspect=vec2(1.);',\r\n      'if(uM3DPatternAutoTiling>0.5){vec3 nAbs=abs(vM3DPatternNormal);if(nAbs.z>=nAbs.x&&nAbs.z>=nAbs.y)aspect=uM3DPatternObjectScale.xy;else if(nAbs.x>=nAbs.y)aspect=uM3DPatternObjectScale.zy;else aspect=uM3DPatternObjectScale.xz;}',\r\n      'vec2 p=uv;',\r\n      'if(abs(uM3DPatternRotation)>0.001){float cR=cos(uM3DPatternRotation),sR=sin(uM3DPatternRotation);p=mat2(cR,sR,-sR,cR)*(p-0.5)+0.5;}',\r\n      'p=p*uM3DPatternScale*aspect;vec2 cell=floor(p);float d=1.0;int mode=int(uM3DPatternMode+.5);',\r\n      'if(mode==1){vec2 lp=fract(p)-0.5;vec2 bs=vec2(0.5-uM3DPatternGap*0.5);d=m3dBoxSDF(lp,bs,min(bs.y*0.12,uM3DPatternGap*0.35));}',\r\n      'else if(mode==2){float asp=2.85;vec2 pB=vec2(p.x/asp,p.y);float row=floor(pB.y);pB.x+=mod(row,2.0)*0.5;cell=floor(pB);vec2 lp=vec2((fract(pB.x)-0.5)*asp,fract(pB.y)-0.5);vec2 bs=vec2(0.5*asp-uM3DPatternGap*0.5,0.5-uM3DPatternGap*0.5);d=m3dBoxSDF(lp,bs,min(min(bs.x,bs.y)*0.2,uM3DPatternGap*0.4));}',\r\n      'else if(mode==3){vec2 lp=fract(p)-0.5;vec2 bs=vec2(0.5-uM3DPatternGap*0.5);d=m3dBoxSDF(lp,bs,0.01);}',\r\n      'else if(mode==4){cell=vec2(0.0,floor(p.y));d=abs(fract(p.y)-0.5)-(0.5-uM3DPatternGap*0.5);}',\r\n      'else if(mode==5){vec2 lp=fract(p)-0.5;d=length(lp)-(0.5-uM3DPatternGap*0.5);}',\r\n      'else if(mode==6){float hs=0.866025404;float hy=p.y/hs;float hr=floor(hy);float hx=p.x+mod(hr,2.0)*0.5;cell=vec2(floor(hx),hr);vec2 lp=vec2(fract(hx)-0.5,(fract(hy)-0.5)*hs);d=m3dHexSDF(lp,0.5-uM3DPatternGap*0.5);}',\r\n      'else if(mode==7){d=uM3DPatternGap-m3dVoronoi(p);}',\r\n      'else if(mode==8){vec2 hp=vec2((p.x+p.y)*0.5,(p.y-p.x)*0.5);cell=floor(hp);d=m3dBoxSDF(fract(hp)-0.5,vec2(0.5-uM3DPatternGap*0.5),0.02);}',\r\n      'else if(mode==9){vec2 bp=p*0.5;vec2 bc=floor(bp);float isV=mod(bc.x+bc.y,2.0);vec2 sb=fract(bp);if(isV>0.5){cell=vec2(bc.x*2.0+floor(sb.x*2.0),bc.y*2.0);d=m3dBoxSDF(vec2((fract(sb.x*2.0)-0.5)*0.5,sb.y-0.5),vec2(0.25-uM3DPatternGap*0.5,0.5-uM3DPatternGap*0.5),0.02);}else{cell=vec2(bc.x*2.0,bc.y*2.0+floor(sb.y*2.0));d=m3dBoxSDF(vec2(sb.x-0.5,(fract(sb.y*2.0)-0.5)*0.5),vec2(0.5-uM3DPatternGap*0.5,0.25-uM3DPatternGap*0.5),0.02);}}',\r\n      'else if(mode==10){float pr=floor(p.y);float ps=m3dHash(vec2(pr,11.0))*2.0;float px=p.x/3.0+ps;cell=vec2(floor(px),pr);d=m3dBoxSDF(vec2((fract(px)-0.5)*3.0,fract(p.y)-0.5),vec2(1.5-uM3DPatternGap*0.5,0.5-uM3DPatternGap*0.5),0.02);}',\r\n      'float fill=1.0,edge=0.0,relief=0.0;float bz=max(0.001,uM3DPatternGap*0.5);',\r\n      'if(d<=0.0){fill=1.0;edge=0.0;float din=-d;if(din>=bz){relief=1.0;}else{float t=din/bz;relief=t*t*(3.0-2.0*t);}}else{float tm=clamp(d/max(0.001,uM3DPatternGap*0.5),0.0,1.0);float aa=max(uM3DPatternSoftness,fwidth(d)*1.5);fill=1.0-smoothstep(0.0,aa,d);edge=1.0-fill;relief=-tm;}',\r\n      'if(mode==3){float isOdd=mod(cell.x+cell.y,2.0);if(isOdd<0.5){fill=1.0-fill;edge=1.0-fill;}}',\r\n      'float rnd=m3dHash(cell),n=m3dNoise(uv*uM3DPatternNoiseScale);float variation=(rnd-.5)*uM3DPatternVariation+(n-.5)*uM3DPatternNoiseStrength;',\r\n      'vec3 surface=mix(uM3DPatternPrimary,uM3DPatternSecondary,clamp(rnd+variation,0.,1.));M3DPatternResult r;r.color=mix(uM3DPatternBorder,surface,fill);r.roughness=mix(uM3DPatternRoughBorder,uM3DPatternRoughPrimary,fill);r.metalness=uM3DPatternMetalness;r.height=fill>=edge?relief:-edge;return r;}'\r\n    ].join('\\n');\r\n    function inject(shader,mat){var s=mat.__m3dPattern;if(!s)throw new Error('pattern state missing');Object.assign(shader.uniforms,s.uniforms);if(shader.fragmentShader.indexOf('#include <common>')<0||shader.vertexShader.indexOf('#include <uv_vertex>')<0)throw new Error('required Three.js UV chunks missing');var mapAnchor=shader.fragmentShader.indexOf('#include <map_fragment>')>=0?'#include <map_fragment>':(shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;')>=0?'diffuseColor *= sampledDiffuseColor;':null);if(!mapAnchor)throw new Error('required Three.js UV/map chunks missing');shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\\nvarying vec2 vM3DPatternUv;\\nvarying vec3 vM3DPatternNormal;').replace('#include <uv_vertex>','#include <uv_vertex>\\nvM3DPatternUv=uv;\\nvM3DPatternNormal=normal;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\\n'+GLSL).replace(mapAnchor,mapAnchor+'\\nm3dPatternResult=m3dPattern(vM3DPatternUv);\\nfloat m3dPatternLuma=dot(m3dPatternResult.color,vec3(.2126,.7152,.0722));\\nm3dPatternResult.color=mix(vec3(m3dPatternLuma),m3dPatternResult.color,uM3DPatternSaturation)*uM3DPatternOverlayColor;\\nif(uM3DPatternOverwriteTexture>0.5){\\ndiffuseColor.rgb=mix(diffuseColor.rgb,m3dPatternResult.color,uM3DPatternStrength);\\n}else{\\ndiffuseColor.rgb*=mix(vec3(1.),m3dPatternResult.color,uM3DPatternStrength);\\n}').replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\\nroughnessFactor=mix(roughnessFactor,m3dPatternResult.roughness,uM3DPatternStrength);').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\\nmetalnessFactor=mix(metalnessFactor,m3dPatternResult.metalness,uM3DPatternStrength);');}\r\n    if(gdjs.__m3dShaderChain)gdjs.__m3dShaderChain.register({id:'pattern-material',chunk:'map_fragment',order:420,isActive:function(m){return!!(m.__m3dPattern&&m.__m3dPattern.enabled&&m.__m3dPattern.uniforms&&m.__m3dPattern.uniforms.uM3DPatternStrength.value>0);},key:function(m){return m.__m3dPattern?m.__m3dPattern.key:'off';},inject:inject});\r\n    function n(v,d){v=Number(v);return Number.isFinite(v)?v:d;}function c(v){var p=String(v||'255;255;255').split(';'),x=new THREE.Color();x.setRGB(Math.max(0,Math.min(255,n(p[0],255)))/255,Math.max(0,Math.min(255,n(p[1],255)))/255,Math.max(0,Math.min(255,n(p[2],255)))/255,THREE.SRGBColorSpace);return x;}function rootOf(o){try{return o&&o.get3DRendererObject?o.get3DRendererObject():null;}catch(e){return null;}}\r\n    function calcScale(root,o){var sx=1,sy=1,sz=1;if(root&&root.scale){sx=Math.abs(root.scale.x)||1;sy=Math.abs(root.scale.y)||1;sz=Math.abs(root.scale.z)||1;}if(o&&typeof o.getWidth==='function'&&typeof o.getHeight==='function'&&typeof o.getDepth==='function'){var w=o.getWidth(),h=o.getHeight(),d=o.getDepth();if(w>0&&h>0&&d>0){sx=w;sy=h;sz=d;}}var maxDim=Math.max(sx,Math.max(sy,sz));var ref=maxDim<10?maxDim:100.0;if(ref>0){sx/=ref;sy/=ref;sz/=ref;}return[sx,sy,sz];}\r\n    var PATTERN_PRESETS = {\r\n      'Red Brick': {\r\n        type: 'Brick', scaleX: 8, scaleY: 8, gap: 0.06, softness: 0.02,\r\n        primary: '180;60;45', secondary: '140;45;35', border: '60;60;60',\r\n        roughPrimary: 0.8, roughBorder: 0.95, variation: 0.15\r\n      },\r\n      'Subway Tiles': {\r\n        type: 'Tiles', scaleX: 10, scaleY: 10, gap: 0.03, softness: 0.01,\r\n        primary: '240;240;240', secondary: '225;225;225', border: '80;80;80',\r\n        roughPrimary: 0.15, roughBorder: 0.85, variation: 0.05\r\n      },\r\n      'Herringbone Wood': {\r\n        type: 'Herringbone', scaleX: 6, scaleY: 6, gap: 0.025, softness: 0.015,\r\n        primary: '160;110;60', secondary: '130;85;45', border: '70;45;20',\r\n        roughPrimary: 0.5, roughBorder: 0.8, variation: 0.2\r\n      },\r\n      'Hexagon Mosaic': {\r\n        type: 'Hexagons', scaleX: 12, scaleY: 12, gap: 0.04, softness: 0.02,\r\n        primary: '200;210;220', secondary: '160;180;200', border: '50;50;50',\r\n        roughPrimary: 0.2, roughBorder: 0.85, variation: 0.1\r\n      },\r\n      'Checkerboard': {\r\n        type: 'Checker', scaleX: 8, scaleY: 8, gap: 0.01, softness: 0.01,\r\n        primary: '230;230;230', secondary: '30;30;30', border: '20;20;20',\r\n        roughPrimary: 0.3, roughBorder: 0.9, variation: 0.0\r\n      },\r\n      'Cobblestone': {\r\n        type: 'Voronoi', scaleX: 8, scaleY: 8, gap: 0.08, softness: 0.04,\r\n        primary: '130;125;120', secondary: '95;90;85', border: '40;40;40',\r\n        roughPrimary: 0.75, roughBorder: 0.95, variation: 0.2\r\n      },\r\n      'Noise Weathering': {\r\n        type: 'Noise', scaleX: 4, scaleY: 4, gap: 0.05, softness: 0.05,\r\n        primary: '150;145;140', secondary: '110;105;100', border: '50;50;50',\r\n        roughPrimary: 0.7, roughBorder: 0.9, noiseScale: 3, noiseStrength: 0.3\r\n      },\r\n      'Vertical Stripes': {\r\n        type: 'Stripes', scaleX: 10, scaleY: 10, gap: 0.03, softness: 0.01,\r\n        primary: '200;200;200', secondary: '50;50;50', border: '30;30;30',\r\n        roughPrimary: 0.4, roughBorder: 0.8, variation: 0.0\r\n      }\r\n    };\r\n\r\n    function read(b){\r\n      var presetName = b._getPreset ? String(b._getPreset()) : 'Custom';\r\n      var ps = PATTERN_PRESETS[presetName] || null;\r\n      var typeStr = ps && (!b._getPatternType || b._getPatternType() === 'Brick') ? ps.type : String(b._getPatternType ? b._getPatternType() : 'Brick');\r\n      return {\r\n        preset: presetName,\r\n        enabled: b._getEnabled ? !!b._getEnabled() : true,\r\n        mode: MODES[typeStr] ?? 0,\r\n        type: typeStr,\r\n        scaleX: Math.max(.001, n(b._getScaleX ? b._getScaleX() : (ps ? ps.scaleX : 8), ps ? ps.scaleX : 8)),\r\n        scaleY: Math.max(.001, n(b._getScaleY ? b._getScaleY() : (ps ? ps.scaleY : 8), ps ? ps.scaleY : 8)),\r\n        rotation: n(b._getRotationAngle ? b._getRotationAngle() : 0, 0),\r\n        seed: n(b._getSeed ? b._getSeed() : 1, 1),\r\n        gap: Math.max(0, Math.min(.49, n(b._getGapWidth ? b._getGapWidth() : (ps ? ps.gap : .06), ps ? ps.gap : .06))),\r\n        softness: Math.max(.0001, n(b._getEdgeSoftness ? b._getEdgeSoftness() : (ps ? ps.softness : .02), ps ? ps.softness : .02)),\r\n        primary: String(b._getPrimaryColor ? b._getPrimaryColor() : (ps ? ps.primary : '180;180;180')),\r\n        secondary: String(b._getSecondaryColor ? b._getSecondaryColor() : (ps ? ps.secondary : '130;130;130')),\r\n        border: String(b._getBorderColor ? b._getBorderColor() : (ps ? ps.border : '45;45;45')),\r\n        overlayColor: String(b._getTextureOverlayColor ? b._getTextureOverlayColor() : '255;255;255'),\r\n        saturation: Math.max(0, Math.min(2, n(b._getSaturation ? b._getSaturation() : 1, 1))),\r\n        variation: Math.max(0, n(b._getColorVariation ? b._getColorVariation() : (ps ? ps.variation : .15), ps ? ps.variation : .15)),\r\n        noiseScale: Math.max(.001, n(b._getNoiseScale ? b._getNoiseScale() : (ps ? ps.noiseScale : 2), ps ? ps.noiseScale : 2)),\r\n        noiseStrength: Math.max(0, n(b._getNoiseStrength ? b._getNoiseStrength() : (ps ? ps.noiseStrength : .15), ps ? ps.noiseStrength : .15)),\r\n        roughPrimary: Math.max(0, Math.min(1, n(b._getSurfaceRoughness ? b._getSurfaceRoughness() : (ps ? ps.roughPrimary : .6), ps ? ps.roughPrimary : .6))),\r\n        roughBorder: Math.max(0, Math.min(1, n(b._getBorderRoughness ? b._getBorderRoughness() : (ps ? ps.roughBorder : .9), ps ? ps.roughBorder : .9))),\r\n        metalness: Math.max(0, Math.min(1, n(b._getMetalness ? b._getMetalness() : 0, 0))),\r\n        strength: Math.max(0, Math.min(1, n(b._getStrength ? b._getStrength() : 1, 1))),\r\n        overwriteTexture: b._getOverwriteTexture ? !!b._getOverwriteTexture() : true,\r\n        autoTiling: b._getAutoTiling ? !!b._getAutoTiling() : true,\r\n        targetMode: b._getTargetMode ? String(b._getTargetMode()) : 'All materials',\r\n        materialIndex: b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\r\n        materialName: b._getMaterialName ? String(b._getMaterialName()) : '',\r\n        meshName: b._getMeshName ? String(b._getMeshName()) : ''\r\n      };\r\n    }\r\n    function matchesTarget(p,mat,ctx){if(!p)return true;var m=p.targetMode||'All materials';if(m==='All materials')return true;if(m==='First material')return ctx&&ctx.slot!==undefined?ctx.slot===0:true;if(m==='Material index'){var idx=Number(p.materialIndex||0);return ctx&&ctx.slot!==undefined?ctx.slot===idx:true;}if(m==='Material name'){var nm=String(p.materialName||'');return mat&&mat.name===nm;}if(m==='Mesh name'){var mn=String(p.meshName||'');return ctx&&ctx.mesh&&ctx.mesh.name===mn;}return true;}\r\n    function uniforms(p,root,o){var sc=calcScale(root,o);return{uM3DPatternMode:{value:p.mode},uM3DPatternSeed:{value:p.seed},uM3DPatternScale:{value:new THREE.Vector2(p.scaleX,p.scaleY)},uM3DPatternRotation:{value:(p.rotation||0)*Math.PI/180},uM3DPatternGap:{value:p.gap},uM3DPatternSoftness:{value:p.softness},uM3DPatternPrimary:{value:c(p.primary)},uM3DPatternSecondary:{value:c(p.secondary)},uM3DPatternBorder:{value:c(p.border)},uM3DPatternOverlayColor:{value:c(p.overlayColor)},uM3DPatternSaturation:{value:p.saturation},uM3DPatternVariation:{value:p.variation},uM3DPatternNoiseScale:{value:p.noiseScale},uM3DPatternNoiseStrength:{value:p.noiseStrength},uM3DPatternRoughPrimary:{value:p.roughPrimary},uM3DPatternRoughBorder:{value:p.roughBorder},uM3DPatternMetalness:{value:p.metalness},uM3DPatternStrength:{value:p.strength},uM3DPatternOverwriteTexture:{value:p.overwriteTexture?1:0},uM3DPatternAutoTiling:{value:p.autoTiling?1:0},uM3DPatternObjectScale:{value:new THREE.Vector3(sc[0],sc[1],sc[2])}};}\r\n    function stateOf(b){if(!b.__patternMaterial3DState)b.__patternMaterial3DState={root:null,params:null,uniforms:null,contributor:null,state:'Uninitialized',error:'',appliedGeneration:-1};return b.__patternMaterial3DState;}\r\n    function syncUniforms(u,p,root,o){var sc=calcScale(root,o);u.uM3DPatternMode.value=p.mode;u.uM3DPatternSeed.value=p.seed;u.uM3DPatternScale.value.set(p.scaleX,p.scaleY);u.uM3DPatternRotation.value=(p.rotation||0)*Math.PI/180;u.uM3DPatternGap.value=p.gap;u.uM3DPatternSoftness.value=p.softness;u.uM3DPatternPrimary.value.copy(c(p.primary));u.uM3DPatternSecondary.value.copy(c(p.secondary));u.uM3DPatternBorder.value.copy(c(p.border));u.uM3DPatternOverlayColor.value.copy(c(p.overlayColor));u.uM3DPatternSaturation.value=p.saturation;u.uM3DPatternVariation.value=p.variation;u.uM3DPatternNoiseScale.value=p.noiseScale;u.uM3DPatternNoiseStrength.value=p.noiseStrength;u.uM3DPatternRoughPrimary.value=p.roughPrimary;u.uM3DPatternRoughBorder.value=p.roughBorder;u.uM3DPatternMetalness.value=p.metalness;u.uM3DPatternStrength.value=p.strength;u.uM3DPatternOverwriteTexture.value=p.overwriteTexture?1:0;u.uM3DPatternAutoTiling.value=p.autoTiling?1:0;u.uM3DPatternObjectScale.value.set(sc[0],sc[1],sc[2]);}\r\n    function sync(b,o){var s=stateOf(b),root=rootOf(o);if(!root){s.state='WaitingForRenderer';s.error='No 3D renderer is available.';return false;}if(!gdjs.__materialController3D){s.state='Failed';s.error='Material 3D controller is not loaded.';return false;}var p=read(b);s.root=root;s.params=p;s.recipe=gdjs.__patternMath3D?gdjs.__patternMath3D.normalizeRecipe(p):null;root.__m3dPatternRecipe=s.recipe;if(!s.uniforms)s.uniforms=uniforms(p,root,o);else syncUniforms(s.uniforms,p,root,o);if(!s.contributor)s.contributor={id:'pattern-material',order:420,requiresPhysical:function(){return false;},attach:function(mat,ctx){if(!mat||!matchesTarget(s.params,mat,ctx))return;if(ctx&&ctx.mesh&&gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial({mesh:ctx.mesh,slot:ctx.slot,material:mat},ctx.root);}mat.__m3dPattern={enabled:s.params.enabled,key:'procedural-v1',uniforms:s.uniforms};if(gdjs.__m3dShaderChain)gdjs.__m3dShaderChain.install(mat);mat.needsUpdate=true;},detach:function(mat,ctx){if(mat&&matchesTarget(s.params,mat,ctx)){mat.__m3dPattern=null;mat.needsUpdate=true;}}};gdjs.__materialController3D.registerContributor(root,b,s.contributor);var ts=gdjs.__materialController3D.resolveBehaviorTargets?gdjs.__materialController3D.resolveBehaviorTargets(root,b):gdjs.__materialController3D.getTargets(root);if(!ts.length&&typeof gdjs.__materialController3D.findLiveTargets==='function'){ts=gdjs.__materialController3D.findLiveTargets(root);}for(var i=0;i<ts.length;i++){var mat=ts[i].material;if(!mat||!matchesTarget(p,mat,ts[i]))continue;if(gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial(ts[i],root);}var needsInstall=!mat.__m3dPattern||(gdjs.__m3dShaderChain&&!gdjs.__m3dShaderChain.isInstalled(mat));var enabledChanged=mat.__m3dPattern&&mat.__m3dPattern.enabled!==p.enabled;mat.__m3dPattern={enabled:p.enabled,key:'procedural-v1',uniforms:s.uniforms};if(needsInstall&&gdjs.__m3dShaderChain){gdjs.__m3dShaderChain.install(mat);mat.needsUpdate=true;}else if(enabledChanged){mat.needsUpdate=true;}}var cs=gdjs.__materialController3D.getState(root,false);s.appliedGeneration=cs?cs.generation:0;s.state=ts.length?'Ready':'WaitingForMesh';s.error=ts.length?'':'No 3D meshes found on object.';return true;}\r\n    function tick(b,o){var s=stateOf(b),root=rootOf(o);if(!root||s.state==='Uninitialized'||s.root!==root)return sync(b,o);var cs=gdjs.__materialController3D&&gdjs.__materialController3D.getState(root,false),g=cs?cs.generation:0;return g!==s.appliedGeneration?sync(b,o):true;}\r\n    function dispose(b){var s=stateOf(b);if(s.root){if(s.root.__m3dPatternRecipe)delete s.root.__m3dPatternRecipe;var ts=gdjs.__materialController3D?gdjs.__materialController3D.getTargets(s.root):[];if(!ts.length&&gdjs.__materialController3D&&typeof gdjs.__materialController3D.findLiveTargets==='function'){ts=gdjs.__materialController3D.findLiveTargets(s.root);}for(var i=0;i<ts.length;i++){if(ts[i].material&&ts[i].material.__m3dPattern){ts[i].material.__m3dPattern=null;ts[i].material.needsUpdate=true;}}if(gdjs.__materialController3D)gdjs.__materialController3D.unregisterContributor(s.root,b);}s.root=null;s.state='Uninitialized';}\r\n    function getActiveRecipe(root){return root&&root.__m3dPatternRecipe?root.__m3dPatternRecipe:null;}\r\n    return{read:read,stateOf:stateOf,sync:sync,tick:tick,dispose:dispose,inject:inject,modes:MODES,presets:PATTERN_PRESETS,getActiveRecipe:getActiveRecipe,calcScale:calcScale};\r\n  })();\r\n}\r\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b && gdjs.__patternMaterial3D) gdjs.__patternMaterial3D.tick(b, o[0]);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__patternMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__patternMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPreset",
+          "fullName": "Set pattern preset",
+          "sentence": "Set _PARAM0_ pattern preset to _PARAM2_",
+          "description": "Choose a procedural pattern preset.",
+          "functionType": "Action",
+          "group": "Presets & Pattern",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Pattern preset",
+              "supplementaryInformation": "[\"Custom\",\"Red Brick\",\"Subway Tiles\",\"Herringbone Wood\",\"Hexagon Mosaic\",\"Checkerboard\",\"Cobblestone\",\"Noise Weathering\",\"Vertical Stripes\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setPreset) b._setPreset(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsPreset",
+          "fullName": "Pattern preset is active",
+          "sentence": "_PARAM0_ pattern preset is _PARAM2_",
+          "description": "Check whether a pattern preset is active.",
+          "functionType": "Condition",
+          "group": "Presets & Pattern",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Pattern preset",
+              "supplementaryInformation": "[\"Custom\",\"Red Brick\",\"Subway Tiles\",\"Herringbone Wood\",\"Hexagon Mosaic\",\"Checkerboard\",\"Cobblestone\",\"Noise Weathering\",\"Vertical Stripes\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = String(gdjs.__patternMaterial3D.read(b).preset || \"Custom\") === String(eventsFunctionContext.getArgument(\"Value\"));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Preset",
+          "fullName": "Pattern preset name",
+          "sentence": "",
+          "description": "Current pattern preset name.",
+          "functionType": "StringExpression",
+          "group": "Presets & Pattern",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Custom\";\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = String(gdjs.__patternMaterial3D.read(b).preset || \"Custom\");\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set enabled",
+          "sentence": "Set _PARAM0_ enabled to _PARAM2_",
+          "description": "Change enabled.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPatternType",
+          "fullName": "Set pattern type",
+          "sentence": "Set _PARAM0_ pattern type to _PARAM2_",
+          "description": "Change pattern type.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "pattern type",
+              "supplementaryInformation": "[\"Solid\",\"Grid\",\"Brick\",\"Checker\",\"Stripes\",\"Dots\",\"Hexagons\",\"Voronoi\",\"Herringbone\",\"Basketweave\",\"WoodPlanks\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPatternType(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScaleX",
+          "fullName": "Set scale X",
+          "sentence": "Set _PARAM0_ scale X to _PARAM2_",
+          "description": "Change scale X.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scale X"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScaleX(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScaleY",
+          "fullName": "Set scale Y",
+          "sentence": "Set _PARAM0_ scale Y to _PARAM2_",
+          "description": "Change scale Y.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scale Y"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScaleY(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRotationAngle",
+          "fullName": "Set rotation angle",
+          "sentence": "Set _PARAM0_ rotation angle to _PARAM2_",
+          "description": "Change rotation angle.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "rotation angle"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setRotationAngle(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSeed",
+          "fullName": "Set seed",
+          "sentence": "Set _PARAM0_ seed to _PARAM2_",
+          "description": "Change seed.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "seed"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSeed(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetGapWidth",
+          "fullName": "Set gap width",
+          "sentence": "Set _PARAM0_ gap width to _PARAM2_",
+          "description": "Change gap width.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "gap width"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setGapWidth(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEdgeSoftness",
+          "fullName": "Set edge softness",
+          "sentence": "Set _PARAM0_ edge softness to _PARAM2_",
+          "description": "Change edge softness.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "edge softness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEdgeSoftness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPrimaryColor",
+          "fullName": "Set primary colour",
+          "sentence": "Set _PARAM0_ primary colour to _PARAM2_",
+          "description": "Change primary colour.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "primary colour"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPrimaryColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSecondaryColor",
+          "fullName": "Set secondary colour",
+          "sentence": "Set _PARAM0_ secondary colour to _PARAM2_",
+          "description": "Change secondary colour.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "secondary colour"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSecondaryColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetBorderColor",
+          "fullName": "Set border colour",
+          "sentence": "Set _PARAM0_ border colour to _PARAM2_",
+          "description": "Change border colour.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "border colour"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setBorderColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTextureOverlayColor",
+          "fullName": "Set texture overlay colour",
+          "sentence": "Set _PARAM0_ texture overlay colour to _PARAM2_",
+          "description": "Change texture overlay colour.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "texture overlay colour"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTextureOverlayColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSaturation",
+          "fullName": "Set saturation",
+          "sentence": "Set _PARAM0_ saturation to _PARAM2_",
+          "description": "Change saturation.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "saturation"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSaturation(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetColorVariation",
+          "fullName": "Set colour variation",
+          "sentence": "Set _PARAM0_ colour variation to _PARAM2_",
+          "description": "Change colour variation.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "colour variation"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setColorVariation(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetNoiseScale",
+          "fullName": "Set noise scale",
+          "sentence": "Set _PARAM0_ noise scale to _PARAM2_",
+          "description": "Change noise scale.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "noise scale"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setNoiseScale(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetNoiseStrength",
+          "fullName": "Set noise strength",
+          "sentence": "Set _PARAM0_ noise strength to _PARAM2_",
+          "description": "Change noise strength.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "noise strength"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setNoiseStrength(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSurfaceRoughness",
+          "fullName": "Set surface roughness",
+          "sentence": "Set _PARAM0_ surface roughness to _PARAM2_",
+          "description": "Change surface roughness.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "surface roughness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSurfaceRoughness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetBorderRoughness",
+          "fullName": "Set border roughness",
+          "sentence": "Set _PARAM0_ border roughness to _PARAM2_",
+          "description": "Change border roughness.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "border roughness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setBorderRoughness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMetalness",
+          "fullName": "Set metalness",
+          "sentence": "Set _PARAM0_ metalness to _PARAM2_",
+          "description": "Change metalness.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "metalness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMetalness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetStrength",
+          "fullName": "Set strength",
+          "sentence": "Set _PARAM0_ strength to _PARAM2_",
+          "description": "Change strength.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "strength"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setStrength(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetOverwriteTexture",
+          "fullName": "Set overwrite texture",
+          "sentence": "Set _PARAM0_ overwrite texture to _PARAM2_",
+          "description": "Change overwrite texture.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "overwrite texture"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setOverwriteTexture(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAutoTiling",
+          "fullName": "Set auto tiling",
+          "sentence": "Set _PARAM0_ auto tiling to _PARAM2_",
+          "description": "Change auto tiling.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "auto tiling"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setAutoTiling(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "RandomizeSeed",
+          "fullName": "Randomize recipe seed",
+          "sentence": "Randomize _PARAM0_ recipe seed",
+          "description": "Assign a new stable random seed.",
+          "functionType": "Action",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    b._setSeed(Math.floor(Math.random() * 2147483647));\n    gdjs.__patternMaterial3D.sync(b, o[0]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsReady",
+          "fullName": "Pattern material is ready",
+          "sentence": "_PARAM0_ pattern material is ready",
+          "description": "Contributor is attached to Core.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__patternMaterial3D.stateOf(b).state === \"Ready\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsShaderActive",
+          "fullName": "Pattern shader is active",
+          "sentence": "_PARAM0_ pattern shader is active",
+          "description": "The injector reached the compiled shader.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__materialController3D && gdjs.__m3dShaderChain) {\n  var root = o[0].get3DRendererObject ? o[0].get3DRendererObject() : null;\n  var t = root ? gdjs.__materialController3D.getTargets(root) : [];\n  r = t.length > 0 && gdjs.__m3dShaderChain.hasInjector(t[0].material, \"pattern-material\");\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsOverwriteTexture",
+          "fullName": "Overwrite texture is enabled",
+          "sentence": "_PARAM0_ is overwriting texture",
+          "description": "Whether the underlying texture is being overwritten by pattern colors.",
+          "functionType": "Condition",
+          "group": "Recipe",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = !!gdjs.__patternMaterial3D.read(b).overwriteTexture;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsAutoTiling",
+          "fullName": "Auto tiling is enabled",
+          "sentence": "_PARAM0_ auto tiling is enabled",
+          "description": "Whether auto tiling scales pattern repetition proportionally with object dimensions.",
+          "functionType": "Condition",
+          "group": "Structure",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = !!gdjs.__patternMaterial3D.read(b).autoTiling;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "RecipeSeed",
+          "fullName": "Recipe seed",
+          "sentence": "",
+          "description": "Current deterministic seed.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0;\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__patternMaterial3D.read(b).seed;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PatternType",
+          "fullName": "Pattern type",
+          "sentence": "",
+          "description": "Current pattern type.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"\";\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__patternMaterial3D.read(b).type;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "RotationAngle",
+          "fullName": "Pattern rotation angle",
+          "sentence": "",
+          "description": "Current pattern rotation angle in degrees.",
+          "functionType": "Expression",
+          "group": "Structure",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0;\nif (o.length && gdjs.__patternMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getRotationAngle) r = Number(b._getRotationAngle());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Which materials to drive.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setTargetMode) b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialIndex) b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialName) b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__patternMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMeshName) b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__patternMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active targeting mode.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"All materials\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getTargetMode) r = String(b._getTargetMode());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Target material index",
+          "sentence": "",
+          "description": "Target slot index.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialIndex) r = Number(b._getMaterialIndex());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Target material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialName) r = String(b._getMaterialName());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Target mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPatterns3D::TiledCustomPatternMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMeshName) r = String(b._getMeshName());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

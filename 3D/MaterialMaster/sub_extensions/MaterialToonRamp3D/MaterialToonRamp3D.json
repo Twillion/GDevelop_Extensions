@@ -1,0 +1,606 @@
+{
+  "name": "MaterialToonRamp3D",
+  "fullName": "Material 3D: Toon Ramp",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Stepped cel-shading and anime toon lighting on Material 3D Core.",
+  "description": "**Material 3D: Toon Ramp** quantizes scene lighting into crisp anime, comic, and retro cel-shaded bands.\n\n### Features\n- **Multi-Band Stepped Diffuse:** Stepped quantization of direct and ambient lighting.\n- **Adjustable Shadow Smoothness:** Razor-sharp anime cutoffs or soft gradient transitions.\n- **Hard Anime Specular:** Sharp specular cutoffs for stylized glossy highlights.\n- **Zero-Recompile Animation:** Dynamically alter band count and sharpness in events.\n- **ShaderChain Integration:** Injects at Band 610 right after direct lighting accumulation.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InRvb25TaGFkb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIyIiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC42Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxNDExMTgiIHN0cm9rZT0iIzMwMjYzOCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBDZWwtc2hhZGVkIG11bHRpLWJhbmQgc3BoZXJlIC0tPgogIDwhLS0gQmFzZSBTaGFkb3cgQmFuZCAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMiIgZmlsbD0iIzJhMWE0MCIgZmlsdGVyPSJ1cmwoI3Rvb25TaGFkb3cpIi8+CiAgPCEtLSBNaWR0b25lIEJhbmQgKENyZXNjZW50KSAtLT4KICA8cGF0aCBkPSJNIDMyIDEwIEEgMjIgMjIgMCAwIDEgNTQgMzIgQSAyMiAyMiAwIDAgMSAzMiA1NCBBIDIwIDIyIDAgMCAwIDQ2IDMyIEEgMjAgMjIgMCAwIDAgMzIgMTAgWiIgZmlsbD0iIzZhMzU5YyIvPgogIDwhLS0gTGl0IEJhbmQgLS0+CiAgPHBhdGggZD0iTSAzMiAxMCBBIDIyIDIyIDAgMCAxIDQ4IDIwIEEgMTggMTggMCAwIDAgMjQgMTIgQSAyMiAyMiAwIDAgMSAzMiAxMCBaIiBmaWxsPSIjYjg2YmZmIi8+CiAgPCEtLSBIYXJkIEFuaW1lIEhpZ2hsaWdodCAtLT4KICA8ZWxsaXBzZSBjeD0iMjYiIGN5PSIyMiIgcng9IjQiIHJ5PSI2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMzAgMjYgMjIpIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBPdXRsaW5lIC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjA4MWMiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InRvb25TaGFkb3ciIHg9Ii0xMCUiIHk9Ii0xMCUiIHdpZHRoPSIxMjAlIiBoZWlnaHQ9IjEyMCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIyIiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC42Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxNDExMTgiIHN0cm9rZT0iIzMwMjYzOCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBDZWwtc2hhZGVkIG11bHRpLWJhbmQgc3BoZXJlIC0tPgogIDwhLS0gQmFzZSBTaGFkb3cgQmFuZCAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMiIgZmlsbD0iIzJhMWE0MCIgZmlsdGVyPSJ1cmwoI3Rvb25TaGFkb3cpIi8+CiAgPCEtLSBNaWR0b25lIEJhbmQgKENyZXNjZW50KSAtLT4KICA8cGF0aCBkPSJNIDMyIDEwIEEgMjIgMjIgMCAwIDEgNTQgMzIgQSAyMiAyMiAwIDAgMSAzMiA1NCBBIDIwIDIyIDAgMCAwIDQ2IDMyIEEgMjAgMjIgMCAwIDAgMzIgMTAgWiIgZmlsbD0iIzZhMzU5YyIvPgogIDwhLS0gTGl0IEJhbmQgLS0+CiAgPHBhdGggZD0iTSAzMiAxMCBBIDIyIDIyIDAgMCAxIDQ4IDIwIEEgMTggMTggMCAwIDAgMjQgMTIgQSAyMiAyMiAwIDAgMSAzMiAxMCBaIiBmaWxsPSIjYjg2YmZmIi8+CiAgPCEtLSBIYXJkIEFuaW1lIEhpZ2hsaWdodCAtLT4KICA8ZWxsaXBzZSBjeD0iMjYiIGN5PSIyMiIgcng9IjQiIHJ5PSI2IiB0cmFuc2Zvcm09InJvdGF0ZSgtMzAgMjYgMjIpIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBPdXRsaW5lIC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMjA4MWMiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K",
+  "tags": [
+    "3D",
+    "material",
+    "toon",
+    "cel",
+    "anime",
+    "comic",
+    "shading",
+    "ramp",
+    "shader"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// ToonRampMaterial3D.runtime.js — Stepped anime cel-shading contributor for Material 3D Suite.\n// Quantizes direct and ambient lighting into stepped bands with hard specular highlights via ShaderChain Band 610.\n\nif (typeof THREE !== 'undefined' && !gdjs.__toonRampMaterial3D) {\n  gdjs.__toonRampMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:          b._getEnabled          ? !!b._getEnabled() : true,\n        steps:            clamp(finite(b._getSteps ? b._getSteps() : 3.0, 3.0), 2.0, 8.0),\n        shadowSmoothness: clamp(finite(b._getShadowSmoothness ? b._getShadowSmoothness() : 0.05, 0.05), 0.0, 0.5),\n        hardSpecular:     b._getHardSpecular     ? !!b._getHardSpecular() : true,\n        targetMode:       b._getTargetMode       ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:    b._getMaterialIndex    ? Number(b._getMaterialIndex()) : 0,\n        materialName:     b._getMaterialName     ? String(b._getMaterialName()) : '',\n        meshName:         b._getMeshName         ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__toonRampState) {\n        b.__toonRampState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return b.__toonRampState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 610 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dToonRamp;\n      if (!s || !s.uniforms) throw new Error('ToonRamp state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DToonEnabled') < 0) {\n        var header = [\n          'uniform float uM3DToonEnabled;',\n          'uniform float uM3DToonSteps;',\n          'uniform float uM3DToonSmoothness;',\n          'uniform float uM3DToonHardSpecular;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DToonEnabled > 0.5) {',\n        '  float _m3dDiffuseLum = max(0.0001, dot(reflectedLight.directDiffuse, vec3(0.299, 0.587, 0.114)));',\n        '  float _m3dSteps = max(2.0, uM3DToonSteps);',\n        '  float _m3dFrac = fract(_m3dDiffuseLum * _m3dSteps);',\n        '  float _m3dSoft = (uM3DToonSmoothness > 0.001) ? smoothstep(0.5 - uM3DToonSmoothness, 0.5 + uM3DToonSmoothness, _m3dFrac) : step(0.5, _m3dFrac);',\n        '  float _m3dSteppedLum = (floor(_m3dDiffuseLum * _m3dSteps) + _m3dSoft) / _m3dSteps;',\n        '  reflectedLight.directDiffuse *= (_m3dSteppedLum / _m3dDiffuseLum);',\n        '  if (uM3DToonHardSpecular > 0.5) {',\n        '    float _m3dSpecLum = dot(reflectedLight.directSpecular, vec3(0.299, 0.587, 0.114));',\n        '    reflectedLight.directSpecular = (_m3dSpecLum > 0.2) ? (reflectedLight.directSpecular * 1.5) : vec3(0.0);',\n        '  }',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <lights_fragment_end>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <lights_fragment_end>',\n          '#include <lights_fragment_end>\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var fallbackBody = [\n          'if (uM3DToonEnabled > 0.5) {',\n          '  float _m3dLum = max(0.0001, dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114)));',\n          '  float _m3dSteps = max(2.0, uM3DToonSteps);',\n          '  float _m3dSteppedLum = floor(_m3dLum * _m3dSteps + 0.5) / _m3dSteps;',\n          '  gl_FragColor.rgb *= (_m3dSteppedLum / _m3dLum);',\n          '}'\n        ].join('\\n');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + fallbackBody\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'toon-ramp',\n        chunk: 'lights_fragment_end',\n        order: 610,\n        isActive: function (m) {\n          return !!(m && m.__m3dToonRamp && m.__m3dToonRamp.enabled);\n        },\n        key: function (m) {\n          return m.__m3dToonRamp && m.__m3dToonRamp.enabled ? 'toon-ramp-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      return {\n        uM3DToonEnabled:      { value: params.enabled ? 1.0 : 0.0 },\n        uM3DToonSteps:        { value: params.steps },\n        uM3DToonSmoothness:   { value: params.shadowSmoothness },\n        uM3DToonHardSpecular: { value: params.hardSpecular ? 1.0 : 0.0 }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      u.uM3DToonEnabled.value = params.enabled ? 1.0 : 0.0;\n      u.uM3DToonSteps.value = params.steps;\n      u.uM3DToonSmoothness.value = params.shadowSmoothness;\n      u.uM3DToonHardSpecular.value = params.hardSpecular ? 1.0 : 0.0;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dToonRamp;\n      if (!mat.__m3dToonRamp) {\n        mat.__m3dToonRamp = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dToonRamp.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dToonRamp.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dToonRamp) {\n        mat.__m3dToonRamp.enabled = false;\n        if (mat.__m3dToonRamp.uniforms) {\n          mat.__m3dToonRamp.uniforms.uM3DToonEnabled.value = 0.0;\n        }\n        delete mat.__m3dToonRamp;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'toon-ramp',\n          order: 610,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dToonRamp && mat.__m3dToonRamp.uniforms) {\n          syncUniforms(mat.__m3dToonRamp.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "ToonRampMaterial3D",
+      "fullName": "Material 3D: Toon Ramp",
+      "description": "Converts scene lighting into stepped anime and comic cel-shading with adjustable shadow steps and hard glint highlights.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable toon ramp cel-shading.",
+          "value": "true",
+          "group": "Toon Ramp"
+        },
+        {
+          "name": "Steps",
+          "type": "Number",
+          "label": "Diffuse steps",
+          "description": "Number of distinct cel-shaded light bands (2 to 8).",
+          "value": "3.0",
+          "group": "Toon Ramp"
+        },
+        {
+          "name": "ShadowSmoothness",
+          "type": "Number",
+          "label": "Shadow smoothness",
+          "description": "Softness of the boundary between cel bands (0.0 for razor-sharp anime, 0.2 for soft gradient).",
+          "value": "0.05",
+          "group": "Toon Ramp"
+        },
+        {
+          "name": "HardSpecular",
+          "type": "Boolean",
+          "label": "Hard specular",
+          "description": "Convert smooth glossy specular highlights into sharp, stylized anime glints.",
+          "value": "true",
+          "group": "Toon Ramp"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object to apply to.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material slot index",
+          "description": "Used when Target mode is \"Material index\". 0 is first slot.",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Used when Target mode is \"Material name\". Matches authored .glb material name.",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Used when Target mode is \"Mesh name\". Matches authored .glb mesh node name.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// ToonRampMaterial3D.runtime.js — Stepped anime cel-shading contributor for Material 3D Suite.\n// Quantizes direct and ambient lighting into stepped bands with hard specular highlights via ShaderChain Band 610.\n\nif (typeof THREE !== 'undefined' && !gdjs.__toonRampMaterial3D) {\n  gdjs.__toonRampMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:          b._getEnabled          ? !!b._getEnabled() : true,\n        steps:            clamp(finite(b._getSteps ? b._getSteps() : 3.0, 3.0), 2.0, 8.0),\n        shadowSmoothness: clamp(finite(b._getShadowSmoothness ? b._getShadowSmoothness() : 0.05, 0.05), 0.0, 0.5),\n        hardSpecular:     b._getHardSpecular     ? !!b._getHardSpecular() : true,\n        targetMode:       b._getTargetMode       ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:    b._getMaterialIndex    ? Number(b._getMaterialIndex()) : 0,\n        materialName:     b._getMaterialName     ? String(b._getMaterialName()) : '',\n        meshName:         b._getMeshName         ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__toonRampState) {\n        b.__toonRampState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return b.__toonRampState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 610 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dToonRamp;\n      if (!s || !s.uniforms) throw new Error('ToonRamp state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DToonEnabled') < 0) {\n        var header = [\n          'uniform float uM3DToonEnabled;',\n          'uniform float uM3DToonSteps;',\n          'uniform float uM3DToonSmoothness;',\n          'uniform float uM3DToonHardSpecular;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DToonEnabled > 0.5) {',\n        '  float _m3dDiffuseLum = max(0.0001, dot(reflectedLight.directDiffuse, vec3(0.299, 0.587, 0.114)));',\n        '  float _m3dSteps = max(2.0, uM3DToonSteps);',\n        '  float _m3dFrac = fract(_m3dDiffuseLum * _m3dSteps);',\n        '  float _m3dSoft = (uM3DToonSmoothness > 0.001) ? smoothstep(0.5 - uM3DToonSmoothness, 0.5 + uM3DToonSmoothness, _m3dFrac) : step(0.5, _m3dFrac);',\n        '  float _m3dSteppedLum = (floor(_m3dDiffuseLum * _m3dSteps) + _m3dSoft) / _m3dSteps;',\n        '  reflectedLight.directDiffuse *= (_m3dSteppedLum / _m3dDiffuseLum);',\n        '  if (uM3DToonHardSpecular > 0.5) {',\n        '    float _m3dSpecLum = dot(reflectedLight.directSpecular, vec3(0.299, 0.587, 0.114));',\n        '    reflectedLight.directSpecular = (_m3dSpecLum > 0.2) ? (reflectedLight.directSpecular * 1.5) : vec3(0.0);',\n        '  }',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <lights_fragment_end>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <lights_fragment_end>',\n          '#include <lights_fragment_end>\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var fallbackBody = [\n          'if (uM3DToonEnabled > 0.5) {',\n          '  float _m3dLum = max(0.0001, dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114)));',\n          '  float _m3dSteps = max(2.0, uM3DToonSteps);',\n          '  float _m3dSteppedLum = floor(_m3dLum * _m3dSteps + 0.5) / _m3dSteps;',\n          '  gl_FragColor.rgb *= (_m3dSteppedLum / _m3dLum);',\n          '}'\n        ].join('\\n');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + fallbackBody\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'toon-ramp',\n        chunk: 'lights_fragment_end',\n        order: 610,\n        isActive: function (m) {\n          return !!(m && m.__m3dToonRamp && m.__m3dToonRamp.enabled);\n        },\n        key: function (m) {\n          return m.__m3dToonRamp && m.__m3dToonRamp.enabled ? 'toon-ramp-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      return {\n        uM3DToonEnabled:      { value: params.enabled ? 1.0 : 0.0 },\n        uM3DToonSteps:        { value: params.steps },\n        uM3DToonSmoothness:   { value: params.shadowSmoothness },\n        uM3DToonHardSpecular: { value: params.hardSpecular ? 1.0 : 0.0 }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      u.uM3DToonEnabled.value = params.enabled ? 1.0 : 0.0;\n      u.uM3DToonSteps.value = params.steps;\n      u.uM3DToonSmoothness.value = params.shadowSmoothness;\n      u.uM3DToonHardSpecular.value = params.hardSpecular ? 1.0 : 0.0;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dToonRamp;\n      if (!mat.__m3dToonRamp) {\n        mat.__m3dToonRamp = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dToonRamp.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dToonRamp.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dToonRamp) {\n        mat.__m3dToonRamp.enabled = false;\n        if (mat.__m3dToonRamp.uniforms) {\n          mat.__m3dToonRamp.uniforms.uM3DToonEnabled.value = 0.0;\n        }\n        delete mat.__m3dToonRamp;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'toon-ramp',\n          order: 610,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dToonRamp && mat.__m3dToonRamp.uniforms) {\n          syncUniforms(mat.__m3dToonRamp.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__toonRampMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__toonRampMaterial3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__toonRampMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__toonRampMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set toon shading enabled",
+          "sentence": "Set _PARAM0_ toon shading enabled to _PARAM2_",
+          "description": "Change toon shading enabled.",
+          "functionType": "Action",
+          "group": "Toon Ramp",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "toon shading enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSteps",
+          "fullName": "Set diffuse steps",
+          "sentence": "Set _PARAM0_ diffuse steps to _PARAM2_",
+          "description": "Change diffuse steps.",
+          "functionType": "Action",
+          "group": "Toon Ramp",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "diffuse steps"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSteps(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetShadowSmoothness",
+          "fullName": "Set shadow smoothness",
+          "sentence": "Set _PARAM0_ shadow smoothness to _PARAM2_",
+          "description": "Change shadow smoothness.",
+          "functionType": "Action",
+          "group": "Toon Ramp",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "shadow smoothness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setShadowSmoothness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetHardSpecular",
+          "fullName": "Set hard anime specular",
+          "sentence": "Set _PARAM0_ hard anime specular to _PARAM2_",
+          "description": "Change hard anime specular.",
+          "functionType": "Action",
+          "group": "Toon Ramp",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "hard anime specular"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setHardSpecular(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Change target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Change material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Change material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Change mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__toonRampMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__toonRampMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ toon shading is enabled",
+          "description": "True if toon ramp cel-shading is enabled on this object.",
+          "functionType": "Condition",
+          "group": "Toon Ramp",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Steps",
+          "fullName": "Steps",
+          "sentence": "",
+          "description": "Current number of quantized cel-shading light bands.",
+          "functionType": "Expression",
+          "group": "Toon Ramp",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 3.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getSteps) r = Number(b._getSteps());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ShadowSmoothness",
+          "fullName": "Shadow smoothness",
+          "sentence": "",
+          "description": "Current softness of band transitions.",
+          "functionType": "Expression",
+          "group": "Toon Ramp",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.05;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getShadowSmoothness) r = Number(b._getShadowSmoothness());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of the toon ramp contributor.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialToonRamp3D::ToonRampMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__toonRampMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__toonRampMaterial3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

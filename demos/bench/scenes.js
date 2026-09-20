@@ -352,6 +352,166 @@
     return { scene: scene, camera: camera, materials: materials };
   }
 
+  /* ================================================================ Scene 1 — Cornell-ish box ==
+   *
+   * Plan §0.2: "flat-shaded, strong coloured bounce. GI reference." §0.3 differences a path-traced
+   * reference against it and reports RMSE in a marked floor/wall region. §8 gates Radiance Cascades
+   * on that comparison, and §11 says that if the offline reference cannot be matched on light units
+   * — the legacy-lights PI factor included — the RMSE gates are not usable at all.
+   *
+   * SO THE SCENE'S REAL JOB IS TO BE MATCHABLE, not to be pretty. Every choice below is made for
+   * parity with an offline renderer, and benchSceneSpec() reports the whole configuration in
+   * machine-readable form so the offline side can be built from it rather than from a description.
+   *
+   *   - CLASSIC DIMENSIONS, 555 units. The original Cornell box is 555 mm; taking those numbers as
+   *     GDevelop world units puts the scene at engine scale AND lets published reference data be
+   *     compared against directly.
+   *   - LAMBERTIAN MATERIALS: roughness 1, metalness 0, no maps. A path tracer can reproduce that
+   *     exactly. Anything glossy would need the two renderers to agree on a BRDF as well as on
+   *     light units, which doubles the number of ways the comparison can be wrong.
+   *   - A POINT LIGHT, not an area light, and this is a deliberate loss of realism. Three's
+   *     RectAreaLight needs RectAreaLightUniformsLib's LTC tables, which GDevelop's ThreeAddons
+   *     bundle does not export, so it would render incorrectly here — and matching an area light's
+   *     units across two renderers is exactly the hazard §11 warns about. A point light's
+   *     intensity has one unambiguous meaning. The emitter quad is still drawn so the light has a
+   *     visible source, but it carries no radiance of its own.
+   *   - useLegacyLights = TRUE, because GDevelop sets it true unconditionally
+   *     (runtimegame-pixi-renderer.js) while a bare three r160 renderer defaults it to FALSE. That
+   *     flag is worth a factor of PI in light intensity. This scene matches the engine rather than
+   *     the library, and says so in its spec.
+   */
+  function buildCornellBox(THREE, options) {
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x000000);
+
+    var S = 555;
+    var half = S / 2;
+    var materials = [];
+    var spec = { surfaces: [], lights: [] };
+
+    // Lambertian throughout. Albedos are the classic Cornell values.
+    function surface(name, colour) {
+      var m = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(colour[0], colour[1], colour[2]),
+        roughness: 1.0, metalness: 0.0, side: THREE.DoubleSide,
+      });
+      materials.push(m);
+      spec.surfaces.push({ name: name, albedo: colour, roughness: 1.0, metalness: 0.0, model: 'lambertian' });
+      return m;
+    }
+
+    var white = surface('white', [0.73, 0.73, 0.73]);
+    var red = surface('red', [0.65, 0.05, 0.05]);
+    var green = surface('green', [0.12, 0.45, 0.15]);
+
+    var plane = new THREE.PlaneGeometry(S, S);
+    var add = function (material, px, py, pz, rx, ry) {
+      var mesh = new THREE.Mesh(plane, material);
+      mesh.position.set(px, py, pz);
+      mesh.rotation.set(rx || 0, ry || 0, 0);
+      scene.add(mesh);
+      return mesh;
+    };
+    add(white, 0, 0, 0, -Math.PI / 2);                  // floor
+    add(white, 0, S, 0, Math.PI / 2);                   // ceiling
+    add(white, 0, half, -half);                         // back wall
+    add(red, -half, half, 0, 0, Math.PI / 2);           // left wall
+    add(green, half, half, 0, 0, -Math.PI / 2);         // right wall
+    // No front wall: the classic box is open toward the camera, which is what makes it renderable
+    // at all. Every camera ray still lands on geometry, which benchRaycastCoverage checks.
+
+    // The two classic blocks, at the classic angles.
+    var tall = new THREE.Mesh(new THREE.BoxGeometry(165, 330, 165), white);
+    tall.position.set(-85, 165, -75);
+    tall.rotation.y = 0.29;
+    scene.add(tall);
+    var shortBox = new THREE.Mesh(new THREE.BoxGeometry(165, 165, 165), white);
+    shortBox.position.set(95, 82.5, 85);
+    shortBox.rotation.y = -0.31;
+    scene.add(shortBox);
+
+    var LIGHT_Y = S - 12;
+    // Chosen so nothing but the emitter quad clips: at this value the back wall reads 201/255 and
+    // the ceiling 107/255. A clipped surface cannot show a difference, and the whole point of this
+    // scene is to be differenced against a path-traced reference.
+    var LIGHT_INTENSITY = options.lightIntensity !== undefined ? options.lightIntensity : 1.5;
+    /* THE CUTOFF DISTANCE IS NOT OPTIONAL HERE, AND FINDING OUT WHY IS THE MOST USEFUL THING THIS
+     * SCENE HAS DONE SO FAR.
+     *
+     * Under useLegacyLights — which GDevelop sets unconditionally — three's distance attenuation is
+     *
+     *     if (cutoffDistance > 0.0 && decayExponent > 0.0)
+     *         return pow(saturate(-lightDistance / cutoffDistance + 1.0), decayExponent);
+     *     return 1.0;
+     *
+     * With distance left at 0 a point light has NO FALLOFF AT ALL: every surface in the room is lit
+     * as if it were at the light. That is how this scene first rendered — a flat white box that did
+     * not respond to a tenfold change in intensity, because both values were far above 1.
+     *
+     * With a cutoff set, the falloff is a windowed polynomial, NOT inverse-square. §11 warns that
+     * Phase 8's RMSE gates are unusable if the offline reference cannot be matched on light units,
+     * and names the legacy PI factor. This is worse than a PI factor: it is a different function.
+     * A path tracer using physical inverse-square would not be off by a constant, it would be off
+     * by a shape, and no exposure adjustment could reconcile the two. benchSceneSpec reports the
+     * formula verbatim so the offline side implements this rather than assuming.
+     *
+     * The cutoff is set past the room's far corner (the light to the far bottom corner is about 670
+     * units) so no corner is clipped to black by the window itself.
+     */
+    var LIGHT_CUTOFF = options.lightCutoff !== undefined ? options.lightCutoff : 1400;
+    var LIGHT_DECAY = 2;
+    if (!options.noLight) {
+      var bulb = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      materials.push(bulb);
+      var quad = new THREE.Mesh(new THREE.PlaneGeometry(130, 105), bulb);
+      quad.position.set(0, S - 2, 0);
+      quad.rotation.x = Math.PI / 2;
+      scene.add(quad);
+
+      var lamp = new THREE.PointLight(0xffffff, LIGHT_INTENSITY, LIGHT_CUTOFF, LIGHT_DECAY);
+      lamp.position.set(0, LIGHT_Y, 0);
+      scene.add(lamp);
+      spec.lights.push({
+        type: 'PointLight', position: [0, LIGHT_Y, 0], colour: [1, 1, 1],
+        intensity: LIGHT_INTENSITY, distance: LIGHT_CUTOFF, decay: LIGHT_DECAY,
+        attenuation: 'pow(clamp(1.0 - distance / ' + LIGHT_CUTOFF + ', 0.0, 1.0), ' + LIGHT_DECAY + ')',
+        attenuationNote:
+          'This is three r160 getDistanceAttenuation() under LEGACY_LIGHTS, which is the branch ' +
+          'GDevelop compiles. It is NOT inverse-square. An offline reference that assumes ' +
+          '1/d^2 will differ by a SHAPE, not by a constant, and no exposure match can reconcile ' +
+          'the two. With distance left at 0 the same branch returns 1.0 and there is no falloff ' +
+          'at all.',
+      });
+    }
+
+    // NO ambient light, deliberately. Ambient would fake exactly the effect Phase 8 exists to
+    // compute, and a scene that already looks bounced cannot show whether bounce was computed.
+    spec.ambient = null;
+
+    var camera = new THREE.PerspectiveCamera(39.3, 1, 1, 3000);
+    return {
+      scene: scene, camera: camera, materials: materials,
+      // Where §0.3's "marked floor/wall region" is, in world space, so the region is a property of
+      // the scene rather than a rectangle someone drew on one screenshot.
+      marker: new THREE.Vector3(0, 1, 0),
+      spec: spec,
+      legacyLights: true,
+    };
+  }
+
+  /**
+   * Scene 1's path: the classic Cornell viewpoint, looking straight in, with only a slight drift.
+   * §0.3 scores this scene on a STATIC RMSE against a path-traced reference, so a large camera
+   * motion would serve nothing; the drift exists only so the moving-camera metrics have something
+   * to measure if a later phase wants them.
+   */
+  function placeCornellCamera(camera, index, total) {
+    var t = total > 1 ? index / (total - 1) : 0;
+    camera.position.set(-20 + t * 40, 273, 800 - t * 60);
+    camera.lookAt(0, 273, 0);
+    camera.updateMatrixWorld(true);
+  }
+
   /* ============================================ Scene 3 — interior with a small bright emitter ==
    *
    * Plan §0.2: "Interior with a small bright emitter — RC ringing stress case." §5 also measures
@@ -499,6 +659,7 @@
     'sphere-array': { build: buildSphereArray, placeCamera: placeCamera },
     'foliage': { build: buildFoliage, placeCamera: placeFoliageCamera },
     'emitter-interior': { build: buildEmitterInterior, placeCamera: placeEmitterCamera },
+    'cornell': { build: buildCornellBox, placeCamera: placeCornellCamera },
   };
 
   window.benchBuild = function (sceneName, size, options) {
@@ -533,8 +694,16 @@
     renderer.setPixelRatio(1);
     renderer.setSize(size, size, false);
     renderer.toneMapping = THREE.NoToneMapping;
+    // three r160 defaults useLegacyLights to FALSE; GDevelop sets it TRUE unconditionally in
+    // runtimegame-pixi-renderer.js. The difference is a factor of PI in every light's contribution.
+    // Opted into per scene rather than switched on globally: scenes 2, 3 and 4 have numbers on
+    // record taken with the library default, and silently changing it would invalidate them
+    // without changing anything they measure. Scene 1 needs engine parity because §8 compares it
+    // against an offline renderer in matching units.
+    renderer.useLegacyLights = false;
 
     var built = recipe.build(THREE, options);
+    if (built.legacyLights !== undefined) renderer.useLegacyLights = !!built.legacyLights;
     built.camera.aspect = 1;
     built.camera.updateProjectionMatrix();
 
@@ -545,7 +714,11 @@
     // A scene may declare a world-space point of interest. Scene 3 declares its emitter, because
     // §0.3's ringing metric is sampled radially OUTWARD FROM THE EMITTER and a runner cannot know
     // where that landed on screen without projecting it through the same camera that drew the frame.
-    state.marker = built.emitter || null;
+    state.marker = built.emitter || built.marker || null;
+    // The reference-parity manifest §8 needs. Held on state so benchSceneSpec can report it after
+    // the camera has been placed, since the camera is half of what has to be matched.
+    state.spec = built.spec || null;
+    state.legacyLights = renderer.useLegacyLights === true;
     state.config = options;
     // Plan §5 scores every variant in BOTH camera states, and §0.3 keeps the stationary number
     // separate: with no camera motion there is no legitimate change, so any frame-to-frame change
@@ -660,14 +833,82 @@
    * geometry or they do not, and that is not a matter of shading.
    */
   /**
+   * A full-colour frame, 3 bytes per pixel.
+   *
+   * benchFrame returns LUMINANCE, which is right for every metric in §0.3 that measures aliasing
+   * or shimmer and keeps a reference-resolution sequence transferable. Scene 1 is the exception:
+   * "strong coloured bounce" is a statement about CHROMA, and a luminance buffer cannot tell a red
+   * wall from a grey one of the same brightness — which is precisely the signal Phase 8 has to show.
+   */
+  window.benchFrameRGB = function (index, total) {
+    state.place(state.camera, index, total);
+    if (state.composer) state.composer.render(0.016);
+    else state.renderer.render(state.scene, state.camera);
+    var gl = state.renderer.getContext();
+    var S = state.size;
+    var px = new Uint8Array(S * S * 4);
+    gl.readPixels(0, 0, S, S, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    var rgb = new Uint8Array(S * S * 3);
+    for (var i = 0, p = 0; i < px.length; i += 4, p += 3) {
+      rgb[p] = px[i]; rgb[p + 1] = px[i + 1]; rgb[p + 2] = px[i + 2];
+    }
+    var bin = '';
+    var CHUNK = 0x8000;
+    for (var o = 0; o < rgb.length; o += CHUNK) {
+      bin += String.fromCharCode.apply(null, rgb.subarray(o, o + CHUNK));
+    }
+    return btoa(bin);
+  };
+
+  /**
+   * Everything an offline renderer would have to match to be a valid reference for this scene.
+   *
+   * §11 is blunt about the stakes: if the offline reference cannot be matched on light units, the
+   * RMSE gates in §8 are not usable AT ALL. A prose description of the scene is how that goes
+   * wrong — someone reads "a point light at the ceiling" and picks their own units. This returns
+   * the actual numbers, read off the objects that were built, including the flag that is worth a
+   * factor of PI.
+   */
+  window.benchSceneSpec = function (index, total) {
+    if (!state.spec) return null;
+    state.place(state.camera, index, total);
+    var cam = state.camera;
+    return {
+      size: state.size,
+      legacyLights: state.legacyLights,
+      legacyLightsNote: state.legacyLights
+        ? 'useLegacyLights is TRUE, matching GDevelop. Light contributions carry a factor of PI ' +
+          'relative to the physically-correct form. An offline reference MUST apply the same factor.'
+        : 'useLegacyLights is FALSE, the three r160 default. GDevelop sets it TRUE, so this does ' +
+          'NOT match the engine.',
+      toneMapping: 'NoToneMapping',
+      outputColorSpace: state.renderer.outputColorSpace,
+      camera: {
+        type: 'PerspectiveCamera', fov: cam.fov, aspect: cam.aspect,
+        near: cam.near, far: cam.far,
+        position: [cam.position.x, cam.position.y, cam.position.z],
+        matrixWorld: cam.matrixWorld.elements.slice(),
+      },
+      surfaces: state.spec.surfaces,
+      lights: state.spec.lights,
+      ambient: state.spec.ambient,
+    };
+  };
+
+  /**
     * Where the scene's declared point of interest lands in PIXELS for a given frame.
     * Returned in readPixels' bottom-up row order, so a caller indexing a frame buffer does not have
     * to flip it and silently sample a mirrored profile.
     */
-  window.benchProjectMarker = function (index, total) {
-    if (!state.marker) return null;
+  window.benchProjectMarker = function (index, total, point) {
+    // An explicit world point wins over the scene's declared marker. A test that needs the pixel
+    // for a KNOWN world position must not have to guess it from the frame: scene 1's falloff check
+    // compares brightness against a distance, and a probe pixel that is not the point the distance
+    // was computed for compares two different places.
+    var target = point ? new THREE.Vector3(point[0], point[1], point[2]) : state.marker;
+    if (!target) return null;
     state.place(state.camera, index, total);
-    var v = state.marker.clone().project(state.camera);
+    var v = target.clone().project(state.camera);
     return {
       x: Math.round((v.x * 0.5 + 0.5) * state.size),
       y: Math.round((v.y * 0.5 + 0.5) * state.size),
@@ -679,8 +920,15 @@
   window.benchRaycastCoverage = function (index, total, grid) {
     grid = grid || 8;
     state.place(state.camera, index, total);
+    // Load-bearing, and it was missing. A Raycaster walks WORLD matrices, and nothing updates them
+    // until the first render — so calling this straight after benchBuild raycast a scene whose
+    // meshes were all still stacked at the origin. Scene 3 reported 100% coverage anyway because
+    // its test happened to render frames first; scene 1's test did not, and the Cornell box came
+    // back at exactly 50% with every miss in the upper half, which is the signature of a back wall
+    // sitting at the origin spanning y +/-277 instead of 0..555.
+    state.scene.updateMatrixWorld(true);
     var raycaster = new THREE.Raycaster();
-    var hits = 0, cast = 0;
+    var hits = 0, cast = 0, misses = [];
     for (var y = 0; y < grid; y++) {
       for (var x = 0; x < grid; x++) {
         var ndc = new THREE.Vector2(
@@ -689,9 +937,36 @@
         raycaster.setFromCamera(ndc, state.camera);
         cast++;
         if (raycaster.intersectObject(state.scene, true).length > 0) hits++;
+        // WHERE the misses are, not just how many. "Half the rays missed" is not actionable;
+        // "every ray in the upper half missed" says which surface is absent or mis-oriented.
+        else if (misses.length < 24) misses.push([Number(ndc.x.toFixed(3)), Number(ndc.y.toFixed(3))]);
       }
     }
-    return { hits: hits, cast: cast, fraction: cast ? hits / cast : 0 };
+    return { hits: hits, cast: cast, fraction: cast ? hits / cast : 0, misses: misses };
+  };
+
+  /**
+   * Every mesh in the built scene, with its WORLD-space bounding box.
+   *
+   * A coverage number says how many rays missed; this says what geometry exists to be hit. The two
+   * together turn "half the rays missed" into "the ceiling is 555 units from where it should be",
+   * which is the difference between a diagnosis and a guess.
+   */
+  window.benchSceneDump = function () {
+    var out = [];
+    state.scene.updateMatrixWorld(true);
+    state.scene.traverse(function (node) {
+      if (!node.isMesh) return;
+      var box = new THREE.Box3().setFromObject(node);
+      out.push({
+        type: node.geometry && node.geometry.type,
+        material: node.material && node.material.type,
+        side: node.material && node.material.side,
+        min: [Math.round(box.min.x), Math.round(box.min.y), Math.round(box.min.z)],
+        max: [Math.round(box.max.x), Math.round(box.max.y), Math.round(box.max.z)],
+      });
+    });
+    return out;
   };
 
   window.benchTime = function (frames) {

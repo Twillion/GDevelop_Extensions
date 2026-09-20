@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="triX" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4444"/>
+      <stop offset="100%" stop-color="#aa1111"/>
+    </linearGradient>
+    <linearGradient id="triY" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#44ff44"/>
+      <stop offset="100%" stop-color="#11aa11"/>
+    </linearGradient>
+    <linearGradient id="triZ" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4488ff"/>
+      <stop offset="100%" stop-color="#1144aa"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#12141a" stroke="#252a38" stroke-width="2"/>
+  <!-- Isometric 3-axis projection cube -->
+  <!-- Top Face (Y) -->
+  <polygon points="32,14 48,23 32,32 16,23" fill="url(#triY)" stroke="#66ff66" stroke-width="1.2" opacity="0.85"/>
+  <!-- Left Face (X) -->
+  <polygon points="16,23 32,32 32,50 16,41" fill="url(#triX)" stroke="#ff6666" stroke-width="1.2" opacity="0.85"/>
+  <!-- Right Face (Z) -->
+  <polygon points="32,32 48,23 48,41 32,50" fill="url(#triZ)" stroke="#66aaff" stroke-width="1.2" opacity="0.85"/>
+  <!-- Projection arrows -->
+  <path d="M 32 6 L 32 12" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 8 36 L 14 39" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 56 36 L 50 39" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+</svg>

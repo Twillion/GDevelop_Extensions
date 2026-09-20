@@ -1,0 +1,1226 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: Glass & Clearcoat",
+  "name": "MaterialPhysical3D",
+  "version": "1.0.0",
+  "shortDescription": "Adds physical glass transmission, IOR, thickness, clearcoat, sheen, and iridescence to Material 3D Core.",
+  "description": "**Material 3D: Glass & Clearcoat** adds realistic physical optical properties to 3D objects.\n\n### Features\n- **Glass & Windows:** Transmission, Index of Refraction (IOR), and absorption thickness.\n- **Lacquer & Varnish:** Car clearcoat and clearcoat roughness.\n- **Fabrics & Cloth:** Micro-fiber sheen and sheen color.\n- **Thin-Film Optics:** Oil-slick and soap-bubble iridescence with nanometer thickness ranges.\n- **Brushed Metals:** Surface specular anisotropy and rotation.\n- Automatically negotiates promotion to `MeshPhysicalMaterial` with **Material 3D: Core**.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "tags": [
+    "3D",
+    "material",
+    "glass",
+    "transmission",
+    "clearcoat",
+    "sheen",
+    "iridescence",
+    "PBR",
+    "Physical"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// PhysicalMaterial3D.runtime.js — physical-surface contributor for Material 3D Core.\r\n// This behavior never replaces a material. The controller negotiates class promotion and applies\r\n// these fields to Core's exact live targets.\r\n\r\nif (typeof THREE !== 'undefined' && !gdjs.__physicalMaterial3D) {\r\n  gdjs.__physicalMaterial3D = (function () {\r\n    function finite(value, fallback) {\r\n      var n = Number(value);\r\n      return Number.isFinite(n) ? n : fallback;\r\n    }\r\n    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }\r\n    function rootOf(object) {\r\n      if (!object || typeof object.get3DRendererObject !== 'function') return null;\r\n      try { return object.get3DRendererObject() || null; } catch (e) { return null; }\r\n    }\r\n    function color(value) {\r\n      var parts = String(value || '255;255;255').split(';');\r\n      var c = new THREE.Color();\r\n      c.setRGB(clamp(finite(parts[0], 255), 0, 255) / 255,\r\n        clamp(finite(parts[1], 255), 0, 255) / 255,\r\n        clamp(finite(parts[2], 255), 0, 255) / 255, THREE.SRGBColorSpace);\r\n      return c;\r\n    }\r\n    var PHYSICAL_PRESETS = {\r\n      'Clear Glass': {\r\n        transmission: 0.95, ior: 1.5, thickness: 0.2, clearcoat: 0.1, clearcoatRoughness: 0.05\r\n      },\r\n      'Frosted Glass': {\r\n        transmission: 0.85, ior: 1.45, thickness: 0.3, clearcoat: 0.0, clearcoatRoughness: 0.2\r\n      },\r\n      'Tinted Glass': {\r\n        transmission: 0.9, ior: 1.55, thickness: 0.4, clearcoat: 0.2, clearcoatRoughness: 0.05\r\n      },\r\n      'Car Lacquer': {\r\n        transmission: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.03\r\n      },\r\n      'Velvet Fabric': {\r\n        transmission: 0.0, sheen: 1.0, sheenRoughness: 0.5, sheenColor: '255;255;255'\r\n      },\r\n      'Satin / Silk': {\r\n        transmission: 0.0, sheen: 0.7, sheenRoughness: 0.2, anisotropy: 0.4\r\n      },\r\n      'Soap Bubble': {\r\n        transmission: 0.9, iridescence: 1.0, iridescenceIOR: 1.33, iridescenceThicknessMin: 100, iridescenceThicknessMax: 400\r\n      },\r\n      'Brushed Metal': {\r\n        transmission: 0.0, anisotropy: 0.85, anisotropyRotation: 0\r\n      }\r\n    };\r\n\r\n    function read(behavior) {\r\n      var presetName = behavior._getPreset ? String(behavior._getPreset()) : 'Custom';\r\n      var ps = PHYSICAL_PRESETS[presetName] || null;\r\n      return {\r\n        preset: presetName,\r\n        transmission: clamp(finite(behavior._getTransmission ? behavior._getTransmission() : (ps && ps.transmission !== undefined ? ps.transmission : 0), ps && ps.transmission !== undefined ? ps.transmission : 0), 0, 1),\r\n        ior: clamp(finite(behavior._getIOR ? behavior._getIOR() : (ps && ps.ior !== undefined ? ps.ior : 1.5), 1.5), 1, 2.333),\r\n        thickness: Math.max(0, finite(behavior._getThickness ? behavior._getThickness() : (ps && ps.thickness !== undefined ? ps.thickness : 0.1), 0.1)),\r\n        clearcoat: clamp(finite(behavior._getClearcoat ? behavior._getClearcoat() : (ps && ps.clearcoat !== undefined ? ps.clearcoat : 0), 0), 0, 1),\r\n        clearcoatRoughness: clamp(finite(behavior._getClearcoatRoughness ? behavior._getClearcoatRoughness() : (ps && ps.clearcoatRoughness !== undefined ? ps.clearcoatRoughness : 0), 0), 0, 1),\r\n        sheen: clamp(finite(behavior._getSheen ? behavior._getSheen() : (ps && ps.sheen !== undefined ? ps.sheen : 0), 0), 0, 1),\r\n        sheenColor: String(behavior._getSheenColor ? behavior._getSheenColor() : (ps && ps.sheenColor ? ps.sheenColor : '255;255;255')),\r\n        sheenRoughness: clamp(finite(behavior._getSheenRoughness ? behavior._getSheenRoughness() : (ps && ps.sheenRoughness !== undefined ? ps.sheenRoughness : 1), 1), 0, 1),\r\n        iridescence: clamp(finite(behavior._getIridescence ? behavior._getIridescence() : (ps && ps.iridescence !== undefined ? ps.iridescence : 0), 0), 0, 1),\r\n        iridescenceIOR: clamp(finite(behavior._getIridescenceIOR ? behavior._getIridescenceIOR() : (ps && ps.iridescenceIOR !== undefined ? ps.iridescenceIOR : 1.3), 1.3), 1, 2.5),\r\n        iridescenceThicknessMin: Math.max(0, finite(behavior._getIridescenceThicknessMin ? behavior._getIridescenceThicknessMin() : (ps && ps.iridescenceThicknessMin !== undefined ? ps.iridescenceThicknessMin : 100), 100)),\r\n        iridescenceThicknessMax: Math.max(0, finite(behavior._getIridescenceThicknessMax ? behavior._getIridescenceThicknessMax() : (ps && ps.iridescenceThicknessMax !== undefined ? ps.iridescenceThicknessMax : 400), 400)),\r\n        anisotropy: clamp(finite(behavior._getAnisotropy ? behavior._getAnisotropy() : (ps && ps.anisotropy !== undefined ? ps.anisotropy : 0), 0), 0, 1),\r\n        anisotropyRotation: finite(behavior._getAnisotropyRotation ? behavior._getAnisotropyRotation() : (ps && ps.anisotropyRotation !== undefined ? ps.anisotropyRotation : 0), 0) * Math.PI / 180,\r\n        targetMode: behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials',\r\n        materialIndex: behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0,\r\n        materialName: behavior._getMaterialName ? String(behavior._getMaterialName()) : '',\r\n        meshName: behavior._getMeshName ? String(behavior._getMeshName()) : ''\r\n      };\r\n    }\r\n    function matchesTarget(behavior, mat, context) {\r\n      if (!behavior) return true;\r\n      var mode = behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials';\r\n      if (mode === 'All materials') return true;\r\n      if (mode === 'First material') {\r\n        return context && context.slot !== undefined ? context.slot === 0 : true;\r\n      }\r\n      if (mode === 'Material index') {\r\n        var idx = behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0;\r\n        return context && context.slot !== undefined ? context.slot === idx : true;\r\n      }\r\n      if (mode === 'Material name') {\r\n        var name = behavior._getMaterialName ? String(behavior._getMaterialName()) : '';\r\n        return mat && mat.name === name;\r\n      }\r\n      if (mode === 'Mesh name') {\r\n        var meshName = behavior._getMeshName ? String(behavior._getMeshName()) : '';\r\n        return context && context.mesh && context.mesh.name === meshName;\r\n      }\r\n      return true;\r\n    }\r\n    function hasCore(object, root) {\r\n      if (root && root.__m3dHasCore) return true;\r\n      if (object && typeof object.hasBehavior === 'function') {\r\n        return object.hasBehavior('MaterialCore3D') || object.hasBehavior('MaterialMaster');\r\n      }\r\n      return false;\r\n    }\r\n    function requiresPhysical(p) {\r\n      return p.transmission > 0 || p.clearcoat > 0 || p.sheen > 0 ||\r\n        p.iridescence > 0 || p.anisotropy > 0;\r\n    }\r\n    function apply(mat, p) {\r\n      if (!mat || !mat.isMeshPhysicalMaterial) return false;\r\n      mat.transmission = p.transmission;\r\n      mat.ior = p.ior;\r\n      mat.thickness = p.thickness;\r\n      mat.clearcoat = p.clearcoat;\r\n      mat.clearcoatRoughness = p.clearcoatRoughness;\r\n      mat.sheen = p.sheen;\r\n      if (mat.sheenColor) mat.sheenColor.copy(color(p.sheenColor));\r\n      mat.sheenRoughness = p.sheenRoughness;\r\n      mat.iridescence = p.iridescence;\r\n      mat.iridescenceIOR = p.iridescenceIOR;\r\n      if (Array.isArray(mat.iridescenceThicknessRange)) {\r\n        mat.iridescenceThicknessRange[0] = p.iridescenceThicknessMin;\r\n        mat.iridescenceThicknessRange[1] = Math.max(p.iridescenceThicknessMin, p.iridescenceThicknessMax);\r\n      }\r\n      mat.anisotropy = p.anisotropy;\r\n      mat.anisotropyRotation = p.anisotropyRotation;\r\n      return true;\r\n    }\r\n    function stateOf(behavior) {\r\n      if (!behavior.__physicalMaterial3DState) {\r\n        behavior.__physicalMaterial3DState = {\r\n          params: null, required: false, contributor: null, root: null,\r\n          state: 'Uninitialized', error: '', appliedGeneration: -1\r\n        };\r\n      }\r\n      return behavior.__physicalMaterial3DState;\r\n    }\r\n    function sync(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || !gdjs.__materialController3D) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\r\n        return false;\r\n      }\r\n      var params = read(behavior);\r\n      var required = requiresPhysical(params);\r\n      var changedRequirement = state.params !== null && state.required !== required;\r\n      state.params = params;\r\n      state.required = required;\r\n      state.root = root;\r\n      if (!state.contributor) {\r\n        state.contributor = {\r\n          id: 'physical', order: 300,\r\n          requiresPhysical: function () { return state.required; },\r\n          attach: function (mat, context) {\r\n            if (!matchesTarget(behavior, mat, context)) return;\r\n            if (!isCorePresent && context && context.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n              mat = gdjs.__materialController3D.ensureIsolatedMaterial({ mesh: context.mesh, slot: context.slot, material: mat }, root);\r\n            }\r\n            if (state.required && !mat.isMeshPhysicalMaterial) return;\r\n            apply(mat, state.params);\r\n          }\r\n        };\r\n      }\r\n      gdjs.__materialController3D.registerContributor(root, behavior, state.contributor);\r\n\r\n      var isCorePresent = hasCore(object, root);\r\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\r\n\r\n      if (isCorePresent && !coreTargets.length) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = '';\r\n        return true;\r\n      }\r\n\r\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\r\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\r\n        : coreTargets;\r\n\r\n      if (!targets.length && !isCorePresent) {\r\n        state.state = 'WaitingForMesh';\r\n        state.error = 'No 3D meshes found on object.';\r\n        return false;\r\n      }\r\n\r\n      if (!isCorePresent) {\r\n        for (var i = 0; i < targets.length; i++) {\r\n          var t = targets[i];\r\n          if (gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n            gdjs.__materialController3D.ensureIsolatedMaterial(t, root);\r\n          }\r\n          if (required && !t.material.isMeshPhysicalMaterial) {\r\n            gdjs.__materialController3D.promoteToPhysical(t);\r\n          }\r\n          apply(t.material, params);\r\n        }\r\n        // Texture anisotropy managed by Material3DCore\r\n        state.state = targets.length ? 'Ready' : 'WaitingForMesh';\r\n        state.error = '';\r\n        var standaloneState = gdjs.__materialController3D.getState(root, false);\r\n        state.appliedGeneration = standaloneState ? standaloneState.generation : 0;\r\n        return true;\r\n      }\r\n\r\n      var needsPromotion = required && targets.some(function (t) { return !t.material.isMeshPhysicalMaterial; });\r\n      if (changedRequirement || needsPromotion) {\r\n        gdjs.__materialController3D.requestMaterialRebuild(root, 'physical class requirement');\r\n      } else {\r\n        for (var j = 0; j < targets.length; j++) apply(targets[j].material, params);\r\n      }\r\n      // Texture anisotropy managed by Material3DCore\r\n      state.state = targets.length ? (needsPromotion ? 'WaitingForCore' : 'Ready') : 'WaitingForCore';\r\n      state.error = '';\r\n      var controllerState = gdjs.__materialController3D.getState(root, false);\r\n      state.appliedGeneration = controllerState ? controllerState.generation : 0;\r\n      return true;\r\n    }\r\n    function tick(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || state.state === 'Uninitialized' || state.root !== root) return sync(behavior, object);\r\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\r\n      var generation = controllerState ? controllerState.generation : 0;\r\n      return generation !== state.appliedGeneration ? sync(behavior, object) : true;\r\n    }\r\n    function dispose(behavior) {\r\n      var state = stateOf(behavior);\r\n      if (state.root && gdjs.__materialController3D) {\r\n        gdjs.__materialController3D.unregisterContributor(state.root, behavior);\r\n        gdjs.__materialController3D.requestMaterialRebuild(state.root, 'physical behavior removed');\r\n      }\r\n      state.state = 'Uninitialized';\r\n      state.root = null;\r\n    }\r\n    return {\r\n      read: read, apply: apply, requiresPhysical: requiresPhysical,\r\n      presets: PHYSICAL_PRESETS,\r\n      stateOf: stateOf, sync: sync, tick: tick, dispose: dispose, rootOf: rootOf\r\n    };\r\n  })();\r\n}\r\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "PhysicalMaterial3D",
+      "fullName": "Physical Material 3D",
+      "description": "Contributes physical glass transmission, IOR, clearcoat, sheen, and iridescence to Material 3D Core.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Preset",
+          "type": "Choice",
+          "label": "Physical preset",
+          "description": "Choose a 1-click physical surface profile.",
+          "value": "Custom",
+          "extraInformation": [
+            "Custom",
+            "Clear Glass",
+            "Frosted Glass",
+            "Tinted Glass",
+            "Car Lacquer",
+            "Velvet Fabric",
+            "Satin / Silk",
+            "Soap Bubble",
+            "Brushed Metal"
+          ],
+          "group": "Presets & Glass"
+        },
+        {
+          "name": "Transmission",
+          "type": "Number",
+          "label": "Transmission",
+          "description": "Glass-like optical transmission, 0 to 1.",
+          "value": "0",
+          "group": "Presets & Glass"
+        },
+        {
+          "name": "IOR",
+          "type": "Number",
+          "label": "Index of refraction",
+          "description": "Index of refraction (glass is 1.5, water 1.33, diamond 2.42).",
+          "value": "1.5",
+          "group": "Presets & Glass"
+        },
+        {
+          "name": "Thickness",
+          "type": "Number",
+          "label": "Thickness",
+          "description": "Volume thickness behind surface for light absorption/refraction.",
+          "value": "0.1",
+          "group": "Presets & Glass"
+        },
+        {
+          "name": "Clearcoat",
+          "type": "Number",
+          "label": "Clearcoat",
+          "description": "Clear reflective lacquer coat over surface, 0 to 1.",
+          "value": "0",
+          "group": "Clearcoat"
+        },
+        {
+          "name": "ClearcoatRoughness",
+          "type": "Number",
+          "label": "Clearcoat roughness",
+          "description": "Roughness of the clearcoat layer, 0 to 1.",
+          "value": "0",
+          "group": "Clearcoat"
+        },
+        {
+          "name": "Sheen",
+          "type": "Number",
+          "label": "Sheen",
+          "description": "Micro-fibre back-scatter for velvet and cloth, 0 to 1.",
+          "value": "0",
+          "group": "Sheen"
+        },
+        {
+          "name": "SheenColor",
+          "type": "Color",
+          "label": "Sheen colour",
+          "description": "Colour of the micro-fibre highlight.",
+          "value": "255;255;255",
+          "group": "Sheen"
+        },
+        {
+          "name": "SheenRoughness",
+          "type": "Number",
+          "label": "Sheen roughness",
+          "description": "Roughness of the sheen reflection, 0 to 1.",
+          "value": "1",
+          "group": "Sheen"
+        },
+        {
+          "name": "Iridescence",
+          "type": "Number",
+          "label": "Iridescence",
+          "description": "Thin-film oil-slick / soap-bubble interference, 0 to 1.",
+          "value": "0",
+          "group": "Iridescence"
+        },
+        {
+          "name": "IridescenceIOR",
+          "type": "Number",
+          "label": "Iridescence IOR",
+          "description": "Thin-film refractive index.",
+          "value": "1.3",
+          "group": "Iridescence"
+        },
+        {
+          "name": "IridescenceThicknessMin",
+          "type": "Number",
+          "label": "Iridescence thickness minimum",
+          "description": "Minimum film thickness in nm.",
+          "value": "100",
+          "group": "Iridescence"
+        },
+        {
+          "name": "IridescenceThicknessMax",
+          "type": "Number",
+          "label": "Iridescence thickness maximum",
+          "description": "Maximum film thickness in nm.",
+          "value": "400",
+          "group": "Iridescence"
+        },
+        {
+          "name": "Anisotropy",
+          "type": "Number",
+          "label": "Surface anisotropy",
+          "description": "Directional specular stretch for brushed metal, 0 to 1.",
+          "value": "0",
+          "group": "Anisotropy"
+        },
+        {
+          "name": "AnisotropyRotation",
+          "type": "Number",
+          "label": "Anisotropy rotation",
+          "description": "Direction of the specular stretch in degrees.",
+          "value": "0",
+          "group": "Anisotropy"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object this behavior manages.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot index to target when Target Mode is \"Material index\" (0-based).",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Material name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Mesh name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// PhysicalMaterial3D.runtime.js — physical-surface contributor for Material 3D Core.\r\n// This behavior never replaces a material. The controller negotiates class promotion and applies\r\n// these fields to Core's exact live targets.\r\n\r\nif (typeof THREE !== 'undefined' && !gdjs.__physicalMaterial3D) {\r\n  gdjs.__physicalMaterial3D = (function () {\r\n    function finite(value, fallback) {\r\n      var n = Number(value);\r\n      return Number.isFinite(n) ? n : fallback;\r\n    }\r\n    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }\r\n    function rootOf(object) {\r\n      if (!object || typeof object.get3DRendererObject !== 'function') return null;\r\n      try { return object.get3DRendererObject() || null; } catch (e) { return null; }\r\n    }\r\n    function color(value) {\r\n      var parts = String(value || '255;255;255').split(';');\r\n      var c = new THREE.Color();\r\n      c.setRGB(clamp(finite(parts[0], 255), 0, 255) / 255,\r\n        clamp(finite(parts[1], 255), 0, 255) / 255,\r\n        clamp(finite(parts[2], 255), 0, 255) / 255, THREE.SRGBColorSpace);\r\n      return c;\r\n    }\r\n    var PHYSICAL_PRESETS = {\r\n      'Clear Glass': {\r\n        transmission: 0.95, ior: 1.5, thickness: 0.2, clearcoat: 0.1, clearcoatRoughness: 0.05\r\n      },\r\n      'Frosted Glass': {\r\n        transmission: 0.85, ior: 1.45, thickness: 0.3, clearcoat: 0.0, clearcoatRoughness: 0.2\r\n      },\r\n      'Tinted Glass': {\r\n        transmission: 0.9, ior: 1.55, thickness: 0.4, clearcoat: 0.2, clearcoatRoughness: 0.05\r\n      },\r\n      'Car Lacquer': {\r\n        transmission: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.03\r\n      },\r\n      'Velvet Fabric': {\r\n        transmission: 0.0, sheen: 1.0, sheenRoughness: 0.5, sheenColor: '255;255;255'\r\n      },\r\n      'Satin / Silk': {\r\n        transmission: 0.0, sheen: 0.7, sheenRoughness: 0.2, anisotropy: 0.4\r\n      },\r\n      'Soap Bubble': {\r\n        transmission: 0.9, iridescence: 1.0, iridescenceIOR: 1.33, iridescenceThicknessMin: 100, iridescenceThicknessMax: 400\r\n      },\r\n      'Brushed Metal': {\r\n        transmission: 0.0, anisotropy: 0.85, anisotropyRotation: 0\r\n      }\r\n    };\r\n\r\n    function read(behavior) {\r\n      var presetName = behavior._getPreset ? String(behavior._getPreset()) : 'Custom';\r\n      var ps = PHYSICAL_PRESETS[presetName] || null;\r\n      return {\r\n        preset: presetName,\r\n        transmission: clamp(finite(behavior._getTransmission ? behavior._getTransmission() : (ps && ps.transmission !== undefined ? ps.transmission : 0), ps && ps.transmission !== undefined ? ps.transmission : 0), 0, 1),\r\n        ior: clamp(finite(behavior._getIOR ? behavior._getIOR() : (ps && ps.ior !== undefined ? ps.ior : 1.5), 1.5), 1, 2.333),\r\n        thickness: Math.max(0, finite(behavior._getThickness ? behavior._getThickness() : (ps && ps.thickness !== undefined ? ps.thickness : 0.1), 0.1)),\r\n        clearcoat: clamp(finite(behavior._getClearcoat ? behavior._getClearcoat() : (ps && ps.clearcoat !== undefined ? ps.clearcoat : 0), 0), 0, 1),\r\n        clearcoatRoughness: clamp(finite(behavior._getClearcoatRoughness ? behavior._getClearcoatRoughness() : (ps && ps.clearcoatRoughness !== undefined ? ps.clearcoatRoughness : 0), 0), 0, 1),\r\n        sheen: clamp(finite(behavior._getSheen ? behavior._getSheen() : (ps && ps.sheen !== undefined ? ps.sheen : 0), 0), 0, 1),\r\n        sheenColor: String(behavior._getSheenColor ? behavior._getSheenColor() : (ps && ps.sheenColor ? ps.sheenColor : '255;255;255')),\r\n        sheenRoughness: clamp(finite(behavior._getSheenRoughness ? behavior._getSheenRoughness() : (ps && ps.sheenRoughness !== undefined ? ps.sheenRoughness : 1), 1), 0, 1),\r\n        iridescence: clamp(finite(behavior._getIridescence ? behavior._getIridescence() : (ps && ps.iridescence !== undefined ? ps.iridescence : 0), 0), 0, 1),\r\n        iridescenceIOR: clamp(finite(behavior._getIridescenceIOR ? behavior._getIridescenceIOR() : (ps && ps.iridescenceIOR !== undefined ? ps.iridescenceIOR : 1.3), 1.3), 1, 2.5),\r\n        iridescenceThicknessMin: Math.max(0, finite(behavior._getIridescenceThicknessMin ? behavior._getIridescenceThicknessMin() : (ps && ps.iridescenceThicknessMin !== undefined ? ps.iridescenceThicknessMin : 100), 100)),\r\n        iridescenceThicknessMax: Math.max(0, finite(behavior._getIridescenceThicknessMax ? behavior._getIridescenceThicknessMax() : (ps && ps.iridescenceThicknessMax !== undefined ? ps.iridescenceThicknessMax : 400), 400)),\r\n        anisotropy: clamp(finite(behavior._getAnisotropy ? behavior._getAnisotropy() : (ps && ps.anisotropy !== undefined ? ps.anisotropy : 0), 0), 0, 1),\r\n        anisotropyRotation: finite(behavior._getAnisotropyRotation ? behavior._getAnisotropyRotation() : (ps && ps.anisotropyRotation !== undefined ? ps.anisotropyRotation : 0), 0) * Math.PI / 180,\r\n        targetMode: behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials',\r\n        materialIndex: behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0,\r\n        materialName: behavior._getMaterialName ? String(behavior._getMaterialName()) : '',\r\n        meshName: behavior._getMeshName ? String(behavior._getMeshName()) : ''\r\n      };\r\n    }\r\n    function matchesTarget(behavior, mat, context) {\r\n      if (!behavior) return true;\r\n      var mode = behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials';\r\n      if (mode === 'All materials') return true;\r\n      if (mode === 'First material') {\r\n        return context && context.slot !== undefined ? context.slot === 0 : true;\r\n      }\r\n      if (mode === 'Material index') {\r\n        var idx = behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0;\r\n        return context && context.slot !== undefined ? context.slot === idx : true;\r\n      }\r\n      if (mode === 'Material name') {\r\n        var name = behavior._getMaterialName ? String(behavior._getMaterialName()) : '';\r\n        return mat && mat.name === name;\r\n      }\r\n      if (mode === 'Mesh name') {\r\n        var meshName = behavior._getMeshName ? String(behavior._getMeshName()) : '';\r\n        return context && context.mesh && context.mesh.name === meshName;\r\n      }\r\n      return true;\r\n    }\r\n    function hasCore(object, root) {\r\n      if (root && root.__m3dHasCore) return true;\r\n      if (object && typeof object.hasBehavior === 'function') {\r\n        return object.hasBehavior('MaterialCore3D') || object.hasBehavior('MaterialMaster');\r\n      }\r\n      return false;\r\n    }\r\n    function requiresPhysical(p) {\r\n      return p.transmission > 0 || p.clearcoat > 0 || p.sheen > 0 ||\r\n        p.iridescence > 0 || p.anisotropy > 0;\r\n    }\r\n    function apply(mat, p) {\r\n      if (!mat || !mat.isMeshPhysicalMaterial) return false;\r\n      mat.transmission = p.transmission;\r\n      mat.ior = p.ior;\r\n      mat.thickness = p.thickness;\r\n      mat.clearcoat = p.clearcoat;\r\n      mat.clearcoatRoughness = p.clearcoatRoughness;\r\n      mat.sheen = p.sheen;\r\n      if (mat.sheenColor) mat.sheenColor.copy(color(p.sheenColor));\r\n      mat.sheenRoughness = p.sheenRoughness;\r\n      mat.iridescence = p.iridescence;\r\n      mat.iridescenceIOR = p.iridescenceIOR;\r\n      if (Array.isArray(mat.iridescenceThicknessRange)) {\r\n        mat.iridescenceThicknessRange[0] = p.iridescenceThicknessMin;\r\n        mat.iridescenceThicknessRange[1] = Math.max(p.iridescenceThicknessMin, p.iridescenceThicknessMax);\r\n      }\r\n      mat.anisotropy = p.anisotropy;\r\n      mat.anisotropyRotation = p.anisotropyRotation;\r\n      return true;\r\n    }\r\n    function stateOf(behavior) {\r\n      if (!behavior.__physicalMaterial3DState) {\r\n        behavior.__physicalMaterial3DState = {\r\n          params: null, required: false, contributor: null, root: null,\r\n          state: 'Uninitialized', error: '', appliedGeneration: -1\r\n        };\r\n      }\r\n      return behavior.__physicalMaterial3DState;\r\n    }\r\n    function sync(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || !gdjs.__materialController3D) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\r\n        return false;\r\n      }\r\n      var params = read(behavior);\r\n      var required = requiresPhysical(params);\r\n      var changedRequirement = state.params !== null && state.required !== required;\r\n      state.params = params;\r\n      state.required = required;\r\n      state.root = root;\r\n      if (!state.contributor) {\r\n        state.contributor = {\r\n          id: 'physical', order: 300,\r\n          requiresPhysical: function () { return state.required; },\r\n          attach: function (mat, context) {\r\n            if (!matchesTarget(behavior, mat, context)) return;\r\n            if (!isCorePresent && context && context.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n              mat = gdjs.__materialController3D.ensureIsolatedMaterial({ mesh: context.mesh, slot: context.slot, material: mat }, root);\r\n            }\r\n            if (state.required && !mat.isMeshPhysicalMaterial) return;\r\n            apply(mat, state.params);\r\n          }\r\n        };\r\n      }\r\n      gdjs.__materialController3D.registerContributor(root, behavior, state.contributor);\r\n\r\n      var isCorePresent = hasCore(object, root);\r\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\r\n\r\n      if (isCorePresent && !coreTargets.length) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = '';\r\n        return true;\r\n      }\r\n\r\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\r\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\r\n        : coreTargets;\r\n\r\n      if (!targets.length && !isCorePresent) {\r\n        state.state = 'WaitingForMesh';\r\n        state.error = 'No 3D meshes found on object.';\r\n        return false;\r\n      }\r\n\r\n      if (!isCorePresent) {\r\n        for (var i = 0; i < targets.length; i++) {\r\n          var t = targets[i];\r\n          if (gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n            gdjs.__materialController3D.ensureIsolatedMaterial(t, root);\r\n          }\r\n          if (required && !t.material.isMeshPhysicalMaterial) {\r\n            gdjs.__materialController3D.promoteToPhysical(t);\r\n          }\r\n          apply(t.material, params);\r\n        }\r\n        // Texture anisotropy managed by Material3DCore\r\n        state.state = targets.length ? 'Ready' : 'WaitingForMesh';\r\n        state.error = '';\r\n        var standaloneState = gdjs.__materialController3D.getState(root, false);\r\n        state.appliedGeneration = standaloneState ? standaloneState.generation : 0;\r\n        return true;\r\n      }\r\n\r\n      var needsPromotion = required && targets.some(function (t) { return !t.material.isMeshPhysicalMaterial; });\r\n      if (changedRequirement || needsPromotion) {\r\n        gdjs.__materialController3D.requestMaterialRebuild(root, 'physical class requirement');\r\n      } else {\r\n        for (var j = 0; j < targets.length; j++) apply(targets[j].material, params);\r\n      }\r\n      // Texture anisotropy managed by Material3DCore\r\n      state.state = targets.length ? (needsPromotion ? 'WaitingForCore' : 'Ready') : 'WaitingForCore';\r\n      state.error = '';\r\n      var controllerState = gdjs.__materialController3D.getState(root, false);\r\n      state.appliedGeneration = controllerState ? controllerState.generation : 0;\r\n      return true;\r\n    }\r\n    function tick(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || state.state === 'Uninitialized' || state.root !== root) return sync(behavior, object);\r\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\r\n      var generation = controllerState ? controllerState.generation : 0;\r\n      return generation !== state.appliedGeneration ? sync(behavior, object) : true;\r\n    }\r\n    function dispose(behavior) {\r\n      var state = stateOf(behavior);\r\n      if (state.root && gdjs.__materialController3D) {\r\n        gdjs.__materialController3D.unregisterContributor(state.root, behavior);\r\n        gdjs.__materialController3D.requestMaterialRebuild(state.root, 'physical behavior removed');\r\n      }\r\n      state.state = 'Uninitialized';\r\n      state.root = null;\r\n    }\r\n    return {\r\n      read: read, apply: apply, requiresPhysical: requiresPhysical,\r\n      presets: PHYSICAL_PRESETS,\r\n      stateOf: stateOf, sync: sync, tick: tick, dispose: dispose, rootOf: rootOf\r\n    };\r\n  })();\r\n}\r\n\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nif (!objs.length) return;\nvar b = objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b && gdjs.__physicalMaterial3D) gdjs.__physicalMaterial3D.tick(b, objs[0]);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nif (!objs.length || !gdjs.__physicalMaterial3D) return;\nvar b = objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__physicalMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTransmission",
+          "fullName": "Transmission",
+          "sentence": "Set _PARAM0_ transmission to _PARAM2_",
+          "description": "Glass-like transmission, 0 to 1.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Glass-like transmission, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setTransmission(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetIOR",
+          "fullName": "Index of refraction",
+          "sentence": "Set _PARAM0_ index of refraction to _PARAM2_",
+          "description": "Index of refraction, 1 to 2.333.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Index of refraction, 1 to 2.333."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setIOR(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetThickness",
+          "fullName": "Thickness",
+          "sentence": "Set _PARAM0_ thickness to _PARAM2_",
+          "description": "Volume thickness behind the surface.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Volume thickness behind the surface."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setThickness(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetClearcoat",
+          "fullName": "Clearcoat",
+          "sentence": "Set _PARAM0_ clearcoat to _PARAM2_",
+          "description": "Clear lacquer layer, 0 to 1.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Clear lacquer layer, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setClearcoat(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetClearcoatRoughness",
+          "fullName": "Clearcoat roughness",
+          "sentence": "Set _PARAM0_ clearcoat roughness to _PARAM2_",
+          "description": "Roughness of the clearcoat, 0 to 1.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Roughness of the clearcoat, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setClearcoatRoughness(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSheen",
+          "fullName": "Sheen",
+          "sentence": "Set _PARAM0_ sheen to _PARAM2_",
+          "description": "Micro-fibre back-scatter, 0 to 1.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Micro-fibre back-scatter, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setSheen(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSheenColor",
+          "fullName": "Sheen colour",
+          "sentence": "Set _PARAM0_ sheen colour to _PARAM2_",
+          "description": "Colour of the sheen highlight.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "Colour of the sheen highlight."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setSheenColor(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSheenRoughness",
+          "fullName": "Sheen roughness",
+          "sentence": "Set _PARAM0_ sheen roughness to _PARAM2_",
+          "description": "Sheen highlight roughness, 0 to 1.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Sheen highlight roughness, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setSheenRoughness(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetIridescence",
+          "fullName": "Iridescence",
+          "sentence": "Set _PARAM0_ iridescence to _PARAM2_",
+          "description": "Thin-film interference strength, 0 to 1.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Thin-film interference strength, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setIridescence(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetIridescenceIOR",
+          "fullName": "Iridescence IOR",
+          "sentence": "Set _PARAM0_ iridescence ior to _PARAM2_",
+          "description": "Thin-film refractive index, 1 to 2.5.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Thin-film refractive index, 1 to 2.5."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setIridescenceIOR(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetIridescenceThicknessMin",
+          "fullName": "Iridescence thickness minimum",
+          "sentence": "Set _PARAM0_ iridescence thickness minimum to _PARAM2_",
+          "description": "Minimum film thickness in nanometres.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Minimum film thickness in nanometres."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setIridescenceThicknessMin(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetIridescenceThicknessMax",
+          "fullName": "Iridescence thickness maximum",
+          "sentence": "Set _PARAM0_ iridescence thickness maximum to _PARAM2_",
+          "description": "Maximum film thickness in nanometres.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Maximum film thickness in nanometres."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setIridescenceThicknessMax(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAnisotropy",
+          "fullName": "Anisotropy",
+          "sentence": "Set _PARAM0_ anisotropy to _PARAM2_",
+          "description": "Directional specular stretch, 0 to 1.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Directional specular stretch, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setAnisotropy(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAnisotropyRotation",
+          "fullName": "Anisotropy rotation",
+          "sentence": "Set _PARAM0_ anisotropy rotation to _PARAM2_",
+          "description": "Stretch direction in degrees.",
+          "functionType": "Action",
+          "group": "Physical Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Stretch direction in degrees."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setAnisotropyRotation(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPreset",
+          "fullName": "Set physical preset",
+          "sentence": "Set _PARAM0_ preset to _PARAM2_",
+          "description": "Apply a physical material preset.",
+          "functionType": "Action",
+          "group": "Presets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Preset",
+              "supplementaryInformation": "[\"Custom\",\"Clear Glass\",\"Frosted Glass\",\"Tinted Glass\",\"Car Lacquer\",\"Velvet Fabric\",\"Satin / Silk\",\"Soap Bubble\",\"Brushed Metal\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setPreset) b._setPreset(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Which materials to drive.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setTargetMode) b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setMaterialIndex) b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setMaterialName) b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__physicalMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setMeshName) b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__physicalMaterial3D.sync(b, objs[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsReady",
+          "fullName": "Physical material is ready",
+          "sentence": "_PARAM0_ physical material is ready",
+          "description": "The contributor is attached to Core-owned live materials.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), result=false;\nif(objs.length&&gdjs.__physicalMaterial3D){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));result=!!b&&gdjs.__physicalMaterial3D.stateOf(b).state===\"Ready\";}\neventsFunctionContext.returnValue=result;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "RequiresPhysicalMaterial",
+          "fullName": "Requires Physical material",
+          "sentence": "_PARAM0_ requires a Physical material",
+          "description": "Whether an enabled field requires MeshPhysicalMaterial.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), result=false;\nif(objs.length&&gdjs.__physicalMaterial3D){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));result=!!b&&gdjs.__physicalMaterial3D.requiresPhysical(gdjs.__physicalMaterial3D.read(b));}\neventsFunctionContext.returnValue=result;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), result=false;\nif(objs.length&&gdjs.__physicalMaterial3D){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));result=!!b&&gdjs.__physicalMaterial3D.isCorePresent(objs[0]);}\neventsFunctionContext.returnValue=result;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Preset",
+          "fullName": "Physical preset",
+          "sentence": "",
+          "description": "Active physical preset name.",
+          "functionType": "StringExpression",
+          "group": "Presets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), out=\"Custom\";\nif(objs.length){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));if(b&&b._getPreset)out=String(b._getPreset());}eventsFunctionContext.returnValue=out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "Physical material state",
+          "sentence": "",
+          "description": "Ready, WaitingForCore, or Uninitialized.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), out=\"Uninitialized\";\nif(objs.length&&gdjs.__physicalMaterial3D){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));if(b)out=gdjs.__physicalMaterial3D.stateOf(b).state;}eventsFunctionContext.returnValue=out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "LastError",
+          "fullName": "Last physical error",
+          "sentence": "",
+          "description": "Last error logged by this behavior.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), out=\"\";\nif(objs.length&&gdjs.__physicalMaterial3D){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));if(b)out=gdjs.__physicalMaterial3D.stateOf(b).error;}eventsFunctionContext.returnValue=out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active targeting mode.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), out=\"All materials\";\nif(objs.length){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));if(b&&b._getTargetMode)out=String(b._getTargetMode());}eventsFunctionContext.returnValue=out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Target material index",
+          "sentence": "",
+          "description": "Target slot index.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), out=0;\nif(objs.length){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));if(b&&b._getMaterialIndex)out=Number(b._getMaterialIndex());}eventsFunctionContext.returnValue=out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Target material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), out=\"\";\nif(objs.length){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));if(b&&b._getMaterialName)out=String(b._getMaterialName());}eventsFunctionContext.returnValue=out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Target mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPhysical3D::PhysicalMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs=eventsFunctionContext.getObjects(\"Object\"), out=\"\";\nif(objs.length){var b=objs[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));if(b&&b._getMeshName)out=String(b._getMeshName());}eventsFunctionContext.returnValue=out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

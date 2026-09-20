@@ -1,0 +1,886 @@
+{
+  "name": "MaterialDecalDamage3D",
+  "fullName": "Material 3D: Surface Decal Damage",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Procedural blood, rust, cracks, and combat wear on Material 3D Core.",
+  "description": "**Material 3D: Surface Decal Damage** adds dynamic procedural wear, blood splatters, and environmental decay directly onto 3D surfaces.\n\n### Features\n- **Multiple Damage Presets:** Blood, Rust, Cracks, Burn, and Custom.\n- **PBR Roughness Modulation:** Wet glossy blood or coarse dry rust automatically modulates surface roughness.\n- **Zero-Recompile Animation:** Animate DamageAmount dynamically from 0.0 to 1.0 as entities take damage.\n- **ShaderChain Integration:** Injects at Band 460 after procedural patterns and base texture maps.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZGVjYWxEYW1hZ2VHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmMzMzMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzk5MDAwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzYTA1MDUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJkZWNhbERhbWFnZUdsb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIyIiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC44Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxNTEyMTIiIHN0cm9rZT0iIzM4MjUyNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBTY3JhdGNoIC8gYmxvb2QgY2xhdyBzbGFzaCBtYXJrcyAtLT4KICA8cGF0aCBkPSJNIDE4IDE0IEwgMzAgMzggTCAyNiA1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2RlY2FsRGFtYWdlR3JhZCkiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbHRlcj0idXJsKCNkZWNhbERhbWFnZUdsb3cpIi8+CiAgPHBhdGggZD0iTSAyOCAxMiBMIDQwIDM0IEwgMzggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNkZWNhbERhbWFnZUdyYWQpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWx0ZXI9InVybCgjZGVjYWxEYW1hZ2VHbG93KSIvPgogIDxwYXRoIGQ9Ik0gNDAgMTggTCA0OCAzNiBMIDQ2IDQ0IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZGVjYWxEYW1hZ2VHcmFkKSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI2RlY2FsRGFtYWdlR2xvdykiLz4KICA8IS0tIFJ1c3QgLyBzcGxhdHRlciBmbGVja3MgLS0+CiAgPGNpcmNsZSBjeD0iMjIiIGN5PSI0MiIgcj0iMi41IiBmaWxsPSIjY2MzMzAwIi8+CiAgPGNpcmNsZSBjeD0iNDQiIGN5PSIyNCIgcj0iMiIgZmlsbD0iIzk5MjIwMCIvPgogIDxjaXJjbGUgY3g9IjM0IiBjeT0iNDYiIHI9IjEuNSIgZmlsbD0iI2ZmNDQyMiIvPgo8L3N2Zz4K",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZGVjYWxEYW1hZ2VHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmMzMzMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzk5MDAwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzYTA1MDUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJkZWNhbERhbWFnZUdsb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMiIgc3RkRGV2aWF0aW9uPSIyIiBmbG9vZC1jb2xvcj0iIzAwMDAwMCIgZmxvb2Qtb3BhY2l0eT0iMC44Ii8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxNTEyMTIiIHN0cm9rZT0iIzM4MjUyNSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBTY3JhdGNoIC8gYmxvb2QgY2xhdyBzbGFzaCBtYXJrcyAtLT4KICA8cGF0aCBkPSJNIDE4IDE0IEwgMzAgMzggTCAyNiA1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2RlY2FsRGFtYWdlR3JhZCkiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbHRlcj0idXJsKCNkZWNhbERhbWFnZUdsb3cpIi8+CiAgPHBhdGggZD0iTSAyOCAxMiBMIDQwIDM0IEwgMzggNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNkZWNhbERhbWFnZUdyYWQpIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWx0ZXI9InVybCgjZGVjYWxEYW1hZ2VHbG93KSIvPgogIDxwYXRoIGQ9Ik0gNDAgMTggTCA0OCAzNiBMIDQ2IDQ0IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZGVjYWxEYW1hZ2VHcmFkKSIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI2RlY2FsRGFtYWdlR2xvdykiLz4KICA8IS0tIFJ1c3QgLyBzcGxhdHRlciBmbGVja3MgLS0+CiAgPGNpcmNsZSBjeD0iMjIiIGN5PSI0MiIgcj0iMi41IiBmaWxsPSIjY2MzMzAwIi8+CiAgPGNpcmNsZSBjeD0iNDQiIGN5PSIyNCIgcj0iMiIgZmlsbD0iIzk5MjIwMCIvPgogIDxjaXJjbGUgY3g9IjM0IiBjeT0iNDYiIHI9IjEuNSIgZmlsbD0iI2ZmNDQyMiIvPgo8L3N2Zz4K",
+  "tags": [
+    "3D",
+    "material",
+    "damage",
+    "decal",
+    "blood",
+    "rust",
+    "cracks",
+    "horror",
+    "combat",
+    "shader"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// DecalDamageMaterial3D.runtime.js — Procedural surface wear & decal damage contributor for Material 3D Suite.\n// Provides blood, rust, cracks, burns, and custom damage overlays via ShaderChain Band 460.\n\nif (typeof THREE !== 'undefined' && !gdjs.__decalDamageMaterial3D) {\n  gdjs.__decalDamageMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '140;10;10').split(';');\n      var r = clamp(finite(parts[0], 140), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 10), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 10), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    var DAMAGE_PRESETS = {\n      'Blood':  { color: '140;10;10', roughness: -0.5, scale: 8.0 },\n      'Rust':   { color: '160;65;20', roughness: 0.4,  scale: 12.0 },\n      'Cracks': { color: '30;30;30',  roughness: 0.2,  scale: 16.0 },\n      'Burn':   { color: '20;15;15',  roughness: 0.3,  scale: 10.0 }\n    };\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var typeStr = b._getDamageType ? String(b._getDamageType()) : 'Blood';\n      var ps = DAMAGE_PRESETS[typeStr] || null;\n\n      var col = ps && (!b._getDamageColor || b._getDamageColor() === '140;10;10') ? ps.color : String(b._getDamageColor ? b._getDamageColor() : '140;10;10');\n      var rOff = ps && (!b._getRoughnessOffset || Number(b._getRoughnessOffset()) === 0.0) ? ps.roughness : finite(b._getRoughnessOffset ? b._getRoughnessOffset() : -0.5, -0.5);\n      var sc = ps && (!b._getMaskScale || Number(b._getMaskScale()) === 8.0) ? ps.scale : finite(b._getMaskScale ? b._getMaskScale() : 8.0, 8.0);\n\n      return {\n        enabled:         b._getEnabled         ? !!b._getEnabled() : true,\n        damageType:      typeStr,\n        damageAmount:    clamp(finite(b._getDamageAmount ? b._getDamageAmount() : 0.0, 0.0), 0.0, 1.0),\n        damageColor:     col,\n        roughnessOffset: clamp(rOff, -1.0, 1.0),\n        maskScale:       clamp(sc, 0.1, 100.0),\n        seed:            finite(b._getSeed ? b._getSeed() : 0.0, 0.0),\n        targetMode:      b._getTargetMode      ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:   b._getMaterialIndex   ? Number(b._getMaterialIndex()) : 0,\n        materialName:    b._getMaterialName    ? String(b._getMaterialName()) : '',\n        meshName:        b._getMeshName        ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__decalDamageState) {\n        b.__decalDamageState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return b.__decalDamageState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 460 — Surface Inputs) ───────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dDecalDamage;\n      if (!s || !s.uniforms) throw new Error('DecalDamage state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      // Vertex shader injection: pass mesh-space position\n      if (shader.vertexShader.indexOf('vM3DDecalDamagePos') < 0) {\n        shader.vertexShader = 'varying vec3 vM3DDecalDamagePos;\\n' + shader.vertexShader;\n        if (shader.vertexShader.indexOf('#include <project_vertex>') >= 0) {\n          shader.vertexShader = shader.vertexShader.replace(\n            '#include <project_vertex>',\n            'vM3DDecalDamagePos = transformed;\\n#include <project_vertex>'\n          );\n        } else if (shader.vertexShader.indexOf('#include <begin_vertex>') >= 0) {\n          shader.vertexShader = shader.vertexShader.replace(\n            '#include <begin_vertex>',\n            '#include <begin_vertex>\\nvM3DDecalDamagePos = transformed;'\n          );\n        }\n      }\n\n      // Fragment shader injection: noise functions & uniforms\n      if (shader.fragmentShader.indexOf('vM3DDecalDamagePos') < 0) {\n        var header = [\n          'varying vec3 vM3DDecalDamagePos;',\n          'uniform float uM3DDecalDamageAmount;',\n          'uniform vec3 uM3DDecalDamageColor;',\n          'uniform float uM3DDecalDamageRoughness;',\n          'uniform float uM3DDecalDamageScale;',\n          'uniform float uM3DDecalDamageSeed;',\n          'float _m3dDecalDamageMask;',\n          '',\n          'float _m3dDecalDamageHash(vec3 p) {',\n          '  return fract(sin(dot(p, vec3(12.9898, 78.233, 45.164))) * 43758.5453);',\n          '}',\n          'float _m3dDecalDamageNoise(vec3 p) {',\n          '  vec3 i = floor(p);',\n          '  vec3 f = fract(p);',\n          '  f = f * f * (3.0 - 2.0 * f);',\n          '  float n000 = _m3dDecalDamageHash(i + vec3(0.0, 0.0, 0.0));',\n          '  float n100 = _m3dDecalDamageHash(i + vec3(1.0, 0.0, 0.0));',\n          '  float n010 = _m3dDecalDamageHash(i + vec3(0.0, 1.0, 0.0));',\n          '  float n110 = _m3dDecalDamageHash(i + vec3(1.0, 1.0, 0.0));',\n          '  float n001 = _m3dDecalDamageHash(i + vec3(0.0, 0.0, 1.0));',\n          '  float n101 = _m3dDecalDamageHash(i + vec3(1.0, 0.0, 1.0));',\n          '  float n011 = _m3dDecalDamageHash(i + vec3(0.0, 1.0, 1.0));',\n          '  float n111 = _m3dDecalDamageHash(i + vec3(1.0, 1.0, 1.0));',\n          '  float nx00 = mix(n000, n100, f.x);',\n          '  float nx10 = mix(n010, n110, f.x);',\n          '  float nx01 = mix(n001, n101, f.x);',\n          '  float nx11 = mix(n011, n111, f.x);',\n          '  float nxy0 = mix(nx00, nx10, f.y);',\n          '  float nxy1 = mix(nx01, nx11, f.y);',\n          '  return mix(nxy0, nxy1, f.z);',\n          '}',\n          'float _m3dDecalDamageFbm(vec3 p) {',\n          '  return _m3dDecalDamageNoise(p) * 0.7 + _m3dDecalDamageNoise(p * 2.02 + vec3(4.1, 1.7, 3.2)) * 0.3;',\n          '}',\n          ''\n        ].join('\\n');\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var mapPatch = [\n        '_m3dDecalDamageMask = 0.0;',\n        'if (uM3DDecalDamageAmount > 0.0) {',\n        '  vec3 _dmPos = (vM3DDecalDamagePos + vec3(uM3DDecalDamageSeed * 13.1, uM3DDecalDamageSeed * 27.7, uM3DDecalDamageSeed * 41.3)) * uM3DDecalDamageScale;',\n        '  float _dmNoise = _m3dDecalDamageFbm(_dmPos);',\n        '  _m3dDecalDamageMask = smoothstep(1.0 - uM3DDecalDamageAmount, min(1.0, 1.0 - uM3DDecalDamageAmount + 0.15), _dmNoise);',\n        '  diffuseColor.rgb = mix(diffuseColor.rgb, uM3DDecalDamageColor, _m3dDecalDamageMask);',\n        '}'\n      ].join('\\n');\n\n      var roughnessPatch = [\n        'if (_m3dDecalDamageMask > 0.0) {',\n        '  roughnessFactor = clamp(roughnessFactor + uM3DDecalDamageRoughness * _m3dDecalDamageMask, 0.04, 1.0);',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <map_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <map_fragment>',\n          '#include <map_fragment>\\n' + mapPatch\n        );\n      } else if (shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          'diffuseColor *= sampledDiffuseColor;',\n          'diffuseColor *= sampledDiffuseColor;\\n' + mapPatch\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var ditherPatch = mapPatch.replace(/diffuseColor\\.rgb = mix\\(diffuseColor\\.rgb/g, 'gl_FragColor.rgb = mix(gl_FragColor.rgb');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + ditherPatch\n        );\n      }\n\n      if (shader.fragmentShader.indexOf('#include <roughnessmap_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <roughnessmap_fragment>',\n          '#include <roughnessmap_fragment>\\n' + roughnessPatch\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'decal-damage',\n        chunk: 'map_fragment',\n        order: 460,\n        isActive: function (m) {\n          return !!(m && m.__m3dDecalDamage && m.__m3dDecalDamage.enabled);\n        },\n        key: function (m) {\n          return m.__m3dDecalDamage && m.__m3dDecalDamage.enabled ? 'decal-damage-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.damageColor);\n      return {\n        uM3DDecalDamageAmount:    { value: params.enabled ? params.damageAmount : 0.0 },\n        uM3DDecalDamageColor:     { value: col },\n        uM3DDecalDamageRoughness: { value: params.roughnessOffset },\n        uM3DDecalDamageScale:     { value: params.maskScale },\n        uM3DDecalDamageSeed:      { value: params.seed }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      u.uM3DDecalDamageAmount.value = params.enabled ? params.damageAmount : 0.0;\n      parseColor(params.damageColor, u.uM3DDecalDamageColor.value);\n      u.uM3DDecalDamageRoughness.value = params.roughnessOffset;\n      u.uM3DDecalDamageScale.value = params.maskScale;\n      u.uM3DDecalDamageSeed.value = params.seed;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dDecalDamage;\n      if (!mat.__m3dDecalDamage) {\n        mat.__m3dDecalDamage = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dDecalDamage.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dDecalDamage.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dDecalDamage) {\n        mat.__m3dDecalDamage.enabled = false;\n        if (mat.__m3dDecalDamage.uniforms) {\n          mat.__m3dDecalDamage.uniforms.uM3DDecalDamageAmount.value = 0.0;\n        }\n        delete mat.__m3dDecalDamage;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'decal-damage',\n          order: 460,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dDecalDamage && mat.__m3dDecalDamage.uniforms) {\n          syncUniforms(mat.__m3dDecalDamage.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      presets: DAMAGE_PRESETS\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "DecalDamageMaterial3D",
+      "fullName": "Material 3D: Surface Decal Damage",
+      "description": "Overlays procedural or masked blood splatters, rust, corrosion, cracks, and burns with roughness modulation for horror and combat damage.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable surface decal damage.",
+          "value": "true",
+          "group": "Damage"
+        },
+        {
+          "name": "DamageType",
+          "type": "Choice",
+          "label": "Damage type",
+          "description": "Style of surface wear (Blood, Rust, Cracks, Burn, or Custom).",
+          "value": "Blood",
+          "extraInformation": [
+            "Blood",
+            "Rust",
+            "Cracks",
+            "Burn",
+            "Custom"
+          ],
+          "group": "Damage"
+        },
+        {
+          "name": "DamageAmount",
+          "type": "Number",
+          "label": "Damage amount",
+          "description": "Coverage of the damage overlay from 0.0 (pristine) to 1.0 (heavy destruction).",
+          "value": "0.0",
+          "group": "Damage"
+        },
+        {
+          "name": "DamageColor",
+          "type": "Color",
+          "label": "Damage color",
+          "description": "Tint color applied to damaged regions (default blood red: 140;10;10).",
+          "value": "140;10;10",
+          "group": "Damage"
+        },
+        {
+          "name": "RoughnessOffset",
+          "type": "Number",
+          "label": "Roughness offset",
+          "description": "Roughness modification on damaged areas (-0.5 for glossy wet blood, +0.4 for matte crusty rust).",
+          "value": "-0.5",
+          "group": "Damage"
+        },
+        {
+          "name": "MaskScale",
+          "type": "Number",
+          "label": "Mask scale",
+          "description": "Spatial frequency of procedural damage splatters and cracks.",
+          "value": "8.0",
+          "group": "Damage"
+        },
+        {
+          "name": "Seed",
+          "type": "Number",
+          "label": "Noise seed",
+          "description": "Offset seed to randomize damage patterns across instances.",
+          "value": "0.0",
+          "group": "Damage"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object to apply to.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material slot index",
+          "description": "Used when Target mode is \"Material index\". 0 is first slot.",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Used when Target mode is \"Material name\". Matches authored .glb material name.",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Used when Target mode is \"Mesh name\". Matches authored .glb mesh node name.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// DecalDamageMaterial3D.runtime.js — Procedural surface wear & decal damage contributor for Material 3D Suite.\n// Provides blood, rust, cracks, burns, and custom damage overlays via ShaderChain Band 460.\n\nif (typeof THREE !== 'undefined' && !gdjs.__decalDamageMaterial3D) {\n  gdjs.__decalDamageMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '140;10;10').split(';');\n      var r = clamp(finite(parts[0], 140), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 10), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 10), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    var DAMAGE_PRESETS = {\n      'Blood':  { color: '140;10;10', roughness: -0.5, scale: 8.0 },\n      'Rust':   { color: '160;65;20', roughness: 0.4,  scale: 12.0 },\n      'Cracks': { color: '30;30;30',  roughness: 0.2,  scale: 16.0 },\n      'Burn':   { color: '20;15;15',  roughness: 0.3,  scale: 10.0 }\n    };\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var typeStr = b._getDamageType ? String(b._getDamageType()) : 'Blood';\n      var ps = DAMAGE_PRESETS[typeStr] || null;\n\n      var col = ps && (!b._getDamageColor || b._getDamageColor() === '140;10;10') ? ps.color : String(b._getDamageColor ? b._getDamageColor() : '140;10;10');\n      var rOff = ps && (!b._getRoughnessOffset || Number(b._getRoughnessOffset()) === 0.0) ? ps.roughness : finite(b._getRoughnessOffset ? b._getRoughnessOffset() : -0.5, -0.5);\n      var sc = ps && (!b._getMaskScale || Number(b._getMaskScale()) === 8.0) ? ps.scale : finite(b._getMaskScale ? b._getMaskScale() : 8.0, 8.0);\n\n      return {\n        enabled:         b._getEnabled         ? !!b._getEnabled() : true,\n        damageType:      typeStr,\n        damageAmount:    clamp(finite(b._getDamageAmount ? b._getDamageAmount() : 0.0, 0.0), 0.0, 1.0),\n        damageColor:     col,\n        roughnessOffset: clamp(rOff, -1.0, 1.0),\n        maskScale:       clamp(sc, 0.1, 100.0),\n        seed:            finite(b._getSeed ? b._getSeed() : 0.0, 0.0),\n        targetMode:      b._getTargetMode      ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:   b._getMaterialIndex   ? Number(b._getMaterialIndex()) : 0,\n        materialName:    b._getMaterialName    ? String(b._getMaterialName()) : '',\n        meshName:        b._getMeshName        ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__decalDamageState) {\n        b.__decalDamageState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return b.__decalDamageState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 460 — Surface Inputs) ───────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dDecalDamage;\n      if (!s || !s.uniforms) throw new Error('DecalDamage state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      // Vertex shader injection: pass mesh-space position\n      if (shader.vertexShader.indexOf('vM3DDecalDamagePos') < 0) {\n        shader.vertexShader = 'varying vec3 vM3DDecalDamagePos;\\n' + shader.vertexShader;\n        if (shader.vertexShader.indexOf('#include <project_vertex>') >= 0) {\n          shader.vertexShader = shader.vertexShader.replace(\n            '#include <project_vertex>',\n            'vM3DDecalDamagePos = transformed;\\n#include <project_vertex>'\n          );\n        } else if (shader.vertexShader.indexOf('#include <begin_vertex>') >= 0) {\n          shader.vertexShader = shader.vertexShader.replace(\n            '#include <begin_vertex>',\n            '#include <begin_vertex>\\nvM3DDecalDamagePos = transformed;'\n          );\n        }\n      }\n\n      // Fragment shader injection: noise functions & uniforms\n      if (shader.fragmentShader.indexOf('vM3DDecalDamagePos') < 0) {\n        var header = [\n          'varying vec3 vM3DDecalDamagePos;',\n          'uniform float uM3DDecalDamageAmount;',\n          'uniform vec3 uM3DDecalDamageColor;',\n          'uniform float uM3DDecalDamageRoughness;',\n          'uniform float uM3DDecalDamageScale;',\n          'uniform float uM3DDecalDamageSeed;',\n          'float _m3dDecalDamageMask;',\n          '',\n          'float _m3dDecalDamageHash(vec3 p) {',\n          '  return fract(sin(dot(p, vec3(12.9898, 78.233, 45.164))) * 43758.5453);',\n          '}',\n          'float _m3dDecalDamageNoise(vec3 p) {',\n          '  vec3 i = floor(p);',\n          '  vec3 f = fract(p);',\n          '  f = f * f * (3.0 - 2.0 * f);',\n          '  float n000 = _m3dDecalDamageHash(i + vec3(0.0, 0.0, 0.0));',\n          '  float n100 = _m3dDecalDamageHash(i + vec3(1.0, 0.0, 0.0));',\n          '  float n010 = _m3dDecalDamageHash(i + vec3(0.0, 1.0, 0.0));',\n          '  float n110 = _m3dDecalDamageHash(i + vec3(1.0, 1.0, 0.0));',\n          '  float n001 = _m3dDecalDamageHash(i + vec3(0.0, 0.0, 1.0));',\n          '  float n101 = _m3dDecalDamageHash(i + vec3(1.0, 0.0, 1.0));',\n          '  float n011 = _m3dDecalDamageHash(i + vec3(0.0, 1.0, 1.0));',\n          '  float n111 = _m3dDecalDamageHash(i + vec3(1.0, 1.0, 1.0));',\n          '  float nx00 = mix(n000, n100, f.x);',\n          '  float nx10 = mix(n010, n110, f.x);',\n          '  float nx01 = mix(n001, n101, f.x);',\n          '  float nx11 = mix(n011, n111, f.x);',\n          '  float nxy0 = mix(nx00, nx10, f.y);',\n          '  float nxy1 = mix(nx01, nx11, f.y);',\n          '  return mix(nxy0, nxy1, f.z);',\n          '}',\n          'float _m3dDecalDamageFbm(vec3 p) {',\n          '  return _m3dDecalDamageNoise(p) * 0.7 + _m3dDecalDamageNoise(p * 2.02 + vec3(4.1, 1.7, 3.2)) * 0.3;',\n          '}',\n          ''\n        ].join('\\n');\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var mapPatch = [\n        '_m3dDecalDamageMask = 0.0;',\n        'if (uM3DDecalDamageAmount > 0.0) {',\n        '  vec3 _dmPos = (vM3DDecalDamagePos + vec3(uM3DDecalDamageSeed * 13.1, uM3DDecalDamageSeed * 27.7, uM3DDecalDamageSeed * 41.3)) * uM3DDecalDamageScale;',\n        '  float _dmNoise = _m3dDecalDamageFbm(_dmPos);',\n        '  _m3dDecalDamageMask = smoothstep(1.0 - uM3DDecalDamageAmount, min(1.0, 1.0 - uM3DDecalDamageAmount + 0.15), _dmNoise);',\n        '  diffuseColor.rgb = mix(diffuseColor.rgb, uM3DDecalDamageColor, _m3dDecalDamageMask);',\n        '}'\n      ].join('\\n');\n\n      var roughnessPatch = [\n        'if (_m3dDecalDamageMask > 0.0) {',\n        '  roughnessFactor = clamp(roughnessFactor + uM3DDecalDamageRoughness * _m3dDecalDamageMask, 0.04, 1.0);',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <map_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <map_fragment>',\n          '#include <map_fragment>\\n' + mapPatch\n        );\n      } else if (shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          'diffuseColor *= sampledDiffuseColor;',\n          'diffuseColor *= sampledDiffuseColor;\\n' + mapPatch\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var ditherPatch = mapPatch.replace(/diffuseColor\\.rgb = mix\\(diffuseColor\\.rgb/g, 'gl_FragColor.rgb = mix(gl_FragColor.rgb');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + ditherPatch\n        );\n      }\n\n      if (shader.fragmentShader.indexOf('#include <roughnessmap_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <roughnessmap_fragment>',\n          '#include <roughnessmap_fragment>\\n' + roughnessPatch\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'decal-damage',\n        chunk: 'map_fragment',\n        order: 460,\n        isActive: function (m) {\n          return !!(m && m.__m3dDecalDamage && m.__m3dDecalDamage.enabled);\n        },\n        key: function (m) {\n          return m.__m3dDecalDamage && m.__m3dDecalDamage.enabled ? 'decal-damage-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.damageColor);\n      return {\n        uM3DDecalDamageAmount:    { value: params.enabled ? params.damageAmount : 0.0 },\n        uM3DDecalDamageColor:     { value: col },\n        uM3DDecalDamageRoughness: { value: params.roughnessOffset },\n        uM3DDecalDamageScale:     { value: params.maskScale },\n        uM3DDecalDamageSeed:      { value: params.seed }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      u.uM3DDecalDamageAmount.value = params.enabled ? params.damageAmount : 0.0;\n      parseColor(params.damageColor, u.uM3DDecalDamageColor.value);\n      u.uM3DDecalDamageRoughness.value = params.roughnessOffset;\n      u.uM3DDecalDamageScale.value = params.maskScale;\n      u.uM3DDecalDamageSeed.value = params.seed;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dDecalDamage;\n      if (!mat.__m3dDecalDamage) {\n        mat.__m3dDecalDamage = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dDecalDamage.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dDecalDamage.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dDecalDamage) {\n        mat.__m3dDecalDamage.enabled = false;\n        if (mat.__m3dDecalDamage.uniforms) {\n          mat.__m3dDecalDamage.uniforms.uM3DDecalDamageAmount.value = 0.0;\n        }\n        delete mat.__m3dDecalDamage;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'decal-damage',\n          order: 460,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dDecalDamage && mat.__m3dDecalDamage.uniforms) {\n          syncUniforms(mat.__m3dDecalDamage.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      presets: DAMAGE_PRESETS\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__decalDamageMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__decalDamageMaterial3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__decalDamageMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__decalDamageMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set damage enabled",
+          "sentence": "Set _PARAM0_ damage enabled to _PARAM2_",
+          "description": "Change damage enabled.",
+          "functionType": "Action",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "damage enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDamageType",
+          "fullName": "Set damage type",
+          "sentence": "Set _PARAM0_ damage type to _PARAM2_",
+          "description": "Change damage type.",
+          "functionType": "Action",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "damage type",
+              "supplementaryInformation": "[\"Blood\",\"Rust\",\"Cracks\",\"Burn\",\"Custom\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setDamageType(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDamageAmount",
+          "fullName": "Set damage amount",
+          "sentence": "Set _PARAM0_ damage amount to _PARAM2_",
+          "description": "Change damage amount.",
+          "functionType": "Action",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "damage amount"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setDamageAmount(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDamageColor",
+          "fullName": "Set damage color",
+          "sentence": "Set _PARAM0_ damage color to _PARAM2_",
+          "description": "Change damage color.",
+          "functionType": "Action",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "damage color"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setDamageColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRoughnessOffset",
+          "fullName": "Set roughness offset",
+          "sentence": "Set _PARAM0_ roughness offset to _PARAM2_",
+          "description": "Change roughness offset.",
+          "functionType": "Action",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "roughness offset"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setRoughnessOffset(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaskScale",
+          "fullName": "Set mask scale",
+          "sentence": "Set _PARAM0_ mask scale to _PARAM2_",
+          "description": "Change mask scale.",
+          "functionType": "Action",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "mask scale"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaskScale(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSeed",
+          "fullName": "Set noise seed",
+          "sentence": "Set _PARAM0_ noise seed to _PARAM2_",
+          "description": "Change noise seed.",
+          "functionType": "Action",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "noise seed"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSeed(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Change target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Change material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Change material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Change mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__decalDamageMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__decalDamageMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ damage is enabled",
+          "description": "True if surface decal damage is enabled on this object.",
+          "functionType": "Condition",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsActive",
+          "fullName": "Is actively damaged",
+          "sentence": "_PARAM0_ has active decal damage visible",
+          "description": "True if decal damage is enabled and amount is greater than 0.",
+          "functionType": "Condition",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled && b._getEnabled() && b._getDamageAmount) {\n    r = Number(b._getDamageAmount()) > 0.0;\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "DamageAmount",
+          "fullName": "Damage amount",
+          "sentence": "",
+          "description": "Current decal damage coverage from 0.0 to 1.0.",
+          "functionType": "Expression",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getDamageAmount) r = Number(b._getDamageAmount());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "RoughnessOffset",
+          "fullName": "Roughness offset",
+          "sentence": "",
+          "description": "Current roughness shift on damaged areas.",
+          "functionType": "Expression",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = -0.5;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getRoughnessOffset) r = Number(b._getRoughnessOffset());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaskScale",
+          "fullName": "Mask scale",
+          "sentence": "",
+          "description": "Current spatial frequency of damage noise.",
+          "functionType": "Expression",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 8.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaskScale) r = Number(b._getMaskScale());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Seed",
+          "fullName": "Noise seed",
+          "sentence": "",
+          "description": "Current seed offset for damage distribution.",
+          "functionType": "Expression",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getSeed) r = Number(b._getSeed());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "DamageColor",
+          "fullName": "Damage color",
+          "sentence": "",
+          "description": "Current color of decal damage overlay (R;G;B).",
+          "functionType": "StringExpression",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"140;10;10\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getDamageColor) r = String(b._getDamageColor());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "DamageType",
+          "fullName": "Damage type",
+          "sentence": "",
+          "description": "Current decal damage preset mode.",
+          "functionType": "StringExpression",
+          "group": "Damage",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Blood\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getDamageType) r = String(b._getDamageType());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of the decal damage contributor.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDecalDamage3D::DecalDamageMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__decalDamageMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__decalDamageMaterial3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

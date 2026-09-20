@@ -546,6 +546,14 @@ if (!gdjs.__externalSkeletalAnimator3D) {
      * clip cache survives: the clips are keyed by rig signature, not by mixer.
      */
     function refreshRig(object, state) {
+      const renderer = object && object.getRenderer ? object.getRenderer() : null;
+      if (!renderer) return null;
+
+      // Fast path: if the rig and mixer are unchanged, reuse cached rig immediately
+      if (state.rig && state.rig.root === renderer._threeObject && state.mixer === renderer._animationMixer) {
+        return state.rig;
+      }
+
       const rig = inspectRig(object);
       if (!rig) return null;
       if (state.mixer !== rig.mixer) {

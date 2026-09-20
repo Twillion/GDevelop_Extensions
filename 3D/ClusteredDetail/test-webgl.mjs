@@ -61,7 +61,7 @@ window.run=()=>{
  check('no GL error',gl.getError()===0);CD.dispose(scene);
  return {revision:T.REVISION,tests,baseline,red,normalBase,normalPixel,image};
 };</script>`;
-const routes={'/three.js':'../gdjs-harness/runtime/pixi-renderers/three.js','/chain.js':'../../MaterialMaster/ShaderChain.runtime.js','/runtime.js':'ClusteredDetail.runtime.js'};
+const routes={'/three.js':'../../tools/gdjs-harness/runtime/pixi-renderers/three.js','/chain.js':'../MaterialMaster/ShaderChain.runtime.js','/runtime.js':'ClusteredDetail.runtime.js'};
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type',req.url==='/'?'text/html':'text/javascript');
  if(req.url==='/')res.end(html);else if(routes[req.url])res.end(fs.readFileSync(path.join(here,routes[req.url])));else{res.statusCode=204;res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));

@@ -1,0 +1,1010 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: BRDF Lighting Models",
+  "name": "MaterialBRDF3D",
+  "version": "1.0.0",
+  "shortDescription": "Applies 13 custom diffuse lighting models (Lambert, Burley, Oren-Nayar, Toon, Callisto, Velvet, etc.) to 3D materials.",
+  "description": "**Material 3D: BRDF Lighting Models** replaces standard Three.js Lambertian diffuse lighting with advanced and stylized BRDF (Bidirectional Reflectance Distribution Function) models.\n\n### Features\n- **13 Diffuse Models:** Lambert, Burley (Disney diffuse), Oren-Nayar, Minnaert, Toon, Callisto, Half-Lambert, Wrap, Lommel-Seeliger, Velvet, Ashikhmin-Shirley, Fresnel-Diffuse, Kajiya-Kay.\n- **Composable Shader Patching:** Patches shaders non-destructively via `onBeforeCompile`, keeping GDevelop shadows, point/directional lights, and PBR specular intact.\n- Requires **Material 3D: Core** on the target object.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "tags": [
+    "3D",
+    "material",
+    "BRDF",
+    "lighting",
+    "diffuse",
+    "toon",
+    "cel",
+    "shading",
+    "PBR"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "if (!gdjs.__brdfMaterial3D) {\r\n  gdjs.__brdfMaterial3D = (function () {\r\n\r\n    var MODE_INT = {\r\n      'lambert': 0, 'burley': 1, 'oren-nayar': 2,\r\n      'minnaert': 3, 'toon': 4, 'callisto': 5,\r\n      'half-lambert': 6, 'wrap': 7, 'lommel-seeliger': 8, 'velvet': 9,\r\n      'ashikhmin-shirley': 10, 'fresnel-diffuse': 11, 'kajiya-kay': 12\r\n    };\r\n\r\n    var BRDF_UNIFORMS_AND_HELPERS = [\r\n      \"\",\r\n      \"// ── BRDFMaterials v3.1 ────────────────────────────────────────────────\",\r\n      \"uniform float uBrdfMode;\",\r\n      \"uniform float uBrdfRoughness;\",\r\n      \"uniform float uDiffFresnel;\",\r\n      \"uniform float uDiffFresnelFall;\",\r\n      \"uniform float uDiffFresnelTanFall;\",\r\n      \"uniform float uRetroRefl;\",\r\n      \"uniform float uRetroReflFall;\",\r\n      \"uniform float uRetroReflTanFall;\",\r\n      \"uniform float uSmoothTerm;\",\r\n      \"uniform float uSmoothTermLen;\",\r\n      \"\",\r\n      \"float brdf_burley(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  vec3 H=normalize(L+V);float LoH=max(dot(L,H),0.0);\",\r\n      \"  float f=0.5+2.0*r*LoH*LoH;\",\r\n      \"  float ls=1.0+(f-1.0)*pow(max(1.0-NoL,0.0),5.0);\",\r\n      \"  float vs=1.0+(f-1.0)*pow(max(1.0-NoV,0.0),5.0);\",\r\n      \"  return ls*vs*NoL*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_orenNayar(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  vec3 Lp=L-N*dot(L,N);vec3 Vp=V-N*dot(V,N);\",\r\n      \"  float lL=length(Lp);float lV=length(Vp);\",\r\n      \"  float cp=(lL>1e-5&&lV>1e-5)?max(0.0,dot(Lp/lL,Vp/lV)):0.0;\",\r\n      \"  float a=acos(clamp(NoL,0.0,1.0));float b=acos(clamp(NoV,0.0,1.0));\",\r\n      \"  float s2=r*r;\",\r\n      \"  float A=1.0-0.5*(s2/(s2+0.33));float B=0.45*(s2/(s2+0.09));\",\r\n      \"  return NoL*(A+B*cp*sin(max(a,b))*tan(min(a,b)))*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_minnaert(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.001);float NoV=max(dot(N,V),0.001);\",\r\n      \"  return NoL*pow(NoL*NoV,1.0-r)*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_toon(vec3 N,vec3 L,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float bands=mix(2.0,8.0,r);\",\r\n      \"  return (floor(NoL*bands)/bands)*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_rR(float x){return 2.0*(1.0-x);}\",\r\n      \"float brdf_hF(float cT,float n,float cP,float m){\",\r\n      \"  return pow(max(1.0-cT,0.0),5.0*n)*pow(max(cP,0.0),5.0*m);\",\r\n      \"}\",\r\n      \"float brdf_callisto(vec3 N,vec3 L,vec3 V,float rF,float nf,float mf,float rR,float nr,float mr,float o,float p){\",\r\n      \"  float NoL=max(dot(N,L),0.0);\",\r\n      \"  vec3 H=normalize(L+V);\",\r\n      \"  float cTh=max(dot(N,H),0.0);float cTd=max(dot(L,H),0.0);\",\r\n      \"  float aF=brdf_hF(cTd,brdf_rR(nf),cTh,brdf_rR(mf));\",\r\n      \"  float aR=brdf_hF(cTh,brdf_rR(nr),cTd,brdf_rR(mr));\",\r\n      \"  float c1=mix(1.0,rF,aF)*mix(1.0,rR,aR);\",\r\n      \"  float as_=1.0-pow(max(1.0-cTh,0.0),3.0);\",\r\n      \"  float pp=max(p,0.001);\",\r\n      \"  float c2=mix(1.0,smoothstep(0.0,pp,NoL),-clamp(o,-1.0,1.0)*as_);\",\r\n      \"  return c1*NoL*c2*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_halfLambert(vec3 N,vec3 L){\",\r\n      \"  float h=dot(N,L)*0.5+0.5;return h*h*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_wrap(vec3 N,vec3 L,float r){\",\r\n      \"  float w=r;float d=max((dot(N,L)+w)/((1.0+w)*(1.0+w)),0.0);return d*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_lommelSeeliger(vec3 N,vec3 L,vec3 V){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  return 0.5*NoL/max(NoL+NoV,1e-4);\",\r\n      \"}\",\r\n      \"float brdf_velvet(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  float sheen=pow(max(1.0-NoV,0.0),mix(8.0,1.5,r));\",\r\n      \"  return (NoL+sheen)*0.5*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_ashikhmin(vec3 N,vec3 L,vec3 V){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  float Rs=0.04;float f=(28.0/(23.0*PI))*(1.0-Rs);\",\r\n      \"  float a=1.0-pow(1.0-0.5*NoL,5.0);float b=1.0-pow(1.0-0.5*NoV,5.0);\",\r\n      \"  return f*a*b*NoL;\",\r\n      \"}\",\r\n      \"float brdf_fresnelDiffuse(vec3 N,vec3 L,vec3 V){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  float F=0.04+0.96*pow(max(1.0-NoV,0.0),5.0);\",\r\n      \"  return NoL*(1.0-F)*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_kajiyaKay(vec3 N,vec3 L,float r){\",\r\n      \"  vec3 up=normalize((viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz);\",\r\n      \"  vec3 T=cross(N,up);float tl=length(T);\",\r\n      \"  T=(tl>1e-4)?T/tl:normalize(cross(N,normalize((viewMatrix*vec4(1.0,0.0,0.0,0.0)).xyz)));\",\r\n      \"  float ToL=dot(T,L);float dd=sqrt(max(1.0-ToL*ToL,0.0));\",\r\n      \"  dd=pow(dd,mix(1.0,4.0,r));return dd*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"vec3 brdfCustom(const in vec3 diffuseColor, const in vec3 N, const in vec3 L, const in vec3 V){\",\r\n      \"  int mode=int(uBrdfMode+0.5);\",\r\n      \"  float d;\",\r\n      \"  if(mode==1)      d=brdf_burley(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==2) d=brdf_orenNayar(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==3) d=brdf_minnaert(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==4) d=brdf_toon(N,L,uBrdfRoughness);\",\r\n      \"  else if(mode==5) d=brdf_callisto(N,L,V,uDiffFresnel,uDiffFresnelFall,uDiffFresnelTanFall,uRetroRefl,uRetroReflFall,uRetroReflTanFall,uSmoothTerm,uSmoothTermLen);\",\r\n      \"  else if(mode==6)  d=brdf_halfLambert(N,L);\",\r\n      \"  else if(mode==7)  d=brdf_wrap(N,L,uBrdfRoughness);\",\r\n      \"  else if(mode==8)  d=brdf_lommelSeeliger(N,L,V);\",\r\n      \"  else if(mode==9)  d=brdf_velvet(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==10) d=brdf_ashikhmin(N,L,V);\",\r\n      \"  else if(mode==11) d=brdf_fresnelDiffuse(N,L,V);\",\r\n      \"  else if(mode==12) d=brdf_kajiyaKay(N,L,uBrdfRoughness);\",\r\n      \"  else d=max(dot(N,L),0.0)*RECIPROCAL_PI;\",\r\n      \"  return diffuseColor*d;\",\r\n      \"}\",\r\n      \"// ─────────────────────────────────────────────────────────────────────\"\r\n    ].join(\"\\n\");\r\n\r\n    function makeUniforms(p) {\r\n      return {\r\n        uBrdfMode:            { value: parseFloat(MODE_INT[(p.mode||'lambert').toLowerCase()]) || 0 },\r\n        uBrdfRoughness:       { value: p.roughness },\r\n        uDiffFresnel:         { value: p.diffuseFresnel },\r\n        uDiffFresnelFall:     { value: p.diffuseFresnelFalloff },\r\n        uDiffFresnelTanFall:  { value: p.diffuseFresnelTangentFalloff },\r\n        uRetroRefl:           { value: p.retroReflection },\r\n        uRetroReflFall:       { value: p.retroReflectionFalloff },\r\n        uRetroReflTanFall:    { value: p.retroReflectionTangentFalloff },\r\n        uSmoothTerm:          { value: p.smoothTerminator },\r\n        uSmoothTermLen:       { value: p.smoothTerminatorLength }\r\n      };\r\n    }\r\n\r\n    function syncUniforms(u, p) {\r\n      var modeKey = (p.mode || 'lambert').toLowerCase();\r\n      u.uBrdfMode.value           = parseFloat(MODE_INT[modeKey] !== undefined ? MODE_INT[modeKey] : 0);\r\n      u.uBrdfRoughness.value      = p.roughness;\r\n      u.uDiffFresnel.value        = p.diffuseFresnel;\r\n      u.uDiffFresnelFall.value    = p.diffuseFresnelFalloff;\r\n      u.uDiffFresnelTanFall.value = p.diffuseFresnelTangentFalloff;\r\n      u.uRetroRefl.value          = p.retroReflection;\r\n      u.uRetroReflFall.value      = p.retroReflectionFalloff;\r\n      u.uRetroReflTanFall.value   = p.retroReflectionTangentFalloff;\r\n      u.uSmoothTerm.value         = p.smoothTerminator;\r\n      u.uSmoothTermLen.value      = p.smoothTerminatorLength;\r\n    }\r\n\r\n    // The patch markers live as DIRECT properties on the material, never in userData.\r\n    //\r\n    // Three.js Material.copy() does `this.userData = JSON.parse(JSON.stringify(source.userData))`.\r\n    // Anything stored in userData is therefore JSON round-tripped on clone: a Material kept there\r\n    // comes back as a plain object with no .clone(), which threw \"src.clone is not a function\" the\r\n    // moment anything cloned a patched material. copy() also does NOT carry onBeforeCompile, so a\r\n    // clone that inherited a userData \"patched\" flag claimed to be patched while rendering\r\n    // unpatched — a silent revert.\r\n    //\r\n    // Direct properties are not touched by copy(), so a clone reads as unpatched, which is the\r\n    // truth: it has no hook. It then gets patched fresh.\r\n    // The shader edit itself, registered once into the shared chain rather than assigned onto each\r\n    // material. onBeforeCompile is a single function property: two behaviors that both assign it do\r\n    // not compose, the last one silently wins. The chain owns the hook; injectors register into it.\r\n    //\r\n    // ORDER 100 — the base layer, and first in the chain.\r\n    //\r\n    // BRDF establishes *how the surface responds to light*. Everything else (triplanar UVs,\r\n    // parallax relief, detail normals, wetness) modifies the inputs that response is computed\r\n    // from, so those layer on top of a base that is already decided. Running the base first also\r\n    // means a later injector can detect that a custom diffuse is in place and integrate with it\r\n    // rather than assuming stock Lambert — which is what subsurface scattering will need, since\r\n    // it edits the same lighting stage.\r\n    //\r\n    // See ORDER BANDS in ShaderChain.runtime.js for where a new module should slot in.\r\n    if (gdjs.__m3dShaderChain) {\r\n      gdjs.__m3dShaderChain.register({\r\n        id: 'brdf',\r\n        chunk: 'lights_physical_pars_fragment',\r\n        order: 100,\r\n        isActive: function (mat) { return mat.__brdfPatched === true && !!mat.__brdfUniforms; },\r\n        key: function (mat) { return String(mat.__brdfUniforms.uBrdfMode.value); },\r\n        inject: function (shader, mat) {\r\n          var uniforms = mat.__brdfUniforms;\r\n          Object.assign(shader.uniforms, uniforms);\r\n\r\n          shader.fragmentShader = shader.fragmentShader.replace(\r\n            '#include <common>',\r\n            '#include <common>\\n' + BRDF_UNIFORMS_AND_HELPERS\r\n          );\r\n\r\n          // An unlit (MeshBasicMaterial) surface has no lighting code at all, so there is nothing\r\n          // here to rewrite and the whole behavior is a no-op. Throwing makes that visible: the\r\n          // chain catches it, logs it, and leaves 'brdf' out of the injected list — so\r\n          // \"Shader injector is active\" correctly answers false instead of lying.\r\n          if (shader.fragmentShader.indexOf('#include <lights_physical_pars_fragment>') < 0) {\r\n            throw new Error(\r\n              'no lighting stage to patch — this material is unlit. Set Material class to ' +\r\n              'Standard or Physical (BRDF rewrites lighting, and unlit surfaces have none).'\r\n            );\r\n          }\r\n\r\n          var physChunk = THREE.ShaderChunk['lights_physical_pars_fragment'];\r\n          if (!physChunk) throw new Error('THREE.ShaderChunk.lights_physical_pars_fragment missing');\r\n\r\n          var patched = physChunk.replace(\r\n            /(void\\s+RE_Direct_Physical[\\s\\S]*?)(?=void\\s+RE_IndirectDiffuse_Physical|$)/,\r\n            function(match) {\r\n              return match.replace(\r\n                /BRDF_Lambert\\s*\\(\\s*material\\.diffuseColor\\s*\\)/g,\r\n                'brdfCustom(material.diffuseColor, geometryNormal, directLight.direction, geometryViewDir)'\r\n              );\r\n            }\r\n          );\r\n\r\n          // If Three.js ever renames the call this hooks, the replace above silently no-ops and\r\n          // the surface renders stock Lambert with everything reporting success. Verify instead.\r\n          if (patched.indexOf('brdfCustom(') < 0) {\r\n            throw new Error(\r\n              'BRDF_Lambert call not found in lights_physical_pars_fragment — the Three.js ' +\r\n              'version in use may have changed this chunk.'\r\n            );\r\n          }\r\n\r\n          shader.fragmentShader = shader.fragmentShader.replace(\r\n            '#include <lights_physical_pars_fragment>',\r\n            patched\r\n          );\r\n        }\r\n      });\r\n    }\r\n\r\n    function patchMaterial(mat, uniforms, followRoughness) {\r\n      mat.__brdfPatched  = true;\r\n      mat.__brdfUniforms = uniforms;\r\n      // Read by Material 3D after it finishes writing material.roughness, so the diffuse model\r\n      // tracks the same roughness the specular uses instead of drifting from it. This is also\r\n      // what makes Wetness work on a BRDF surface — wetness drives material.roughness, and\r\n      // without this the diffuse would keep behaving dry.\r\n      mat.__brdfFollowRoughness = followRoughness !== false;\r\n      if (mat.__brdfFollowRoughness && typeof mat.roughness === 'number') {\r\n        uniforms.uBrdfRoughness.value = mat.roughness;\r\n      }\r\n      // Mirrored into userData for inspection only. Never read back as an object.\r\n      mat.userData.__brdfPatched = true;\r\n\r\n      // Claim the hook through the shared chain. Direct assignment here would clobber every other\r\n      // injector on this material — and be clobbered by the next one to try. See\r\n      // ShaderChain.runtime.js.\r\n      if (gdjs.__m3dShaderChain) {\r\n        gdjs.__m3dShaderChain.install(mat);\r\n      }\r\n      mat.needsUpdate = true;\r\n    }\r\n\r\n    // Core owns the material. Before replacing it, deactivate BRDF state but never dispose it here.\r\n    function releaseIfOwned(mat) {\r\n      if (!mat || mat.__brdfPatched !== true) return false;\r\n      mat.__brdfPatched = false;\r\n      mat.__brdfUniforms = null;\r\n      mat.__brdfFollowRoughness = false;\r\n      return true;\r\n    }\r\n\r\n    function getThreeObject(object) {\r\n      if (!object) return null;\r\n      if (typeof object.get3DRendererObject === 'function') {\r\n        var o = object.get3DRendererObject();\r\n        if (o) return o;\r\n      }\r\n      var r = object.getRenderer ? object.getRenderer() : null;\r\n      if (r) {\r\n        if (typeof r.get3DRendererObject === 'function') {\r\n          var o2 = r.get3DRendererObject();\r\n          if (o2) return o2;\r\n        }\r\n        if (r._threeObject) return r._threeObject;\r\n        if (r.object3D)     return r.object3D;\r\n      }\r\n      return null;\r\n    }\r\n\r\n    // ColorR / ColorG / ColorB used to be read here and were never used: the shader receives\r\n    // `material.diffuseColor`, and no colour uniform exists. Three sliders that did nothing.\r\n    // Removed in 3.2.0 — Material 3D's Base colour is, and always was, the real control.\r\n    function readParams(behavior) {\r\n      return {\r\n        mode:                         behavior._getBRDFModel(),\r\n        roughness:                    behavior._getRoughness(),\r\n        followMaterialRoughness:      behavior._getFollowMaterialRoughness(),\r\n        diffuseFresnel:               behavior._getDiffuseFresnel(),\r\n        diffuseFresnelFalloff:        behavior._getDiffuseFresnelFalloff(),\r\n        diffuseFresnelTangentFalloff: behavior._getDiffuseFresnelTangentFalloff(),\r\n        retroReflection:              behavior._getRetroReflection(),\r\n        retroReflectionFalloff:       behavior._getRetroReflectionFalloff(),\r\n        retroReflectionTangentFalloff:behavior._getRetroReflectionTangentFalloff(),\r\n        smoothTerminator:             behavior._getSmoothTerminator(),\r\n        smoothTerminatorLength:       behavior._getSmoothTerminatorLength(),\r\n        targetMode:                   behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials',\r\n        materialIndex:                behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0,\r\n        materialName:                 behavior._getMaterialName ? String(behavior._getMaterialName()) : '',\r\n        meshName:                     behavior._getMeshName ? String(behavior._getMeshName()) : ''\r\n      };\r\n    }\r\n\r\n    function matchesTarget(params, mat, context) {\r\n      if (!params) return true;\r\n      var mode = params.targetMode || 'All materials';\r\n      if (mode === 'All materials') return true;\r\n      if (mode === 'First material') {\r\n        return context && context.slot !== undefined ? context.slot === 0 : true;\r\n      }\r\n      if (mode === 'Material index') {\r\n        var idx = Number(params.materialIndex || 0);\r\n        return context && context.slot !== undefined ? context.slot === idx : true;\r\n      }\r\n      if (mode === 'Material name') {\r\n        var name = String(params.materialName || '');\r\n        return mat && mat.name === name;\r\n      }\r\n      if (mode === 'Mesh name') {\r\n        var meshName = String(params.meshName || '');\r\n        return context && context.mesh && context.mesh.name === meshName;\r\n      }\r\n      return true;\r\n    }\r\n\r\n    function hasCore(object, root) {\r\n      if (root && root.__m3dHasCore) return true;\r\n      if (object && typeof object.hasBehavior === 'function') {\r\n        return object.hasBehavior('MaterialCore3D') || object.hasBehavior('MaterialMaster');\r\n      }\r\n      return false;\r\n    }\r\n\r\n    function apply(object, p) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !gdjs.__materialController3D) return false;\r\n      if (!root.__m3dBrdfState) root.__m3dBrdfState = {};\r\n      var state = root.__m3dBrdfState;\r\n      var previousMode = state.mode;\r\n      state.params = p;\r\n      state.mode = (p.mode || 'lambert').toLowerCase();\r\n      if (!state.uniforms) state.uniforms = makeUniforms(p); else syncUniforms(state.uniforms, p);\r\n      if (!state.contributor) state.contributor = {\r\n        id: 'brdf', order: 100,\r\n        requiresPhysical: function () { return false; },\r\n        attach: function (mat, context) {\r\n          if (!matchesTarget(state.params, mat, context)) return;\r\n          if (!hasCore(object, root) && context && context.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n            mat = gdjs.__materialController3D.ensureIsolatedMaterial({ mesh: context.mesh, slot: context.slot, material: mat }, root);\r\n          }\r\n          patchMaterial(mat, state.uniforms, state.params.followMaterialRoughness);\r\n        },\r\n        detach: function (mat, context) {\r\n          if (!mat) return;\r\n          if (!matchesTarget(state.params, mat, context)) return;\r\n          mat.__brdfPatched = false; mat.__brdfUniforms = null; mat.__brdfFollowRoughness = false;\r\n          if (mat.userData) mat.userData.__brdfPatched = false;\r\n          mat.needsUpdate = true;\r\n        }\r\n      };\r\n      gdjs.__materialController3D.registerContributor(root, 'brdf', state.contributor);\r\n      var targets = gdjs.__materialController3D.getTargets(root);\r\n      if (!targets.length && !hasCore(object, root) && typeof gdjs.__materialController3D.findLiveTargets === 'function') {\r\n        targets = gdjs.__materialController3D.findLiveTargets(root);\r\n      }\r\n      var filtered = gdjs.__materialController3D.filterTargets\r\n        ? gdjs.__materialController3D.filterTargets(targets, p.targetMode, p.materialIndex, p.materialName, p.meshName)\r\n        : targets;\r\n      for (var i = 0; i < filtered.length; i++) {\r\n        var mat = filtered[i].material;\r\n        if (!hasCore(object, root) && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n          mat = gdjs.__materialController3D.ensureIsolatedMaterial(filtered[i], root);\r\n        }\r\n        patchMaterial(mat, state.uniforms, p.followMaterialRoughness);\r\n      }\r\n      if (previousMode !== undefined && previousMode !== state.mode) gdjs.__materialController3D.requestShaderRebuild(root, 'BRDF model');\r\n      root.userData.__brdf = { uniforms: state.uniforms, mode: state.mode, params: p };\r\n      return true;\r\n    }\r\n\r\n    // Material3D replaces mesh.material outright. That discards the patched clone this module\r\n    // installed, and the surface silently reverts to the stock Three.js Lambert diffuse with no\r\n    // error anywhere. Material3D calls this immediately after it applies, so the patch is\r\n    // rebuilt on top of the new material rather than lost.\r\n    function reapplyIfPatched(object) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !root.userData.__brdf || !root.userData.__brdf.params) return false;\r\n      apply(object, root.userData.__brdf.params);\r\n      return true;\r\n    }\r\n\r\n    function updateUniforms(object, p) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !root.__m3dBrdfState) { apply(object, p); return; }\r\n      var newMode = (p.mode || 'lambert').toLowerCase();\r\n      if (root.__m3dBrdfState.mode !== newMode) { apply(object, p); return; }\r\n      root.__m3dBrdfState.params = p;\r\n      syncUniforms(root.__m3dBrdfState.uniforms, p);\r\n    }\r\n\r\n    // True only after the injector actually reached at least one compiled material. Merely having\r\n    // BRDF parameters on the root is intent, not proof: an unlit material has no diffuse lighting\r\n    // chunk and therefore cannot accept the patch.\r\n    function isPatchActive(object) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !gdjs.__m3dShaderChain) return false;\r\n      var active = false;\r\n      root.traverse(function (child) {\r\n        if (active || !child.isMesh || !child.material) return;\r\n        var mats = Array.isArray(child.material) ? child.material : [child.material];\r\n        for (var i = 0; i < mats.length; i++) {\r\n          if (gdjs.__m3dShaderChain.hasInjector(mats[i], 'brdf')) { active = true; break; }\r\n        }\r\n      });\r\n      return active;\r\n    }\r\n\r\n    function dispose(object) {\r\n      var root = getThreeObject(object);\r\n      if (!root) return;\r\n      if (gdjs.__materialController3D) gdjs.__materialController3D.unregisterContributor(root, 'brdf');\r\n      root.__m3dBrdfState = null;\r\n      if (root.userData.__brdf) root.userData.__brdf = null;\r\n    }\r\n\r\n    return { apply:apply, updateUniforms:updateUniforms, dispose:dispose,\r\n             readParams:readParams, getThreeObject:getThreeObject,\r\n             reapplyIfPatched:reapplyIfPatched, isPatchActive:isPatchActive,\r\n             releaseIfOwned:releaseIfOwned };\r\n  })();\r\n}\r\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "BRDFMaterial",
+      "fullName": "BRDF Material",
+      "description": "Applies a custom diffuse BRDF (Lambert, Burley, Oren-Nayar, Minnaert, Toon, Callisto and seven more) by patching the material shader through onBeforeCompile, preserving GDevelop lights, shadows and PBR specular. Composes on top of Material 3D rather than replacing it.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "BRDFModel",
+          "type": "Choice",
+          "label": "BRDF model",
+          "description": "Which diffuse lighting model replaces GDevelop's built-in Lambert. lambert: stock look. burley: film-like skin/plastic. oren-nayar: rough matte (clay, concrete). minnaert: dusty/backlit. toon: cel-shaded bands. callisto: fully tunable skin/cloth. half-lambert / wrap: soft wraparound. lommel-seeliger: dark porous surfaces. velvet: grazing sheen fabric. ashikhmin-shirley / fresnel-diffuse: edge falloff. kajiya-kay: strand shading for hair/fur.",
+          "value": "lambert",
+          "extraInformation": [
+            "lambert",
+            "burley",
+            "oren-nayar",
+            "minnaert",
+            "toon",
+            "callisto",
+            "half-lambert",
+            "wrap",
+            "lommel-seeliger",
+            "velvet",
+            "ashikhmin-shirley",
+            "fresnel-diffuse",
+            "kajiya-kay"
+          ],
+          "group": "Model"
+        },
+        {
+          "name": "FollowMaterialRoughness",
+          "type": "Boolean",
+          "label": "Follow material roughness",
+          "description": "Use the Material 3D roughness for the diffuse model instead of the value below.",
+          "value": "true",
+          "group": "Model"
+        },
+        {
+          "name": "Roughness",
+          "type": "Number",
+          "label": "Roughness (0-1)",
+          "description": "Roughness fed to the diffuse model. Ignored while \"Follow material roughness\" is on.",
+          "value": "0.5",
+          "group": "Model"
+        },
+        {
+          "name": "DiffuseFresnel",
+          "type": "Number",
+          "label": "Diffuse Fresnel",
+          "description": "Callisto only. 0-256; 1 is neutral (Lambert).",
+          "value": "1",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "DiffuseFresnelFalloff",
+          "type": "Number",
+          "label": "Diffuse Fresnel falloff",
+          "description": "Callisto only, 0-1.",
+          "value": "0.75",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "DiffuseFresnelTangentFalloff",
+          "type": "Number",
+          "label": "Diffuse Fresnel tangent falloff",
+          "description": "Callisto only, 0-1.",
+          "value": "0.75",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "RetroReflection",
+          "type": "Number",
+          "label": "Retroreflection",
+          "description": "Callisto only. 0-256; 1 is neutral.",
+          "value": "1",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "RetroReflectionFalloff",
+          "type": "Number",
+          "label": "Retroreflection falloff",
+          "description": "Callisto only, 0-1.",
+          "value": "0.75",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "RetroReflectionTangentFalloff",
+          "type": "Number",
+          "label": "Retroreflection tangent falloff",
+          "description": "Callisto only, 0-1.",
+          "value": "0.75",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "SmoothTerminator",
+          "type": "Number",
+          "label": "Smooth terminator",
+          "description": "Callisto only, -1 to 1. Positive softens the terminator.",
+          "value": "0",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "SmoothTerminatorLength",
+          "type": "Number",
+          "label": "Smooth terminator length",
+          "description": "Callisto only, 0-1.",
+          "value": "0.5",
+          "group": "Callisto Parameters"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials to drive.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "onCreated",
+          "fullName": "onCreated",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) {\r\n  gdjs.__brdfMaterial3D = (function () {\r\n\r\n    var MODE_INT = {\r\n      'lambert': 0, 'burley': 1, 'oren-nayar': 2,\r\n      'minnaert': 3, 'toon': 4, 'callisto': 5,\r\n      'half-lambert': 6, 'wrap': 7, 'lommel-seeliger': 8, 'velvet': 9,\r\n      'ashikhmin-shirley': 10, 'fresnel-diffuse': 11, 'kajiya-kay': 12\r\n    };\r\n\r\n    var BRDF_UNIFORMS_AND_HELPERS = [\r\n      \"\",\r\n      \"// ── BRDFMaterials v3.1 ────────────────────────────────────────────────\",\r\n      \"uniform float uBrdfMode;\",\r\n      \"uniform float uBrdfRoughness;\",\r\n      \"uniform float uDiffFresnel;\",\r\n      \"uniform float uDiffFresnelFall;\",\r\n      \"uniform float uDiffFresnelTanFall;\",\r\n      \"uniform float uRetroRefl;\",\r\n      \"uniform float uRetroReflFall;\",\r\n      \"uniform float uRetroReflTanFall;\",\r\n      \"uniform float uSmoothTerm;\",\r\n      \"uniform float uSmoothTermLen;\",\r\n      \"\",\r\n      \"float brdf_burley(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  vec3 H=normalize(L+V);float LoH=max(dot(L,H),0.0);\",\r\n      \"  float f=0.5+2.0*r*LoH*LoH;\",\r\n      \"  float ls=1.0+(f-1.0)*pow(max(1.0-NoL,0.0),5.0);\",\r\n      \"  float vs=1.0+(f-1.0)*pow(max(1.0-NoV,0.0),5.0);\",\r\n      \"  return ls*vs*NoL*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_orenNayar(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  vec3 Lp=L-N*dot(L,N);vec3 Vp=V-N*dot(V,N);\",\r\n      \"  float lL=length(Lp);float lV=length(Vp);\",\r\n      \"  float cp=(lL>1e-5&&lV>1e-5)?max(0.0,dot(Lp/lL,Vp/lV)):0.0;\",\r\n      \"  float a=acos(clamp(NoL,0.0,1.0));float b=acos(clamp(NoV,0.0,1.0));\",\r\n      \"  float s2=r*r;\",\r\n      \"  float A=1.0-0.5*(s2/(s2+0.33));float B=0.45*(s2/(s2+0.09));\",\r\n      \"  return NoL*(A+B*cp*sin(max(a,b))*tan(min(a,b)))*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_minnaert(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.001);float NoV=max(dot(N,V),0.001);\",\r\n      \"  return NoL*pow(NoL*NoV,1.0-r)*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_toon(vec3 N,vec3 L,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float bands=mix(2.0,8.0,r);\",\r\n      \"  return (floor(NoL*bands)/bands)*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_rR(float x){return 2.0*(1.0-x);}\",\r\n      \"float brdf_hF(float cT,float n,float cP,float m){\",\r\n      \"  return pow(max(1.0-cT,0.0),5.0*n)*pow(max(cP,0.0),5.0*m);\",\r\n      \"}\",\r\n      \"float brdf_callisto(vec3 N,vec3 L,vec3 V,float rF,float nf,float mf,float rR,float nr,float mr,float o,float p){\",\r\n      \"  float NoL=max(dot(N,L),0.0);\",\r\n      \"  vec3 H=normalize(L+V);\",\r\n      \"  float cTh=max(dot(N,H),0.0);float cTd=max(dot(L,H),0.0);\",\r\n      \"  float aF=brdf_hF(cTd,brdf_rR(nf),cTh,brdf_rR(mf));\",\r\n      \"  float aR=brdf_hF(cTh,brdf_rR(nr),cTd,brdf_rR(mr));\",\r\n      \"  float c1=mix(1.0,rF,aF)*mix(1.0,rR,aR);\",\r\n      \"  float as_=1.0-pow(max(1.0-cTh,0.0),3.0);\",\r\n      \"  float pp=max(p,0.001);\",\r\n      \"  float c2=mix(1.0,smoothstep(0.0,pp,NoL),-clamp(o,-1.0,1.0)*as_);\",\r\n      \"  return c1*NoL*c2*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_halfLambert(vec3 N,vec3 L){\",\r\n      \"  float h=dot(N,L)*0.5+0.5;return h*h*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_wrap(vec3 N,vec3 L,float r){\",\r\n      \"  float w=r;float d=max((dot(N,L)+w)/((1.0+w)*(1.0+w)),0.0);return d*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_lommelSeeliger(vec3 N,vec3 L,vec3 V){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  return 0.5*NoL/max(NoL+NoV,1e-4);\",\r\n      \"}\",\r\n      \"float brdf_velvet(vec3 N,vec3 L,vec3 V,float r){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  float sheen=pow(max(1.0-NoV,0.0),mix(8.0,1.5,r));\",\r\n      \"  return (NoL+sheen)*0.5*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_ashikhmin(vec3 N,vec3 L,vec3 V){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  float Rs=0.04;float f=(28.0/(23.0*PI))*(1.0-Rs);\",\r\n      \"  float a=1.0-pow(1.0-0.5*NoL,5.0);float b=1.0-pow(1.0-0.5*NoV,5.0);\",\r\n      \"  return f*a*b*NoL;\",\r\n      \"}\",\r\n      \"float brdf_fresnelDiffuse(vec3 N,vec3 L,vec3 V){\",\r\n      \"  float NoL=max(dot(N,L),0.0);float NoV=max(dot(N,V),0.0);\",\r\n      \"  float F=0.04+0.96*pow(max(1.0-NoV,0.0),5.0);\",\r\n      \"  return NoL*(1.0-F)*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"float brdf_kajiyaKay(vec3 N,vec3 L,float r){\",\r\n      \"  vec3 up=normalize((viewMatrix*vec4(0.0,1.0,0.0,0.0)).xyz);\",\r\n      \"  vec3 T=cross(N,up);float tl=length(T);\",\r\n      \"  T=(tl>1e-4)?T/tl:normalize(cross(N,normalize((viewMatrix*vec4(1.0,0.0,0.0,0.0)).xyz)));\",\r\n      \"  float ToL=dot(T,L);float dd=sqrt(max(1.0-ToL*ToL,0.0));\",\r\n      \"  dd=pow(dd,mix(1.0,4.0,r));return dd*RECIPROCAL_PI;\",\r\n      \"}\",\r\n      \"vec3 brdfCustom(const in vec3 diffuseColor, const in vec3 N, const in vec3 L, const in vec3 V){\",\r\n      \"  int mode=int(uBrdfMode+0.5);\",\r\n      \"  float d;\",\r\n      \"  if(mode==1)      d=brdf_burley(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==2) d=brdf_orenNayar(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==3) d=brdf_minnaert(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==4) d=brdf_toon(N,L,uBrdfRoughness);\",\r\n      \"  else if(mode==5) d=brdf_callisto(N,L,V,uDiffFresnel,uDiffFresnelFall,uDiffFresnelTanFall,uRetroRefl,uRetroReflFall,uRetroReflTanFall,uSmoothTerm,uSmoothTermLen);\",\r\n      \"  else if(mode==6)  d=brdf_halfLambert(N,L);\",\r\n      \"  else if(mode==7)  d=brdf_wrap(N,L,uBrdfRoughness);\",\r\n      \"  else if(mode==8)  d=brdf_lommelSeeliger(N,L,V);\",\r\n      \"  else if(mode==9)  d=brdf_velvet(N,L,V,uBrdfRoughness);\",\r\n      \"  else if(mode==10) d=brdf_ashikhmin(N,L,V);\",\r\n      \"  else if(mode==11) d=brdf_fresnelDiffuse(N,L,V);\",\r\n      \"  else if(mode==12) d=brdf_kajiyaKay(N,L,uBrdfRoughness);\",\r\n      \"  else d=max(dot(N,L),0.0)*RECIPROCAL_PI;\",\r\n      \"  return diffuseColor*d;\",\r\n      \"}\",\r\n      \"// ─────────────────────────────────────────────────────────────────────\"\r\n    ].join(\"\\n\");\r\n\r\n    function makeUniforms(p) {\r\n      return {\r\n        uBrdfMode:            { value: parseFloat(MODE_INT[(p.mode||'lambert').toLowerCase()]) || 0 },\r\n        uBrdfRoughness:       { value: p.roughness },\r\n        uDiffFresnel:         { value: p.diffuseFresnel },\r\n        uDiffFresnelFall:     { value: p.diffuseFresnelFalloff },\r\n        uDiffFresnelTanFall:  { value: p.diffuseFresnelTangentFalloff },\r\n        uRetroRefl:           { value: p.retroReflection },\r\n        uRetroReflFall:       { value: p.retroReflectionFalloff },\r\n        uRetroReflTanFall:    { value: p.retroReflectionTangentFalloff },\r\n        uSmoothTerm:          { value: p.smoothTerminator },\r\n        uSmoothTermLen:       { value: p.smoothTerminatorLength }\r\n      };\r\n    }\r\n\r\n    function syncUniforms(u, p) {\r\n      var modeKey = (p.mode || 'lambert').toLowerCase();\r\n      u.uBrdfMode.value           = parseFloat(MODE_INT[modeKey] !== undefined ? MODE_INT[modeKey] : 0);\r\n      u.uBrdfRoughness.value      = p.roughness;\r\n      u.uDiffFresnel.value        = p.diffuseFresnel;\r\n      u.uDiffFresnelFall.value    = p.diffuseFresnelFalloff;\r\n      u.uDiffFresnelTanFall.value = p.diffuseFresnelTangentFalloff;\r\n      u.uRetroRefl.value          = p.retroReflection;\r\n      u.uRetroReflFall.value      = p.retroReflectionFalloff;\r\n      u.uRetroReflTanFall.value   = p.retroReflectionTangentFalloff;\r\n      u.uSmoothTerm.value         = p.smoothTerminator;\r\n      u.uSmoothTermLen.value      = p.smoothTerminatorLength;\r\n    }\r\n\r\n    // The patch markers live as DIRECT properties on the material, never in userData.\r\n    //\r\n    // Three.js Material.copy() does `this.userData = JSON.parse(JSON.stringify(source.userData))`.\r\n    // Anything stored in userData is therefore JSON round-tripped on clone: a Material kept there\r\n    // comes back as a plain object with no .clone(), which threw \"src.clone is not a function\" the\r\n    // moment anything cloned a patched material. copy() also does NOT carry onBeforeCompile, so a\r\n    // clone that inherited a userData \"patched\" flag claimed to be patched while rendering\r\n    // unpatched — a silent revert.\r\n    //\r\n    // Direct properties are not touched by copy(), so a clone reads as unpatched, which is the\r\n    // truth: it has no hook. It then gets patched fresh.\r\n    // The shader edit itself, registered once into the shared chain rather than assigned onto each\r\n    // material. onBeforeCompile is a single function property: two behaviors that both assign it do\r\n    // not compose, the last one silently wins. The chain owns the hook; injectors register into it.\r\n    //\r\n    // ORDER 100 — the base layer, and first in the chain.\r\n    //\r\n    // BRDF establishes *how the surface responds to light*. Everything else (triplanar UVs,\r\n    // parallax relief, detail normals, wetness) modifies the inputs that response is computed\r\n    // from, so those layer on top of a base that is already decided. Running the base first also\r\n    // means a later injector can detect that a custom diffuse is in place and integrate with it\r\n    // rather than assuming stock Lambert — which is what subsurface scattering will need, since\r\n    // it edits the same lighting stage.\r\n    //\r\n    // See ORDER BANDS in ShaderChain.runtime.js for where a new module should slot in.\r\n    if (gdjs.__m3dShaderChain) {\r\n      gdjs.__m3dShaderChain.register({\r\n        id: 'brdf',\r\n        chunk: 'lights_physical_pars_fragment',\r\n        order: 100,\r\n        isActive: function (mat) { return mat.__brdfPatched === true && !!mat.__brdfUniforms; },\r\n        key: function (mat) { return String(mat.__brdfUniforms.uBrdfMode.value); },\r\n        inject: function (shader, mat) {\r\n          var uniforms = mat.__brdfUniforms;\r\n          Object.assign(shader.uniforms, uniforms);\r\n\r\n          shader.fragmentShader = shader.fragmentShader.replace(\r\n            '#include <common>',\r\n            '#include <common>\\n' + BRDF_UNIFORMS_AND_HELPERS\r\n          );\r\n\r\n          // An unlit (MeshBasicMaterial) surface has no lighting code at all, so there is nothing\r\n          // here to rewrite and the whole behavior is a no-op. Throwing makes that visible: the\r\n          // chain catches it, logs it, and leaves 'brdf' out of the injected list — so\r\n          // \"Shader injector is active\" correctly answers false instead of lying.\r\n          if (shader.fragmentShader.indexOf('#include <lights_physical_pars_fragment>') < 0) {\r\n            throw new Error(\r\n              'no lighting stage to patch — this material is unlit. Set Material class to ' +\r\n              'Standard or Physical (BRDF rewrites lighting, and unlit surfaces have none).'\r\n            );\r\n          }\r\n\r\n          var physChunk = THREE.ShaderChunk['lights_physical_pars_fragment'];\r\n          if (!physChunk) throw new Error('THREE.ShaderChunk.lights_physical_pars_fragment missing');\r\n\r\n          var patched = physChunk.replace(\r\n            /(void\\s+RE_Direct_Physical[\\s\\S]*?)(?=void\\s+RE_IndirectDiffuse_Physical|$)/,\r\n            function(match) {\r\n              return match.replace(\r\n                /BRDF_Lambert\\s*\\(\\s*material\\.diffuseColor\\s*\\)/g,\r\n                'brdfCustom(material.diffuseColor, geometryNormal, directLight.direction, geometryViewDir)'\r\n              );\r\n            }\r\n          );\r\n\r\n          // If Three.js ever renames the call this hooks, the replace above silently no-ops and\r\n          // the surface renders stock Lambert with everything reporting success. Verify instead.\r\n          if (patched.indexOf('brdfCustom(') < 0) {\r\n            throw new Error(\r\n              'BRDF_Lambert call not found in lights_physical_pars_fragment — the Three.js ' +\r\n              'version in use may have changed this chunk.'\r\n            );\r\n          }\r\n\r\n          shader.fragmentShader = shader.fragmentShader.replace(\r\n            '#include <lights_physical_pars_fragment>',\r\n            patched\r\n          );\r\n        }\r\n      });\r\n    }\r\n\r\n    function patchMaterial(mat, uniforms, followRoughness) {\r\n      mat.__brdfPatched  = true;\r\n      mat.__brdfUniforms = uniforms;\r\n      // Read by Material 3D after it finishes writing material.roughness, so the diffuse model\r\n      // tracks the same roughness the specular uses instead of drifting from it. This is also\r\n      // what makes Wetness work on a BRDF surface — wetness drives material.roughness, and\r\n      // without this the diffuse would keep behaving dry.\r\n      mat.__brdfFollowRoughness = followRoughness !== false;\r\n      if (mat.__brdfFollowRoughness && typeof mat.roughness === 'number') {\r\n        uniforms.uBrdfRoughness.value = mat.roughness;\r\n      }\r\n      // Mirrored into userData for inspection only. Never read back as an object.\r\n      mat.userData.__brdfPatched = true;\r\n\r\n      // Claim the hook through the shared chain. Direct assignment here would clobber every other\r\n      // injector on this material — and be clobbered by the next one to try. See\r\n      // ShaderChain.runtime.js.\r\n      if (gdjs.__m3dShaderChain) {\r\n        gdjs.__m3dShaderChain.install(mat);\r\n      }\r\n      mat.needsUpdate = true;\r\n    }\r\n\r\n    // Core owns the material. Before replacing it, deactivate BRDF state but never dispose it here.\r\n    function releaseIfOwned(mat) {\r\n      if (!mat || mat.__brdfPatched !== true) return false;\r\n      mat.__brdfPatched = false;\r\n      mat.__brdfUniforms = null;\r\n      mat.__brdfFollowRoughness = false;\r\n      return true;\r\n    }\r\n\r\n    function getThreeObject(object) {\r\n      if (!object) return null;\r\n      if (typeof object.get3DRendererObject === 'function') {\r\n        var o = object.get3DRendererObject();\r\n        if (o) return o;\r\n      }\r\n      var r = object.getRenderer ? object.getRenderer() : null;\r\n      if (r) {\r\n        if (typeof r.get3DRendererObject === 'function') {\r\n          var o2 = r.get3DRendererObject();\r\n          if (o2) return o2;\r\n        }\r\n        if (r._threeObject) return r._threeObject;\r\n        if (r.object3D)     return r.object3D;\r\n      }\r\n      return null;\r\n    }\r\n\r\n    // ColorR / ColorG / ColorB used to be read here and were never used: the shader receives\r\n    // `material.diffuseColor`, and no colour uniform exists. Three sliders that did nothing.\r\n    // Removed in 3.2.0 — Material 3D's Base colour is, and always was, the real control.\r\n    function readParams(behavior) {\r\n      return {\r\n        mode:                         behavior._getBRDFModel(),\r\n        roughness:                    behavior._getRoughness(),\r\n        followMaterialRoughness:      behavior._getFollowMaterialRoughness(),\r\n        diffuseFresnel:               behavior._getDiffuseFresnel(),\r\n        diffuseFresnelFalloff:        behavior._getDiffuseFresnelFalloff(),\r\n        diffuseFresnelTangentFalloff: behavior._getDiffuseFresnelTangentFalloff(),\r\n        retroReflection:              behavior._getRetroReflection(),\r\n        retroReflectionFalloff:       behavior._getRetroReflectionFalloff(),\r\n        retroReflectionTangentFalloff:behavior._getRetroReflectionTangentFalloff(),\r\n        smoothTerminator:             behavior._getSmoothTerminator(),\r\n        smoothTerminatorLength:       behavior._getSmoothTerminatorLength(),\r\n        targetMode:                   behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials',\r\n        materialIndex:                behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0,\r\n        materialName:                 behavior._getMaterialName ? String(behavior._getMaterialName()) : '',\r\n        meshName:                     behavior._getMeshName ? String(behavior._getMeshName()) : ''\r\n      };\r\n    }\r\n\r\n    function matchesTarget(params, mat, context) {\r\n      if (!params) return true;\r\n      var mode = params.targetMode || 'All materials';\r\n      if (mode === 'All materials') return true;\r\n      if (mode === 'First material') {\r\n        return context && context.slot !== undefined ? context.slot === 0 : true;\r\n      }\r\n      if (mode === 'Material index') {\r\n        var idx = Number(params.materialIndex || 0);\r\n        return context && context.slot !== undefined ? context.slot === idx : true;\r\n      }\r\n      if (mode === 'Material name') {\r\n        var name = String(params.materialName || '');\r\n        return mat && mat.name === name;\r\n      }\r\n      if (mode === 'Mesh name') {\r\n        var meshName = String(params.meshName || '');\r\n        return context && context.mesh && context.mesh.name === meshName;\r\n      }\r\n      return true;\r\n    }\r\n\r\n    function hasCore(object, root) {\r\n      if (root && root.__m3dHasCore) return true;\r\n      if (object && typeof object.hasBehavior === 'function') {\r\n        return object.hasBehavior('MaterialCore3D') || object.hasBehavior('MaterialMaster');\r\n      }\r\n      return false;\r\n    }\r\n\r\n    function apply(object, p) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !gdjs.__materialController3D) return false;\r\n      if (!root.__m3dBrdfState) root.__m3dBrdfState = {};\r\n      var state = root.__m3dBrdfState;\r\n      var previousMode = state.mode;\r\n      state.params = p;\r\n      state.mode = (p.mode || 'lambert').toLowerCase();\r\n      if (!state.uniforms) state.uniforms = makeUniforms(p); else syncUniforms(state.uniforms, p);\r\n      if (!state.contributor) state.contributor = {\r\n        id: 'brdf', order: 100,\r\n        requiresPhysical: function () { return false; },\r\n        attach: function (mat, context) {\r\n          if (!matchesTarget(state.params, mat, context)) return;\r\n          if (!hasCore(object, root) && context && context.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n            mat = gdjs.__materialController3D.ensureIsolatedMaterial({ mesh: context.mesh, slot: context.slot, material: mat }, root);\r\n          }\r\n          patchMaterial(mat, state.uniforms, state.params.followMaterialRoughness);\r\n        },\r\n        detach: function (mat, context) {\r\n          if (!mat) return;\r\n          if (!matchesTarget(state.params, mat, context)) return;\r\n          mat.__brdfPatched = false; mat.__brdfUniforms = null; mat.__brdfFollowRoughness = false;\r\n          if (mat.userData) mat.userData.__brdfPatched = false;\r\n          mat.needsUpdate = true;\r\n        }\r\n      };\r\n      gdjs.__materialController3D.registerContributor(root, 'brdf', state.contributor);\r\n      var targets = gdjs.__materialController3D.getTargets(root);\r\n      if (!targets.length && !hasCore(object, root) && typeof gdjs.__materialController3D.findLiveTargets === 'function') {\r\n        targets = gdjs.__materialController3D.findLiveTargets(root);\r\n      }\r\n      var filtered = gdjs.__materialController3D.filterTargets\r\n        ? gdjs.__materialController3D.filterTargets(targets, p.targetMode, p.materialIndex, p.materialName, p.meshName)\r\n        : targets;\r\n      for (var i = 0; i < filtered.length; i++) {\r\n        var mat = filtered[i].material;\r\n        if (!hasCore(object, root) && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n          mat = gdjs.__materialController3D.ensureIsolatedMaterial(filtered[i], root);\r\n        }\r\n        patchMaterial(mat, state.uniforms, p.followMaterialRoughness);\r\n      }\r\n      if (previousMode !== undefined && previousMode !== state.mode) gdjs.__materialController3D.requestShaderRebuild(root, 'BRDF model');\r\n      root.userData.__brdf = { uniforms: state.uniforms, mode: state.mode, params: p };\r\n      return true;\r\n    }\r\n\r\n    // Material3D replaces mesh.material outright. That discards the patched clone this module\r\n    // installed, and the surface silently reverts to the stock Three.js Lambert diffuse with no\r\n    // error anywhere. Material3D calls this immediately after it applies, so the patch is\r\n    // rebuilt on top of the new material rather than lost.\r\n    function reapplyIfPatched(object) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !root.userData.__brdf || !root.userData.__brdf.params) return false;\r\n      apply(object, root.userData.__brdf.params);\r\n      return true;\r\n    }\r\n\r\n    function updateUniforms(object, p) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !root.__m3dBrdfState) { apply(object, p); return; }\r\n      var newMode = (p.mode || 'lambert').toLowerCase();\r\n      if (root.__m3dBrdfState.mode !== newMode) { apply(object, p); return; }\r\n      root.__m3dBrdfState.params = p;\r\n      syncUniforms(root.__m3dBrdfState.uniforms, p);\r\n    }\r\n\r\n    // True only after the injector actually reached at least one compiled material. Merely having\r\n    // BRDF parameters on the root is intent, not proof: an unlit material has no diffuse lighting\r\n    // chunk and therefore cannot accept the patch.\r\n    function isPatchActive(object) {\r\n      var root = getThreeObject(object);\r\n      if (!root || !gdjs.__m3dShaderChain) return false;\r\n      var active = false;\r\n      root.traverse(function (child) {\r\n        if (active || !child.isMesh || !child.material) return;\r\n        var mats = Array.isArray(child.material) ? child.material : [child.material];\r\n        for (var i = 0; i < mats.length; i++) {\r\n          if (gdjs.__m3dShaderChain.hasInjector(mats[i], 'brdf')) { active = true; break; }\r\n        }\r\n      });\r\n      return active;\r\n    }\r\n\r\n    function dispose(object) {\r\n      var root = getThreeObject(object);\r\n      if (!root) return;\r\n      if (gdjs.__materialController3D) gdjs.__materialController3D.unregisterContributor(root, 'brdf');\r\n      root.__m3dBrdfState = null;\r\n      if (root.userData.__brdf) root.userData.__brdf = null;\r\n    }\r\n\r\n    return { apply:apply, updateUniforms:updateUniforms, dispose:dispose,\r\n             readParams:readParams, getThreeObject:getThreeObject,\r\n             reapplyIfPatched:reapplyIfPatched, isPatchActive:isPatchActive,\r\n             releaseIfOwned:releaseIfOwned };\r\n  })();\r\n}\r\n\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nif (objs.length === 0) return;\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  gdjs.__brdfMaterial3D.apply(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nfor (var i = 0; i < objs.length; i++) gdjs.__brdfMaterial3D.dispose(objs[i]);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetBRDFModel",
+          "fullName": "Set BRDF model",
+          "sentence": "Set _PARAM0_ BRDF model to _PARAM2_",
+          "description": "Switch the diffuse lighting model.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Model",
+              "type": "stringWithSelector",
+              "description": "BRDF model",
+              "supplementaryInformation": "[\"lambert\",\"burley\",\"oren-nayar\",\"minnaert\",\"toon\",\"callisto\",\"half-lambert\",\"wrap\",\"lommel-seeliger\",\"velvet\",\"ashikhmin-shirley\",\"fresnel-diffuse\",\"kajiya-kay\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar model = String(eventsFunctionContext.getArgument(\"Model\")).toLowerCase();\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setBRDFModel(model);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRoughness",
+          "fullName": "Set BRDF roughness",
+          "sentence": "Set _PARAM0_ BRDF roughness to _PARAM2_",
+          "description": "Roughness fed to the diffuse model, 0 to 1. Ignored while Follow material roughness is on.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Roughness fed to the diffuse model, 0 to 1. Ignored while Follow material roughness is on."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(1, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setRoughness(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFollowMaterialRoughness",
+          "fullName": "Set follow material roughness",
+          "sentence": "Set _PARAM0_ follow material roughness to _PARAM2_",
+          "description": "When on, the diffuse model uses the Material 3D roughness so the two agree.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "Follow material roughness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar v = eventsFunctionContext.getArgument(\"Value\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setFollowMaterialRoughness(v);\n  gdjs.__brdfMaterial3D.apply(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDiffuseFresnel",
+          "fullName": "Set diffuse Fresnel (Callisto)",
+          "sentence": "Set _PARAM0_ diffuse Fresnel to _PARAM2_",
+          "description": "Callisto diffuse Fresnel, 0 to 256. 1 is neutral.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto diffuse Fresnel, 0 to 256. 1 is neutral."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(256, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setDiffuseFresnel(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDiffuseFresnelFalloff",
+          "fullName": "Set diffuse Fresnel falloff (Callisto)",
+          "sentence": "Set _PARAM0_ diffuse Fresnel falloff to _PARAM2_",
+          "description": "Callisto diffuse Fresnel falloff, 0 to 1.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto diffuse Fresnel falloff, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(1, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setDiffuseFresnelFalloff(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDiffuseFresnelTangentFalloff",
+          "fullName": "Set diffuse Fresnel tangent falloff (Callisto)",
+          "sentence": "Set _PARAM0_ diffuse Fresnel tangent falloff to _PARAM2_",
+          "description": "Callisto diffuse Fresnel tangent falloff, 0 to 1.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto diffuse Fresnel tangent falloff, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(1, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setDiffuseFresnelTangentFalloff(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRetroReflection",
+          "fullName": "Set retroreflection (Callisto)",
+          "sentence": "Set _PARAM0_ retroreflection to _PARAM2_",
+          "description": "Callisto retroreflection, 0 to 256. 1 is neutral.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto retroreflection, 0 to 256. 1 is neutral."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(256, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setRetroReflection(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRetroReflectionFalloff",
+          "fullName": "Set retroreflection falloff (Callisto)",
+          "sentence": "Set _PARAM0_ retroreflection falloff to _PARAM2_",
+          "description": "Callisto retroreflection falloff, 0 to 1.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto retroreflection falloff, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(1, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setRetroReflectionFalloff(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRetroReflectionTangentFalloff",
+          "fullName": "Set retroreflection tangent falloff (Callisto)",
+          "sentence": "Set _PARAM0_ retroreflection tangent falloff to _PARAM2_",
+          "description": "Callisto retroreflection tangent falloff, 0 to 1.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto retroreflection tangent falloff, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(1, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setRetroReflectionTangentFalloff(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSmoothTerminator",
+          "fullName": "Set smooth terminator (Callisto)",
+          "sentence": "Set _PARAM0_ smooth terminator to _PARAM2_",
+          "description": "Callisto terminator softening, -1 to 1. Positive softens.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto terminator softening, -1 to 1. Positive softens."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(-1, Math.min(1, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setSmoothTerminator(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSmoothTerminatorLength",
+          "fullName": "Set smooth terminator length (Callisto)",
+          "sentence": "Set _PARAM0_ smooth terminator length to _PARAM2_",
+          "description": "Callisto terminator softening width, 0 to 1.",
+          "functionType": "Action",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Callisto terminator softening width, 0 to 1."
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar value = Math.max(0, Math.min(1, Number(eventsFunctionContext.getArgument(\"Value\"))));\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  b._setSmoothTerminatorLength(value);\n  gdjs.__brdfMaterial3D.updateUniforms(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsBRDFModel",
+          "fullName": "BRDF model is",
+          "sentence": "_PARAM0_ BRDF model is _PARAM2_",
+          "description": "Check which diffuse model is active.",
+          "functionType": "Condition",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Model",
+              "type": "stringWithSelector",
+              "description": "BRDF model",
+              "supplementaryInformation": "[\"lambert\",\"burley\",\"oren-nayar\",\"minnaert\",\"toon\",\"callisto\",\"half-lambert\",\"wrap\",\"lommel-seeliger\",\"velvet\",\"ashikhmin-shirley\",\"fresnel-diffuse\",\"kajiya-kay\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar mode = String(eventsFunctionContext.getArgument(\"Model\")).toLowerCase();\nvar result = false;\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (b && String(b._getBRDFModel()).toLowerCase() === mode) { result = true; break; }\n}\neventsFunctionContext.returnValue = result;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsPatchActive",
+          "fullName": "BRDF patch is active",
+          "sentence": "_PARAM0_ BRDF patch is active",
+          "description": "Whether the shader patch is currently installed. If this is false the surface is rendering with the stock diffuse model.",
+          "functionType": "Condition",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar result = false;\nif (gdjs.__brdfMaterial3D && objs.length) result = gdjs.__brdfMaterial3D.isPatchActive(objs[0]);\neventsFunctionContext.returnValue = result;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentBRDFModel",
+          "fullName": "Current BRDF model",
+          "sentence": "",
+          "description": "The active diffuse model name.",
+          "functionType": "StringExpression",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar out = \"\";\nif (objs.length) { var b = objs[0].getBehavior(behaviorName); if (b) out = String(b._getBRDFModel()); }\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentRoughness",
+          "fullName": "Current BRDF roughness",
+          "sentence": "",
+          "description": "The roughness fed to the diffuse model.",
+          "functionType": "Expression",
+          "group": "BRDF",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar out = 0;\nif (objs.length) { var b = objs[0].getBehavior(behaviorName); if (b) out = Number(b._getRoughness()) || 0; }\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Which materials to drive.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setTargetMode) b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__brdfMaterial3D.apply(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setMaterialIndex) b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__brdfMaterial3D.apply(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setMaterialName) b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__brdfMaterial3D.apply(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__brdfMaterial3D) return;\nvar objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < objs.length; i++) {\n  var b = objs[i].getBehavior(behaviorName);\n  if (!b) continue;\n  if (b._setMeshName) b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n  gdjs.__brdfMaterial3D.apply(objs[i], gdjs.__brdfMaterial3D.readParams(b));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active targeting mode.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");\nvar out = \"All materials\";\nif (objs.length) { var b = objs[0].getBehavior(behaviorName); if (b && b._getTargetMode) out = String(b._getTargetMode()); }\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Target material index",
+          "sentence": "",
+          "description": "Target slot index.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar out = 0;\nif (objs.length) { var b = objs[0].getBehavior(behaviorName); if (b && b._getMaterialIndex) out = Number(b._getMaterialIndex()); }\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Target material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar out = \"\";\nif (objs.length) { var b = objs[0].getBehavior(behaviorName); if (b && b._getMaterialName) out = String(b._getMaterialName()); }\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Target mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialBRDF3D::BRDFMaterial"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var objs = eventsFunctionContext.getObjects(\"Object\");\nvar out = \"\";\nif (objs.length) { var b = objs[0].getBehavior(behaviorName); if (b && b._getMeshName) out = String(b._getMeshName()); }\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

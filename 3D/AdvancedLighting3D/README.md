@@ -19,7 +19,7 @@ no additional draw calls.
 R16F 3D Signed Distance Field via exact Ericson triangle queries and Felzenszwalb's $O(N)$ separable
 Euclidean Distance Transform. The injected PBR shader raymarches this distance field with Quilez's
 improved penumbra estimator, delivering approximate contact-hardening soft shadows for the
-directional Sun in SDF mode and clustered local lights in SDF/Hybrid modes. Local shadow candidates are ordered by distance to each cluster center; the per-fragment budget defaults to four. This is a conservative surface-distance approximation; small features require sufficient voxel resolution.
+directional light when Directional Light Shadows is `DistanceField`, and clustered local lights whose Shadow Technique selects SDF. Local shadow candidates are ordered by distance to each cluster center; the per-fragment budget defaults to four. This is a conservative surface-distance approximation; small features require sufficient voxel resolution.
 
 > **Why one extension.** All three systems inject into the same `lights_fragment_begin` chunk of the same
 > shared materials. Unifying them provides **one injection, one customProgramCacheKey and one
@@ -31,16 +31,16 @@ directional Sun in SDF mode and clustered local lights in SDF/Hybrid modes. Loca
 ## 🌟 Key Highlights
 
 - **Clustered light evaluation:** Up to 512 registered lights; each pixel evaluates up to 64 entries in its cluster. Cost depends on overlap and shadow settings.
-- **Zero Shader Recompilation Stutter:** Light data is streamed dynamically through WebGL2 DataTextures and 3D textures (`sampler3D`), eliminating all runtime shader recompilations when lights spawn, move, or extinguish.
+- **Stable light updates:** Light data is streamed through WebGL2 data textures, so ordinary lights can spawn, move, and extinguish without shader recompilation. The heavier local-shadow permutation arms once, only when the first compatible shadow-casting Spot or Point light appears, and then stays stable for the scene lifetime.
 - **Physically Based Area Lights (Karis Model):** Replaces artificial pinpoint specular reflections with realistic broad reflections for glowing embers, light bulbs, and neon tube/capsule lights.
 - **Blackbody Radiation Color Temperature:** Set authentic physical lighting in Kelvin (1,800K candle flames to 8,500K moonlight).
 - **IES Photometric Profiles:** Real-world architectural light distributions (wall sconces, streetlamps, spotlights, downlights), carried to the GPU in the fourth light texel.
-- **Volumetric SDF Soft Shadows:** Fast 3D Signed Distance Field raymarching using Inigo Quilez's penumbra estimator. Contact-hardening soft shadows for the directional Sun and clustered local lights. CSM uses native shadow-map passes for the Sun in Hybrid mode.
+- **Volumetric SDF Soft Shadows:** Fast 3D Signed Distance Field raymarching using Inigo Quilez's penumbra estimator. Contact-hardening soft shadows for the directional light and clustered local lights. CSM uses extension-owned shadow-map passes for the directional light.
 - **O(N) Separable Euclidean Distance Transform:** Static geometry is converted into high-precision distance volumes using Ericson triangle distance tests and 3-axis Felzenszwalb parabolic envelopes under an amortised frame budget.
 - **Baked Indirect Light Probes:** A 3D grid of probes captures occlusion and coloured bounce, sampled with one hardware-filtered `sampler3D` fetch per fragment. Caves go dark because there is rock overhead; the corridor goes red because the wall beside it is red.
 - **Day / Night Probe Blending:** Two baked states blended on the GPU by a single global factor — no CPU recomputation, no rebake.
 - **Binary Stream Files (.lpg.bin & .sdf.bin):** Both probe grids and SDF distance volumes can be exported during authoring and loaded instantly in shipping builds with zero runtime baking.
-- **Hybrid Co-Existence Pipeline:** Seamlessly adds to GDevelop's native Sun, skybox and ambient light without breaking changes.
+- **Hybrid Co-Existence Pipeline:** Seamlessly adds to GDevelop's native directional light, skybox and ambient light without breaking changes.
 
 ---
 
@@ -52,7 +52,7 @@ flowchart TD
         L1["Point Lights & Torches"]
         L2["Neon Tubes & Area Capsules"]
         L3["Spotlights & Flashlights"]
-        L4["Directional Sun Light"]
+        L4["Directional Light"]
         SDFVol["SDF Volume 3D Grid"]
     end
 
@@ -74,7 +74,7 @@ flowchart TD
         Lookup["Sample (Offset, Count) in 3D Cluster Texture"]
         Karis["Karis Area Specular + Frostbite Windowed Attenuation"]
         Shape["IES Profile + Spot Inner/Outer Cone"]
-        Raymarch["Quilez SDF Shadow Raymarcher (Sun + Clustered)"]
+        Raymarch["Quilez SDF Shadow Raymarcher (Directional + Clustered)"]
         Probe["Probe Grid Irradiance (receivers only)"]
     end
 
@@ -113,7 +113,7 @@ flowchart TD
 | **Specular Reflections** | Pinpoint plastic white dots | **Realistic Area Lights (Karis Tube & Sphere)** |
 | **Light Color Modeling** | Manual RGB hex codes | **Kelvin Blackbody Temperature (1,800K–8,500K)** |
 | **Light Profiles** | Uniform spheres only | **IES Photometric Lobes (Sconces, Downlights)** |
-| **Dynamic Shadows** | Traditional shadow maps: multi-pass rasterization, acne, peter-panning, strictly limited light count | **SDF Raymarched Soft Shadows: single 3D distance field, contact hardening, Sun + clustered lights, zero extra draw calls** |
+| **Dynamic Shadows** | Traditional shadow maps: multi-pass rasterization, acne, peter-panning, strictly limited light count | **SDF Raymarched Soft Shadows: single 3D distance field, contact hardening, directional + clustered lights, zero extra draw calls** |
 | **Indirect / Ambient Light** | One flat ambient value for the whole scene | **Spatially varying baked probe grid (occlusion + coloured bounce)** |
 | **Ambient in a Cave** | Same as outdoors | **Dark, because the bake saw rock overhead** |
 | **Day / Night Ambient** | Manual re-tint | **Two baked volumes blended by one GPU factor** |
@@ -123,14 +123,14 @@ flowchart TD
 
 ## Shadow modes and CSM
 
-Auto is the default. CSM follows the first visible native directional Sun on the base 3D layer; it does not add another source of brightness. If there is no native Sun, CSM stays inactive. Add one in GDevelop before expecting Sun shadows.
+Auto is the default. CSM follows the first visible native directional light on the base 3D layer; it does not add another source of brightness. If there is no native directional light, CSM stays inactive. Add one in GDevelop before expecting directional-light shadows.
 
 Shadowing is configured on four independent axes, not one combined mode enum.
 
 **Who shadows the scene** (`SetShadowMode`): `Auto` (this extension does), `Native` (leave the stock
 GDevelop shadow system alone), or `Off`.
 
-**How the Sun shadows** (`SetSunShadows`): `Cascades`, `DistanceField`, or `Off`.
+**How the directional light shadows** (`SetSunShadows`): `Cascades`, `DistanceField`, or `Off`.
 
 **How local clustered lights shadow.** Each light picks its own technique from its Shadow Technique
 property and what the budget allows: a real depth map, the baked distance field, or nothing. Two
@@ -156,20 +156,21 @@ and then by cluster coverage, with a small incumbent allowance to avoid flicker 
 lights. Off-screen lights release their slots immediately. The limit is four slots; lights beyond it
 fall back to SDF when available or remain lit without a local map.
 
-**Texture-unit protection is automatic.** Before shadow work each frame, the extension reads the
-GPU's fragment-texture limit and scans the scene's most texture-heavy Standard/Physical material
-plus native GDevelop shadow casters. It reserves the clustered-light core first, then explicitly
+**Texture-unit protection is automatic.** Before shadow work, the extension reads the GPU's
+fragment-texture limit and maintains the scene's most texture-heavy Standard/Physical material plus
+native GDevelop shadow casters. One combined maintenance pass handles both this budget and automatic
+material discovery every ten frames; feature-demand changes invalidate it immediately. It reserves the clustered-light core first, then explicitly
 attached probes, SDF and contact shadows, then CSM, then local maps. Any complete feature block that
 does not fit is removed from the shader permutation before compilation and a warning explains what
 was disabled. This also makes AdvancedWeather3D coexist safely: its scene-light changes may make
 Three recompile a material, but the recompiled variant cannot request more samplers than the
 allocator admitted.
 
-The linked-program test measures **25 active fragment samplers** with every feature on using Native
-local maps, or **21** with Owned maps. Neither fits the WebGL2 guaranteed minimum of 16. On a
-simulated 16-unit device the automatic fallback compiles at 11 units by retaining probes, SDF and
-contact shadows while dropping the six-unit CSM and eight-unit Native-local blocks. Use Owned,
-fewer material maps, DistanceField Sun shadows, or fewer native shadow casters when you want to
+The linked-program ladder measures **22 active fragment samplers** with every feature on using Native
+local maps, or **18** with Owned maps. Neither fits the WebGL2 guaranteed minimum of 16. On a
+simulated 16-unit device the tested fallback compiles at 14 units, retains CSM, and rejects the
+eight-unit Native-local block before linking. Use Owned,
+fewer material maps, DistanceField directional-light shadows, or fewer native shadow casters when you want to
 retain more features on constrained GPUs.
 
 #### PCF or VSM
@@ -230,15 +231,15 @@ Variance is a squared quantity, so that compression collapses the standard devia
 avoid. Three's own VSM converts the projected depth as-is, which is why its spot VSM shadows look
 barely softer than its PCF ones.
 
-Use SetShadowMode, or add one **AdvancedShadowManager3D** to configure the scene in the inspector. CSM supports 2–4 cascades (default 3), 1024/2048/4096 maps (default 2048), maximum distance, practical split lambda, depth/normal bias, PCF softness and seam blending. Fitting handles the mirrored Y root and Z-up coordinates, snaps to shadow texels, overlaps cascade transition bands and fades the final cascade to unshadowed Sun. Meshes keep their authored Three.js `castShadow` and `receiveShadow` flags, so enable those flags on the casters and receivers that should participate. Mode changes and scene cleanup release owned maps and restore renderer settings.
+Use SetShadowMode, or add one **AdvancedShadowManager3D** to configure the scene in the inspector. CSM supports 2–4 cascades (default 3), 1024/2048/4096 maps (default 2048), maximum distance, practical split lambda, depth/normal bias, PCF softness and seam blending. Fitting handles the mirrored Y root and Z-up coordinates, snaps to shadow texels, overlaps cascade transition bands and fades the final cascade to an unshadowed directional light. Meshes keep their authored Three.js `castShadow` and `receiveShadow` flags, so enable those flags on the casters and receivers that should participate. Mode changes and scene cleanup release owned maps and restore renderer settings.
 
 SDF baking now yields during voxel seeding, each distance-transform scanline, and conversion. Geometry collection and GPU texture upload remain synchronous. Deleting/resizing a volume cancels stale bake work. Loaded files validate bounds and samples. Zero normal bias is valid. Empty fields stay finite. Conservative half-voxel-diagonal dilation reduces thin-wall leaks, at the cost of slightly thicker silhouettes; rebake older SDF files to use this change.
 
-SDF is **static geometry only**: moving casters need CSM for Sun shadows; moving local-light casters are not implemented. Only the base 3D layer is currently managed. Per-light `ShadowBias` offsets local SDF rays in voxel-size units; the global SDF normal bias controls the directional Sun.
+SDF is **static geometry only**: moving casters need CSM for directional-light shadows or local shadow maps for Spot/Point lights. Only the base 3D layer is currently managed. Per-light `ShadowBias` offsets local SDF rays in voxel-size units; the global SDF normal bias controls the directional light.
 
 ### Validation
 
-Run node AdvancedLighting3D/test-light-flicker-effects.mjs, node AdvancedLighting3D/test-shadow-runtime.mjs, and node AdvancedLighting3D/test-shadow-webgl.mjs. `test-owned-depth-webgl.mjs` asserts the Owned renderer matches the Native one pixel for pixel, `test-vsm-webgl.mjs` validates VSM filtering and mixed PCF/VSM lights, `test-contact-shadows-webgl.mjs` validates the depth-prepass contact result, and `test-sampler-ladder.mjs` measures every feature's active sampler cost and the automatic 16-unit fallback. The WebGL tests use the repository's Three.js r160 and headless Chrome with SwiftShader, check actual changed pixels, mode restoration, cascade bounds and shader errors, and write validation images. They require Chrome (or CHROME_PATH).
+Run `node 3D/AdvancedLighting3D/test-light-flicker-effects.mjs`, `node 3D/AdvancedLighting3D/test-shadow-runtime.mjs`, and `node 3D/AdvancedLighting3D/test-shadow-webgl.mjs`. `test-owned-depth-webgl.mjs` asserts the Owned renderer matches the Native one pixel for pixel, `test-vsm-webgl.mjs` validates VSM filtering and mixed PCF/VSM lights, `test-contact-shadows-webgl.mjs` validates the depth-prepass contact result, and `test-sampler-ladder.mjs` measures every feature's active sampler cost and the automatic 16-unit fallback. The WebGL tests use the repository's Three.js r160 and headless Chrome with SwiftShader, check actual changed pixels, mode restoration, cascade bounds and shader errors, and write validation images. They require Chrome (or `CHROME_PATH`).
 
 Software-WebGL tests are not hardware performance measurements or a full GDevelop export test. Desktop/mobile GPU profiling and editor/export acceptance testing remain outstanding. No universal 60 FPS guarantee is made.
 
@@ -293,7 +294,7 @@ Flicker modulates the tweened base intensity. Both behaviors work independently 
    algorithm calculates exact Euclidean distance fields across all static meshes. Export with `ExportSDFData`
    to save an `.sdf.bin` file and load it in production via `LoadSDFDataFromFile`.
 10. **Enable shadow casting.** On any `ClusteredLight3D`, check **`CastShadows`** (true) and set
-    **`SourceRadius`** (e.g. 5.0–20.0 for soft penumbra). The Three.js directional Sun light automatically
+    **`SourceRadius`** (e.g. 5.0–20.0 for soft penumbra). The Three.js directional light automatically
     casts raymarched soft shadows across the distance field!
 
 ---

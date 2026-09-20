@@ -1,10 +1,8 @@
-// What the scene-wide texture-unit allocator costs to keep current, per frame.
+// What the scene-wide texture-unit allocator costs to keep current after maintenance caching.
 //
-// WHY. refreshTextureUnitBudget() runs unconditionally from doStepPostEvents, and it calls
-// scanSceneSamplerPressure(), which traverses the ENTIRE Three scene graph and inspects every
-// material of every mesh. That is correct - the verdict has to stay current, because a material
-// swapped in by another extension changes the answer - but it is also a third full-scene traversal
-// per frame, alongside collectMovedCasters() and hookObjectMaterials().
+// WHY. scanSceneSamplerPressure() traverses the ENTIRE Three scene graph and inspects every
+// material of every mesh. The runtime now shares that pass with material discovery and performs it
+// once per maintenance interval, while feature changes invalidate it immediately.
 //
 // An extension whose whole purpose is to make many lights affordable should not pay an unbounded
 // per-frame cost that scales with SCENE SIZE rather than light count. This measures the actual
@@ -65,15 +63,22 @@ window.measure = function (meshCount, iterations) {
   for (let i = 0; i < iterations; i++) scan(scene);
   const perScan = (performance.now() - t0) / iterations;
 
-  // And the whole refresh, which adds the light walk and the admit() chain on top of the scan.
+  // And the hot-path refresh used by doStepPostEvents. Simulate frames so every tenth call performs
+  // maintenance and the other nine reuse the verdict.
   AL.__internals.refreshTextureUnitBudget(state, scene);
+  const serialBefore = state.sceneMaintenanceSerial;
   const t1 = performance.now();
-  for (let i = 0; i < iterations; i++) AL.__internals.refreshTextureUnitBudget(state, scene);
-  const perRefresh = (performance.now() - t1) / iterations;
+  for (let i = 0; i < iterations; i++) {
+    state.frameCounter++;
+    AL.__internals.refreshTextureUnitBudget(state, scene, true);
+  }
+  const perCachedRefresh = (performance.now() - t1) / iterations;
+  const maintenanceScans = state.sceneMaintenanceSerial - serialBefore;
 
   const pressure = scan(scene);
   renderer.dispose();
-  return { meshCount, perScan, perRefresh, material: pressure.material };
+  return { meshCount, perScan, perCachedRefresh, maintenanceScans,
+    discoveredMaterials: state.discoveredMaterials.size, material: pressure.material };
 };
 </script>`;
 
@@ -129,16 +134,20 @@ try {
   console.log('  (SwiftShader host CPU; this is plain JS traversal, so the shape is meaningful');
   console.log('   even though the absolute numbers are not a GPU measurement)');
   console.log('');
-  console.log('  meshes   scan ms   full refresh ms   material units seen');
-  console.log('  ' + '-'.repeat(56));
+  console.log('  meshes   scan ms   cached refresh ms   scans/200   material units');
+  console.log('  ' + '-'.repeat(66));
   for (const r of rows) {
     console.log('  ' + String(r.meshCount).padStart(6) + r.perScan.toFixed(4).padStart(10) +
-      r.perRefresh.toFixed(4).padStart(18) + String(r.material).padStart(18));
+      r.perCachedRefresh.toFixed(4).padStart(20) + String(r.maintenanceScans).padStart(12) +
+      String(r.material).padStart(17));
   }
 
   for (const r of rows) {
     assert.ok(r.perScan >= 0, 'timing must be readable');
     assert.equal(r.material, 6, 'the shared 6-map material must be detected at every scene size');
+    assert.equal(r.discoveredMaterials, 1,
+      'the combined pass must retain each shared material only once for injection');
+    assert.equal(r.maintenanceScans, 20, 'a 10-frame interval must scan 20 times across 200 frames');
   }
 
   const small = rows[0], large = rows[rows.length - 1];
@@ -146,14 +155,12 @@ try {
   const slope = perMesh * 1000;
   console.log('');
   console.log(`  marginal cost: ${slope.toFixed(3)} microseconds per mesh per frame`);
-  console.log(`  at 2000 meshes the scan alone is ${large.perScan.toFixed(3)} ms EVERY frame,`);
-  console.log(`  which is ${(large.perScan / 16.67 * 100).toFixed(1)}% of a 60 FPS frame budget.`);
+  console.log(`  at 2000 meshes one raw scan is ${large.perScan.toFixed(3)} ms, but the`);
+  console.log(`  amortized cached refresh is ${large.perCachedRefresh.toFixed(3)} ms per frame.`);
   console.log('');
-  console.log('  This is a THIRD full-scene traversal per frame, alongside collectMovedCasters()');
-  console.log('  and hookObjectMaterials(). The verdict genuinely has to stay current - another');
-  console.log('  extension swapping a material changes the answer - but it only changes when the');
-  console.log('  scene graph or the material set changes, not every frame. Throttling it (every');
-  console.log('  N frames, or on a scene-graph version counter) would remove the whole slope.');
+  console.log('  Material discovery now consumes the same pass, so there is no second scene walk.');
+  console.log('  Feature changes invalidate immediately; external material swaps are discovered');
+  console.log('  within ten frames.');
 
   // Guard the property that matters: cost must scale with SCENE SIZE, which is the thing worth
   // knowing. If a future change made this constant-time, this assertion should be deleted, not

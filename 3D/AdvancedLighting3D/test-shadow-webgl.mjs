@@ -25,6 +25,7 @@ window.run=async function(){
  AL.setShadowMode(scene,'Auto');draw();draw();const csm=pixels();
  let changed=0;for(let i=0;i<off.length;i+=4)if(Math.abs(off[i]-csm[i])+Math.abs(off[i+1]-csm[i+1])+Math.abs(off[i+2]-csm[i+2])>10)changed++;
  const ready=AL.shadowState(scene).ready;
+ const active=AL.isCSMActive(scene);
  // Cascades are owned OrthographicCameras now, not DirectionalLight shadow cameras, so there is
  // no shadow.updateMatrices() to call: updateCSM sets each camera and updates its world matrix
  // directly. The containment check itself is unchanged - every cascade's frustum corners must
@@ -42,7 +43,7 @@ window.run=async function(){
  AL.setSunShadows(scene,'DistanceField');draw();draw();const sdf=AL.isSDFBakeComplete(scene);const sdfPixels=pixels();let sdfChanged=0;for(let i=0;i<off.length;i+=4)if(Math.abs(off[i]-sdfPixels[i])>5)sdfChanged++;
  AL.setShadowMode(scene,'Off');draw();draw();const restored=pixels();let restoreDifference=0;for(let i=0;i<off.length;i++)restoreDifference=Math.max(restoreDifference,Math.abs(off[i]-restored[i]));
  const noCascades=AL.shadowState(scene).cascades.length===0;
- return {revision:THREE.REVISION,ready,contain,changed,sunNoVolumeDifference,sunRoundTripDifference,count4,count2,sdf,sdfChanged,steps,restoreDifference,noCascades,glErrors,image:saved,glError:renderer.getContext().getError()};
+ return {revision:THREE.REVISION,ready,active,contain,changed,sunNoVolumeDifference,sunRoundTripDifference,count4,count2,sdf,sdfChanged,steps,restoreDifference,noCascades,glErrors,image:saved,glError:renderer.getContext().getError()};
 };</script>`;
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type',req.url==='/'?'text/html':'text/javascript');if(req.url==='/')res.end(html);else if(req.url==='/three.js')res.end(fs.readFileSync(path.join(root,'tools/gdjs-harness/runtime/pixi-renderers/three.js')));else if(req.url==='/runtime.js')res.end(
   // ShaderChain first: the band-100 injector registers at module load, and the built extension
@@ -63,6 +64,6 @@ let ws;try{
  for(let i=0;i<100;i++){const r=await send('Runtime.evaluate',{expression:'typeof window.run'});if(r.result.value==='function')break;await new Promise(r=>setTimeout(r,100));}
  const result=await send('Runtime.evaluate',{expression:'window.run()',awaitPromise:true,returnByValue:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));
  const data=result.result.value;const image=data.image;delete data.image;console.log(JSON.stringify({ ...data,errors },null,2));
- assert.equal(errors.length,0);assert.ok(data.ready&&data.contain&&data.noCascades&&data.sdf);assert.ok(data.changed>50,'CSM must visibly shadow the scene');assert.ok(data.sdfChanged>50,'SDF must visibly shadow the scene');assert.ok(data.sunNoVolumeDifference>0,'DistanceField Sun with no baked volume must visibly drop the Sun shadow, not silently keep cascades');assert.equal(data.sunRoundTripDifference,0,'returning to Cascades must rebuild the identical image');assert.equal(data.restoreDifference,0);assert.equal(data.glError,0);assert.equal(data.glErrors.length,0);assert.equal(data.count4,4);assert.equal(data.count2,2);
+ assert.equal(errors.length,0);assert.ok(data.ready&&data.active&&data.contain&&data.noCascades&&data.sdf);assert.ok(data.changed>50,'CSM must visibly shadow the scene');assert.ok(data.sdfChanged>50,'SDF must visibly shadow the scene');assert.ok(data.sunNoVolumeDifference>0,'DistanceField Sun with no baked volume must visibly drop the Sun shadow, not silently keep cascades');assert.equal(data.sunRoundTripDifference,0,'returning to Cascades must rebuild the identical image');assert.equal(data.restoreDifference,0);assert.equal(data.glError,0);assert.equal(data.glErrors.length,0);assert.equal(data.count4,4);assert.equal(data.count2,2);
  fs.writeFileSync(path.join(root,'3D/AdvancedLighting3D/shadow-validation.png'),Buffer.from(image.split(',')[1],'base64'));
 }finally{if(ws)ws.close();chrome.kill();server.close();}

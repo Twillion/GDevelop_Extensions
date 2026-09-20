@@ -6,17 +6,18 @@ Complete specification of Behavior properties, Actions, Conditions, Expressions 
 
 ## 1. Scene Settings
 
-**There is no scene manager behavior.** The runtime installs itself from an `onSceneLoaded`
-extension lifecycle function; scene-wide settings are free actions, not properties.
+The runtime installs itself from an `onSceneLoaded` extension lifecycle function. Scene-wide
+settings are available as free actions and through one optional `AdvancedShadowManager3D` behavior.
 
 | Setting | Action | Default | Description |
 | :--- | :--- | :---: | :--- |
 | Max lights | `SetMaxLights` | `256` | Dynamic lights streamed to the GPU simultaneously ($64 - 512$). Changing it reallocates the light data texture. |
 | Master brightness | `SetGlobalIntensity` | `1.0` | Multiplier over all clustered lights. |
-| Shadow mode | `SetShadowMode` | `Hybrid` | Select `Off`, `CSM`, `SDF`, or `Hybrid`. This is the sole global shadow selector. |
+| Shadow ownership | `SetShadowMode` | `Auto` | `Auto` lets this extension manage shadows, `Native` leaves GDevelop's native shadows alone, and `Off` disables shadowing. |
+| Directional light shadow method | `SetSunShadows` | `Cascades` | Select `Cascades`, `DistanceField`, or `Off`, independently of each local light's technique. |
 | Max Shadowed Lights | `SetMaxShadowedLights` | `4` | Cap on simultaneous shadowed clustered point/spot lights ($1 - 16$). |
 | Point Shadow Distance | `SetPointShadowDistance` | `800.0` | Cutoff distance in world units beyond which point/spot shadows are skipped. |
-| Sun Penumbra Softness | `SetSDFSunSoftness` | `1.8` | Angular diameter in degrees of directional Sun source ($0.1 - 10.0^\circ$). |
+| Directional Light Penumbra Softness | `SetSDFSunSoftness` | `1.8` | Angular diameter in degrees of the directional light source ($0.1 - 10.0^\circ$). |
 | Cluster grid | *(none)* | `16 x 9 x 24` | Compile-time constants. Not configurable. |
 
 ---
@@ -27,7 +28,7 @@ extension lifecycle function; scene-wide settings are free actions, not properti
 | Property | Type | Default | Description |
 | :--- | :--- | :---: | :--- |
 | **`LightType`** | Choice | `"Point"` | Light emission geometry: `"Point"`, `"Spot"`, or `"AreaCapsule"`. |
-| **`Intensity`** | Number | `1.0` | Base radiant intensity multiplier. |
+| **`Intensity`** | Number | `25.0` | Base radiant intensity multiplier; 25 is the visible starting point for GDevelop's pixel-scale 3D scenes. |
 | **`Radius`** | Number | `12.0` | Maximum reach in **metres**, converted at 100 world units per metre (so 12 m = 1200 units). Attenuation reaches **exactly 0** at the boundary — beyond it a surface is not dim, it is unlit. |
 | **`CapsuleLength`** | Number | `2.0` | Length of tube/bar in meters (only for `AreaCapsule`). |
 | **`SpotInnerAngle`** | Number | `25.0` | Inner cone cutoff in degrees (only for `Spot`). |
@@ -36,16 +37,17 @@ extension lifecycle function; scene-wide settings are free actions, not properti
 ### Group 2: Color & Blackbody Temperature
 | Property | Type | Default | Description |
 | :--- | :--- | :---: | :--- |
-| **`ColorMode`** | Choice | `"Kelvin"` | Color definition method: `"Kelvin"` (Physical Temperature) or `"RGB"`. |
+| **`ColorMode`** | Choice | `"RGB"` | Color definition method: `"Kelvin"` (Physical Temperature) or `"RGB"`. |
 | **`ColorTemperature`** | Number | `2200` | Blackbody temperature in Kelvin ($1000\text{K} - 12000\text{K}$). |
-| **`LightColor`** | Color | `"255; 180; 100"` | Direct RGB color when `ColorMode` is `"RGB"`. |
+| **`LightColor`** | Color | `"255; 244; 230"` | Direct RGB color when `ColorMode` is `"RGB"`. |
 | **`EmissiveBoost`** | Number | `1.0` | Over-bright color boost for bloom/glow effects. |
 
 ### Group 3: IES Profiles & Shadows
 | Property | Type | Default | Description |
 | :--- | :--- | :---: | :--- |
 | **`IESProfile`** | Choice | `"None"` | Architectural photometric profile: `"None"`, `"WallSconce"`, `"StreetLamp"`, `"Downlight"`, `"Searchlight"`. |
-| **`CastShadows`** | Boolean | `false` | Enables SDF volumetric raymarched soft shadows from this specific light. |
+| **`CastShadows`** | Boolean | `true` | Master switch for this light casting by its selected technique. |
+| **`ShadowTechnique`** | Choice | `"Auto"` | `Auto` lets the budget choose, `ShadowMap` prioritizes a local map, `SDF` uses the baked static field, and `None` disables this light's shadow. |
 | **`SourceRadius`** | Number | `0.0` | Physical source radius in world units for penumbra softness; 0 uses 5% of the light radius. |
 | **`ShadowBias`** | Number | `0.02` | SDF normal offset in voxel-size units, clamped to 0–0.999. |
 
@@ -70,7 +72,7 @@ Attach alongside ClusteredLight3D. The animation properties below no longer belo
 * **`Enable or disable SDF soft shadows in scene (_PARAM0_)`**: Global toggle for distance field shadows.
 * **`Set maximum simultaneous SDF shadowed lights to _PARAM0_`**: Budget limit ($1 - 16$) for point/spot soft shadows.
 * **`Set maximum point light shadow distance to _PARAM0_`**: Distance cutoff (world units) for dynamic light shadows.
-* **`Set directional sun shadow softness angle to _PARAM0_`**: Penumbra softness angle in degrees ($0.1 - 10.0^\circ$).
+* **`Set directional light shadow softness angle to _PARAM0_`**: Penumbra softness angle in degrees ($0.1 - 10.0^\circ$).
 * **`Set SDF hit epsilon to _PARAM0_`** / **`Set SDF normal bias to _PARAM0_`**: Raymarcher surface offset tuning.
 
 ### Object Actions (`ClusteredLight3D`)
@@ -115,7 +117,7 @@ Attach alongside ClusteredLight3D. The animation properties below no longer belo
 * **`AdvancedLighting3D::SDFVoxelCount()`**: Total voxel count ($resX \times resY \times resZ$) of active SDF volume.
 * **`AdvancedLighting3D::SDFVRAMBytes()`**: GPU memory allocated for the 3D distance field (2 bytes per voxel).
 * **`AdvancedLighting3D::SDFBakeProgress()`**: Baking progress from 0.0 to 1.0 (triangle query phase -> EDT phase).
-* **`AdvancedLighting3D::SDFSunSoftness()`**: Current directional Sun shadow softness angle in degrees.
+* **`AdvancedLighting3D::SDFSunSoftness()`**: Current directional light shadow softness angle in degrees.
 
 ---
 
@@ -226,7 +228,7 @@ The cube's scale and position represent the shadow volume in world space; the cu
 * **`SetSDFVolumeBounds(minX, minY, minZ, maxX, maxY, maxZ)`**: Manually set distance field boundaries in GDevelop world units.
 * **`SetMaxShadowedLights(_PARAM0_)`**: Maximum simultaneous dynamic point/spot lights that raymarch shadows ($1 - 16$).
 * **`SetPointShadowDistance(_PARAM0_)`**: View distance cutoff (world units) for dynamic light shadow evaluation.
-* **`SetSDFSunSoftness(_PARAM0_)`**: Angular diameter in degrees ($0.1 - 10.0^\circ$) for directional Sun penumbra.
+* **`SetSDFSunSoftness(_PARAM0_)`**: Angular diameter in degrees ($0.1 - 10.0^\circ$) for directional-light penumbra.
 * **`SetSDFHitEps(_PARAM0_)`**: Surface intersection distance threshold in voxels (default `0.05`).
 * **`SetSDFNormalBias(_PARAM0_)`**: Offset along surface normal in voxels to prevent self-shadowing acne (default `1.0`).
 * **`StartSDFBake()`** / **`CancelSDFBake()`**: Start or stop background distance field computation.
@@ -244,7 +246,7 @@ The cube's scale and position represent the shadow volume in world space; the cu
 * **`SDFVoxelCount()`**: Total number of voxels in the active distance field.
 * **`SDFVRAMBytes()`**: GPU VRAM footprint in bytes for the R16F texture.
 * **`SDFBakeProgress()`**: Baking progress ratio from $0.0$ to $1.0$.
-* **`SDFSunSoftness()`**: Directional Sun softness angle in degrees.
+* **`SDFSunSoftness()`**: Directional light softness angle in degrees.
 
 ---
 
@@ -343,11 +345,11 @@ LightTweens is a separate companion with only a LightBehavior binding property. 
 
 ## Shadow selector and CSM API
 
-SetShadowMode(Mode): Off, CSM, SDF, Hybrid (default). This is the only global shadow selector. ShadowModeIs(Mode), ShadowMode(), and IsCSMActive expose selected mode and readiness. IsSDFShadowsEnabled is true in SDF and Hybrid modes. CSM uses the first visible native directional Sun on the base layer.
+`SetShadowMode(Mode)` accepts `Auto` (default), `Native`, or `Off` and controls ownership. `SetSunShadows(Method)` independently accepts `Cascades` (default), `DistanceField`, or `Off`. Each `ClusteredLight3D` independently selects `Auto`, `ShadowMap`, `SDF`, or `None`. `ShadowModeIs`, `ShadowMode`, and `IsCSMActive` expose ownership and cascade readiness. `IsSDFShadowsEnabled` reports whether extension-owned SDF shadowing is permitted. CSM uses the first visible native directional light on the base layer.
 
-SetCSMCascadeCount: 2–4, default 3. SetCSMMaxDistance: world units, default 25000, bounded by camera far. SetCSMSplitLambda: 0–1, default 0.75. SetCSMShadowMapSize: 1024/2048/4096, default 2048. SetCSMBias: depth bias and world-space normal bias, both accept zero. SetCSMSeamBlendWidth: 0–0.25, default 0.1. SetCSMSoftness: PCF radius 0–10. SetCSMSunDirection: ray direction in GDevelop XYZ; zero input ignored. CSMCascadeCount, CSMMaxDistance, CSMSplitLambda, CSMShadowMapSize, CSMSeamBlendWidth, CSMSoftness and CSMSplitDistance(index) report configuration.
+SetCSMCascadeCount: 2–4, default 3. SetCSMMaxDistance: world units, default 25000, bounded by camera far. SetCSMSplitLambda: 0–1, default 0.75. SetCSMShadowMapSize: 1024/2048/4096, default 2048. SetCSMBias: depth bias and world-space normal bias, both accept zero. SetCSMSeamBlendWidth: 0–0.25, default 0.1. SetCSMSoftness: PCF radius 0–10. SetCSMSunDirection: directional-light ray direction in GDevelop XYZ; zero input ignored. CSMCascadeCount, CSMMaxDistance, CSMSplitLambda, CSMShadowMapSize, CSMSeamBlendWidth, CSMSoftness and CSMSplitDistance(index) report configuration.
 
-AdvancedShadowManager3D exposes these settings as inspector properties. Only one instance owns a scene. Extra managers wait in registration order; when the owner is destroyed, the next manager takes over with its own settings. Free actions work without a manager. CSM cascades carry zero intensity, so the native Sun contributes brightness exactly once. CSM honors each mesh's existing `castShadow` and `receiveShadow` flags.
+AdvancedShadowManager3D exposes these settings as inspector properties. Only one instance owns a scene. Extra managers wait in registration order; when the owner is destroyed, the next manager takes over with its own settings. Free actions work without a manager. CSM uses extension-owned depth targets while the native directional light contributes brightness exactly once. CSM honors each mesh's existing `castShadow` and `receiveShadow` flags.
 
-SDF bake distances include conservative voxel dilation. SDF local shadow candidates are sorted by cluster-center distance, within the 64-light cluster limit. Static SDF fields must be rebaked after geometry changes. Per-light ShadowBias affects local SDF ray origins; the global SDF normal bias affects the directional Sun.
+SDF bake distances include conservative voxel dilation. SDF local shadow candidates are sorted by cluster-center distance, within the 64-light cluster limit. Static SDF fields must be rebaked after geometry changes. Per-light ShadowBias affects local SDF ray origins; the global SDF normal bias affects the directional light.
 

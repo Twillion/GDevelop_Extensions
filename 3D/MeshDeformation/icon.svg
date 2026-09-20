@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="meshGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7b54"/>
+      <stop offset="0.5" stop-color="#ffb26b"/>
+      <stop offset="1" stop-color="#93329e"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#1e1e28"/>
+  <path d="M12 44 L32 52 L52 44 L32 36 Z" fill="none" stroke="#4e5467" stroke-width="1.5"/>
+  <path d="M12 44 L32 20 L52 44" fill="none" stroke="url(#meshGrad)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M22 40 L32 20 L42 40" fill="none" stroke="url(#meshGrad)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 52 L32 20" fill="none" stroke="url(#meshGrad)" stroke-width="2.5"/>
+  <circle cx="32" cy="20" r="4" fill="#ffd56b"/>
+  <circle cx="22" cy="38" r="2.5" fill="#ff7b54"/>
+  <circle cx="42" cy="38" r="2.5" fill="#ff7b54"/>
+  <circle cx="12" cy="44" r="2.5" fill="#93329e"/>
+  <circle cx="52" cy="44" r="2.5" fill="#93329e"/>
+  <circle cx="32" cy="52" r="2.5" fill="#93329e"/>
+</svg>

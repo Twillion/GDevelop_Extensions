@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
-const runtime=fs.readFileSync(path.join(here,'../../MaterialMaster/ShaderChain.runtime.js'),'utf8')+'\n'+fs.readFileSync(path.join(here,'ClusteredDetail.runtime.js'),'utf8');
+const runtime=fs.readFileSync(path.join(here,'../MaterialMaster/ShaderChain.runtime.js'),'utf8')+'\n'+fs.readFileSync(path.join(here,'ClusteredDetail.runtime.js'),'utf8');
 const NS='gdjs.__clusteredDetail';
 const num=(name,value='0',description=name)=>({name,type:'expression',description,defaultValue:String(value)});
 const str=(name,value='""',description=name)=>({name,type:'string',description,defaultValue:value});
