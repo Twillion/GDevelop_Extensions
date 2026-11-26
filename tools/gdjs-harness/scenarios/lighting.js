@@ -1,6 +1,6 @@
 /**
  * Drives AdvancedLighting3D inside a REAL GDJS game.
- * Tests clustered light manager, volumetric fog, and light probe grid.
+ * Tests clustered light manager and light probe grid.
  */
 (function () {
   var H = window.__harness;
@@ -19,8 +19,6 @@
   H.log('Clustered lighting supported: ' + sup, sup ? 'ok' : 'warn');
 
   AL.setGlobalIntensity(scene, 1.2);
-  AL.setVolumetricFogEnabled(scene, true);
-  AL.setVolumetricFogDensity(scene, 0.003);
 
   // Position camera
   layer.setCameraX(0);

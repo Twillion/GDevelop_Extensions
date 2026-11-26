@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="retroGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7b54"/>
+      <stop offset="0.5" stop-color="#93329e"/>
+      <stop offset="1" stop-color="#2c1654"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="52" height="52" rx="8" fill="url(#retroGrad)"/>
+  <!-- Stepped pixelated polygon silhouette -->
+  <polygon points="16,46 22,24 40,18 48,34 38,48 24,48" fill="#ffd166" opacity="0.9"/>
+  <!-- Dither / pixel grid lines -->
+  <rect x="22" y="24" width="6" height="6" fill="#06d6a0" opacity="0.85"/>
+  <rect x="28" y="30" width="6" height="6" fill="#118ab2" opacity="0.85"/>
+  <rect x="34" y="24" width="6" height="6" fill="#ef476f" opacity="0.85"/>
+  <rect x="28" y="36" width="6" height="6" fill="#ffd166" opacity="0.9"/>
+  <!-- Retro scan line highlight -->
+  <line x1="8" y1="20" x2="56" y2="20" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.3"/>
+  <line x1="8" y1="36" x2="56" y2="36" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.2"/>
+  <line x1="8" y1="52" x2="56" y2="52" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.3"/>
+</svg>

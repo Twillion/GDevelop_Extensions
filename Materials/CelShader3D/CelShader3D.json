@@ -1,0 +1,72 @@
+{
+  "category": "3D",
+  "dimension": "3D",
+  "extensionNamespace": "",
+  "gdevelopVersion": ">=5.6.286",
+  "helpPath": "",
+  "iconUrl": "",
+  "previewIconUrl": "",
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsBasedBehaviors": [],
+  "eventsBasedObjects": [],
+  "name": "CelShader3D",
+  "fullName": "Cel Shader 3D",
+  "version": "1.0.0",
+  "author": "Twillion",
+  "shortDescription": "Cel lighting and ink outlines for GDevelop 3D models and props.",
+  "description": "Apply cel lighting to 3D objects with four rendering profiles. Character uses cel bands and silhouette ink. Equipment uses thinner ink and adds crease lines on cubes. Scenery uses stepped lighting and ink. Ground uses stepped lighting without ink. Call Apply style each frame after objects spawn or change geometry.",
+  "tags": [
+    "3d",
+    "cel shading",
+    "toon",
+    "outline"
+  ],
+  "eventsFunctions": [
+    {
+      "description": "Apply a rendering profile to picked 3D objects. Call each frame after spawning objects or changing their geometry. Use one profile per object.",
+      "fullName": "Apply 3D cel styling",
+      "functionType": "Action",
+      "group": "Rendering",
+      "name": "ApplyStyle",
+      "sentence": "Apply cel profile _PARAM2_ to _PARAM1_",
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// Cel lighting and ink outlines for GDevelop 3D objects.\nconst profile = eventsFunctionContext.getArgument('Profile');\nif (!['Character', 'Equipment', 'Ground', 'Scenery'].includes(profile)) return;\nlet toon = runtimeScene.celShader3D;\nif (!toon) {\n  const resolution = { value: new THREE.Vector2() };\n  const makeInk = pixels => {\n    const material = new THREE.MeshBasicMaterial({\n      color: 0x21151a, side: THREE.BackSide, toneMapped: false\n    });\n    material.onBeforeCompile = shader => {\n      shader.uniforms.inkResolution = resolution;\n      shader.uniforms.inkPixels = { value: pixels };\n      shader.vertexShader = 'uniform vec2 inkResolution;\\nuniform float inkPixels;\\n' +\n        shader.vertexShader.replace('#include <project_vertex>', `\n          #include <project_vertex>\n          #if !defined( USE_ENVMAP ) && !defined( USE_SKINNING )\n            vec3 objectNormal = normal;\n          #endif\n          vec3 inkNormal = normalize(normalMatrix * objectNormal);\n          vec2 inkDirection = (projectionMatrix * vec4(inkNormal, 0.0)).xy * inkResolution;\n          gl_Position.xy += (inkDirection / max(length(inkDirection), 0.0001))\n            * (2.0 * inkPixels / inkResolution) * gl_Position.w;\n        `);\n    };\n    material.customProgramCacheKey = () => 'sales-mannequin-ink';\n    return material;\n  };\n  toon = {\n    resolution,\n    materials: new WeakMap(),\n    characterMaterials: new WeakMap(),\n    meshes: new WeakMap(),\n    edges: new WeakMap(),\n    figureInk: makeInk(1.6),\n    propInk: makeInk(1.4),\n    edgeInk: new THREE.LineBasicMaterial({ color: 0x24192d, toneMapped: false })\n  };\n  runtimeScene.celShader3D = toon;\n}\n\nconst game = runtimeScene.getGame();\ntoon.resolution.value.set(game.getGameResolutionWidth(), game.getGameResolutionHeight());\n\nconst celMaterial = (source, character) => {\n  if (!source.isMeshStandardMaterial) return source;\n  const cache = character ? toon.characterMaterials : toon.materials;\n  const existing = cache.get(source);\n  if (existing) return existing;\n  const material = source.clone();\n  if (character) material.metalness = 0;\n  material.onBeforeCompile = shader => {\n    // Keep the shadow filter fixed as the camera moves across screen pixels.\n    const shadows = THREE.ShaderChunk.shadowmap_pars_fragment.replaceAll(\n      'float phi = interleavedGradientNoise( gl_FragCoord.xy ) * PI2;',\n      'float phi = 0.0;'\n    );\n    shader.fragmentShader = shader.fragmentShader.replace('#include <shadowmap_pars_fragment>',\n      shadows + '\\n#include <shadowmask_pars_fragment>');\n    if (character) {\n      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `\n        float celLight = 0.72;\n        #if NUM_DIR_LIGHTS > 0\n          // Place the bands from the surface normal. Apply cast shadows separately.\n          celLight = max(dot(normal, directionalLights[0].direction), 0.0);\n        #endif\n        const vec3 celShadowTint = vec3(0.12, 0.09, 0.095);\n        float edge = clamp(fwidth(celLight), 0.006, 0.04);\n        vec3 ramp = mix(celShadowTint, vec3(0.51, 0.40, 0.34), smoothstep(0.22 - edge, 0.22 + edge, celLight));\n        ramp = mix(ramp, vec3(1.25, 1.10, 0.93), smoothstep(0.44 - edge, 0.44 + edge, celLight));\n        outgoingLight = diffuseColor.rgb * mix(celShadowTint, ramp, getShadowMask()) + totalEmissiveRadiance;\n        #include <opaque_fragment>\n      `);\n      return;\n    }\n    shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', `\n      #include <lights_fragment_end>\n      const vec3 luminance = vec3(0.2126, 0.7152, 0.0722);\n      float albedo = max(dot(material.diffuseColor, luminance), 0.015);\n      // Quantize the unshadowed light, retaining the native shadow attenuation.\n      float shadow = getShadowMask();\n      float direct = dot(reflectedLight.directDiffuse, luminance) / (albedo * max(shadow, 0.001));\n      float band = 0.23 * smoothstep(0.11, 0.14, direct)\n                 + 0.30 * smoothstep(0.33, 0.36, direct)\n                 + 0.42 * smoothstep(0.61, 0.64, direct);\n      reflectedLight.directDiffuse *= band / max(direct, 0.001);\n      reflectedLight.directSpecular *= 0.28;\n    `);\n  };\n  material.customProgramCacheKey = () => character ? 'sales-mannequin-inked-cel-v2' : 'sales-mannequin-cel-v2';\n  cache.set(source, material);\n  return material;\n};\n\nconst styleObject = (object, ink, hardEdges = false, character = false) => {\n  const root = object?.get3DRendererObject?.();\n  if (!root) return;\n  root.traverse(mesh => {\n    if (!mesh.isMesh || mesh.userData.salesPreviewInk || mesh.userData.salesShadowOnly) return;\n    const styled = toon.meshes.get(mesh);\n    if (styled) {\n      // Equipment swaps replace the skinned mesh's index buffer.\n      if (styled.hull && styled.hull.geometry !== mesh.geometry) styled.hull.geometry = mesh.geometry;\n      return;\n    }\n\n    const shade = material => celMaterial(material, character);\n    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(shade) : shade(mesh.material);\n    let hull;\n    if (ink && mesh.geometry.getAttribute('normal')) {\n      if (mesh.isSkinnedMesh) {\n        hull = new THREE.SkinnedMesh(mesh.geometry, ink);\n        hull.bindMode = mesh.bindMode;\n        hull.bind(mesh.skeleton, mesh.bindMatrix);\n      } else {\n        hull = new THREE.Mesh(mesh.geometry, ink);\n      }\n      hull.name = 'Preview ink silhouette';\n      hull.userData.salesPreviewInk = true;\n      hull.frustumCulled = false;\n      mesh.add(hull);\n    }\n    if (hardEdges) {\n      let edges = toon.edges.get(mesh.geometry);\n      if (!edges) {\n        edges = new THREE.EdgesGeometry(mesh.geometry, 35);\n        toon.edges.set(mesh.geometry, edges);\n      }\n      const lines = new THREE.LineSegments(edges, toon.edgeInk);\n      lines.name = 'Preview ink creases';\n      mesh.add(lines);\n    }\n    toon.meshes.set(mesh, { hull });\n  });\n};\n\nconst ink = profile === 'Ground' ? null : profile === 'Character' ? toon.figureInk : toon.propInk;\nconst character = profile === 'Character' || profile === 'Equipment';\nfor (const object of eventsFunctionContext.getObjects('Objects')) {\n  const hardEdges = profile === 'Scenery' || (profile === 'Equipment' && object.type === 'Scene3D::Cube3DObject');\n  styleObject(object, ink, hardEdges, character);\n}",
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Objects",
+          "description": "3D objects to style",
+          "type": "objectList"
+        },
+        {
+          "name": "Profile",
+          "description": "Profile (Character, Equipment, Ground, or Scenery)",
+          "type": "string"
+        }
+      ],
+      "objectGroups": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": [
+      {
+        "folderName": "Rendering",
+        "children": [
+          {
+            "functionName": "ApplyStyle"
+          }
+        ]
+      }
+    ]
+  }
+}

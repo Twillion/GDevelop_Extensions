@@ -1,0 +1,710 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: Posterize",
+  "name": "MaterialPosterize3D",
+  "version": "1.0.0",
+  "shortDescription": "Quantises per-material fragment colours into discrete bands for stylised, cel-shaded, or retro looks.",
+  "description": "**Material 3D: Posterize** adds per-material colour quantisation (posterization) to 3D objects.\n\n### Features\n- **Adjustable Levels:** Choose 2 (stark silhouette) through 256 (nearly invisible) colour bands per channel.\n- **Blend Strength:** Smoothly fade between the original surface and the posterized result.\n- **Per-Object Control:** Posterize specific characters, props, or meshes while leaving others photorealistic.\n- **ShaderChain Integration:** Composes cleanly with all other Material 3D sub-extensions.\n- Requires **Material 3D: Core** on the target object.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmOWQ0MjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNlNjVjMDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2IyZDhlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjI2IiB5PSIxNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4zNSIvPgogIDxyZWN0IHg9IjM4IiB5PSIxNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xNSIvPgo8L3N2Zz4K",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmOWQ0MjMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNlNjVjMDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2IyZDhlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC41NSIvPgogIDxyZWN0IHg9IjI2IiB5PSIxNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4zNSIvPgogIDxyZWN0IHg9IjM4IiB5PSIxNCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiByeD0iMiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC4xNSIvPgo8L3N2Zz4K",
+  "tags": [
+    "3D",
+    "material",
+    "posterize",
+    "cel",
+    "toon",
+    "stylized",
+    "retro",
+    "colour",
+    "quantize"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// PosterizeMaterial3D.runtime.js — posterize contributor for Material 3D Core.\n// Quantises fragment output colour into discrete bands via ShaderChain injection.\n\nif (typeof THREE !== 'undefined' && !gdjs.__posterizeMaterial3D) {\n  gdjs.__posterizeMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(value, fallback) {\n      var n = Number(value);\n      return Number.isFinite(n) ? n : fallback;\n    }\n    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }\n    function rootOf(object) {\n      if (!object || typeof object.get3DRendererObject !== 'function') return null;\n      try { return object.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(behavior) {\n      return {\n        enabled:       behavior._getEnabled       ? !!behavior._getEnabled() : true,\n        levels:        clamp(Math.round(finite(behavior._getLevels ? behavior._getLevels() : 4, 4)), 2, 256),\n        strength:      clamp(finite(behavior._getStrength ? behavior._getStrength() : 1, 1), 0, 1),\n        targetMode:    behavior._getTargetMode     ? String(behavior._getTargetMode())     : 'All materials',\n        materialIndex: behavior._getMaterialIndex  ? Number(behavior._getMaterialIndex())  : 0,\n        materialName:  behavior._getMaterialName   ? String(behavior._getMaterialName())   : '',\n        meshName:      behavior._getMeshName       ? String(behavior._getMeshName())       : ''\n      };\n    }\n\n    // ── Per-behaviour state bag ─────────────────────────────────────────\n    function stateOf(behavior) {\n      if (!behavior.__posterizeMaterial3DState) {\n        behavior.__posterizeMaterial3DState = {\n          params: null, contributor: null, root: null,\n          state: 'Uninitialized', error: '', appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return behavior.__posterizeMaterial3DState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain injector (registered at module scope) ───────────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dPosterize;\n      if (!s || !s.uniforms) throw new Error('Posterize state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      shader.fragmentShader =\n        'uniform float uPosterizeLevels;\\n' +\n        'uniform float uPosterizeStrength;\\n' +\n        shader.fragmentShader;\n\n      // Quantise after dithering, just like RetroPSX does for color banding\n      if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          [\n            '#include <dithering_fragment>',\n            'if (uPosterizeLevels > 1.0) {',\n            '  float _pLevels = uPosterizeLevels - 1.0;',\n            '  vec3 _pOrig = gl_FragColor.rgb;',\n            '  vec3 _pQuant = clamp(floor(_pOrig * _pLevels + 0.5) / _pLevels, 0.0, 1.0);',\n            '  gl_FragColor.rgb = mix(_pOrig, _pQuant, uPosterizeStrength);',\n            '}'\n          ].join('\\n')\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'posterize3d',\n        chunk: 'dithering_fragment',\n        order: 850,\n        isActive: function (m) {\n          return !!(m && m.__m3dPosterize && m.__m3dPosterize.enabled);\n        },\n        key: function (m) {\n          return m.__m3dPosterize && m.__m3dPosterize.enabled ? 'posterize-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    // ── Apply / restore material flags & uniforms ───────────────────────\n    function makeUniforms(params) {\n      return {\n        uPosterizeLevels:   { value: params.levels },\n        uPosterizeStrength: { value: params.strength }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      u.uPosterizeLevels.value   = params.levels;\n      u.uPosterizeStrength.value = params.strength;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dPosterize;\n      if (!mat.__m3dPosterize) {\n        mat.__m3dPosterize = {\n          enabled: true,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dPosterize.enabled = true;\n        syncUniforms(mat.__m3dPosterize.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dPosterize) {\n        mat.__m3dPosterize.enabled = false;\n        delete mat.__m3dPosterize;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle: sync / tick / dispose ─────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.params = read(behavior);\n      s.root = root;\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'posterize', order: 850,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            ctx = ctx || {};\n            ctx.root = root;\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : gdjs.__materialController3D.getTargets(root);\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      // Detach materials no longer in the target set\n      var targetMats = new Set();\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var tMat = targets[i].material;\n        var ctx = { mesh: targets[i].mesh, slot: targets[i].slot, root: root };\n        if (!isCorePresent && gdjs.__materialController3D.ensureIsolatedMaterial) {\n          tMat = gdjs.__materialController3D.ensureIsolatedMaterial(targets[i], root);\n        }\n        var applied = attachMaterial(s, tMat, ctx);\n        if (applied) targetMats.add(applied);\n      }\n\n      // Clean up materials that are no longer targeted\n      Array.from(s.materials).forEach(function (mat) {\n        if (!targetMats.has(mat)) detachMaterial(s, mat);\n      });\n\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      s.appliedGeneration = generation;\n      return true;\n    }\n\n    function tick(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      if (!root || s.state === 'Uninitialized' || s.root !== root) return sync(behavior, object);\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n      if (generation !== s.appliedGeneration) return sync(behavior, object);\n\n      // Uniform-only update for live tweaking without recompile\n      var params = read(behavior);\n      s.params = params;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dPosterize && mat.__m3dPosterize.uniforms) {\n          syncUniforms(mat.__m3dPosterize.uniforms, params);\n        }\n      });\n      return true;\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      detachAll(s);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      s.state = 'Uninitialized';\n      s.root = null;\n    }\n\n    return { read: read, stateOf: stateOf, sync: sync, tick: tick, dispose: dispose };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "PosterizeMaterial3D",
+      "fullName": "Posterize Material 3D",
+      "description": "Quantises surface colours into discrete bands for stylised or cel-shaded looks via Material 3D Core.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable the posterize effect.",
+          "value": "true",
+          "group": "Posterize"
+        },
+        {
+          "name": "Levels",
+          "type": "Number",
+          "label": "Levels",
+          "description": "Number of discrete colour bands per channel (2 = silhouette, 4 = comic, 8+ = subtle).",
+          "value": "4",
+          "group": "Posterize"
+        },
+        {
+          "name": "Strength",
+          "type": "Number",
+          "label": "Strength",
+          "description": "Blend between original (0) and fully posterized (1).",
+          "value": "1",
+          "group": "Posterize"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object this behavior manages.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot index to target when Target Mode is \"Material index\" (0-based).",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Material name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Mesh name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// PosterizeMaterial3D.runtime.js — posterize contributor for Material 3D Core.\n// Quantises fragment output colour into discrete bands via ShaderChain injection.\n\nif (typeof THREE !== 'undefined' && !gdjs.__posterizeMaterial3D) {\n  gdjs.__posterizeMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(value, fallback) {\n      var n = Number(value);\n      return Number.isFinite(n) ? n : fallback;\n    }\n    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }\n    function rootOf(object) {\n      if (!object || typeof object.get3DRendererObject !== 'function') return null;\n      try { return object.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(behavior) {\n      return {\n        enabled:       behavior._getEnabled       ? !!behavior._getEnabled() : true,\n        levels:        clamp(Math.round(finite(behavior._getLevels ? behavior._getLevels() : 4, 4)), 2, 256),\n        strength:      clamp(finite(behavior._getStrength ? behavior._getStrength() : 1, 1), 0, 1),\n        targetMode:    behavior._getTargetMode     ? String(behavior._getTargetMode())     : 'All materials',\n        materialIndex: behavior._getMaterialIndex  ? Number(behavior._getMaterialIndex())  : 0,\n        materialName:  behavior._getMaterialName   ? String(behavior._getMaterialName())   : '',\n        meshName:      behavior._getMeshName       ? String(behavior._getMeshName())       : ''\n      };\n    }\n\n    // ── Per-behaviour state bag ─────────────────────────────────────────\n    function stateOf(behavior) {\n      if (!behavior.__posterizeMaterial3DState) {\n        behavior.__posterizeMaterial3DState = {\n          params: null, contributor: null, root: null,\n          state: 'Uninitialized', error: '', appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return behavior.__posterizeMaterial3DState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain injector (registered at module scope) ───────────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dPosterize;\n      if (!s || !s.uniforms) throw new Error('Posterize state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      shader.fragmentShader =\n        'uniform float uPosterizeLevels;\\n' +\n        'uniform float uPosterizeStrength;\\n' +\n        shader.fragmentShader;\n\n      // Quantise after dithering, just like RetroPSX does for color banding\n      if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          [\n            '#include <dithering_fragment>',\n            'if (uPosterizeLevels > 1.0) {',\n            '  float _pLevels = uPosterizeLevels - 1.0;',\n            '  vec3 _pOrig = gl_FragColor.rgb;',\n            '  vec3 _pQuant = clamp(floor(_pOrig * _pLevels + 0.5) / _pLevels, 0.0, 1.0);',\n            '  gl_FragColor.rgb = mix(_pOrig, _pQuant, uPosterizeStrength);',\n            '}'\n          ].join('\\n')\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'posterize3d',\n        chunk: 'dithering_fragment',\n        order: 850,\n        isActive: function (m) {\n          return !!(m && m.__m3dPosterize && m.__m3dPosterize.enabled);\n        },\n        key: function (m) {\n          return m.__m3dPosterize && m.__m3dPosterize.enabled ? 'posterize-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    // ── Apply / restore material flags & uniforms ───────────────────────\n    function makeUniforms(params) {\n      return {\n        uPosterizeLevels:   { value: params.levels },\n        uPosterizeStrength: { value: params.strength }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      u.uPosterizeLevels.value   = params.levels;\n      u.uPosterizeStrength.value = params.strength;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dPosterize;\n      if (!mat.__m3dPosterize) {\n        mat.__m3dPosterize = {\n          enabled: true,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dPosterize.enabled = true;\n        syncUniforms(mat.__m3dPosterize.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dPosterize) {\n        mat.__m3dPosterize.enabled = false;\n        delete mat.__m3dPosterize;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle: sync / tick / dispose ─────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.params = read(behavior);\n      s.root = root;\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'posterize', order: 850,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            ctx = ctx || {};\n            ctx.root = root;\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : gdjs.__materialController3D.getTargets(root);\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      // Detach materials no longer in the target set\n      var targetMats = new Set();\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var tMat = targets[i].material;\n        var ctx = { mesh: targets[i].mesh, slot: targets[i].slot, root: root };\n        if (!isCorePresent && gdjs.__materialController3D.ensureIsolatedMaterial) {\n          tMat = gdjs.__materialController3D.ensureIsolatedMaterial(targets[i], root);\n        }\n        var applied = attachMaterial(s, tMat, ctx);\n        if (applied) targetMats.add(applied);\n      }\n\n      // Clean up materials that are no longer targeted\n      Array.from(s.materials).forEach(function (mat) {\n        if (!targetMats.has(mat)) detachMaterial(s, mat);\n      });\n\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      s.appliedGeneration = generation;\n      return true;\n    }\n\n    function tick(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      if (!root || s.state === 'Uninitialized' || s.root !== root) return sync(behavior, object);\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n      if (generation !== s.appliedGeneration) return sync(behavior, object);\n\n      // Uniform-only update for live tweaking without recompile\n      var params = read(behavior);\n      s.params = params;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dPosterize && mat.__m3dPosterize.uniforms) {\n          syncUniforms(mat.__m3dPosterize.uniforms, params);\n        }\n      });\n      return true;\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      detachAll(s);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      s.state = 'Uninitialized';\n      s.root = null;\n    }\n\n    return { read: read, stateOf: stateOf, sync: sync, tick: tick, dispose: dispose };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b && gdjs.__posterizeMaterial3D) gdjs.__posterizeMaterial3D.tick(b, o[0]);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__posterizeMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__posterizeMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetLevels",
+          "fullName": "Set posterize levels",
+          "sentence": "Set _PARAM0_ posterize levels to _PARAM2_",
+          "description": "Change posterize levels.",
+          "functionType": "Action",
+          "group": "Posterize",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "posterize levels"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__posterizeMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setLevels(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__posterizeMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetStrength",
+          "fullName": "Set posterize strength",
+          "sentence": "Set _PARAM0_ posterize strength to _PARAM2_",
+          "description": "Change posterize strength.",
+          "functionType": "Action",
+          "group": "Posterize",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "posterize strength"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__posterizeMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setStrength(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__posterizeMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Enable posterize",
+          "sentence": "Set _PARAM0_ posterize enabled to _PARAM2_",
+          "description": "Enable or disable the posterize effect.",
+          "functionType": "Action",
+          "group": "Posterize",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Enabled (0 or 1)"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__posterizeMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__posterizeMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Levels",
+          "fullName": "Posterize levels",
+          "sentence": "",
+          "description": "Current number of colour bands.",
+          "functionType": "Expression",
+          "group": "Posterize",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 4;\nif (o.length && gdjs.__posterizeMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getLevels) out = Number(b._getLevels());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Strength",
+          "fullName": "Posterize strength",
+          "sentence": "",
+          "description": "Current blend strength (0 = original, 1 = fully posterized).",
+          "functionType": "Expression",
+          "group": "Posterize",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 1;\nif (o.length && gdjs.__posterizeMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getStrength) out = Number(b._getStrength());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsReady",
+          "fullName": "Posterize material is ready",
+          "sentence": "_PARAM0_ posterize material is ready",
+          "description": "Contributor is attached to Core.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__posterizeMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__posterizeMaterial3D.stateOf(b).state === \"Ready\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Posterize is enabled",
+          "sentence": "_PARAM0_ posterize is enabled",
+          "description": "True when the posterize effect is active.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__posterizeMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__posterizeMaterial3D.read(b).enabled;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "Posterize material state",
+          "sentence": "",
+          "description": "Ready, WaitingForCore, or Uninitialized.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__posterizeMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__posterizeMaterial3D.stateOf(b).state;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Which materials to drive.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__posterizeMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setTargetMode) b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__posterizeMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__posterizeMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialIndex) b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__posterizeMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__posterizeMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialName) b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__posterizeMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__posterizeMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMeshName) b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__posterizeMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active targeting mode.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"All materials\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getTargetMode) out = String(b._getTargetMode());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Target material index",
+          "sentence": "",
+          "description": "Target slot index.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialIndex) out = Number(b._getMaterialIndex());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Target material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialName) out = String(b._getMaterialName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Target mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialPosterize3D::PosterizeMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMeshName) out = String(b._getMeshName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

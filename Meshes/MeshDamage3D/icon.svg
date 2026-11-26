@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="impactGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff3b30"/>
+      <stop offset="50%" stop-color="#ff9500"/>
+      <stop offset="100%" stop-color="#af52de"/>
+    </linearGradient>
+    <linearGradient id="pillowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5856d6"/>
+      <stop offset="100%" stop-color="#007aff"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#181926" stroke="#2e3440" stroke-width="1.5"/>
+  <!-- Dented polygon grid -->
+  <path d="M14 24 Q24 20 32 20 Q40 20 50 24 Q52 36 50 46 Q32 54 14 46 Q12 36 14 24 Z" fill="none" stroke="#4c566a" stroke-width="1.5"/>
+  <!-- Pillow puffy curves -->
+  <path d="M14 24 Q32 30 50 24" fill="none" stroke="url(#pillowGrad)" stroke-width="1.8"/>
+  <path d="M14 46 Q32 40 50 46" fill="none" stroke="url(#pillowGrad)" stroke-width="1.8"/>
+  <path d="M22 22 Q24 35 22 47" fill="none" stroke="#4c566a" stroke-width="1.2"/>
+  <path d="M42 22 Q40 35 42 47" fill="none" stroke="#4c566a" stroke-width="1.2"/>
+  <!-- Physical Dent / Crater Impact at center -->
+  <ellipse cx="32" cy="34" rx="9" ry="5" fill="#0f111a" stroke="url(#impactGrad)" stroke-width="2.2" filter="url(#glow)"/>
+  <path d="M32 20 L32 29" stroke="url(#impactGrad)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <path d="M32 39 L32 50" stroke="url(#impactGrad)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <path d="M23 34 L14 34" stroke="url(#impactGrad)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <path d="M41 34 L50 34" stroke="url(#impactGrad)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <!-- Impact spark vertices -->
+  <circle cx="32" cy="34" r="2.5" fill="#ffcc00"/>
+  <circle cx="23" cy="34" r="1.8" fill="#ff9500"/>
+  <circle cx="41" cy="34" r="1.8" fill="#ff9500"/>
+  <circle cx="32" cy="29" r="1.8" fill="#ff3b30"/>
+  <circle cx="32" cy="39" r="1.8" fill="#ff3b30"/>
+</svg>

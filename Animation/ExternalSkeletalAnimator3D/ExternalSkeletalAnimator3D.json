@@ -1,0 +1,1393 @@
+{
+  "author": "Twillion",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "External Skeletal Animator 3D",
+  "name": "ExternalSkeletalAnimator3D",
+  "version": "0.3.2",
+  "shortDescription": "Play skeletal animations from separate .glb files on any rigged 3D Model, so one animation library can drive many different characters.",
+  "description": "Animate a rigged 3D Model with clips that live in OTHER .glb files, instead of baking every animation into every character.\n\nBuild one animation library and point every character at it. Clips are matched onto each model's own skeleton by bone name, ignoring rig namespaces such as \"mixamorig:\" and the per-export numbering Mixamo adds, so characters rigged separately still share animations.\n\nCharacters keep their own proportions. A clip authored for a taller character does not stretch a shorter one: bone lengths stay the target's, root motion is rescaled to its height, and only the rotations - the part that is actually the animation - are transferred.\n\nOne .glb can hold many clips; pick one by name or index. Split the skeleton into layers to run with the legs while swinging with the arms. Pin objects to bones, with orientation, for weapons and effects. Match animation speed to how fast the character is really moving so the feet stay planted.\n\nRuns on the animation mixer the engine already owns, so it crossfades with - and takes over from - the object's built-in animations at no extra cost.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+DQogIDwhLS0gRXh0ZXJuYWwgU2tlbGV0YWwgQW5pbWF0b3IgM0Q6IGV4dGVybmFsIGNsaXBzIGZlZWRpbmcgYSByaWcgLS0+DQogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNDgiIGZpbGw9IiMxMTExMTEiLz4NCg0KICA8IS0tIHRocmVlIGV4dGVybmFsIGFuaW1hdGlvbiBjbGlwcywgc3RhY2tlZCAtLT4NCiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNTUiPg0KICAgIDxsaW5lIHgxPSIyNiIgeTE9IjkyIiAgeDI9IjY2IiB5Mj0iOTIiLz4NCiAgICA8bGluZSB4MT0iMjYiIHkxPSIxMjgiIHgyPSI2NiIgeTI9IjEyOCIvPg0KICAgIDxsaW5lIHgxPSIyNiIgeTE9IjE2NCIgeDI9IjY2IiB5Mj0iMTY0Ii8+DQogIDwvZz4NCg0KICA8IS0tIGFycm93OiB0aGUgY2xpcHMgZHJpdmUgdGhlIHJpZyAtLT4NCiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPg0KICAgIDxsaW5lIHgxPSI4MCIgeTE9IjEyOCIgeDI9IjExMiIgeTI9IjEyOCIvPg0KICAgIDxwb2x5bGluZSBwb2ludHM9IjEwMCwxMTYgMTEyLDEyOCAxMDAsMTQwIi8+DQogIDwvZz4NCg0KICA8IS0tIHRoZSByaWc6IGJvbmVzIGluIGEgbWlkLXN0cmlkZSBwb3NlLCBqb2ludHMgY2FsbGVkIG91dCAtLT4NCiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPg0KICAgIDwhLS0gc3BpbmUgLS0+DQogICAgPGxpbmUgeDE9IjE4MCIgeTE9Ijg2IiB4Mj0iMTgwIiB5Mj0iMTQ2Ii8+DQogICAgPCEtLSBhcm1zIC0tPg0KICAgIDxsaW5lIHgxPSIxODAiIHkxPSIxMDIiIHgyPSIxNDYiIHkyPSIxMzAiLz4NCiAgICA8bGluZSB4MT0iMTgwIiB5MT0iMTAyIiB4Mj0iMjE2IiB5Mj0iMTI2Ii8+DQogICAgPCEtLSBsZWdzIC0tPg0KICAgIDxsaW5lIHgxPSIxODAiIHkxPSIxNDYiIHgyPSIxNTYiIHkyPSIxODgiLz4NCiAgICA8bGluZSB4MT0iMTU2IiB5MT0iMTg4IiB4Mj0iMTUwIiB5Mj0iMjI0Ii8+DQogICAgPGxpbmUgeDE9IjE4MCIgeTE9IjE0NiIgeDI9IjIxMCIgeTI9IjE4NCIvPg0KICAgIDxsaW5lIHgxPSIyMTAiIHkxPSIxODQiIHgyPSIyMTgiIHkyPSIyMjIiLz4NCiAgPC9nPg0KDQogIDwhLS0gaGVhZCAtLT4NCiAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iNjIiIHI9IjE3IiBmaWxsPSIjZmZmZmZmIi8+DQoNCiAgPCEtLSBqb2ludHMgLS0+DQogIDxnIGZpbGw9IiMxMTExMTEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3Ij4NCiAgICA8Y2lyY2xlIGN4PSIxODAiIGN5PSIxMDIiIHI9IjgiLz4NCiAgICA8Y2lyY2xlIGN4PSIxODAiIGN5PSIxNDYiIHI9IjkiLz4NCiAgICA8Y2lyY2xlIGN4PSIxNTYiIGN5PSIxODgiIHI9IjgiLz4NCiAgICA8Y2lyY2xlIGN4PSIyMTAiIGN5PSIxODQiIHI9IjgiLz4NCiAgPC9nPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+DQogIDwhLS0gRXh0ZXJuYWwgU2tlbGV0YWwgQW5pbWF0b3IgM0Q6IGV4dGVybmFsIGNsaXBzIGZlZWRpbmcgYSByaWcgLS0+DQogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iNDgiIGZpbGw9IiMxMTExMTEiLz4NCg0KICA8IS0tIHRocmVlIGV4dGVybmFsIGFuaW1hdGlvbiBjbGlwcywgc3RhY2tlZCAtLT4NCiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNTUiPg0KICAgIDxsaW5lIHgxPSIyNiIgeTE9IjkyIiAgeDI9IjY2IiB5Mj0iOTIiLz4NCiAgICA8bGluZSB4MT0iMjYiIHkxPSIxMjgiIHgyPSI2NiIgeTI9IjEyOCIvPg0KICAgIDxsaW5lIHgxPSIyNiIgeTE9IjE2NCIgeDI9IjY2IiB5Mj0iMTY0Ii8+DQogIDwvZz4NCg0KICA8IS0tIGFycm93OiB0aGUgY2xpcHMgZHJpdmUgdGhlIHJpZyAtLT4NCiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPg0KICAgIDxsaW5lIHgxPSI4MCIgeTE9IjEyOCIgeDI9IjExMiIgeTI9IjEyOCIvPg0KICAgIDxwb2x5bGluZSBwb2ludHM9IjEwMCwxMTYgMTEyLDEyOCAxMDAsMTQwIi8+DQogIDwvZz4NCg0KICA8IS0tIHRoZSByaWc6IGJvbmVzIGluIGEgbWlkLXN0cmlkZSBwb3NlLCBqb2ludHMgY2FsbGVkIG91dCAtLT4NCiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiPg0KICAgIDwhLS0gc3BpbmUgLS0+DQogICAgPGxpbmUgeDE9IjE4MCIgeTE9Ijg2IiB4Mj0iMTgwIiB5Mj0iMTQ2Ii8+DQogICAgPCEtLSBhcm1zIC0tPg0KICAgIDxsaW5lIHgxPSIxODAiIHkxPSIxMDIiIHgyPSIxNDYiIHkyPSIxMzAiLz4NCiAgICA8bGluZSB4MT0iMTgwIiB5MT0iMTAyIiB4Mj0iMjE2IiB5Mj0iMTI2Ii8+DQogICAgPCEtLSBsZWdzIC0tPg0KICAgIDxsaW5lIHgxPSIxODAiIHkxPSIxNDYiIHgyPSIxNTYiIHkyPSIxODgiLz4NCiAgICA8bGluZSB4MT0iMTU2IiB5MT0iMTg4IiB4Mj0iMTUwIiB5Mj0iMjI0Ii8+DQogICAgPGxpbmUgeDE9IjE4MCIgeTE9IjE0NiIgeDI9IjIxMCIgeTI9IjE4NCIvPg0KICAgIDxsaW5lIHgxPSIyMTAiIHkxPSIxODQiIHgyPSIyMTgiIHkyPSIyMjIiLz4NCiAgPC9nPg0KDQogIDwhLS0gaGVhZCAtLT4NCiAgPGNpcmNsZSBjeD0iMTgwIiBjeT0iNjIiIHI9IjE3IiBmaWxsPSIjZmZmZmZmIi8+DQoNCiAgPCEtLSBqb2ludHMgLS0+DQogIDxnIGZpbGw9IiMxMTExMTEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI3Ij4NCiAgICA8Y2lyY2xlIGN4PSIxODAiIGN5PSIxMDIiIHI9IjgiLz4NCiAgICA8Y2lyY2xlIGN4PSIxODAiIGN5PSIxNDYiIHI9IjkiLz4NCiAgICA8Y2lyY2xlIGN4PSIxNTYiIGN5PSIxODgiIHI9IjgiLz4NCiAgICA8Y2lyY2xlIGN4PSIyMTAiIGN5PSIxODQiIHI9IjgiLz4NCiAgPC9nPg0KPC9zdmc+DQo=",
+  "tags": [
+    "3D",
+    "animation",
+    "skeleton",
+    "skeletal",
+    "rig",
+    "bone",
+    "glTF",
+    "glb",
+    "mixamo",
+    "retarget",
+    "animation layer",
+    "bone attachment",
+    "socket",
+    "root motion",
+    "character",
+    "model"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [],
+  "eventsBasedBehaviors": [
+    {
+      "name": "ExternalSkeletalAnimator3D",
+      "fullName": "External Skeletal Animator 3D",
+      "description": "Play animation clips from other .glb files on this model’s skeleton. One file can hold many clips, addressed as (file, clip name). Clips adapt to this character’s proportions.",
+      "objectType": "Scene3D::Model3DObject",
+      "propertyDescriptors": [
+        {
+          "name": "DefaultAnimation",
+          "type": "Resource",
+          "value": "",
+          "label": "Default animation file",
+          "description": "Animation .glb played when the object is created. Leave empty for none.",
+          "extraInformation": [
+            "model3D"
+          ]
+        },
+        {
+          "name": "DefaultClip",
+          "type": "String",
+          "value": "",
+          "label": "Default clip name",
+          "description": "Clip inside the default file. Leave empty to use the first clip."
+        },
+        {
+          "name": "DefaultLoop",
+          "type": "Boolean",
+          "value": "true",
+          "label": "Loop by default",
+          "description": "Loop the default animation."
+        },
+        {
+          "name": "DefaultSpeed",
+          "type": "Number",
+          "value": "1",
+          "label": "Default speed",
+          "description": "Playback speed scale."
+        },
+        {
+          "name": "DefaultCrossfade",
+          "type": "Number",
+          "value": "0.2",
+          "label": "Default crossfade (s)",
+          "description": "Seconds to blend from the model’s own built-in animation into the default animation above, when the object is created. Each Play action carries its own crossfade field for every later change."
+        },
+        {
+          "name": "RootMotionMode",
+          "type": "Choice",
+          "value": "In-place (lock X/Z)",
+          "label": "Root motion",
+          "description": "How the root bone’s translation is handled.",
+          "extraInformation": [
+            "In-place (lock X/Z)",
+            "In-place (lock all)",
+            "Visual root motion",
+            "Drive object"
+          ]
+        },
+        {
+          "name": "AutoCleanBoneNames",
+          "type": "Boolean",
+          "value": "true",
+          "label": "Auto-clean bone names",
+          "description": "Ignore rig namespaces such as \"mixamorig:\" when matching bones."
+        },
+        {
+          "name": "AdaptToProportions",
+          "type": "Boolean",
+          "value": "true",
+          "label": "Adapt to this model’s proportions",
+          "description": "Keep this character’s own bone lengths and rescale root motion to its height, instead of taking the proportions of whoever the animation was made for. Turn off only to replay a clip exactly as authored."
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "onCreated",
+          "fullName": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "/**\r\n * ExternalSkeletalAnimator3D — runtime engine.\r\n *\r\n * Plays animation clips taken from OTHER .glb files on the skeleton of the\r\n * 3D Model object carrying this behavior.\r\n *\r\n * Design notes (verified against GDevelop 5.6.287 / Three r185):\r\n *  - We BORROW `renderer._animationMixer`. The engine constructs it in\r\n *    `_updateModel()` and ticks it every frame in `Model3DRuntimeObject.update()`.\r\n *    We must never construct a second one (they fight over the same bones) and\r\n *    never call `.update()` on it (that double-advances the clock -> 2x speed).\r\n *  - `Model3DManager.getModel()` returns the SHARED cached GLTF, so every clip\r\n *    is `.clone()`d before its tracks are touched.\r\n *  - A single .glb holds an `animations[]` ARRAY. Clips are addressed as\r\n *    (file, selector), where the selector is a clip name ('' = the first clip)\r\n *    or a position, `{ index: n }`. See `resolveSourceClip`.\r\n */\r\nif (!gdjs.__externalSkeletalAnimator3D) {\r\n  gdjs.__externalSkeletalAnimator3D = (function () {\r\n    const TRACK_PROP = /\\.(position|quaternion|scale|rotation|morphTargetInfluences.*)$/;\r\n    const ROOT_CANDIDATES = ['hips', 'pelvis', 'root', 'bip01pelvis'];\r\n\r\n    /**\r\n     * Known rig namespaces, matched AFTER punctuation has been removed.\r\n     *\r\n     * This matters more than it looks. Three's GLTFLoader runs every node name\r\n     * through `PropertyBinding.sanitizeNodeName`, which deletes `[ ] . : /`\r\n     * outright (r160: `t.replace(/\\s/g,\"_\").replace(/[\\[\\]\\.:\\/]/g,\"\")`). So a\r\n     * bone authored as \"mixamorig:Hips\" arrives as \"mixamorigHips\" — the colon\r\n     * we would have split on is already gone. Mixamo also suffixes the\r\n     * namespace per export (\"mixamorig7:Hips\"), so two files of the same rig\r\n     * disagree by a digit buried mid-name. Both have to be stripped here.\r\n     */\r\n    const RIG_PREFIX = /^(mixamorig\\d*|armature|rig\\d*|bip\\d*|biped|character\\d*|root)/;\r\n\r\n    /**\r\n     * Prepared clips, shared across every object in the game.\r\n     *\r\n     * A prepared clip is a function of (source clip, target bone names, root\r\n     * motion mode) and nothing else, so two characters with the same skeleton\r\n     * -- which, for Mixamo, means almost any two characters -- can share one.\r\n     * Holding this per behavior instance instead would deep-clone all 195 tracks\r\n     * per character per animation: fifty NPCs sharing twenty animations would\r\n     * build a thousand identical clips rather than twenty.\r\n     */\r\n    const preparedCache = new Map();\r\n    const PREPARED_CACHE_LIMIT = 512;\r\n\r\n    /** Strip rig namespaces and punctuation so \"mixamorig7:Left_Arm\" == \"LeftArm\". */\r\n    function normalize(name) {\r\n      let n = String(name || '');\r\n      const colon = n.lastIndexOf(':');\r\n      if (colon >= 0) n = n.slice(colon + 1);\r\n      const bar = n.lastIndexOf('|');\r\n      if (bar >= 0) n = n.slice(bar + 1);\r\n      return n.toLowerCase().replace(/[\\s_.\\-]/g, '');\r\n    }\r\n\r\n    /** Longest common prefix of a list of names — an unknown namespace, usually. */\r\n    function commonPrefix(names) {\r\n      if (names.length < 3) return '';\r\n      let prefix = names[0];\r\n      for (let i = 1; i < names.length && prefix; i++) {\r\n        const other = names[i];\r\n        let j = 0;\r\n        while (j < prefix.length && j < other.length && prefix[j] === other[j]) j++;\r\n        prefix = prefix.slice(0, j);\r\n      }\r\n      // Refuse a prefix that would swallow a whole name, or that looks like a\r\n      // real bone name rather than a namespace.\r\n      if (!prefix || prefix.length > 24) return '';\r\n      for (let i = 0; i < names.length; i++) {\r\n        if (names[i].length <= prefix.length) return '';\r\n      }\r\n      return prefix;\r\n    }\r\n\r\n    /**\r\n     * Every key a node name might be matched under, most specific first:\r\n     * the normalized name, the name minus a known rig namespace, and the name\r\n     * minus whatever prefix this particular rig happens to share.\r\n     */\r\n    function keyVariants(name, prefix) {\r\n      const base = normalize(name);\r\n      const out = [base];\r\n      const noRig = base.replace(RIG_PREFIX, '');\r\n      if (noRig && noRig !== base && out.indexOf(noRig) < 0) out.push(noRig);\r\n      if (prefix) {\r\n        const p = normalize(prefix);\r\n        if (p && base.length > p.length && base.slice(0, p.length) === p) {\r\n          const cut = base.slice(p.length);\r\n          if (cut && out.indexOf(cut) < 0) out.push(cut);\r\n        }\r\n      }\r\n      return out;\r\n    }\r\n\r\n    function splitTrackName(trackName) {\r\n      const m = TRACK_PROP.exec(trackName);\r\n      if (!m) return null;\r\n      return { node: trackName.slice(0, m.index), prop: m[0] };\r\n    }\r\n\r\n    /* ------------------------------------------------------------------ rig */\r\n\r\n    /**\r\n     * Reads the target rig out of the Model3D renderer. Returns null when the\r\n     * object is not a 3D Model or its renderer is not ready yet.\r\n     */\r\n    function inspectRig(object) {\r\n      const renderer = object && object.getRenderer ? object.getRenderer() : null;\r\n      if (!renderer) return null;\r\n      const root = renderer._threeObject;\r\n      const mixer = renderer._animationMixer;\r\n      if (!root || !mixer || typeof mixer.clipAction !== 'function') return null;\r\n\r\n      const names = new Set();\r\n      const nameList = [];\r\n      let skinned = null;\r\n      root.traverse(function (n) {\r\n        if (n.name) {\r\n          names.add(n.name);\r\n          nameList.push(n.name);\r\n        }\r\n        if (!skinned && n.isSkinnedMesh) skinned = n;\r\n      });\r\n\r\n      let rootBone = null;\r\n      const bones = skinned && skinned.skeleton ? skinned.skeleton.bones : null;\r\n      const boneNames = bones ? bones.map(function (b) { return b.name; }) : nameList;\r\n      const prefix = commonPrefix(boneNames);\r\n\r\n      // Later variants are less specific, so an earlier bone always wins a key.\r\n      const byKey = new Map();\r\n      for (let i = 0; i < nameList.length; i++) {\r\n        const variants = keyVariants(nameList[i], prefix);\r\n        for (let v = 0; v < variants.length; v++) {\r\n          if (!byKey.has(variants[v])) byKey.set(variants[v], nameList[i]);\r\n        }\r\n      }\r\n\r\n      if (bones && bones.length) {\r\n        for (let i = 0; i < bones.length && !rootBone; i++) {\r\n          if (ROOT_CANDIDATES.indexOf(normalize(bones[i].name).replace(RIG_PREFIX, '')) >= 0) {\r\n            rootBone = bones[i].name;\r\n          }\r\n        }\r\n        if (!rootBone) rootBone = bones[0].name;\r\n      }\r\n\r\n      const original = renderer._originalModel;\r\n      const offsets = restOffsets(original && original.scene);\r\n      const upAxis = detectUpAxis(offsets);\r\n\r\n      return { renderer: renderer, root: root, mixer: mixer, names: names,\r\n               byKey: byKey, prefix: prefix, boneNames: boneNames,\r\n               signature: rigSignature(boneNames), restOffsets: offsets, upAxis: upAxis,\r\n               skinned: skinned, rootBone: rootBone };\r\n    }\r\n\r\n    /**\r\n     * Which axis points up, in the root bone's frame.\r\n     *\r\n     * Usually the root's own rest offset gives it away -- a hip sits about a\r\n     * metre above the origin with its other two components near zero. But BVH\r\n     * roots routinely sit AT the origin (CMU mocap files declare\r\n     * `ROOT Hips { OFFSET 0.00000 0.00000 0.00000 }`), which leaves nothing to\r\n     * read. Falling back to the leg chain works for any humanoid: summing a\r\n     * leg's rest offsets points along the body's vertical whatever the rig's\r\n     * naming or axis convention.\r\n     */\r\n    function detectUpAxis(offsets) {\r\n      const pick = function (v) {\r\n        const a = [Math.abs(v[0]), Math.abs(v[1]), Math.abs(v[2])];\r\n        const m = Math.max(a[0], a[1], a[2]);\r\n        return m > 1e-6 ? a.indexOf(m) : -1;\r\n      };\r\n\r\n      const hip = offsets.get('hips') || offsets.get('pelvis') || offsets.get('root');\r\n      if (hip) {\r\n        const fromHip = pick(hip);\r\n        if (fromHip >= 0) return fromHip;\r\n      }\r\n\r\n      const sum = [0, 0, 0];\r\n      const chain = ['leftupleg', 'leftleg', 'leftfoot',\r\n                     'lefthip', 'leftknee', 'leftankle'];\r\n      for (let i = 0; i < chain.length; i++) {\r\n        const o = offsets.get(chain[i]);\r\n        if (o) { sum[0] += Math.abs(o[0]); sum[1] += Math.abs(o[1]); sum[2] += Math.abs(o[2]); }\r\n      }\r\n      const fromLeg = pick(sum);\r\n      return fromLeg >= 0 ? fromLeg : 1;   // glTF is Y-up by convention\r\n    }\r\n\r\n    /**\r\n     * Identifies a rig by its bone-name set. A prepared clip depends on nothing\r\n     * else about the target, so every character sharing this signature can share\r\n     * one prepared clip -- which is the whole point when fifty townspeople of a\r\n     * dozen different body types all run off one animation library.\r\n     */\r\n    function rigSignature(boneNames) {\r\n      const joined = boneNames.join(',');\r\n      let h = 5381;\r\n      for (let i = 0; i < joined.length; i++) {\r\n        h = ((h << 5) + h + joined.charCodeAt(i)) | 0;\r\n      }\r\n      return boneNames.length + '.' + (h >>> 0).toString(36);\r\n    }\r\n\r\n    /**\r\n     * Length of the root bone's rest offset, read from a PRISTINE gltf scene\r\n     * (never posed by a mixer). For a Mixamo rig this is hip height, so the\r\n     * ratio between two of them is the height ratio between two characters.\r\n     */\r\n    function restRootLength(scene) {\r\n      if (!scene || !scene.traverse) return 0;\r\n      let found = 0;\r\n      scene.traverse(function (n) {\r\n        if (found || !n.name) return;\r\n        if (ROOT_CANDIDATES.indexOf(normalize(n.name).replace(RIG_PREFIX, '')) >= 0) {\r\n          found = n.position.length();\r\n        }\r\n      });\r\n      return found;\r\n    }\r\n\r\n    /** Multiplies every value of one named track in place. */\r\n    function scaleTrack(clip, trackName, factor) {\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        if (clip.tracks[i].name !== trackName) continue;\r\n        const v = clip.tracks[i].values;\r\n        for (let k = 0; k < v.length; k++) v[k] *= factor;\r\n      }\r\n    }\r\n\r\n    /* ------------------------------------------------------------ bone masks */\r\n\r\n    /**\r\n     * Names of a bone and everything under it, for splitting a skeleton in two.\r\n     *\r\n     * Masking is how animation layering works here, and it has to produce\r\n     * DISJOINT track sets. Three's PropertyMixer.accumulate() takes a weighted\r\n     * AVERAGE when two actions touch the same bone -- two actions at weight 1\r\n     * give a 50/50 blend of both poses, not an override. And apply() blends back\r\n     * toward the bone's saved original whenever total weight is under 1. So each\r\n     * bone must have exactly one owning layer at full weight: upper and lower\r\n     * partition the skeleton, and neither overlaps.\r\n     */\r\n    function subtreeNames(rig, splitBoneName) {\r\n      const out = new Set();\r\n      const matched = matchBone(rig, splitBoneName);\r\n      if (!matched) return out;\r\n      const node = rig.root.getObjectByName(matched);\r\n      if (!node) return out;\r\n      node.traverse(function (n) { if (n.name) out.add(n.name); });\r\n      return out;\r\n    }\r\n\r\n    /* ------------------------------------------------------- stride measure */\r\n\r\n    const LEG_CHAINS = [\r\n      ['leftupleg', 'leftleg', 'leftfoot'],\r\n      ['rightupleg', 'rightleg', 'rightfoot'],\r\n    ];\r\n\r\n    /** Rest-pose local offsets, keyed by normalized bone name, from a pristine scene. */\r\n    function restOffsets(scene) {\r\n      const out = new Map();\r\n      if (!scene || !scene.traverse) return out;\r\n      scene.traverse(function (n) {\r\n        if (!n.name) return;\r\n        const k = normalize(n.name).replace(RIG_PREFIX, '');\r\n        if (!out.has(k)) out.set(k, [n.position.x, n.position.y, n.position.z]);\r\n      });\r\n      return out;\r\n    }\r\n\r\n    /** Nearest-keyframe sample of a quaternion track. Clips here are 20-80 keys. */\r\n    function sampleQuat(track, t, out) {\r\n      const times = track.times;\r\n      let best = 0;\r\n      let bestD = Infinity;\r\n      for (let i = 0; i < times.length; i++) {\r\n        const d = Math.abs(times[i] - t);\r\n        if (d < bestD) { bestD = d; best = i; }\r\n      }\r\n      const v = track.values;\r\n      out.set(v[best * 4], v[best * 4 + 1], v[best * 4 + 2], v[best * 4 + 3]);\r\n      return out;\r\n    }\r\n\r\n    /**\r\n     * Ground speed the clip implies, measured on THIS rig.\r\n     *\r\n     * An in-place locomotion clip never moves its root, but the feet still sweep\r\n     * backwards under the body at exactly the speed the animator intended. Walk\r\n     * the leg chain with forward kinematics -- the clip's rotations, but the\r\n     * TARGET's bone lengths -- and the sweep comes out in the target's units.\r\n     *\r\n     * Measuring here rather than scaling a source-rig number matters: between two\r\n     * real Mixamo characters the leg-length ratio was 0.9347 while the hip-height\r\n     * ratio was 0.9552. They are not the same character scaled; no single factor\r\n     * is right for both.\r\n     */\r\n    function measureStride(clip, rig, upAxis) {\r\n      if (!rig.restOffsets || !clip.duration) return 0;\r\n      const q = new THREE.Quaternion();\r\n      const rot = new THREE.Quaternion();\r\n      const off = new THREE.Vector3();\r\n      const pos = new THREE.Vector3();\r\n\r\n      const byName = new Map();\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const parts = splitTrackName(clip.tracks[i].name);\r\n        if (parts && parts.prop === '.quaternion') {\r\n          byName.set(normalize(parts.node).replace(RIG_PREFIX, ''), clip.tracks[i]);\r\n        }\r\n      }\r\n\r\n      const axes = [0, 1, 2].filter(function (a) { return a !== upAxis; });\r\n      const SAMPLES = 24;\r\n      let widest = 0;\r\n\r\n      for (let c = 0; c < LEG_CHAINS.length; c++) {\r\n        const chain = LEG_CHAINS[c];\r\n        const lo = [Infinity, Infinity];\r\n        const hi = [-Infinity, -Infinity];\r\n        let usable = true;\r\n\r\n        for (let s = 0; s < SAMPLES && usable; s++) {\r\n          const t = (s / SAMPLES) * clip.duration;\r\n          rot.set(0, 0, 0, 1);\r\n          pos.set(0, 0, 0);\r\n          for (let b = 0; b < chain.length; b++) {\r\n            const rest = rig.restOffsets.get(chain[b]);\r\n            if (!rest) { usable = false; break; }\r\n            off.set(rest[0], rest[1], rest[2]).applyQuaternion(rot);\r\n            pos.add(off);\r\n            const track = byName.get(chain[b]);\r\n            if (track) rot.multiply(sampleQuat(track, t, q));\r\n          }\r\n          if (!usable) break;\r\n          const p = [pos.x, pos.y, pos.z];\r\n          for (let a = 0; a < 2; a++) {\r\n            const v = p[axes[a]];\r\n            if (v < lo[a]) lo[a] = v;\r\n            if (v > hi[a]) hi[a] = v;\r\n          }\r\n        }\r\n        if (!usable) continue;\r\n        for (let a = 0; a < 2; a++) {\r\n          const span = hi[a] - lo[a];\r\n          if (span > widest) widest = span;\r\n        }\r\n      }\r\n\r\n      // One gait cycle is two steps, so the body advances twice the sweep.\r\n      return widest > 0 ? (widest * 2) / clip.duration : 0;\r\n    }\r\n\r\n    /** Resolves a user-supplied or clip-supplied bone name onto this rig. */\r\n    function matchBone(rig, name) {\r\n      if (!rig) return null;\r\n      if (rig.names.has(name)) return name;\r\n      const variants = keyVariants(name, null);\r\n      for (let i = 0; i < variants.length; i++) {\r\n        const hit = rig.byKey.get(variants[i]);\r\n        if (hit) return hit;\r\n      }\r\n      return null;\r\n    }\r\n\r\n    function findNode(rig, boneName) {\r\n      const matched = matchBone(rig, boneName);\r\n      return matched ? rig.root.getObjectByName(matched) : null;\r\n    }\r\n\r\n    /* ----------------------------------------------------------- clip prep */\r\n\r\n    /**\r\n     * Clones a source clip and rewrites its tracks onto the target rig's bone\r\n     * names, then applies the root-motion filter. Never mutates the source.\r\n     */\r\n    function prepareClip(sourceClip, rig, cleanNames, rootMotionMode, opts) {\r\n      const proportional = !opts || opts.proportional !== false;\r\n      const hipScale = opts && opts.hipScale ? opts.hipScale : 1;\r\n      const mask = opts && opts.mask ? opts.mask : null;\r\n      const maskExcludes = !!(opts && opts.maskExcludes);\r\n      const clip = sourceClip.clone();\r\n      const kept = [];\r\n      const unmatched = [];\r\n      const matchedNodes = [];\r\n      let matched = 0;\r\n\r\n      // The source rig's own namespace has to come from the clip's own track\r\n      // names — the animation file's node hierarchy is not otherwise available.\r\n      const sourceNodes = [];\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const parts = splitTrackName(clip.tracks[i].name);\r\n        if (parts) sourceNodes.push(parts.node);\r\n      }\r\n      const sourcePrefix = commonPrefix(sourceNodes);\r\n\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const track = clip.tracks[i];\r\n        const parts = splitTrackName(track.name);\r\n        if (!parts) continue;\r\n\r\n        let target = null;\r\n        if (rig.names.has(parts.node)) {\r\n          target = parts.node;\r\n        } else if (cleanNames) {\r\n          const variants = keyVariants(parts.node, sourcePrefix);\r\n          for (let v = 0; v < variants.length && !target; v++) {\r\n            target = rig.byKey.get(variants[v]) || null;\r\n          }\r\n        }\r\n\r\n        if (!target) {\r\n          if (unmatched.indexOf(parts.node) < 0) unmatched.push(parts.node);\r\n          continue;\r\n        }\r\n        // Counted before the mask/proportional filters, so a masked layer is not\r\n        // mistaken for a bad rig match.\r\n        if (matchedNodes.indexOf(parts.node) < 0) matchedNodes.push(parts.node);\r\n\r\n        // Proportional adaptation. A Mixamo clip carries a translation AND a\r\n        // scale track for every bone, and a non-root bone's translation is not\r\n        // motion -- it is that bone's length in the rig the clip was authored\r\n        // for. Replaying it rewrites the target's skeleton into the source\r\n        // character's proportions (measured on real files: shin +8%, upper arm\r\n        // -23%, head +35%). Dropping them keeps each character its own shape;\r\n        // rotations, which are what the animation actually is, are unaffected.\r\n        if (proportional) {\r\n          if (parts.prop === '.scale') continue;\r\n          if (parts.prop === '.position' && target !== rig.rootBone) continue;\r\n        }\r\n\r\n        // Layer mask: keep only the half of the skeleton this layer owns.\r\n        if (mask) {\r\n          const inMask = mask.has(target);\r\n          if (inMask === maskExcludes) continue;\r\n        }\r\n\r\n        track.name = target + parts.prop;\r\n        matched++;\r\n        kept.push(track);\r\n      }\r\n      clip.tracks = kept;\r\n\r\n      // The root's translation IS motion, so it is kept -- but it is expressed\r\n      // in the source character's units. Rescale it by the height ratio, or a\r\n      // tall rig's animation leaves a short character floating.\r\n      if (proportional && hipScale !== 1 && rig.rootBone) {\r\n        scaleTrack(clip, rig.rootBone + '.position', hipScale);\r\n      }\r\n\r\n      // Snapshot the root translation before it is locked: 'drive' mode replays\r\n      // this as movement of the GDevelop object instead of the mesh.\r\n      let rootTrack = null;\r\n      for (let i = 0; i < clip.tracks.length && rig.rootBone; i++) {\r\n        if (clip.tracks[i].name !== rig.rootBone + '.position') continue;\r\n        rootTrack = {\r\n          times: Array.prototype.slice.call(clip.tracks[i].times),\r\n          values: Array.prototype.slice.call(clip.tracks[i].values),\r\n        };\r\n      }\r\n\r\n      if (rootMotionMode !== 'visual' && rig.rootBone) {\r\n        applyRootMotionFilter(clip, rig.rootBone,\r\n          rootMotionMode === 'drive' ? 'lockall' : rootMotionMode);\r\n      }\r\n      return { clip: clip, matched: matched, unmatched: unmatched,\r\n               matchedNodes: matchedNodes, rootTrack: rootTrack };\r\n    }\r\n\r\n    /**\r\n     * Pins the root bone's translation to its first keyframe. \"lockxz\" keeps the\r\n     * vertical bounce; \"lockall\" freezes translation entirely.\r\n     *\r\n     * The vertical axis is DETECTED, not assumed. glTF is nominally Y-up, but a\r\n     * root bone's translation is expressed in its parent's space, and Mixamo rigs\r\n     * round-tripped through Blender routinely land with the hip height on Z --\r\n     * measured on a real file: Hips.translation = [0.274, -0.254, -93.471], where\r\n     * 93.47 is plainly the hip height in centimetres. Hardcoding Y there would\r\n     * pin the bounce and let the character slide sideways instead, which is the\r\n     * exact opposite of what \"in-place\" means.\r\n     *\r\n     * At rest the root bone sits above the origin with its other two components\r\n     * near zero, so the largest absolute component identifies the vertical.\r\n     */\r\n    function applyRootMotionFilter(clip, rootBoneName, mode) {\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const track = clip.tracks[i];\r\n        if (track.name !== rootBoneName + '.position') continue;\r\n        const v = track.values;\r\n        if (v.length < 3) continue;\r\n\r\n        let up = 1;\r\n        let best = Math.abs(v[1]);\r\n        if (Math.abs(v[0]) > best) { up = 0; best = Math.abs(v[0]); }\r\n        if (Math.abs(v[2]) > best) { up = 2; }\r\n\r\n        const first = [v[0], v[1], v[2]];\r\n        for (let k = 0; k < v.length; k += 3) {\r\n          for (let axis = 0; axis < 3; axis++) {\r\n            if (mode === 'lockall' || axis !== up) v[k + axis] = first[axis];\r\n          }\r\n        }\r\n      }\r\n    }\r\n\r\n    function rootMotionKey(mode) {\r\n      const m = String(mode || '').toLowerCase();\r\n      if (m.indexOf('drive') >= 0) return 'drive';\r\n      if (m.indexOf('all') >= 0) return 'lockall';\r\n      if (m.indexOf('visual') >= 0 || m.indexOf('preserve') >= 0) return 'visual';\r\n      return 'lockxz';\r\n    }\r\n\r\n    /* ---------------------------------------------------------------- state */\r\n\r\n    function getState(behavior) {\r\n      if (!behavior.__esaState) {\r\n        behavior.__esaState = {\r\n          mixer: null,\r\n          rig: null,\r\n          aliases: new Map(),    // alias -> { file, clip }\r\n          action: null,\r\n          ownedActions: new Set(),\r\n          label: '',\r\n          speed: 1,\r\n          stride: 0,\r\n          layers: new Map(),   // layer name -> { action, label }\r\n          error: '',\r\n          started: false,\r\n          sockets: []\r\n        };\r\n      }\r\n      return behavior.__esaState;\r\n    }\r\n\r\n    /**\r\n     * Re-reads the rig and forgets the current action if the engine swapped the\r\n     * mixer (it does this in `_updateModel`, reached on hot reload). The shared\r\n     * clip cache survives: the clips are keyed by rig signature, not by mixer.\r\n     */\r\n    function refreshRig(object, state) {\r\n      const renderer = object && object.getRenderer ? object.getRenderer() : null;\r\n      if (!renderer) return null;\r\n\r\n      // Fast path: if the rig and mixer are unchanged, reuse cached rig immediately\r\n      if (state.rig && state.rig.root === renderer._threeObject && state.mixer === renderer._animationMixer) {\r\n        return state.rig;\r\n      }\r\n\r\n      const rig = inspectRig(object);\r\n      if (!rig) return null;\r\n      if (state.mixer !== rig.mixer) {\r\n        releaseActions(state);\r\n        state.mixer = rig.mixer;\r\n        state.action = null;\r\n        // The old bone objects belong to a detached hierarchy now; re-resolve\r\n        // them or every socket silently freezes where it last stood.\r\n        for (let i = 0; i < state.sockets.length; i++) state.sockets[i].node = null;\r\n        state.label = '';\r\n      }\r\n      state.rig = rig;\r\n      return rig;\r\n    }\r\n\r\n    /* --------------------------------------------------------------- lookup */\r\n\r\n    function getGltf(runtimeScene, file) {\r\n      const game = runtimeScene.getGame();\r\n      const manager = game.getModel3DManager ? game.getModel3DManager() : null;\r\n      if (!manager) return null;\r\n      return manager.getModel(file);\r\n    }\r\n\r\n    function listClipNames(gltf) {\r\n      if (!gltf || !gltf.animations) return [];\r\n      return gltf.animations.map(function (a) { return a.name; });\r\n    }\r\n\r\n    /**\r\n     * A clip selector is either a NAME (a string; '' means \"first clip in the\r\n     * file\") or a POSITION (`{ index: n }`).\r\n     *\r\n     * The two cannot be collapsed into one by looking the index up and passing\r\n     * the name along, which is what an earlier build did. Mixamo names every\r\n     * clip it exports `mixamo.com`, so a pack assembled from a dozen Mixamo\r\n     * downloads holds a dozen identically named clips -- and\r\n     * `AnimationClip.findByName` returns the FIRST match. Every index in that\r\n     * pack would resolve to clip 0: \"play animation by index\" would silently\r\n     * play the wrong animation in exactly the case it exists to serve.\r\n     */\r\n    function isIndexSelector(sel) {\r\n      return !!sel && typeof sel === 'object' && typeof sel.index === 'number';\r\n    }\r\n\r\n    /**\r\n     * Cache identity for a selector. The two forms are prefixed rather than\r\n     * stringified so a clip genuinely named \"3\" cannot share an entry with\r\n     * index 3 -- a collision there would hand back the wrong clip.\r\n     */\r\n    function clipSelectorKey(sel) {\r\n      return isIndexSelector(sel) ? 'idx:' + Math.floor(sel.index) : 'name:' + (sel || '');\r\n    }\r\n\r\n    /** Resolves (file, selector) to a source clip, recording why it failed. */\r\n    function resolveSourceClip(runtimeScene, file, sel, state) {\r\n      const gltf = getGltf(runtimeScene, file);\r\n      if (!gltf || !gltf.animations || gltf.animations.length === 0) {\r\n        state.error = 'No animations in \"' + file +\r\n          '\". The file may not be loaded yet (use \"Preload animation file\"), ' +\r\n          'may not exist, or may contain no clips.';\r\n        return null;\r\n      }\r\n      const clips = gltf.animations;\r\n\r\n      if (isIndexSelector(sel)) {\r\n        const i = Math.floor(sel.index);\r\n        if (!(i >= 0 && i < clips.length)) {\r\n          state.error = 'Clip index ' + i + ' is out of range for \"' + file +\r\n            '\" (' + clips.length + ' clip(s): ' + listClipNames(gltf).join(', ') + ').';\r\n          return null;\r\n        }\r\n        return clips[i];\r\n      }\r\n\r\n      if (!sel) return clips[0];\r\n      const found = THREE.AnimationClip.findByName(clips, sel);\r\n      if (!found) {\r\n        state.error = 'Clip \"' + sel + '\" not found in \"' + file +\r\n          '\". Available: ' + listClipNames(gltf).join(', ');\r\n        return null;\r\n      }\r\n      return found;\r\n    }\r\n\r\n    /**\r\n     * The label `CurrentAnimation()` reports, and the string aliases are matched\r\n     * against: \"file#clip\", or just the file when the first clip was taken\r\n     * unnamed. An index selector reports the name it resolved to, so the label\r\n     * means the same thing however the clip was addressed.\r\n     */\r\n    function clipLabel(file, sel, resolvedName) {\r\n      if (isIndexSelector(sel)) return resolvedName ? file + '#' + resolvedName : file;\r\n      return sel ? file + '#' + sel : file;\r\n    }\r\n\r\n    /* ----------------------------------------------------------------- play */\r\n\r\n    function play(runtimeScene, object, behavior, file, clipSel, loop, speed, fade, mode, layer) {\r\n      const state = getState(behavior);\r\n      const rig = refreshRig(object, state);\r\n      if (!rig) {\r\n        state.error = 'No 3D Model renderer with a skeleton on this object.';\r\n        return false;\r\n      }\r\n\r\n      const modeKey = rootMotionKey(mode);\r\n      const proportional = behavior._getAdaptToProportions\r\n        ? behavior._getAdaptToProportions() !== false\r\n        : true;\r\n\r\n      // Height ratio between this character and the one the clip was authored\r\n      // for. Both read from pristine gltf scenes: the engine keeps the target's\r\n      // original in `renderer._originalModel` and only ever animates a clone.\r\n      let hipScale = 1;\r\n      if (proportional) {\r\n        const srcGltf = getGltf(runtimeScene, file);\r\n        const tgtGltf = rig.renderer._originalModel;\r\n        const srcLen = restRootLength(srcGltf && srcGltf.scene);\r\n        const tgtLen = restRootLength(tgtGltf && tgtGltf.scene);\r\n        if (srcLen > 1e-6 && tgtLen > 1e-6) hipScale = tgtLen / srcLen;\r\n      }\r\n\r\n      // A masked layer prepares its own variant of the clip, so the mask is part\r\n      // of the cache identity.\r\n      let mask = null;\r\n      let maskExcludes = false;\r\n      let maskKey = 'full';\r\n      if (layer && layer.splitBone) {\r\n        mask = subtreeNames(rig, layer.splitBone);\r\n        if (!mask.size) {\r\n          state.error = 'Split bone \"' + layer.splitBone + '\" not found on this model.';\r\n          return false;\r\n        }\r\n        maskExcludes = !!layer.excludes;\r\n        maskKey = (maskExcludes ? 'below:' : 'above:') + layer.splitBone;\r\n      }\r\n\r\n      const cacheKey = rig.signature + ' ' + file + ' ' + clipSelectorKey(clipSel) + ' ' + modeKey +\r\n        ' ' + (proportional ? 'p' + hipScale.toFixed(4) : 'raw') + ' ' + maskKey;\r\n      let entry = preparedCache.get(cacheKey);\r\n\r\n      if (!entry) {\r\n        const source = resolveSourceClip(runtimeScene, file, clipSel, state);\r\n        if (!source) return false;\r\n        const cleanNames = behavior._getAutoCleanBoneNames\r\n          ? behavior._getAutoCleanBoneNames() !== false\r\n          : true;\r\n        const result = prepareClip(source, rig, cleanNames, modeKey,\r\n          { proportional: proportional, hipScale: hipScale,\r\n            mask: mask, maskExcludes: maskExcludes });\r\n        if (result.matched === 0) {\r\n          if (!rig.skinned) {\r\n            state.error = 'This 3D Model has no skinned mesh, so it has no skeleton to ' +\r\n              'animate. Attach the behavior to the rigged character model.';\r\n          } else {\r\n            state.error = 'No track in \"' + source.name + '\" (' + file + ') matched a bone ' +\r\n              'on this model.' +\r\n              '\\n  Animation wants: ' + result.unmatched.slice(0, 4).join(', ') +\r\n              '\\n  Model has:       ' + rig.boneNames.slice(0, 4).join(', ') +\r\n              '\\n  These are different rigs, or a namespace this build does not know.';\r\n          }\r\n          return false;\r\n        }\r\n        let mismatch = '';\r\n        const resolved = result.matchedNodes.length;\r\n        const total = resolved + result.unmatched.length;\r\n        if (total > 0 && resolved / total < 0.6) {\r\n          // A partial match does not fail loudly -- it renders a plausible-looking\r\n          // wrong pose, which is harder to diagnose than no pose at all. CMU mocap\r\n          // onto a Mixamo rig matches about 5 of 31 bones, and two of those five\r\n          // mean different joints in the two rigs.\r\n          const nl = String.fromCharCode(10);\r\n          mismatch = 'Only ' + resolved + ' of ' + total + ' bones in \"' + file +\r\n            '\" matched this model, so the pose will be wrong.' +\r\n            nl + '  Unmatched: ' + result.unmatched.slice(0, 6).join(', ') +\r\n            nl + '  Model has: ' + rig.boneNames.slice(0, 6).join(', ') +\r\n            nl + '  These are different rig families. Retarget onto this skeleton in' +\r\n            ' your 3D tool before exporting.';\r\n          if (mismatch !== state.lastLoggedMismatch) {\r\n            state.lastLoggedMismatch = mismatch;\r\n            console.warn('[ExternalSkeletalAnimator3D] ' + mismatch);\r\n          }\r\n        }\r\n\r\n        entry = {\r\n          clip: result.clip,\r\n          // What an index selector resolved to. Kept on the entry because a\r\n          // cache hit never calls resolveSourceClip() and so never sees it.\r\n          clipName: source.name,\r\n          // Measured once per (clip, rig, mode) and shared by every character\r\n          // built on that rig -- the expensive part is paid once, not per NPC.\r\n          stride: measureStride(result.clip, rig, rig.upAxis),\r\n          rootTrack: result.rootTrack,\r\n          mismatch: mismatch,\r\n        };\r\n        if (preparedCache.size >= PREPARED_CACHE_LIMIT) {\r\n          // Oldest-first eviction; Map preserves insertion order.\r\n          preparedCache.delete(preparedCache.keys().next().value);\r\n        }\r\n        preparedCache.set(cacheKey, entry);\r\n      }\r\n      const clip = entry.clip;\r\n\r\n      const slot = layer && layer.name ? state.layers.get(layer.name) : null;\r\n      const previous = layer && layer.name ? (slot ? slot.action : null) : state.action;\r\n      const action = state.mixer.clipAction(clip);\r\n      state.ownedActions.add(action);\r\n      action.enabled = true;\r\n      action.reset();\r\n      action.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce,\r\n                     loop ? Number.POSITIVE_INFINITY : 1);\r\n      action.clampWhenFinished = !loop;\r\n      action.timeScale = speed;\r\n\r\n      // The object's own built-in animation lives on this same mixer, so it has\r\n      // to be faded out too or it keeps writing the same bones underneath us.\r\n      const engineAction = rig.renderer._action;\r\n      const fadeFrom = (previous && previous !== action && previous.isRunning())\r\n        ? previous\r\n        : (engineAction && engineAction !== action && engineAction.isRunning() ? engineAction : null);\r\n\r\n      if (fadeFrom && fade > 0) action.crossFadeFrom(fadeFrom, fade, false);\r\n      else if (fadeFrom) fadeFrom.stop();\r\n\r\n      action.play();\r\n      state.mixer.update(0);\r\n\r\n      if (layer && layer.name) {\r\n        state.layers.set(layer.name, { action: action, label: clipLabel(file, clipSel, entry.clipName) });\r\n        state.error = '';\r\n        return true;\r\n      }\r\n\r\n      // A full-body clip only conflicts with layers it actually shares bones\r\n      // with. That distinction matters for extra bones the humanoid animations\r\n      // never touch -- a hand-animated tail on a Mixamo-rigged character has no\r\n      // tracks in common with any Mixamo clip, so its layer keeps running while\r\n      // the body animation changes underneath it.\r\n      const newNames = new Set();\r\n      for (let i = 0; i < clip.tracks.length; i++) newNames.add(clip.tracks[i].name);\r\n      state.layers.forEach(function (l, key) {\r\n        if (!l.action) { state.layers.delete(key); return; }\r\n        const layerClip = l.action.getClip();\r\n        let overlaps = false;\r\n        for (let i = 0; i < layerClip.tracks.length && !overlaps; i++) {\r\n          if (newNames.has(layerClip.tracks[i].name)) overlaps = true;\r\n        }\r\n        if (overlaps) {\r\n          l.action.stop();\r\n          state.layers.delete(key);\r\n        }\r\n      });\r\n\r\n      state.action = action;\r\n      state.label = clipLabel(file, clipSel, entry.clipName);\r\n      state.speed = speed;\r\n      state.stride = entry.stride;\r\n      state.rootTrack = modeKey === 'drive' ? entry.rootTrack : null;\r\n      state.lastRootTime = -1;\r\n      // Keep a rig-mismatch warning visible; it survives caching and replays.\r\n      state.error = entry.mismatch || '';\r\n      state.started = true;\r\n      return true;\r\n    }\r\n\r\n    /* -------------------------------------------------------------- sockets */\r\n\r\n    const RAD2DEG = 180 / Math.PI;\r\n\r\n    /**\r\n     * Pins attached objects to bones, matching both position AND orientation.\r\n     *\r\n     * Orientation is the whole point for a weapon: a sword that tracks the hand\r\n     * but never rotates just floats through it. GDevelop stores rotation in\r\n     * degrees and its renderer applies them as\r\n     * `rotation.set(toRad(rotationX), toRad(rotationY), toRad(angle))` with\r\n     * order \"ZYX\", so the bone's world quaternion decomposes straight onto those\r\n     * three properties.\r\n     *\r\n     * The offset is applied in the BONE's frame, not world axes -- \"5 units down\r\n     * the palm\" has to stay down the palm when the wrist turns.\r\n     */\r\n    /**\r\n     * How far an attached object's MESH sits from the position GDevelop stores\r\n     * for that object. Every 3D object type answers this differently, and the\r\n     * difference is the whole of the bug it fixes:\r\n     *\r\n     *  - Cube3D, and anything else left on the base `RuntimeObject3DRenderer`,\r\n     *    anchors its CORNER: `updatePosition()` puts the mesh at\r\n     *    `position + size / 2`.\r\n     *  - Model3D anchors its model ORIGIN POINT:\r\n     *    `position - size * (origin - center)`. That is exactly `position` while\r\n     *    both points sit at their defaults, and is not once either is moved.\r\n     *\r\n     * So writing a bone's world position straight into `setX/Y/Z` lands on the\r\n     * bone for a default Model3D and misses by half a bounding box for a Cube3D\r\n     * -- the usual placeholder weapon hovers beside the hand instead of in it.\r\n     *\r\n     * The offset is read off the live renderer instead of re-deriving each\r\n     * renderer's convention here, so an object type this build has never heard\r\n     * of is still placed correctly. It is measured once per size: a custom 3D\r\n     * object updates its container lazily, and re-reading a possibly stale\r\n     * transform would feed the object's own motion back into its own offset.\r\n     * Renderers with an explicit updatePosition can safely be measured again,\r\n     * including after an origin change or renderer replacement.\r\n     */\r\n    function socketAnchor(socket, target) {\r\n      const w = target.getWidth ? target.getWidth() : 0;\r\n      const h = target.getHeight ? target.getHeight() : 0;\r\n      const d = target.getDepth ? target.getDepth() : 0;\r\n      const renderer = target.getRenderer ? target.getRenderer() : null;\r\n      const three = renderer && renderer.get3DRendererObject\r\n        ? renderer.get3DRendererObject() : null;\r\n      if (!(renderer && renderer.updatePosition) && socket.anchor &&\r\n          socket.anchorObject === three && socket.anchorW === w &&\r\n          socket.anchorH === h && socket.anchorD === d) {\r\n        return socket.anchor;\r\n      }\r\n\r\n      const anchor = [0, 0, 0];\r\n      if (three && three.position) {\r\n        // Never read a transform the renderer has not caught up with.\r\n        if (renderer.updatePosition) renderer.updatePosition();\r\n        anchor[0] = three.position.x - target.getX();\r\n        anchor[1] = three.position.y - target.getY();\r\n        anchor[2] = three.position.z - (target.getZ ? target.getZ() : 0);\r\n        for (let a = 0; a < 3; a++) {\r\n          if (!isFinite(anchor[a])) anchor[a] = 0;\r\n        }\r\n      }\r\n\r\n      socket.anchor = anchor;\r\n      socket.anchorW = w;\r\n      socket.anchorH = h;\r\n      socket.anchorD = d;\r\n      socket.anchorObject = three;\r\n      return anchor;\r\n    }\r\n\r\n    function updateSockets(state) {\r\n      if (!state.sockets.length || !state.rig) return;\r\n      const v = updateSockets._v || (updateSockets._v = new THREE.Vector3());\r\n      const q = updateSockets._q || (updateSockets._q = new THREE.Quaternion());\r\n      const e = updateSockets._e || (updateSockets._e = new THREE.Euler());\r\n      const o = updateSockets._o || (updateSockets._o = new THREE.Vector3());\r\n      const scale = updateSockets._scale || (updateSockets._scale = new THREE.Vector3());\r\n\r\n      for (let i = state.sockets.length - 1; i >= 0; i--) {\r\n        const socket = state.sockets[i];\r\n        const target = socket.object;\r\n        if (!target || target._livingOnScene === false) {\r\n          state.sockets.splice(i, 1);\r\n          continue;\r\n        }\r\n        const bone = socket.node || (socket.node = findNode(state.rig, socket.bone));\r\n        if (!bone) continue;\r\n\r\n        // Bone world matrices are only refreshed at render time, which happens\r\n        // after events -- force this one so the socket is not a frame behind.\r\n        bone.updateWorldMatrix(true, false);\r\n\r\n        // Object properties live in the attached renderer's PARENT frame.\r\n        // Layer roots can scale the world and reflect Y; custom containers add\r\n        // their own transforms. Remove that frame before extracting rotation\r\n        // (a reflected world quaternion is not a GDevelop object rotation).\r\n        const renderer = target.getRenderer ? target.getRenderer() : null;\r\n        const three = renderer && renderer.get3DRendererObject\r\n          ? renderer.get3DRendererObject() : null;\r\n        if (bone.matrixWorld && THREE.Matrix4) {\r\n          const matrix = updateSockets._matrix || (updateSockets._matrix = new THREE.Matrix4());\r\n          if (three && three.parent) {\r\n            three.parent.updateWorldMatrix(true, false);\r\n            matrix.copy(three.parent.matrixWorld).invert().multiply(bone.matrixWorld);\r\n          } else {\r\n            matrix.copy(bone.matrixWorld);\r\n          }\r\n          matrix.decompose(v, q, scale);\r\n        } else {\r\n          bone.getWorldPosition(v);\r\n          bone.getWorldQuaternion(q);\r\n        }\r\n\r\n        o.set(socket.dx, socket.dy, socket.dz).applyQuaternion(q);\r\n\r\n        // Aim the object's MESH at the bone, not the corner GDevelop stores.\r\n        const anchor = socketAnchor(socket, target);\r\n        target.setX(v.x + o.x - anchor[0]);\r\n        target.setY(v.y + o.y - anchor[1]);\r\n        if (target.setZ) target.setZ(v.z + o.z - anchor[2]);\r\n\r\n        if (socket.orient !== false) {\r\n          e.setFromQuaternion(q, 'ZYX');\r\n          if (target.setRotationX) {\r\n            target.setRotationX(e.x * RAD2DEG);\r\n            target.setRotationY(e.y * RAD2DEG);\r\n            target.setAngle(e.z * RAD2DEG);\r\n          } else if (target.setAngle) {\r\n            target.setAngle(e.z * RAD2DEG);\r\n          }\r\n        }\r\n      }\r\n    }\r\n\r\n    /** Nearest-keyframe sample of a 3-component track. */\r\n    function sampleVec3(track, t, out) {\r\n      const times = track.times;\r\n      let best = 0;\r\n      let bestD = Infinity;\r\n      for (let i = 0; i < times.length; i++) {\r\n        const d = Math.abs(times[i] - t);\r\n        if (d < bestD) { bestD = d; best = i; }\r\n      }\r\n      out[0] = track.values[best * 3];\r\n      out[1] = track.values[best * 3 + 1];\r\n      out[2] = track.values[best * 3 + 2];\r\n      return out;\r\n    }\r\n\r\n    /**\r\n     * 'Drive object' root motion: the root track was stripped from the clip, so\r\n     * replay its per-frame delta as movement of the GDevelop object. Movement is\r\n     * then exactly what the animation does, which is the only way to get zero\r\n     * foot sliding without IK.\r\n     */\r\n    function driveRootMotion(object, state) {\r\n      const track = state.rootTrack;\r\n      const action = state.action;\r\n      if (!track || !action || !action.isRunning()) return;\r\n\r\n      const now = action.time;\r\n      const sample = driveRootMotion._s || (driveRootMotion._s = [0, 0, 0]);\r\n      const previous = driveRootMotion._p || (driveRootMotion._p = [0, 0, 0]);\r\n\r\n      if (state.lastRootTime < 0 || now < state.lastRootTime) {\r\n        // First frame, or the clip just looped -- take no delta across the seam.\r\n        state.lastRootTime = now;\r\n        sampleVec3(track, now, sample);\r\n        state.lastRootValue = [sample[0], sample[1], sample[2]];\r\n        return;\r\n      }\r\n\r\n      sampleVec3(track, now, sample);\r\n      const last = state.lastRootValue || sample;\r\n      const up = state.rig ? state.rig.upAxis : 1;\r\n      const d = [sample[0] - last[0], sample[1] - last[1], sample[2] - last[2]];\r\n\r\n      // The rig's vertical is the object's Z in GDevelop's frame; the other two\r\n      // axes are the ground plane, rotated by wherever the object is facing.\r\n      const ground = [0, 1, 2].filter(function (a) { return a !== up; });\r\n      const angle = gdjs.toRad(object.getAngle ? object.getAngle() : 0);\r\n      const cos = Math.cos(angle);\r\n      const sin = Math.sin(angle);\r\n      const gx = d[ground[0]];\r\n      const gy = d[ground[1]];\r\n\r\n      object.setX(object.getX() + gx * cos - gy * sin);\r\n      object.setY(object.getY() + gx * sin + gy * cos);\r\n\r\n      state.lastRootTime = now;\r\n      state.lastRootValue = [sample[0], sample[1], sample[2]];\r\n    }\r\n\r\n    function releaseActions(state) {\r\n      // The mixer belongs to Model3D. Release only our actions, including old\r\n      // crossfade partners; uncacheRoot would also evict the engine's bindings.\r\n      if (!state.ownedActions) return;\r\n      state.ownedActions.forEach(function (action) {\r\n        action.stop();\r\n        if (state.mixer && state.mixer.uncacheAction) {\r\n          state.mixer.uncacheAction(action.getClip());\r\n        }\r\n      });\r\n      state.ownedActions.clear();\r\n      state.layers.clear();\r\n      state.rootTrack = null;\r\n    }\r\n\r\n    /* --------------------------------------------------------------- public */\r\n\r\n    return {\r\n      normalize: normalize,\r\n      subtreeNames: subtreeNames,\r\n      clipSelectorKey: clipSelectorKey,\r\n      clipLabel: clipLabel,\r\n      socketAnchor: socketAnchor,\r\n\r\n      stopLayer: function (state, name) {\r\n        const slot = state.layers.get(name);\r\n        if (slot && slot.action) slot.action.stop();\r\n        state.layers.delete(name);\r\n      },\r\n      keyVariants: keyVariants,\r\n      commonPrefix: commonPrefix,\r\n      inspectRig: inspectRig,\r\n      detectUpAxis: detectUpAxis,\r\n      prepareClip: prepareClip,\r\n      measureStride: measureStride,\r\n      restOffsets: restOffsets,\r\n      matchBone: matchBone,\r\n      findNode: findNode,\r\n      getState: getState,\r\n      refreshRig: refreshRig,\r\n      getGltf: getGltf,\r\n      listClipNames: listClipNames,\r\n      resolveSourceClip: resolveSourceClip,\r\n      play: play,\r\n      updateSockets: updateSockets,\r\n      rootMotionKey: rootMotionKey,\r\n\r\n      /** Frame tick. Deliberately does NOT touch the mixer — the engine ticks it. */\r\n      step: function (object, behavior) {\r\n        const state = getState(behavior);\r\n        refreshRig(object, state);\r\n        driveRootMotion(object, state);\r\n        updateSockets(state);\r\n      },\r\n\r\n      isFinished: function (state) {\r\n        const a = state.action;\r\n        if (!a || !state.started) return false;\r\n        if (a.loop === THREE.LoopRepeat) return false;\r\n        return !a.isRunning();\r\n      },\r\n\r\n      progress: function (state) {\r\n        const a = state.action;\r\n        if (!a) return 0;\r\n        const d = a.getClip().duration;\r\n        return d > 0 ? Math.min(1, Math.max(0, a.time / d)) : 0;\r\n      },\r\n\r\n      dispose: function (behavior) {\r\n        const state = behavior.__esaState;\r\n        if (!state) return;\r\n        releaseActions(state);\r\n        state.aliases.clear();\r\n        state.sockets.length = 0;\r\n        state.action = null;\r\n        state.rig = null;\r\n        state.mixer = null;\r\n      }\r\n    };\r\n  })();\r\n}\r\n\nconst __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nstate.pendingDefault = true;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "doStepPreEvents",
+          "fullName": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "/**\r\n * ExternalSkeletalAnimator3D — runtime engine.\r\n *\r\n * Plays animation clips taken from OTHER .glb files on the skeleton of the\r\n * 3D Model object carrying this behavior.\r\n *\r\n * Design notes (verified against GDevelop 5.6.287 / Three r185):\r\n *  - We BORROW `renderer._animationMixer`. The engine constructs it in\r\n *    `_updateModel()` and ticks it every frame in `Model3DRuntimeObject.update()`.\r\n *    We must never construct a second one (they fight over the same bones) and\r\n *    never call `.update()` on it (that double-advances the clock -> 2x speed).\r\n *  - `Model3DManager.getModel()` returns the SHARED cached GLTF, so every clip\r\n *    is `.clone()`d before its tracks are touched.\r\n *  - A single .glb holds an `animations[]` ARRAY. Clips are addressed as\r\n *    (file, selector), where the selector is a clip name ('' = the first clip)\r\n *    or a position, `{ index: n }`. See `resolveSourceClip`.\r\n */\r\nif (!gdjs.__externalSkeletalAnimator3D) {\r\n  gdjs.__externalSkeletalAnimator3D = (function () {\r\n    const TRACK_PROP = /\\.(position|quaternion|scale|rotation|morphTargetInfluences.*)$/;\r\n    const ROOT_CANDIDATES = ['hips', 'pelvis', 'root', 'bip01pelvis'];\r\n\r\n    /**\r\n     * Known rig namespaces, matched AFTER punctuation has been removed.\r\n     *\r\n     * This matters more than it looks. Three's GLTFLoader runs every node name\r\n     * through `PropertyBinding.sanitizeNodeName`, which deletes `[ ] . : /`\r\n     * outright (r160: `t.replace(/\\s/g,\"_\").replace(/[\\[\\]\\.:\\/]/g,\"\")`). So a\r\n     * bone authored as \"mixamorig:Hips\" arrives as \"mixamorigHips\" — the colon\r\n     * we would have split on is already gone. Mixamo also suffixes the\r\n     * namespace per export (\"mixamorig7:Hips\"), so two files of the same rig\r\n     * disagree by a digit buried mid-name. Both have to be stripped here.\r\n     */\r\n    const RIG_PREFIX = /^(mixamorig\\d*|armature|rig\\d*|bip\\d*|biped|character\\d*|root)/;\r\n\r\n    /**\r\n     * Prepared clips, shared across every object in the game.\r\n     *\r\n     * A prepared clip is a function of (source clip, target bone names, root\r\n     * motion mode) and nothing else, so two characters with the same skeleton\r\n     * -- which, for Mixamo, means almost any two characters -- can share one.\r\n     * Holding this per behavior instance instead would deep-clone all 195 tracks\r\n     * per character per animation: fifty NPCs sharing twenty animations would\r\n     * build a thousand identical clips rather than twenty.\r\n     */\r\n    const preparedCache = new Map();\r\n    const PREPARED_CACHE_LIMIT = 512;\r\n\r\n    /** Strip rig namespaces and punctuation so \"mixamorig7:Left_Arm\" == \"LeftArm\". */\r\n    function normalize(name) {\r\n      let n = String(name || '');\r\n      const colon = n.lastIndexOf(':');\r\n      if (colon >= 0) n = n.slice(colon + 1);\r\n      const bar = n.lastIndexOf('|');\r\n      if (bar >= 0) n = n.slice(bar + 1);\r\n      return n.toLowerCase().replace(/[\\s_.\\-]/g, '');\r\n    }\r\n\r\n    /** Longest common prefix of a list of names — an unknown namespace, usually. */\r\n    function commonPrefix(names) {\r\n      if (names.length < 3) return '';\r\n      let prefix = names[0];\r\n      for (let i = 1; i < names.length && prefix; i++) {\r\n        const other = names[i];\r\n        let j = 0;\r\n        while (j < prefix.length && j < other.length && prefix[j] === other[j]) j++;\r\n        prefix = prefix.slice(0, j);\r\n      }\r\n      // Refuse a prefix that would swallow a whole name, or that looks like a\r\n      // real bone name rather than a namespace.\r\n      if (!prefix || prefix.length > 24) return '';\r\n      for (let i = 0; i < names.length; i++) {\r\n        if (names[i].length <= prefix.length) return '';\r\n      }\r\n      return prefix;\r\n    }\r\n\r\n    /**\r\n     * Every key a node name might be matched under, most specific first:\r\n     * the normalized name, the name minus a known rig namespace, and the name\r\n     * minus whatever prefix this particular rig happens to share.\r\n     */\r\n    function keyVariants(name, prefix) {\r\n      const base = normalize(name);\r\n      const out = [base];\r\n      const noRig = base.replace(RIG_PREFIX, '');\r\n      if (noRig && noRig !== base && out.indexOf(noRig) < 0) out.push(noRig);\r\n      if (prefix) {\r\n        const p = normalize(prefix);\r\n        if (p && base.length > p.length && base.slice(0, p.length) === p) {\r\n          const cut = base.slice(p.length);\r\n          if (cut && out.indexOf(cut) < 0) out.push(cut);\r\n        }\r\n      }\r\n      return out;\r\n    }\r\n\r\n    function splitTrackName(trackName) {\r\n      const m = TRACK_PROP.exec(trackName);\r\n      if (!m) return null;\r\n      return { node: trackName.slice(0, m.index), prop: m[0] };\r\n    }\r\n\r\n    /* ------------------------------------------------------------------ rig */\r\n\r\n    /**\r\n     * Reads the target rig out of the Model3D renderer. Returns null when the\r\n     * object is not a 3D Model or its renderer is not ready yet.\r\n     */\r\n    function inspectRig(object) {\r\n      const renderer = object && object.getRenderer ? object.getRenderer() : null;\r\n      if (!renderer) return null;\r\n      const root = renderer._threeObject;\r\n      const mixer = renderer._animationMixer;\r\n      if (!root || !mixer || typeof mixer.clipAction !== 'function') return null;\r\n\r\n      const names = new Set();\r\n      const nameList = [];\r\n      let skinned = null;\r\n      root.traverse(function (n) {\r\n        if (n.name) {\r\n          names.add(n.name);\r\n          nameList.push(n.name);\r\n        }\r\n        if (!skinned && n.isSkinnedMesh) skinned = n;\r\n      });\r\n\r\n      let rootBone = null;\r\n      const bones = skinned && skinned.skeleton ? skinned.skeleton.bones : null;\r\n      const boneNames = bones ? bones.map(function (b) { return b.name; }) : nameList;\r\n      const prefix = commonPrefix(boneNames);\r\n\r\n      // Later variants are less specific, so an earlier bone always wins a key.\r\n      const byKey = new Map();\r\n      for (let i = 0; i < nameList.length; i++) {\r\n        const variants = keyVariants(nameList[i], prefix);\r\n        for (let v = 0; v < variants.length; v++) {\r\n          if (!byKey.has(variants[v])) byKey.set(variants[v], nameList[i]);\r\n        }\r\n      }\r\n\r\n      if (bones && bones.length) {\r\n        for (let i = 0; i < bones.length && !rootBone; i++) {\r\n          if (ROOT_CANDIDATES.indexOf(normalize(bones[i].name).replace(RIG_PREFIX, '')) >= 0) {\r\n            rootBone = bones[i].name;\r\n          }\r\n        }\r\n        if (!rootBone) rootBone = bones[0].name;\r\n      }\r\n\r\n      const original = renderer._originalModel;\r\n      const offsets = restOffsets(original && original.scene);\r\n      const upAxis = detectUpAxis(offsets);\r\n\r\n      return { renderer: renderer, root: root, mixer: mixer, names: names,\r\n               byKey: byKey, prefix: prefix, boneNames: boneNames,\r\n               signature: rigSignature(boneNames), restOffsets: offsets, upAxis: upAxis,\r\n               skinned: skinned, rootBone: rootBone };\r\n    }\r\n\r\n    /**\r\n     * Which axis points up, in the root bone's frame.\r\n     *\r\n     * Usually the root's own rest offset gives it away -- a hip sits about a\r\n     * metre above the origin with its other two components near zero. But BVH\r\n     * roots routinely sit AT the origin (CMU mocap files declare\r\n     * `ROOT Hips { OFFSET 0.00000 0.00000 0.00000 }`), which leaves nothing to\r\n     * read. Falling back to the leg chain works for any humanoid: summing a\r\n     * leg's rest offsets points along the body's vertical whatever the rig's\r\n     * naming or axis convention.\r\n     */\r\n    function detectUpAxis(offsets) {\r\n      const pick = function (v) {\r\n        const a = [Math.abs(v[0]), Math.abs(v[1]), Math.abs(v[2])];\r\n        const m = Math.max(a[0], a[1], a[2]);\r\n        return m > 1e-6 ? a.indexOf(m) : -1;\r\n      };\r\n\r\n      const hip = offsets.get('hips') || offsets.get('pelvis') || offsets.get('root');\r\n      if (hip) {\r\n        const fromHip = pick(hip);\r\n        if (fromHip >= 0) return fromHip;\r\n      }\r\n\r\n      const sum = [0, 0, 0];\r\n      const chain = ['leftupleg', 'leftleg', 'leftfoot',\r\n                     'lefthip', 'leftknee', 'leftankle'];\r\n      for (let i = 0; i < chain.length; i++) {\r\n        const o = offsets.get(chain[i]);\r\n        if (o) { sum[0] += Math.abs(o[0]); sum[1] += Math.abs(o[1]); sum[2] += Math.abs(o[2]); }\r\n      }\r\n      const fromLeg = pick(sum);\r\n      return fromLeg >= 0 ? fromLeg : 1;   // glTF is Y-up by convention\r\n    }\r\n\r\n    /**\r\n     * Identifies a rig by its bone-name set. A prepared clip depends on nothing\r\n     * else about the target, so every character sharing this signature can share\r\n     * one prepared clip -- which is the whole point when fifty townspeople of a\r\n     * dozen different body types all run off one animation library.\r\n     */\r\n    function rigSignature(boneNames) {\r\n      const joined = boneNames.join(',');\r\n      let h = 5381;\r\n      for (let i = 0; i < joined.length; i++) {\r\n        h = ((h << 5) + h + joined.charCodeAt(i)) | 0;\r\n      }\r\n      return boneNames.length + '.' + (h >>> 0).toString(36);\r\n    }\r\n\r\n    /**\r\n     * Length of the root bone's rest offset, read from a PRISTINE gltf scene\r\n     * (never posed by a mixer). For a Mixamo rig this is hip height, so the\r\n     * ratio between two of them is the height ratio between two characters.\r\n     */\r\n    function restRootLength(scene) {\r\n      if (!scene || !scene.traverse) return 0;\r\n      let found = 0;\r\n      scene.traverse(function (n) {\r\n        if (found || !n.name) return;\r\n        if (ROOT_CANDIDATES.indexOf(normalize(n.name).replace(RIG_PREFIX, '')) >= 0) {\r\n          found = n.position.length();\r\n        }\r\n      });\r\n      return found;\r\n    }\r\n\r\n    /** Multiplies every value of one named track in place. */\r\n    function scaleTrack(clip, trackName, factor) {\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        if (clip.tracks[i].name !== trackName) continue;\r\n        const v = clip.tracks[i].values;\r\n        for (let k = 0; k < v.length; k++) v[k] *= factor;\r\n      }\r\n    }\r\n\r\n    /* ------------------------------------------------------------ bone masks */\r\n\r\n    /**\r\n     * Names of a bone and everything under it, for splitting a skeleton in two.\r\n     *\r\n     * Masking is how animation layering works here, and it has to produce\r\n     * DISJOINT track sets. Three's PropertyMixer.accumulate() takes a weighted\r\n     * AVERAGE when two actions touch the same bone -- two actions at weight 1\r\n     * give a 50/50 blend of both poses, not an override. And apply() blends back\r\n     * toward the bone's saved original whenever total weight is under 1. So each\r\n     * bone must have exactly one owning layer at full weight: upper and lower\r\n     * partition the skeleton, and neither overlaps.\r\n     */\r\n    function subtreeNames(rig, splitBoneName) {\r\n      const out = new Set();\r\n      const matched = matchBone(rig, splitBoneName);\r\n      if (!matched) return out;\r\n      const node = rig.root.getObjectByName(matched);\r\n      if (!node) return out;\r\n      node.traverse(function (n) { if (n.name) out.add(n.name); });\r\n      return out;\r\n    }\r\n\r\n    /* ------------------------------------------------------- stride measure */\r\n\r\n    const LEG_CHAINS = [\r\n      ['leftupleg', 'leftleg', 'leftfoot'],\r\n      ['rightupleg', 'rightleg', 'rightfoot'],\r\n    ];\r\n\r\n    /** Rest-pose local offsets, keyed by normalized bone name, from a pristine scene. */\r\n    function restOffsets(scene) {\r\n      const out = new Map();\r\n      if (!scene || !scene.traverse) return out;\r\n      scene.traverse(function (n) {\r\n        if (!n.name) return;\r\n        const k = normalize(n.name).replace(RIG_PREFIX, '');\r\n        if (!out.has(k)) out.set(k, [n.position.x, n.position.y, n.position.z]);\r\n      });\r\n      return out;\r\n    }\r\n\r\n    /** Nearest-keyframe sample of a quaternion track. Clips here are 20-80 keys. */\r\n    function sampleQuat(track, t, out) {\r\n      const times = track.times;\r\n      let best = 0;\r\n      let bestD = Infinity;\r\n      for (let i = 0; i < times.length; i++) {\r\n        const d = Math.abs(times[i] - t);\r\n        if (d < bestD) { bestD = d; best = i; }\r\n      }\r\n      const v = track.values;\r\n      out.set(v[best * 4], v[best * 4 + 1], v[best * 4 + 2], v[best * 4 + 3]);\r\n      return out;\r\n    }\r\n\r\n    /**\r\n     * Ground speed the clip implies, measured on THIS rig.\r\n     *\r\n     * An in-place locomotion clip never moves its root, but the feet still sweep\r\n     * backwards under the body at exactly the speed the animator intended. Walk\r\n     * the leg chain with forward kinematics -- the clip's rotations, but the\r\n     * TARGET's bone lengths -- and the sweep comes out in the target's units.\r\n     *\r\n     * Measuring here rather than scaling a source-rig number matters: between two\r\n     * real Mixamo characters the leg-length ratio was 0.9347 while the hip-height\r\n     * ratio was 0.9552. They are not the same character scaled; no single factor\r\n     * is right for both.\r\n     */\r\n    function measureStride(clip, rig, upAxis) {\r\n      if (!rig.restOffsets || !clip.duration) return 0;\r\n      const q = new THREE.Quaternion();\r\n      const rot = new THREE.Quaternion();\r\n      const off = new THREE.Vector3();\r\n      const pos = new THREE.Vector3();\r\n\r\n      const byName = new Map();\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const parts = splitTrackName(clip.tracks[i].name);\r\n        if (parts && parts.prop === '.quaternion') {\r\n          byName.set(normalize(parts.node).replace(RIG_PREFIX, ''), clip.tracks[i]);\r\n        }\r\n      }\r\n\r\n      const axes = [0, 1, 2].filter(function (a) { return a !== upAxis; });\r\n      const SAMPLES = 24;\r\n      let widest = 0;\r\n\r\n      for (let c = 0; c < LEG_CHAINS.length; c++) {\r\n        const chain = LEG_CHAINS[c];\r\n        const lo = [Infinity, Infinity];\r\n        const hi = [-Infinity, -Infinity];\r\n        let usable = true;\r\n\r\n        for (let s = 0; s < SAMPLES && usable; s++) {\r\n          const t = (s / SAMPLES) * clip.duration;\r\n          rot.set(0, 0, 0, 1);\r\n          pos.set(0, 0, 0);\r\n          for (let b = 0; b < chain.length; b++) {\r\n            const rest = rig.restOffsets.get(chain[b]);\r\n            if (!rest) { usable = false; break; }\r\n            off.set(rest[0], rest[1], rest[2]).applyQuaternion(rot);\r\n            pos.add(off);\r\n            const track = byName.get(chain[b]);\r\n            if (track) rot.multiply(sampleQuat(track, t, q));\r\n          }\r\n          if (!usable) break;\r\n          const p = [pos.x, pos.y, pos.z];\r\n          for (let a = 0; a < 2; a++) {\r\n            const v = p[axes[a]];\r\n            if (v < lo[a]) lo[a] = v;\r\n            if (v > hi[a]) hi[a] = v;\r\n          }\r\n        }\r\n        if (!usable) continue;\r\n        for (let a = 0; a < 2; a++) {\r\n          const span = hi[a] - lo[a];\r\n          if (span > widest) widest = span;\r\n        }\r\n      }\r\n\r\n      // One gait cycle is two steps, so the body advances twice the sweep.\r\n      return widest > 0 ? (widest * 2) / clip.duration : 0;\r\n    }\r\n\r\n    /** Resolves a user-supplied or clip-supplied bone name onto this rig. */\r\n    function matchBone(rig, name) {\r\n      if (!rig) return null;\r\n      if (rig.names.has(name)) return name;\r\n      const variants = keyVariants(name, null);\r\n      for (let i = 0; i < variants.length; i++) {\r\n        const hit = rig.byKey.get(variants[i]);\r\n        if (hit) return hit;\r\n      }\r\n      return null;\r\n    }\r\n\r\n    function findNode(rig, boneName) {\r\n      const matched = matchBone(rig, boneName);\r\n      return matched ? rig.root.getObjectByName(matched) : null;\r\n    }\r\n\r\n    /* ----------------------------------------------------------- clip prep */\r\n\r\n    /**\r\n     * Clones a source clip and rewrites its tracks onto the target rig's bone\r\n     * names, then applies the root-motion filter. Never mutates the source.\r\n     */\r\n    function prepareClip(sourceClip, rig, cleanNames, rootMotionMode, opts) {\r\n      const proportional = !opts || opts.proportional !== false;\r\n      const hipScale = opts && opts.hipScale ? opts.hipScale : 1;\r\n      const mask = opts && opts.mask ? opts.mask : null;\r\n      const maskExcludes = !!(opts && opts.maskExcludes);\r\n      const clip = sourceClip.clone();\r\n      const kept = [];\r\n      const unmatched = [];\r\n      const matchedNodes = [];\r\n      let matched = 0;\r\n\r\n      // The source rig's own namespace has to come from the clip's own track\r\n      // names — the animation file's node hierarchy is not otherwise available.\r\n      const sourceNodes = [];\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const parts = splitTrackName(clip.tracks[i].name);\r\n        if (parts) sourceNodes.push(parts.node);\r\n      }\r\n      const sourcePrefix = commonPrefix(sourceNodes);\r\n\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const track = clip.tracks[i];\r\n        const parts = splitTrackName(track.name);\r\n        if (!parts) continue;\r\n\r\n        let target = null;\r\n        if (rig.names.has(parts.node)) {\r\n          target = parts.node;\r\n        } else if (cleanNames) {\r\n          const variants = keyVariants(parts.node, sourcePrefix);\r\n          for (let v = 0; v < variants.length && !target; v++) {\r\n            target = rig.byKey.get(variants[v]) || null;\r\n          }\r\n        }\r\n\r\n        if (!target) {\r\n          if (unmatched.indexOf(parts.node) < 0) unmatched.push(parts.node);\r\n          continue;\r\n        }\r\n        // Counted before the mask/proportional filters, so a masked layer is not\r\n        // mistaken for a bad rig match.\r\n        if (matchedNodes.indexOf(parts.node) < 0) matchedNodes.push(parts.node);\r\n\r\n        // Proportional adaptation. A Mixamo clip carries a translation AND a\r\n        // scale track for every bone, and a non-root bone's translation is not\r\n        // motion -- it is that bone's length in the rig the clip was authored\r\n        // for. Replaying it rewrites the target's skeleton into the source\r\n        // character's proportions (measured on real files: shin +8%, upper arm\r\n        // -23%, head +35%). Dropping them keeps each character its own shape;\r\n        // rotations, which are what the animation actually is, are unaffected.\r\n        if (proportional) {\r\n          if (parts.prop === '.scale') continue;\r\n          if (parts.prop === '.position' && target !== rig.rootBone) continue;\r\n        }\r\n\r\n        // Layer mask: keep only the half of the skeleton this layer owns.\r\n        if (mask) {\r\n          const inMask = mask.has(target);\r\n          if (inMask === maskExcludes) continue;\r\n        }\r\n\r\n        track.name = target + parts.prop;\r\n        matched++;\r\n        kept.push(track);\r\n      }\r\n      clip.tracks = kept;\r\n\r\n      // The root's translation IS motion, so it is kept -- but it is expressed\r\n      // in the source character's units. Rescale it by the height ratio, or a\r\n      // tall rig's animation leaves a short character floating.\r\n      if (proportional && hipScale !== 1 && rig.rootBone) {\r\n        scaleTrack(clip, rig.rootBone + '.position', hipScale);\r\n      }\r\n\r\n      // Snapshot the root translation before it is locked: 'drive' mode replays\r\n      // this as movement of the GDevelop object instead of the mesh.\r\n      let rootTrack = null;\r\n      for (let i = 0; i < clip.tracks.length && rig.rootBone; i++) {\r\n        if (clip.tracks[i].name !== rig.rootBone + '.position') continue;\r\n        rootTrack = {\r\n          times: Array.prototype.slice.call(clip.tracks[i].times),\r\n          values: Array.prototype.slice.call(clip.tracks[i].values),\r\n        };\r\n      }\r\n\r\n      if (rootMotionMode !== 'visual' && rig.rootBone) {\r\n        applyRootMotionFilter(clip, rig.rootBone,\r\n          rootMotionMode === 'drive' ? 'lockall' : rootMotionMode);\r\n      }\r\n      return { clip: clip, matched: matched, unmatched: unmatched,\r\n               matchedNodes: matchedNodes, rootTrack: rootTrack };\r\n    }\r\n\r\n    /**\r\n     * Pins the root bone's translation to its first keyframe. \"lockxz\" keeps the\r\n     * vertical bounce; \"lockall\" freezes translation entirely.\r\n     *\r\n     * The vertical axis is DETECTED, not assumed. glTF is nominally Y-up, but a\r\n     * root bone's translation is expressed in its parent's space, and Mixamo rigs\r\n     * round-tripped through Blender routinely land with the hip height on Z --\r\n     * measured on a real file: Hips.translation = [0.274, -0.254, -93.471], where\r\n     * 93.47 is plainly the hip height in centimetres. Hardcoding Y there would\r\n     * pin the bounce and let the character slide sideways instead, which is the\r\n     * exact opposite of what \"in-place\" means.\r\n     *\r\n     * At rest the root bone sits above the origin with its other two components\r\n     * near zero, so the largest absolute component identifies the vertical.\r\n     */\r\n    function applyRootMotionFilter(clip, rootBoneName, mode) {\r\n      for (let i = 0; i < clip.tracks.length; i++) {\r\n        const track = clip.tracks[i];\r\n        if (track.name !== rootBoneName + '.position') continue;\r\n        const v = track.values;\r\n        if (v.length < 3) continue;\r\n\r\n        let up = 1;\r\n        let best = Math.abs(v[1]);\r\n        if (Math.abs(v[0]) > best) { up = 0; best = Math.abs(v[0]); }\r\n        if (Math.abs(v[2]) > best) { up = 2; }\r\n\r\n        const first = [v[0], v[1], v[2]];\r\n        for (let k = 0; k < v.length; k += 3) {\r\n          for (let axis = 0; axis < 3; axis++) {\r\n            if (mode === 'lockall' || axis !== up) v[k + axis] = first[axis];\r\n          }\r\n        }\r\n      }\r\n    }\r\n\r\n    function rootMotionKey(mode) {\r\n      const m = String(mode || '').toLowerCase();\r\n      if (m.indexOf('drive') >= 0) return 'drive';\r\n      if (m.indexOf('all') >= 0) return 'lockall';\r\n      if (m.indexOf('visual') >= 0 || m.indexOf('preserve') >= 0) return 'visual';\r\n      return 'lockxz';\r\n    }\r\n\r\n    /* ---------------------------------------------------------------- state */\r\n\r\n    function getState(behavior) {\r\n      if (!behavior.__esaState) {\r\n        behavior.__esaState = {\r\n          mixer: null,\r\n          rig: null,\r\n          aliases: new Map(),    // alias -> { file, clip }\r\n          action: null,\r\n          ownedActions: new Set(),\r\n          label: '',\r\n          speed: 1,\r\n          stride: 0,\r\n          layers: new Map(),   // layer name -> { action, label }\r\n          error: '',\r\n          started: false,\r\n          sockets: []\r\n        };\r\n      }\r\n      return behavior.__esaState;\r\n    }\r\n\r\n    /**\r\n     * Re-reads the rig and forgets the current action if the engine swapped the\r\n     * mixer (it does this in `_updateModel`, reached on hot reload). The shared\r\n     * clip cache survives: the clips are keyed by rig signature, not by mixer.\r\n     */\r\n    function refreshRig(object, state) {\r\n      const renderer = object && object.getRenderer ? object.getRenderer() : null;\r\n      if (!renderer) return null;\r\n\r\n      // Fast path: if the rig and mixer are unchanged, reuse cached rig immediately\r\n      if (state.rig && state.rig.root === renderer._threeObject && state.mixer === renderer._animationMixer) {\r\n        return state.rig;\r\n      }\r\n\r\n      const rig = inspectRig(object);\r\n      if (!rig) return null;\r\n      if (state.mixer !== rig.mixer) {\r\n        releaseActions(state);\r\n        state.mixer = rig.mixer;\r\n        state.action = null;\r\n        // The old bone objects belong to a detached hierarchy now; re-resolve\r\n        // them or every socket silently freezes where it last stood.\r\n        for (let i = 0; i < state.sockets.length; i++) state.sockets[i].node = null;\r\n        state.label = '';\r\n      }\r\n      state.rig = rig;\r\n      return rig;\r\n    }\r\n\r\n    /* --------------------------------------------------------------- lookup */\r\n\r\n    function getGltf(runtimeScene, file) {\r\n      const game = runtimeScene.getGame();\r\n      const manager = game.getModel3DManager ? game.getModel3DManager() : null;\r\n      if (!manager) return null;\r\n      return manager.getModel(file);\r\n    }\r\n\r\n    function listClipNames(gltf) {\r\n      if (!gltf || !gltf.animations) return [];\r\n      return gltf.animations.map(function (a) { return a.name; });\r\n    }\r\n\r\n    /**\r\n     * A clip selector is either a NAME (a string; '' means \"first clip in the\r\n     * file\") or a POSITION (`{ index: n }`).\r\n     *\r\n     * The two cannot be collapsed into one by looking the index up and passing\r\n     * the name along, which is what an earlier build did. Mixamo names every\r\n     * clip it exports `mixamo.com`, so a pack assembled from a dozen Mixamo\r\n     * downloads holds a dozen identically named clips -- and\r\n     * `AnimationClip.findByName` returns the FIRST match. Every index in that\r\n     * pack would resolve to clip 0: \"play animation by index\" would silently\r\n     * play the wrong animation in exactly the case it exists to serve.\r\n     */\r\n    function isIndexSelector(sel) {\r\n      return !!sel && typeof sel === 'object' && typeof sel.index === 'number';\r\n    }\r\n\r\n    /**\r\n     * Cache identity for a selector. The two forms are prefixed rather than\r\n     * stringified so a clip genuinely named \"3\" cannot share an entry with\r\n     * index 3 -- a collision there would hand back the wrong clip.\r\n     */\r\n    function clipSelectorKey(sel) {\r\n      return isIndexSelector(sel) ? 'idx:' + Math.floor(sel.index) : 'name:' + (sel || '');\r\n    }\r\n\r\n    /** Resolves (file, selector) to a source clip, recording why it failed. */\r\n    function resolveSourceClip(runtimeScene, file, sel, state) {\r\n      const gltf = getGltf(runtimeScene, file);\r\n      if (!gltf || !gltf.animations || gltf.animations.length === 0) {\r\n        state.error = 'No animations in \"' + file +\r\n          '\". The file may not be loaded yet (use \"Preload animation file\"), ' +\r\n          'may not exist, or may contain no clips.';\r\n        return null;\r\n      }\r\n      const clips = gltf.animations;\r\n\r\n      if (isIndexSelector(sel)) {\r\n        const i = Math.floor(sel.index);\r\n        if (!(i >= 0 && i < clips.length)) {\r\n          state.error = 'Clip index ' + i + ' is out of range for \"' + file +\r\n            '\" (' + clips.length + ' clip(s): ' + listClipNames(gltf).join(', ') + ').';\r\n          return null;\r\n        }\r\n        return clips[i];\r\n      }\r\n\r\n      if (!sel) return clips[0];\r\n      const found = THREE.AnimationClip.findByName(clips, sel);\r\n      if (!found) {\r\n        state.error = 'Clip \"' + sel + '\" not found in \"' + file +\r\n          '\". Available: ' + listClipNames(gltf).join(', ');\r\n        return null;\r\n      }\r\n      return found;\r\n    }\r\n\r\n    /**\r\n     * The label `CurrentAnimation()` reports, and the string aliases are matched\r\n     * against: \"file#clip\", or just the file when the first clip was taken\r\n     * unnamed. An index selector reports the name it resolved to, so the label\r\n     * means the same thing however the clip was addressed.\r\n     */\r\n    function clipLabel(file, sel, resolvedName) {\r\n      if (isIndexSelector(sel)) return resolvedName ? file + '#' + resolvedName : file;\r\n      return sel ? file + '#' + sel : file;\r\n    }\r\n\r\n    /* ----------------------------------------------------------------- play */\r\n\r\n    function play(runtimeScene, object, behavior, file, clipSel, loop, speed, fade, mode, layer) {\r\n      const state = getState(behavior);\r\n      const rig = refreshRig(object, state);\r\n      if (!rig) {\r\n        state.error = 'No 3D Model renderer with a skeleton on this object.';\r\n        return false;\r\n      }\r\n\r\n      const modeKey = rootMotionKey(mode);\r\n      const proportional = behavior._getAdaptToProportions\r\n        ? behavior._getAdaptToProportions() !== false\r\n        : true;\r\n\r\n      // Height ratio between this character and the one the clip was authored\r\n      // for. Both read from pristine gltf scenes: the engine keeps the target's\r\n      // original in `renderer._originalModel` and only ever animates a clone.\r\n      let hipScale = 1;\r\n      if (proportional) {\r\n        const srcGltf = getGltf(runtimeScene, file);\r\n        const tgtGltf = rig.renderer._originalModel;\r\n        const srcLen = restRootLength(srcGltf && srcGltf.scene);\r\n        const tgtLen = restRootLength(tgtGltf && tgtGltf.scene);\r\n        if (srcLen > 1e-6 && tgtLen > 1e-6) hipScale = tgtLen / srcLen;\r\n      }\r\n\r\n      // A masked layer prepares its own variant of the clip, so the mask is part\r\n      // of the cache identity.\r\n      let mask = null;\r\n      let maskExcludes = false;\r\n      let maskKey = 'full';\r\n      if (layer && layer.splitBone) {\r\n        mask = subtreeNames(rig, layer.splitBone);\r\n        if (!mask.size) {\r\n          state.error = 'Split bone \"' + layer.splitBone + '\" not found on this model.';\r\n          return false;\r\n        }\r\n        maskExcludes = !!layer.excludes;\r\n        maskKey = (maskExcludes ? 'below:' : 'above:') + layer.splitBone;\r\n      }\r\n\r\n      const cacheKey = rig.signature + ' ' + file + ' ' + clipSelectorKey(clipSel) + ' ' + modeKey +\r\n        ' ' + (proportional ? 'p' + hipScale.toFixed(4) : 'raw') + ' ' + maskKey;\r\n      let entry = preparedCache.get(cacheKey);\r\n\r\n      if (!entry) {\r\n        const source = resolveSourceClip(runtimeScene, file, clipSel, state);\r\n        if (!source) return false;\r\n        const cleanNames = behavior._getAutoCleanBoneNames\r\n          ? behavior._getAutoCleanBoneNames() !== false\r\n          : true;\r\n        const result = prepareClip(source, rig, cleanNames, modeKey,\r\n          { proportional: proportional, hipScale: hipScale,\r\n            mask: mask, maskExcludes: maskExcludes });\r\n        if (result.matched === 0) {\r\n          if (!rig.skinned) {\r\n            state.error = 'This 3D Model has no skinned mesh, so it has no skeleton to ' +\r\n              'animate. Attach the behavior to the rigged character model.';\r\n          } else {\r\n            state.error = 'No track in \"' + source.name + '\" (' + file + ') matched a bone ' +\r\n              'on this model.' +\r\n              '\\n  Animation wants: ' + result.unmatched.slice(0, 4).join(', ') +\r\n              '\\n  Model has:       ' + rig.boneNames.slice(0, 4).join(', ') +\r\n              '\\n  These are different rigs, or a namespace this build does not know.';\r\n          }\r\n          return false;\r\n        }\r\n        let mismatch = '';\r\n        const resolved = result.matchedNodes.length;\r\n        const total = resolved + result.unmatched.length;\r\n        if (total > 0 && resolved / total < 0.6) {\r\n          // A partial match does not fail loudly -- it renders a plausible-looking\r\n          // wrong pose, which is harder to diagnose than no pose at all. CMU mocap\r\n          // onto a Mixamo rig matches about 5 of 31 bones, and two of those five\r\n          // mean different joints in the two rigs.\r\n          const nl = String.fromCharCode(10);\r\n          mismatch = 'Only ' + resolved + ' of ' + total + ' bones in \"' + file +\r\n            '\" matched this model, so the pose will be wrong.' +\r\n            nl + '  Unmatched: ' + result.unmatched.slice(0, 6).join(', ') +\r\n            nl + '  Model has: ' + rig.boneNames.slice(0, 6).join(', ') +\r\n            nl + '  These are different rig families. Retarget onto this skeleton in' +\r\n            ' your 3D tool before exporting.';\r\n          if (mismatch !== state.lastLoggedMismatch) {\r\n            state.lastLoggedMismatch = mismatch;\r\n            console.warn('[ExternalSkeletalAnimator3D] ' + mismatch);\r\n          }\r\n        }\r\n\r\n        entry = {\r\n          clip: result.clip,\r\n          // What an index selector resolved to. Kept on the entry because a\r\n          // cache hit never calls resolveSourceClip() and so never sees it.\r\n          clipName: source.name,\r\n          // Measured once per (clip, rig, mode) and shared by every character\r\n          // built on that rig -- the expensive part is paid once, not per NPC.\r\n          stride: measureStride(result.clip, rig, rig.upAxis),\r\n          rootTrack: result.rootTrack,\r\n          mismatch: mismatch,\r\n        };\r\n        if (preparedCache.size >= PREPARED_CACHE_LIMIT) {\r\n          // Oldest-first eviction; Map preserves insertion order.\r\n          preparedCache.delete(preparedCache.keys().next().value);\r\n        }\r\n        preparedCache.set(cacheKey, entry);\r\n      }\r\n      const clip = entry.clip;\r\n\r\n      const slot = layer && layer.name ? state.layers.get(layer.name) : null;\r\n      const previous = layer && layer.name ? (slot ? slot.action : null) : state.action;\r\n      const action = state.mixer.clipAction(clip);\r\n      state.ownedActions.add(action);\r\n      action.enabled = true;\r\n      action.reset();\r\n      action.setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce,\r\n                     loop ? Number.POSITIVE_INFINITY : 1);\r\n      action.clampWhenFinished = !loop;\r\n      action.timeScale = speed;\r\n\r\n      // The object's own built-in animation lives on this same mixer, so it has\r\n      // to be faded out too or it keeps writing the same bones underneath us.\r\n      const engineAction = rig.renderer._action;\r\n      const fadeFrom = (previous && previous !== action && previous.isRunning())\r\n        ? previous\r\n        : (engineAction && engineAction !== action && engineAction.isRunning() ? engineAction : null);\r\n\r\n      if (fadeFrom && fade > 0) action.crossFadeFrom(fadeFrom, fade, false);\r\n      else if (fadeFrom) fadeFrom.stop();\r\n\r\n      action.play();\r\n      state.mixer.update(0);\r\n\r\n      if (layer && layer.name) {\r\n        state.layers.set(layer.name, { action: action, label: clipLabel(file, clipSel, entry.clipName) });\r\n        state.error = '';\r\n        return true;\r\n      }\r\n\r\n      // A full-body clip only conflicts with layers it actually shares bones\r\n      // with. That distinction matters for extra bones the humanoid animations\r\n      // never touch -- a hand-animated tail on a Mixamo-rigged character has no\r\n      // tracks in common with any Mixamo clip, so its layer keeps running while\r\n      // the body animation changes underneath it.\r\n      const newNames = new Set();\r\n      for (let i = 0; i < clip.tracks.length; i++) newNames.add(clip.tracks[i].name);\r\n      state.layers.forEach(function (l, key) {\r\n        if (!l.action) { state.layers.delete(key); return; }\r\n        const layerClip = l.action.getClip();\r\n        let overlaps = false;\r\n        for (let i = 0; i < layerClip.tracks.length && !overlaps; i++) {\r\n          if (newNames.has(layerClip.tracks[i].name)) overlaps = true;\r\n        }\r\n        if (overlaps) {\r\n          l.action.stop();\r\n          state.layers.delete(key);\r\n        }\r\n      });\r\n\r\n      state.action = action;\r\n      state.label = clipLabel(file, clipSel, entry.clipName);\r\n      state.speed = speed;\r\n      state.stride = entry.stride;\r\n      state.rootTrack = modeKey === 'drive' ? entry.rootTrack : null;\r\n      state.lastRootTime = -1;\r\n      // Keep a rig-mismatch warning visible; it survives caching and replays.\r\n      state.error = entry.mismatch || '';\r\n      state.started = true;\r\n      return true;\r\n    }\r\n\r\n    /* -------------------------------------------------------------- sockets */\r\n\r\n    const RAD2DEG = 180 / Math.PI;\r\n\r\n    /**\r\n     * Pins attached objects to bones, matching both position AND orientation.\r\n     *\r\n     * Orientation is the whole point for a weapon: a sword that tracks the hand\r\n     * but never rotates just floats through it. GDevelop stores rotation in\r\n     * degrees and its renderer applies them as\r\n     * `rotation.set(toRad(rotationX), toRad(rotationY), toRad(angle))` with\r\n     * order \"ZYX\", so the bone's world quaternion decomposes straight onto those\r\n     * three properties.\r\n     *\r\n     * The offset is applied in the BONE's frame, not world axes -- \"5 units down\r\n     * the palm\" has to stay down the palm when the wrist turns.\r\n     */\r\n    /**\r\n     * How far an attached object's MESH sits from the position GDevelop stores\r\n     * for that object. Every 3D object type answers this differently, and the\r\n     * difference is the whole of the bug it fixes:\r\n     *\r\n     *  - Cube3D, and anything else left on the base `RuntimeObject3DRenderer`,\r\n     *    anchors its CORNER: `updatePosition()` puts the mesh at\r\n     *    `position + size / 2`.\r\n     *  - Model3D anchors its model ORIGIN POINT:\r\n     *    `position - size * (origin - center)`. That is exactly `position` while\r\n     *    both points sit at their defaults, and is not once either is moved.\r\n     *\r\n     * So writing a bone's world position straight into `setX/Y/Z` lands on the\r\n     * bone for a default Model3D and misses by half a bounding box for a Cube3D\r\n     * -- the usual placeholder weapon hovers beside the hand instead of in it.\r\n     *\r\n     * The offset is read off the live renderer instead of re-deriving each\r\n     * renderer's convention here, so an object type this build has never heard\r\n     * of is still placed correctly. It is measured once per size: a custom 3D\r\n     * object updates its container lazily, and re-reading a possibly stale\r\n     * transform would feed the object's own motion back into its own offset.\r\n     * Renderers with an explicit updatePosition can safely be measured again,\r\n     * including after an origin change or renderer replacement.\r\n     */\r\n    function socketAnchor(socket, target) {\r\n      const w = target.getWidth ? target.getWidth() : 0;\r\n      const h = target.getHeight ? target.getHeight() : 0;\r\n      const d = target.getDepth ? target.getDepth() : 0;\r\n      const renderer = target.getRenderer ? target.getRenderer() : null;\r\n      const three = renderer && renderer.get3DRendererObject\r\n        ? renderer.get3DRendererObject() : null;\r\n      if (!(renderer && renderer.updatePosition) && socket.anchor &&\r\n          socket.anchorObject === three && socket.anchorW === w &&\r\n          socket.anchorH === h && socket.anchorD === d) {\r\n        return socket.anchor;\r\n      }\r\n\r\n      const anchor = [0, 0, 0];\r\n      if (three && three.position) {\r\n        // Never read a transform the renderer has not caught up with.\r\n        if (renderer.updatePosition) renderer.updatePosition();\r\n        anchor[0] = three.position.x - target.getX();\r\n        anchor[1] = three.position.y - target.getY();\r\n        anchor[2] = three.position.z - (target.getZ ? target.getZ() : 0);\r\n        for (let a = 0; a < 3; a++) {\r\n          if (!isFinite(anchor[a])) anchor[a] = 0;\r\n        }\r\n      }\r\n\r\n      socket.anchor = anchor;\r\n      socket.anchorW = w;\r\n      socket.anchorH = h;\r\n      socket.anchorD = d;\r\n      socket.anchorObject = three;\r\n      return anchor;\r\n    }\r\n\r\n    function updateSockets(state) {\r\n      if (!state.sockets.length || !state.rig) return;\r\n      const v = updateSockets._v || (updateSockets._v = new THREE.Vector3());\r\n      const q = updateSockets._q || (updateSockets._q = new THREE.Quaternion());\r\n      const e = updateSockets._e || (updateSockets._e = new THREE.Euler());\r\n      const o = updateSockets._o || (updateSockets._o = new THREE.Vector3());\r\n      const scale = updateSockets._scale || (updateSockets._scale = new THREE.Vector3());\r\n\r\n      for (let i = state.sockets.length - 1; i >= 0; i--) {\r\n        const socket = state.sockets[i];\r\n        const target = socket.object;\r\n        if (!target || target._livingOnScene === false) {\r\n          state.sockets.splice(i, 1);\r\n          continue;\r\n        }\r\n        const bone = socket.node || (socket.node = findNode(state.rig, socket.bone));\r\n        if (!bone) continue;\r\n\r\n        // Bone world matrices are only refreshed at render time, which happens\r\n        // after events -- force this one so the socket is not a frame behind.\r\n        bone.updateWorldMatrix(true, false);\r\n\r\n        // Object properties live in the attached renderer's PARENT frame.\r\n        // Layer roots can scale the world and reflect Y; custom containers add\r\n        // their own transforms. Remove that frame before extracting rotation\r\n        // (a reflected world quaternion is not a GDevelop object rotation).\r\n        const renderer = target.getRenderer ? target.getRenderer() : null;\r\n        const three = renderer && renderer.get3DRendererObject\r\n          ? renderer.get3DRendererObject() : null;\r\n        if (bone.matrixWorld && THREE.Matrix4) {\r\n          const matrix = updateSockets._matrix || (updateSockets._matrix = new THREE.Matrix4());\r\n          if (three && three.parent) {\r\n            three.parent.updateWorldMatrix(true, false);\r\n            matrix.copy(three.parent.matrixWorld).invert().multiply(bone.matrixWorld);\r\n          } else {\r\n            matrix.copy(bone.matrixWorld);\r\n          }\r\n          matrix.decompose(v, q, scale);\r\n        } else {\r\n          bone.getWorldPosition(v);\r\n          bone.getWorldQuaternion(q);\r\n        }\r\n\r\n        o.set(socket.dx, socket.dy, socket.dz).applyQuaternion(q);\r\n\r\n        // Aim the object's MESH at the bone, not the corner GDevelop stores.\r\n        const anchor = socketAnchor(socket, target);\r\n        target.setX(v.x + o.x - anchor[0]);\r\n        target.setY(v.y + o.y - anchor[1]);\r\n        if (target.setZ) target.setZ(v.z + o.z - anchor[2]);\r\n\r\n        if (socket.orient !== false) {\r\n          e.setFromQuaternion(q, 'ZYX');\r\n          if (target.setRotationX) {\r\n            target.setRotationX(e.x * RAD2DEG);\r\n            target.setRotationY(e.y * RAD2DEG);\r\n            target.setAngle(e.z * RAD2DEG);\r\n          } else if (target.setAngle) {\r\n            target.setAngle(e.z * RAD2DEG);\r\n          }\r\n        }\r\n      }\r\n    }\r\n\r\n    /** Nearest-keyframe sample of a 3-component track. */\r\n    function sampleVec3(track, t, out) {\r\n      const times = track.times;\r\n      let best = 0;\r\n      let bestD = Infinity;\r\n      for (let i = 0; i < times.length; i++) {\r\n        const d = Math.abs(times[i] - t);\r\n        if (d < bestD) { bestD = d; best = i; }\r\n      }\r\n      out[0] = track.values[best * 3];\r\n      out[1] = track.values[best * 3 + 1];\r\n      out[2] = track.values[best * 3 + 2];\r\n      return out;\r\n    }\r\n\r\n    /**\r\n     * 'Drive object' root motion: the root track was stripped from the clip, so\r\n     * replay its per-frame delta as movement of the GDevelop object. Movement is\r\n     * then exactly what the animation does, which is the only way to get zero\r\n     * foot sliding without IK.\r\n     */\r\n    function driveRootMotion(object, state) {\r\n      const track = state.rootTrack;\r\n      const action = state.action;\r\n      if (!track || !action || !action.isRunning()) return;\r\n\r\n      const now = action.time;\r\n      const sample = driveRootMotion._s || (driveRootMotion._s = [0, 0, 0]);\r\n      const previous = driveRootMotion._p || (driveRootMotion._p = [0, 0, 0]);\r\n\r\n      if (state.lastRootTime < 0 || now < state.lastRootTime) {\r\n        // First frame, or the clip just looped -- take no delta across the seam.\r\n        state.lastRootTime = now;\r\n        sampleVec3(track, now, sample);\r\n        state.lastRootValue = [sample[0], sample[1], sample[2]];\r\n        return;\r\n      }\r\n\r\n      sampleVec3(track, now, sample);\r\n      const last = state.lastRootValue || sample;\r\n      const up = state.rig ? state.rig.upAxis : 1;\r\n      const d = [sample[0] - last[0], sample[1] - last[1], sample[2] - last[2]];\r\n\r\n      // The rig's vertical is the object's Z in GDevelop's frame; the other two\r\n      // axes are the ground plane, rotated by wherever the object is facing.\r\n      const ground = [0, 1, 2].filter(function (a) { return a !== up; });\r\n      const angle = gdjs.toRad(object.getAngle ? object.getAngle() : 0);\r\n      const cos = Math.cos(angle);\r\n      const sin = Math.sin(angle);\r\n      const gx = d[ground[0]];\r\n      const gy = d[ground[1]];\r\n\r\n      object.setX(object.getX() + gx * cos - gy * sin);\r\n      object.setY(object.getY() + gx * sin + gy * cos);\r\n\r\n      state.lastRootTime = now;\r\n      state.lastRootValue = [sample[0], sample[1], sample[2]];\r\n    }\r\n\r\n    function releaseActions(state) {\r\n      // The mixer belongs to Model3D. Release only our actions, including old\r\n      // crossfade partners; uncacheRoot would also evict the engine's bindings.\r\n      if (!state.ownedActions) return;\r\n      state.ownedActions.forEach(function (action) {\r\n        action.stop();\r\n        if (state.mixer && state.mixer.uncacheAction) {\r\n          state.mixer.uncacheAction(action.getClip());\r\n        }\r\n      });\r\n      state.ownedActions.clear();\r\n      state.layers.clear();\r\n      state.rootTrack = null;\r\n    }\r\n\r\n    /* --------------------------------------------------------------- public */\r\n\r\n    return {\r\n      normalize: normalize,\r\n      subtreeNames: subtreeNames,\r\n      clipSelectorKey: clipSelectorKey,\r\n      clipLabel: clipLabel,\r\n      socketAnchor: socketAnchor,\r\n\r\n      stopLayer: function (state, name) {\r\n        const slot = state.layers.get(name);\r\n        if (slot && slot.action) slot.action.stop();\r\n        state.layers.delete(name);\r\n      },\r\n      keyVariants: keyVariants,\r\n      commonPrefix: commonPrefix,\r\n      inspectRig: inspectRig,\r\n      detectUpAxis: detectUpAxis,\r\n      prepareClip: prepareClip,\r\n      measureStride: measureStride,\r\n      restOffsets: restOffsets,\r\n      matchBone: matchBone,\r\n      findNode: findNode,\r\n      getState: getState,\r\n      refreshRig: refreshRig,\r\n      getGltf: getGltf,\r\n      listClipNames: listClipNames,\r\n      resolveSourceClip: resolveSourceClip,\r\n      play: play,\r\n      updateSockets: updateSockets,\r\n      rootMotionKey: rootMotionKey,\r\n\r\n      /** Frame tick. Deliberately does NOT touch the mixer — the engine ticks it. */\r\n      step: function (object, behavior) {\r\n        const state = getState(behavior);\r\n        refreshRig(object, state);\r\n        driveRootMotion(object, state);\r\n        updateSockets(state);\r\n      },\r\n\r\n      isFinished: function (state) {\r\n        const a = state.action;\r\n        if (!a || !state.started) return false;\r\n        if (a.loop === THREE.LoopRepeat) return false;\r\n        return !a.isRunning();\r\n      },\r\n\r\n      progress: function (state) {\r\n        const a = state.action;\r\n        if (!a) return 0;\r\n        const d = a.getClip().duration;\r\n        return d > 0 ? Math.min(1, Math.max(0, a.time / d)) : 0;\r\n      },\r\n\r\n      dispose: function (behavior) {\r\n        const state = behavior.__esaState;\r\n        if (!state) return;\r\n        releaseActions(state);\r\n        state.aliases.clear();\r\n        state.sockets.length = 0;\r\n        state.action = null;\r\n        state.rig = null;\r\n        state.mixer = null;\r\n      }\r\n    };\r\n  })();\r\n}\r\n\nconst __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\n\n// The renderer is not always ready on the creation frame, so the default\n// animation is started from the first step where the rig actually resolves.\nif (state.pendingDefault) {\n  const file = behavior._getDefaultAnimation ? behavior._getDefaultAnimation() : '';\n  if (!file) {\n    state.pendingDefault = false;\n  } else if (ESA.refreshRig(object, state)) {\n    const clip = behavior._getDefaultClip ? behavior._getDefaultClip() : '';\n    const loop = behavior._getDefaultLoop ? behavior._getDefaultLoop() : true;\n    const speed = behavior._getDefaultSpeed ? behavior._getDefaultSpeed() : 1;\n    const mode = behavior._getRootMotionMode ? behavior._getRootMotionMode() : '';\n    // A Model3D with its own clips is already playing animation 0 by now, so the\n    // default animation has something to blend out of. This is where the\n    // \"Default crossfade\" property applies.\n    const fade = behavior._getDefaultCrossfade ? behavior._getDefaultCrossfade() : 0;\n    if (ESA.play(runtimeScene, object, behavior, file, clip, loop, speed,\n                 Number.isFinite(fade) && fade > 0 ? fade : 0, mode)) {\n      state.pendingDefault = false;\n    } else if (!state.__defaultRetries || state.__defaultRetries < 120) {\n      // Keep retrying for ~2s so a lazily-loaded resource still gets a chance.\n      state.__defaultRetries = (state.__defaultRetries || 0) + 1;\n    } else {\n      state.pendingDefault = false;\n    }\n  }\n}\n\nESA.step(object, behavior);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\ngdjs.__externalSkeletalAnimator3D.dispose(behavior);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PlayAnimation",
+          "fullName": "Play animation from a file",
+          "description": "Play clip _PARAM3_ from the animation file _PARAM2_ on _PARAM0_ (loop: _PARAM4_, speed: _PARAM5_, crossfade: _PARAM6_s)",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            },
+            {
+              "name": "ClipName",
+              "type": "string",
+              "description": "Clip name inside that file (leave empty for the first clip)"
+            },
+            {
+              "name": "Loop",
+              "type": "yesorno",
+              "description": "Loop"
+            },
+            {
+              "name": "Speed",
+              "type": "expression",
+              "description": "Speed scale",
+              "defaultValue": "1"
+            },
+            {
+              "name": "Crossfade",
+              "type": "expression",
+              "description": "Crossfade duration in seconds",
+              "defaultValue": "0.2"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst mode = behavior._getRootMotionMode ? behavior._getRootMotionMode() : '';\nconst speed = eventsFunctionContext.getArgument(\"Speed\");\nconst fade = eventsFunctionContext.getArgument(\"Crossfade\");\nESA.play(\n  runtimeScene, object, behavior,\n  eventsFunctionContext.getArgument(\"AnimationFile\"),\n  eventsFunctionContext.getArgument(\"ClipName\"),\n  !!eventsFunctionContext.getArgument(\"Loop\"),\n  Number.isFinite(speed) && speed !== 0 ? speed : 1,\n  Number.isFinite(fade) && fade > 0 ? fade : 0,\n  mode\n);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PlayAnimationByIndex",
+          "fullName": "Play animation by index",
+          "description": "Play clip number _PARAM3_ from the animation file _PARAM2_ on _PARAM0_ (loop: _PARAM4_, speed: _PARAM5_, crossfade: _PARAM6_s)",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            },
+            {
+              "name": "ClipIndex",
+              "type": "expression",
+              "description": "Clip index (0 = first clip in the file)",
+              "defaultValue": "0"
+            },
+            {
+              "name": "Loop",
+              "type": "yesorno",
+              "description": "Loop"
+            },
+            {
+              "name": "Speed",
+              "type": "expression",
+              "description": "Speed scale",
+              "defaultValue": "1"
+            },
+            {
+              "name": "Crossfade",
+              "type": "expression",
+              "description": "Crossfade duration in seconds",
+              "defaultValue": "0.2"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst file = eventsFunctionContext.getArgument(\"AnimationFile\");\nconst raw = eventsFunctionContext.getArgument(\"ClipIndex\");\nconst mode = behavior._getRootMotionMode ? behavior._getRootMotionMode() : '';\nconst speed = eventsFunctionContext.getArgument(\"Speed\");\nconst fade = eventsFunctionContext.getArgument(\"Crossfade\");\n// Passed as a POSITION, not resolved to a name here. Mixamo names every clip it\n// exports \"mixamo.com\", so in a pack merged from Mixamo downloads a name lookup\n// collapses every index onto clip 0. The runtime indexes animations[] directly\n// and reports an out-of-range index through LastError().\nESA.play(\n  runtimeScene, object, behavior, file,\n  { index: Number.isFinite(raw) ? Math.floor(raw) : 0 },\n  !!eventsFunctionContext.getArgument(\"Loop\"),\n  Number.isFinite(speed) && speed !== 0 ? speed : 1,\n  Number.isFinite(fade) && fade > 0 ? fade : 0,\n  mode\n);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "RegisterAnimation",
+          "fullName": "Register an animation alias",
+          "description": "Register _PARAM2_ on _PARAM0_ as clip _PARAM4_ of file _PARAM3_",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Alias",
+              "type": "string",
+              "description": "Short name to use later"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            },
+            {
+              "name": "ClipName",
+              "type": "string",
+              "description": "Clip name inside that file (leave empty for the first clip)"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst alias = eventsFunctionContext.getArgument(\"Alias\");\nif (alias) {\n  state.aliases.set(alias, {\n    file: eventsFunctionContext.getArgument(\"AnimationFile\"),\n    clip: eventsFunctionContext.getArgument(\"ClipName\")\n  });\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PlayAlias",
+          "fullName": "Play a registered animation",
+          "description": "Play the registered animation _PARAM2_ on _PARAM0_ (loop: _PARAM3_, speed: _PARAM4_, crossfade: _PARAM5_s)",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Alias",
+              "type": "string",
+              "description": "Registered alias"
+            },
+            {
+              "name": "Loop",
+              "type": "yesorno",
+              "description": "Loop"
+            },
+            {
+              "name": "Speed",
+              "type": "expression",
+              "description": "Speed scale",
+              "defaultValue": "1"
+            },
+            {
+              "name": "Crossfade",
+              "type": "expression",
+              "description": "Crossfade duration in seconds",
+              "defaultValue": "0.2"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst alias = eventsFunctionContext.getArgument(\"Alias\");\nconst entry = state.aliases.get(alias);\nif (!entry) {\n  const known = Array.from(state.aliases.keys());\n  state.error = 'No animation registered as \"' + alias + '\".' +\n    (known.length ? ' Registered: ' + known.join(', ') : ' Nothing is registered yet.');\n} else {\n  const mode = behavior._getRootMotionMode ? behavior._getRootMotionMode() : '';\n  const speed = eventsFunctionContext.getArgument(\"Speed\");\n  const fade = eventsFunctionContext.getArgument(\"Crossfade\");\n  ESA.play(\n    runtimeScene, object, behavior, entry.file, entry.clip,\n    !!eventsFunctionContext.getArgument(\"Loop\"),\n    Number.isFinite(speed) && speed !== 0 ? speed : 1,\n    Number.isFinite(fade) && fade > 0 ? fade : 0,\n    mode\n  );\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PauseAnimation",
+          "fullName": "Pause animation",
+          "description": "Pause the external animation on _PARAM0_",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nif (state.action) state.action.paused = true;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ResumeAnimation",
+          "fullName": "Resume animation",
+          "description": "Resume the external animation on _PARAM0_",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nif (state.action) state.action.paused = false;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "StopAnimation",
+          "fullName": "Stop animation",
+          "description": "Stop the external animation on _PARAM0_",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nif (state.action) { state.action.stop(); }\nstate.action = null;\nstate.label = '';\nstate.started = false;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAnimationSpeed",
+          "fullName": "Set animation speed",
+          "description": "Set the animation speed of _PARAM0_ to _PARAM2_",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Speed",
+              "type": "expression",
+              "description": "Speed scale",
+              "defaultValue": "1"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst speed = eventsFunctionContext.getArgument(\"Speed\");\nif (Number.isFinite(speed)) {\n  state.speed = speed;\n  if (state.action) state.action.timeScale = speed;\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAnimationTime",
+          "fullName": "Set animation time",
+          "description": "Set the animation time of _PARAM0_ to _PARAM2_ seconds",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Time",
+              "type": "expression",
+              "description": "Time in seconds",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst t = eventsFunctionContext.getArgument(\"Time\");\nif (state.action && Number.isFinite(t)) {\n  state.action.time = Math.max(0, Math.min(t, state.action.getClip().duration));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAnimationProgress",
+          "fullName": "Set animation progress",
+          "description": "Set the animation progress of _PARAM0_ to _PARAM2_ (0 to 1)",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Progress",
+              "type": "expression",
+              "description": "Progress from 0 to 1",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst p = eventsFunctionContext.getArgument(\"Progress\");\nif (state.action && Number.isFinite(p)) {\n  const d = state.action.getClip().duration;\n  state.action.time = Math.max(0, Math.min(1, p)) * d;\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "AttachObjectToBone",
+          "fullName": "Attach an object to a bone",
+          "description": "Attach _PARAM2_ to bone _PARAM3_ of _PARAM0_ with offset (_PARAM4_, _PARAM5_, _PARAM6_)",
+          "functionType": "Action",
+          "group": "Bone sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "TargetObject",
+              "type": "objectList",
+              "description": "Object to attach"
+            },
+            {
+              "name": "BoneName",
+              "type": "string",
+              "description": "Bone name (namespaces like \"mixamorig:\" may be omitted)"
+            },
+            {
+              "name": "OffsetX",
+              "type": "expression",
+              "description": "Offset X",
+              "defaultValue": "0"
+            },
+            {
+              "name": "OffsetY",
+              "type": "expression",
+              "description": "Offset Y",
+              "defaultValue": "0"
+            },
+            {
+              "name": "OffsetZ",
+              "type": "expression",
+              "description": "Offset Z",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst targets = eventsFunctionContext.getObjects(\"TargetObject\");\nconst boneName = eventsFunctionContext.getArgument(\"BoneName\");\nconst dx = eventsFunctionContext.getArgument(\"OffsetX\") || 0;\nconst dy = eventsFunctionContext.getArgument(\"OffsetY\") || 0;\nconst dz = eventsFunctionContext.getArgument(\"OffsetZ\") || 0;\nESA.refreshRig(object, state);\nif (state.rig && !ESA.findNode(state.rig, boneName)) {\n  state.error = 'Bone \"' + boneName + '\" not found on this model.';\n}\nfor (let i = 0; i < targets.length; i++) {\n  const existing = state.sockets.findIndex(function (s) { return s.object === targets[i]; });\n  if (existing >= 0) state.sockets.splice(existing, 1);\n  state.sockets.push({ object: targets[i], bone: boneName, node: null, dx: dx, dy: dy, dz: dz });\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "DetachObjectFromBone",
+          "fullName": "Detach an object from its bone",
+          "description": "Detach _PARAM2_ from the bones of _PARAM0_",
+          "functionType": "Action",
+          "group": "Bone sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "TargetObject",
+              "type": "objectList",
+              "description": "Object to detach"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst targets = eventsFunctionContext.getObjects(\"TargetObject\");\nfor (let i = 0; i < targets.length; i++) {\n  const at = state.sockets.findIndex(function (s) { return s.object === targets[i]; });\n  if (at >= 0) state.sockets.splice(at, 1);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PlayAnimationOnMask",
+          "fullName": "Play animation on part of the skeleton",
+          "description": "Layer _PARAM2_ of _PARAM0_: play clip _PARAM4_ of _PARAM3_ on _PARAM6_ bone _PARAM5_ (loop: _PARAM7_, speed: _PARAM8_, crossfade: _PARAM9_s)",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Layer",
+              "type": "string",
+              "description": "Layer name (use different names for upper and lower)"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            },
+            {
+              "name": "ClipName",
+              "type": "string",
+              "description": "Clip name (leave empty for the first clip)"
+            },
+            {
+              "name": "SplitBone",
+              "type": "string",
+              "description": "Bone to split the skeleton at, e.g. \"Spine1\""
+            },
+            {
+              "name": "Part",
+              "type": "stringWithSelector",
+              "description": "Which half this layer drives",
+              "supplementaryInformation": "[\"this bone and below\",\"everything else\"]"
+            },
+            {
+              "name": "Loop",
+              "type": "yesorno",
+              "description": "Loop"
+            },
+            {
+              "name": "Speed",
+              "type": "expression",
+              "description": "Speed scale",
+              "defaultValue": "1"
+            },
+            {
+              "name": "Crossfade",
+              "type": "expression",
+              "description": "Crossfade duration in seconds",
+              "defaultValue": "0.2"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst mode = behavior._getRootMotionMode ? behavior._getRootMotionMode() : '';\nconst speed = eventsFunctionContext.getArgument(\"Speed\");\nconst fade = eventsFunctionContext.getArgument(\"Crossfade\");\nconst part = String(eventsFunctionContext.getArgument(\"Part\") || '');\nESA.play(\n  runtimeScene, object, behavior,\n  eventsFunctionContext.getArgument(\"AnimationFile\"),\n  eventsFunctionContext.getArgument(\"ClipName\"),\n  !!eventsFunctionContext.getArgument(\"Loop\"),\n  Number.isFinite(speed) && speed !== 0 ? speed : 1,\n  Number.isFinite(fade) && fade > 0 ? fade : 0,\n  mode,\n  {\n    name: eventsFunctionContext.getArgument(\"Layer\") || 'layer',\n    splitBone: eventsFunctionContext.getArgument(\"SplitBone\"),\n    // \"everything else\" masks OUT the subtree, leaving the rest of the body.\n    excludes: part.indexOf('else') >= 0\n  }\n);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "StopMaskLayer",
+          "fullName": "Stop a skeleton layer",
+          "description": "Stop layer _PARAM2_ on _PARAM0_",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Layer",
+              "type": "string",
+              "description": "Layer name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nESA.stopLayer(state, eventsFunctionContext.getArgument(\"Layer\"));\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MatchSpeedToMovement",
+          "fullName": "Match animation speed to movement",
+          "description": "Match the animation speed of _PARAM0_ to a ground speed of _PARAM2_",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "GroundSpeed",
+              "type": "expression",
+              "description": "Ground speed in world units per second",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst wanted = eventsFunctionContext.getArgument(\"GroundSpeed\");\nif (!state.action) {\n  // nothing playing\n} else if (!state.stride || state.stride <= 0) {\n  state.error = 'This clip has no measurable stride, so its speed cannot be matched ' +\n    'to movement. Use it only on walk/run cycles.';\n} else if (Number.isFinite(wanted)) {\n  // The clip's own ground speed was measured on THIS character's bone lengths,\n  // so the ratio already accounts for its proportions.\n  const scale = Math.abs(wanted) / state.stride;\n  state.speed = scale;\n  state.action.timeScale = scale;\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PreloadAnimation",
+          "fullName": "Preload an animation file",
+          "description": "Preload the animation file _PARAM2_ for _PARAM0_",
+          "functionType": "Action",
+          "group": "Loading",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst file = eventsFunctionContext.getArgument(\"AnimationFile\");\nconst loader = runtimeScene.getGame().getResourceLoader();\nif (file && loader) {\n  Promise.resolve(loader.loadResource(file))\n    .then(function () { return loader.processResource(file); })\n    .catch(function (e) { state.error = 'Could not load \"' + file + '\": ' + e; });\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsPlaying",
+          "fullName": "Is playing",
+          "description": "An external animation is playing on _PARAM0_",
+          "functionType": "Condition",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = !!state.action && state.action.isRunning();\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsPaused",
+          "fullName": "Is paused",
+          "description": "The external animation on _PARAM0_ is paused",
+          "functionType": "Condition",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = !!state.action && state.action.paused === true;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "HasFinished",
+          "fullName": "Animation has finished",
+          "description": "The non-looping external animation on _PARAM0_ has finished",
+          "functionType": "Condition",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = ESA.isFinished(state);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentAnimationIs",
+          "fullName": "Current animation is",
+          "description": "The current external animation of _PARAM0_ is _PARAM2_",
+          "functionType": "Condition",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Name",
+              "type": "string",
+              "description": "Alias, or \"file#clip\""
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst wanted = eventsFunctionContext.getArgument(\"Name\");\nlet label = state.label;\nstate.aliases.forEach(function (entry, alias) {\n  const composed = entry.clip ? entry.file + '#' + entry.clip : entry.file;\n  if (composed === state.label && alias === wanted) label = alias;\n});\neventsFunctionContext.returnValue = label === wanted;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsMaskLayerPlaying",
+          "fullName": "Skeleton layer is playing",
+          "description": "Layer _PARAM2_ is playing on _PARAM0_",
+          "functionType": "Condition",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Layer",
+              "type": "string",
+              "description": "Layer name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst slot = state.layers.get(eventsFunctionContext.getArgument(\"Layer\"));\neventsFunctionContext.returnValue = !!(slot && slot.action && slot.action.isRunning());\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsAnimationReady",
+          "fullName": "Animation file is ready",
+          "description": "The animation file _PARAM2_ is loaded and has at least one clip",
+          "functionType": "Condition",
+          "group": "Loading",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst gltf = ESA.getGltf(runtimeScene, eventsFunctionContext.getArgument(\"AnimationFile\"));\neventsFunctionContext.returnValue = !!(gltf && gltf.animations && gltf.animations.length > 0);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "HasError",
+          "fullName": "Has an error",
+          "description": "_PARAM0_ reported an animation error",
+          "functionType": "Condition",
+          "group": "Loading",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = !!state.error;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentTime",
+          "fullName": "",
+          "description": "Current playback time in seconds",
+          "functionType": "Expression",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = state.action ? state.action.time : 0;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Duration",
+          "fullName": "",
+          "description": "Duration of the current clip in seconds",
+          "functionType": "Expression",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = state.action ? state.action.getClip().duration : 0;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Progress",
+          "fullName": "",
+          "description": "Progress of the current clip, from 0 to 1",
+          "functionType": "Expression",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = ESA.progress(state);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Speed",
+          "fullName": "",
+          "description": "Current speed scale",
+          "functionType": "Expression",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = state.action ? state.action.timeScale : state.speed;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "StrideSpeed",
+          "fullName": "",
+          "description": "Ground speed this walk/run clip implies for this character, in units per second. Only meaningful for locomotion clips - it returns a number for any clip with leg motion",
+          "functionType": "Expression",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = state.stride || 0;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ClipCount",
+          "fullName": "",
+          "description": "Number of clips inside an animation file",
+          "functionType": "Expression",
+          "group": "Loading",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst gltf = ESA.getGltf(runtimeScene, eventsFunctionContext.getArgument(\"AnimationFile\"));\neventsFunctionContext.returnValue = gltf && gltf.animations ? gltf.animations.length : 0;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "BonePositionX",
+          "fullName": "",
+          "description": "World X of a bone",
+          "functionType": "Expression",
+          "group": "Bone sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "BoneName",
+              "type": "string",
+              "description": "Bone name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nfunction bonePos(axis) {\n  ESA.refreshRig(object, state);\n  const bone = state.rig ? ESA.findNode(state.rig, eventsFunctionContext.getArgument(\"BoneName\")) : null;\n  if (!bone) {\n    state.error = 'Bone \"' + eventsFunctionContext.getArgument(\"BoneName\") + '\" not found on this model.';\n    return 0;\n  }\n  bone.updateWorldMatrix(true, false);\n  const v = new THREE.Vector3();\n  bone.getWorldPosition(v);\n  return axis === 0 ? v.x : (axis === 1 ? v.y : v.z);\n}\neventsFunctionContext.returnValue = bonePos(0);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "BonePositionY",
+          "fullName": "",
+          "description": "World Y of a bone",
+          "functionType": "Expression",
+          "group": "Bone sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "BoneName",
+              "type": "string",
+              "description": "Bone name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nfunction bonePos(axis) {\n  ESA.refreshRig(object, state);\n  const bone = state.rig ? ESA.findNode(state.rig, eventsFunctionContext.getArgument(\"BoneName\")) : null;\n  if (!bone) {\n    state.error = 'Bone \"' + eventsFunctionContext.getArgument(\"BoneName\") + '\" not found on this model.';\n    return 0;\n  }\n  bone.updateWorldMatrix(true, false);\n  const v = new THREE.Vector3();\n  bone.getWorldPosition(v);\n  return axis === 0 ? v.x : (axis === 1 ? v.y : v.z);\n}\neventsFunctionContext.returnValue = bonePos(1);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "BonePositionZ",
+          "fullName": "",
+          "description": "World Z of a bone",
+          "functionType": "Expression",
+          "group": "Bone sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "BoneName",
+              "type": "string",
+              "description": "Bone name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nfunction bonePos(axis) {\n  ESA.refreshRig(object, state);\n  const bone = state.rig ? ESA.findNode(state.rig, eventsFunctionContext.getArgument(\"BoneName\")) : null;\n  if (!bone) {\n    state.error = 'Bone \"' + eventsFunctionContext.getArgument(\"BoneName\") + '\" not found on this model.';\n    return 0;\n  }\n  bone.updateWorldMatrix(true, false);\n  const v = new THREE.Vector3();\n  bone.getWorldPosition(v);\n  return axis === 0 ? v.x : (axis === 1 ? v.y : v.z);\n}\neventsFunctionContext.returnValue = bonePos(2);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentAnimation",
+          "fullName": "",
+          "description": "Name of the current animation (\"file#clip\", or its alias)",
+          "functionType": "StringExpression",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nlet label = state.label;\nstate.aliases.forEach(function (entry, alias) {\n  const composed = entry.clip ? entry.file + '#' + entry.clip : entry.file;\n  if (composed === state.label) label = alias;\n});\neventsFunctionContext.returnValue = label || '';\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ClipNameAt",
+          "fullName": "",
+          "description": "Name of the clip at a given index inside an animation file",
+          "functionType": "StringExpression",
+          "group": "Loading",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "AnimationFile",
+              "type": "model3DResource",
+              "description": "Animation file (.glb)",
+              "supplementaryInformation": "model3D"
+            },
+            {
+              "name": "Index",
+              "type": "expression",
+              "description": "Clip index",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\nconst names = ESA.listClipNames(ESA.getGltf(runtimeScene, eventsFunctionContext.getArgument(\"AnimationFile\")));\nconst raw = eventsFunctionContext.getArgument(\"Index\");\nconst i = Number.isFinite(raw) ? Math.floor(raw) : 0;\neventsFunctionContext.returnValue = (i >= 0 && i < names.length) ? names[i] : '';\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "LastError",
+          "fullName": "",
+          "description": "The last error reported by this behavior",
+          "functionType": "StringExpression",
+          "group": "Loading",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __esaObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __esaObjects.length ? __esaObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__externalSkeletalAnimator3D) return;\nconst ESA = gdjs.__externalSkeletalAnimator3D;\nconst state = ESA.getState(behavior);\neventsFunctionContext.returnValue = state.error || '';\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

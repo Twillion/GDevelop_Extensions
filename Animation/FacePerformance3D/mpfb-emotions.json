@@ -1,0 +1,740 @@
+{
+  "format": "FacePerformance3D.Emotions",
+  "version": 1,
+  "emotions": {
+    "mpfb-anger": {
+      "label": "MPFB · anger",
+      "family": "neutral",
+      "weights": {
+        "browDownLeft": 0.0962,
+        "browDownRight": 0.1152,
+        "jawForward": 0.0933,
+        "jawLeft": 0.0856,
+        "jawRight": 0.0854,
+        "mouthDimpleLeft": 0.0958,
+        "mouthDimpleRight": 0.0841,
+        "mouthFunnel": 0.0335,
+        "mouthPressLeft": 0.0582,
+        "mouthPressRight": 0.0628,
+        "mouthPucker": 0.2529,
+        "mouthShrugLower": 0.1604,
+        "mouthShrugUpper": 0.2193,
+        "mouthStretchLeft": 0.0892,
+        "mouthStretchRight": 0.0993,
+        "noseSneerLeft": 0.1562,
+        "noseSneerRight": 0.1548
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-brow-furrow": {
+      "label": "MPFB · brow furrow",
+      "family": "neutral",
+      "weights": {
+        "browDownLeft": 0.9,
+        "browDownRight": 0.9
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-brow-raise": {
+      "label": "MPFB · brow raise",
+      "family": "neutral",
+      "weights": {
+        "browInnerUp": 0.85,
+        "browOuterUpLeft": 0.85,
+        "browOuterUpRight": 0.85
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-cheek-puff": {
+      "label": "MPFB · cheek puff",
+      "family": "neutral",
+      "weights": {
+        "cheekPuff": 0.9
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-disgust": {
+      "label": "MPFB · disgust",
+      "family": "neutral",
+      "weights": {
+        "cheekPuff": 0.1133,
+        "jawForward": 0.2032,
+        "mouthDimpleLeft": 0.0955,
+        "mouthPressLeft": 0.0957,
+        "mouthPressRight": 0.1173,
+        "mouthShrugUpper": 0.3654,
+        "mouthSmileLeft": 0.0997,
+        "mouthSmileRight": 0.1378,
+        "mouthStretchRight": 0.074,
+        "mouthUpperUpLeft": 0.2158,
+        "mouthUpperUpRight": 0.2599,
+        "noseSneerLeft": 0.5661,
+        "noseSneerRight": 0.5294
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-eyes-closed": {
+      "label": "MPFB · eyes closed",
+      "family": "neutral",
+      "weights": {
+        "eyeBlinkLeft": 1,
+        "eyeBlinkRight": 1
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-eyes-wide": {
+      "label": "MPFB · eyes wide",
+      "family": "neutral",
+      "weights": {
+        "eyeWideLeft": 1,
+        "eyeWideRight": 1,
+        "browInnerUp": 0.25
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-fear": {
+      "label": "MPFB · fear",
+      "family": "neutral",
+      "weights": {
+        "browInnerUp": 0.4902,
+        "eyeWideLeft": 0.2192,
+        "eyeWideRight": 0.2331,
+        "jawOpen": 0.1066,
+        "mouthDimpleLeft": 0.0716,
+        "mouthDimpleRight": 0.0749,
+        "mouthRollLower": 0.1466,
+        "mouthShrugUpper": 0.391,
+        "mouthStretchLeft": 0.1052,
+        "mouthStretchRight": 0.0996
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-frown": {
+      "label": "MPFB · frown",
+      "family": "neutral",
+      "weights": {
+        "mouthFrownLeft": 0.8,
+        "mouthFrownRight": 0.8,
+        "browDownLeft": 0.35,
+        "browDownRight": 0.35
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-happy": {
+      "label": "MPFB · happy",
+      "family": "neutral",
+      "weights": {
+        "browInnerUp": 0.3946,
+        "mouthDimpleLeft": 0.2291,
+        "mouthDimpleRight": 0.0623,
+        "mouthLeft": 0.5342,
+        "mouthRight": 0.5352,
+        "mouthRollLower": 0.131,
+        "mouthRollUpper": 0.4034,
+        "mouthShrugLower": 0.2313,
+        "mouthShrugUpper": 0.1338,
+        "mouthSmileLeft": 0.5678,
+        "mouthSmileRight": 0.5524,
+        "mouthStretchRight": 0.101,
+        "mouthUpperUpLeft": 0.6949,
+        "mouthUpperUpRight": 0.6602
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-happy-teeth": {
+      "label": "MPFB · happy teeth",
+      "family": "neutral",
+      "weights": {
+        "browInnerUp": 0.0668,
+        "jawOpen": 0.2526,
+        "mouthLeft": 0.4553,
+        "mouthRight": 0.4559,
+        "mouthRollLower": 0.3039,
+        "mouthRollUpper": 0.3038,
+        "mouthSmileLeft": 0.5058,
+        "mouthSmileRight": 0.4909,
+        "mouthUpperUpLeft": 0.7175,
+        "mouthUpperUpRight": 0.6914
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-jaw-drop": {
+      "label": "MPFB · jaw drop",
+      "family": "neutral",
+      "weights": {
+        "jawOpen": 0.85,
+        "browInnerUp": 0.4
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-kiss-pucker": {
+      "label": "MPFB · kiss pucker",
+      "family": "neutral",
+      "weights": {
+        "mouthPucker": 0.9,
+        "mouthFunnel": 0.25
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-laugh01": {
+      "label": "MPFB · laugh01",
+      "family": "neutral",
+      "weights": {
+        "cheekSquintLeft": 0.0321,
+        "cheekSquintRight": 0.0347,
+        "jawOpen": 0.7081,
+        "mouthLeft": 0.5643,
+        "mouthRight": 0.5713,
+        "mouthRollLower": 0.4081,
+        "mouthRollUpper": 0.2564,
+        "mouthShrugUpper": 0.3464,
+        "mouthSmileLeft": 0.6205,
+        "mouthSmileRight": 0.6127,
+        "mouthUpperUpLeft": 1,
+        "mouthUpperUpRight": 1,
+        "noseSneerLeft": 0.1686,
+        "noseSneerRight": 0.1324
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-laugh02": {
+      "label": "MPFB · laugh02",
+      "family": "neutral",
+      "weights": {
+        "browInnerUp": 0.1486,
+        "cheekSquintLeft": 0.0868,
+        "cheekSquintRight": 0.0772,
+        "jawOpen": 0.927,
+        "mouthLeft": 0.6571,
+        "mouthRight": 0.6743,
+        "mouthRollLower": 0.5385,
+        "mouthRollUpper": 0.1966,
+        "mouthShrugUpper": 0.6244,
+        "mouthSmileLeft": 0.738,
+        "mouthSmileRight": 0.7229,
+        "mouthUpperUpLeft": 1,
+        "mouthUpperUpRight": 1,
+        "noseSneerLeft": 0.2083,
+        "noseSneerRight": 0.1123
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-mouth-open": {
+      "label": "MPFB · mouth open",
+      "family": "neutral",
+      "weights": {
+        "jawOpen": 0.55
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-neutral": {
+      "label": "MPFB · neutral",
+      "family": "neutral",
+      "weights": {},
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-nose-sneer": {
+      "label": "MPFB · nose sneer",
+      "family": "neutral",
+      "weights": {
+        "noseSneerLeft": 0.9,
+        "noseSneerRight": 0.9,
+        "mouthUpperUpLeft": 0.4,
+        "mouthUpperUpRight": 0.4
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-sadness": {
+      "label": "MPFB · sadness",
+      "family": "neutral",
+      "weights": {
+        "browInnerUp": 0.1721,
+        "mouthFrownLeft": 0.2557,
+        "mouthFrownRight": 0.2551,
+        "mouthRollLower": 0.176,
+        "mouthRollUpper": 0.0453
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-skeptical": {
+      "label": "MPFB · skeptical",
+      "family": "neutral",
+      "weights": {
+        "browOuterUpLeft": 0.85,
+        "browDownRight": 0.65,
+        "mouthPressLeft": 0.35,
+        "mouthSmileLeft": 0.25
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smile-open": {
+      "label": "MPFB · smile open",
+      "family": "neutral",
+      "weights": {
+        "mouthSmileLeft": 0.85,
+        "mouthSmileRight": 0.85,
+        "jawOpen": 0.3,
+        "cheekSquintLeft": 0.5,
+        "cheekSquintRight": 0.5
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smile-soft": {
+      "label": "MPFB · smile soft",
+      "family": "neutral",
+      "weights": {
+        "mouthSmileLeft": 0.65,
+        "mouthSmileRight": 0.65,
+        "cheekSquintLeft": 0.35,
+        "cheekSquintRight": 0.35
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smile01": {
+      "label": "MPFB · smile01",
+      "family": "neutral",
+      "weights": {
+        "mouthLeft": 0.1719,
+        "mouthRight": 0.2006,
+        "mouthRollUpper": 0.2322,
+        "mouthShrugUpper": 0.1196,
+        "mouthSmileLeft": 0.3532,
+        "mouthSmileRight": 0.1396,
+        "mouthUpperUpLeft": 0.1164
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smile02": {
+      "label": "MPFB · smile02",
+      "family": "neutral",
+      "weights": {
+        "jawOpen": 0.0424,
+        "mouthLeft": 0.4018,
+        "mouthRight": 0.4891,
+        "mouthRollLower": 0.1511,
+        "mouthRollUpper": 0.389,
+        "mouthShrugUpper": 0.0764,
+        "mouthSmileLeft": 0.5132,
+        "mouthSmileRight": 0.2555,
+        "mouthUpperUpLeft": 0.4824,
+        "mouthUpperUpRight": 0.3661,
+        "noseSneerLeft": 0.0925
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smile03": {
+      "label": "MPFB · smile03",
+      "family": "neutral",
+      "weights": {
+        "jawOpen": 0.0513,
+        "mouthLeft": 0.324,
+        "mouthRight": 0.2933,
+        "mouthRollLower": 0.1755,
+        "mouthRollUpper": 0.7858,
+        "mouthShrugUpper": 0.5392,
+        "mouthSmileLeft": 0.3409,
+        "mouthSmileRight": 0.2528
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smile04": {
+      "label": "MPFB · smile04",
+      "family": "neutral",
+      "weights": {
+        "jawOpen": 0.0781,
+        "mouthLeft": 0.6939,
+        "mouthRight": 0.718,
+        "mouthRollLower": 0.5584,
+        "mouthRollUpper": 0.4235,
+        "mouthSmileLeft": 0.4161,
+        "mouthSmileRight": 0.367,
+        "mouthUpperUpLeft": 0.7765,
+        "mouthUpperUpRight": 0.7379
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smile05": {
+      "label": "MPFB · smile05",
+      "family": "neutral",
+      "weights": {
+        "jawOpen": 0.0807,
+        "mouthDimpleLeft": 0.3931,
+        "mouthDimpleRight": 0.3549,
+        "mouthLeft": 0.3419,
+        "mouthRight": 0.3389,
+        "mouthRollLower": 0.2909,
+        "mouthRollUpper": 0.1902,
+        "mouthSmileLeft": 0.286,
+        "mouthSmileRight": 0.3073,
+        "mouthUpperUpLeft": 0.783,
+        "mouthUpperUpRight": 0.7749,
+        "noseSneerLeft": 0.178,
+        "noseSneerRight": 0.1336
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smirk-left": {
+      "label": "MPFB · smirk left",
+      "family": "neutral",
+      "weights": {
+        "mouthSmileLeft": 0.75,
+        "mouthDimpleLeft": 0.4,
+        "browOuterUpLeft": 0.3
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-smirk-right": {
+      "label": "MPFB · smirk right",
+      "family": "neutral",
+      "weights": {
+        "mouthSmileRight": 0.75,
+        "mouthDimpleRight": 0.4,
+        "browOuterUpRight": 0.3
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-squint": {
+      "label": "MPFB · squint",
+      "family": "neutral",
+      "weights": {
+        "eyeSquintLeft": 0.85,
+        "eyeSquintRight": 0.85
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-surprise": {
+      "label": "MPFB · surprise",
+      "family": "neutral",
+      "weights": {
+        "browInnerUp": 1,
+        "cheekPuff": 0.0687,
+        "eyeWideLeft": 0.3751,
+        "eyeWideRight": 0.3752,
+        "jawOpen": 0.4773,
+        "mouthLeft": 0.1747,
+        "mouthPucker": 0.1284,
+        "mouthRight": 0.1756,
+        "mouthRollLower": 0.1642,
+        "mouthShrugUpper": 0.1586
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-wink-left": {
+      "label": "MPFB · wink left",
+      "family": "neutral",
+      "weights": {
+        "eyeBlinkLeft": 1,
+        "cheekSquintLeft": 0.5,
+        "mouthSmileLeft": 0.45
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    },
+    "mpfb-wink-right": {
+      "label": "MPFB · wink right",
+      "family": "neutral",
+      "weights": {
+        "eyeBlinkRight": 1,
+        "cheekSquintRight": 0.5,
+        "mouthSmileRight": 0.45
+      },
+      "regions": [
+        "brows",
+        "eyelids",
+        "cheeks",
+        "nose"
+      ],
+      "mouthOverride": {
+        "enabled": true,
+        "strength": 1
+      }
+    }
+  }
+}

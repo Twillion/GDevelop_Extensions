@@ -1,32 +1,91 @@
-# Repository layout
+# Repository folder map
 
-Extensions are filed under the category each one declares in its own `.json` (`category` field),
-matching the categories GDevelop itself uses in the extension browser. Nothing is filed by how
-often it gets used — the previous "Rarely used extensions" folder said nothing about what was
-inside it, and buried actively-developed extensions next to research notes.
+Extension sources are grouped by purpose. Each extension folder keeps its existing name and all of its files.
 
-| Folder | Holds |
-| :--- | :--- |
-| `3D/` | AdvancedLighting3D, MaterialMaster, CinematicPostFX3D, AnimatedPBR3D, CameraTweens3d, ClusteredDetail, ExternalSkeletalAnimator3D, FluidAndWater3D, InGameCamera3D, Polygon3D, AutoMeshLOD3D, FloatingOrigin3D, WorldPartition3D |
-| `Visual effect/` | AdvancedWeather3D, WeatherFX2D, 3d CRT PLUS |
-| `Movement/` | NavMesh3D |
-| `General/` | DeformableIngot3D |
-| `tools/` | `gdjs-harness` (the GDJS runtime every WebGL test boots), WGLEXE_Packager, multi-extension-workspace |
-| `reference/` | CustomRuntimeObject (GDevelop source excerpts), GDevelop extension library, SeaOfThieves_TechArt research |
-| `published/` | Released extension bundle |
-| `demos/` | Benchmark scenes and the Phase 0 measurement harness |
-| `docs/` | Plans and audits |
+```text
+GDevelop_Extensions/
+├── Animation/
+│   ├── ExternalSkeletalAnimator3D/
+│   ├── FacePerformance3D/
+│   └── ProceduralMannequin3D/
+├── Cameras/
+│   ├── CameraTweens3d/
+│   ├── InGameCamera3D/
+│   └── Tween3D/
+├── Lighting/
+│   └── AdvancedLighting3D/
+├── Materials/
+│   ├── AnimatedPBR3D/
+│   ├── CelShader3D/
+│   └── MaterialMaster/
+├── Meshes/
+│   ├── AutoMeshLOD3D/
+│   ├── MeshDamage3D/
+│   └── MeshDeformation/
+├── Effects/
+│   ├── 3d CRT PLUS/
+│   ├── CinematicPostFX3D/
+│   ├── ClusteredDetail/
+│   ├── GraphicBlack3D/
+│   ├── Outline3D/
+│   └── WeatherFX2D/
+├── demos/
+├── docs/
+├── published/
+├── reference/
+├── tools/
+└── The Last Crossing/
+```
 
-## If you move an extension between categories
+## [Animation](Animation/README.md)
 
-Tests reach the shared GDJS runtime by a path relative to the repo root, so a move changes two
-things and both must be updated together:
+| Extension | Import JSON | Purpose |
+| --- | --- | --- |
+| [ExternalSkeletalAnimator3D](Animation/ExternalSkeletalAnimator3D/) | [ExternalSkeletalAnimator3D.json](Animation/ExternalSkeletalAnimator3D/ExternalSkeletalAnimator3D.json) | External body animation clips, skeleton layers, and bone sockets. |
+| [FacePerformance3D](Animation/FacePerformance3D/) | [FacePerformance3D.json](Animation/FacePerformance3D/FacePerformance3D.json) | Studio facial performances, audio sync, gameplay emotions, and the bundled MPFB expression pack. |
+| [ProceduralMannequin3D](Animation/ProceduralMannequin3D/) | [ProceduralMannequin3D.json](Animation/ProceduralMannequin3D/ProceduralMannequin3D.json) | Procedural mannequin creation and posing. |
 
-1. The **repo-root walk**: an extension at `<Category>/<Name>/` is two levels down, so tests use
-   `path.resolve(here, '../..')`, not `'..'`.
-2. Any **repo-root-relative join** to another extension — `path.join(repoRoot, '3D/MaterialMaster/…')`.
-   References to a sibling inside the same category stay as `../Sibling/…` and need no change.
+## [Cameras](Cameras/README.md)
 
-Both were missed on the first pass of this reorganisation and showed up as `ENOENT` on
-`ShaderChain.runtime.js`. Run the WebGL suites after any move; the Node-only ones pass regardless
-because they resolve fewer paths.
+| Extension | Import JSON | Purpose |
+| --- | --- | --- |
+| [CameraTweens3d](Cameras/CameraTweens3d/) | [CameraTweens3D.json](Cameras/CameraTweens3d/CameraTweens3D.json) | Camera Feel: head bob, breathing, recoil, shake, and FOV motion. |
+| [InGameCamera3D](Cameras/InGameCamera3D/) | [InGameCamera3D.json](Cameras/InGameCamera3D/InGameCamera3D.json) | Camera feeds displayed on 3D screens. |
+| [Tween3D](Cameras/Tween3D/) | [Tween3D.json](Cameras/Tween3D/Tween3D.json) | Camera shots, splines, cuts, and object or camera tweens. |
+
+## [Lighting](Lighting/README.md)
+
+| Extension | Import JSON | Purpose |
+| --- | --- | --- |
+| [AdvancedLighting3D](Lighting/AdvancedLighting3D/) | [AdvancedLighting3D.json](Lighting/AdvancedLighting3D/AdvancedLighting3D.json) | Object lights, clustered lighting, probes, cascaded shadows, and SDF shadows. |
+
+## [Materials](Materials/README.md)
+
+| Extension | Import JSON | Purpose |
+| --- | --- | --- |
+| [AnimatedPBR3D](Materials/AnimatedPBR3D/) | [AnimatedPBR3D.json](Materials/AnimatedPBR3D/AnimatedPBR3D.json) | Standalone PBR maps, UV scrolling, flipbooks, and video textures. |
+| [CelShader3D](Materials/CelShader3D/) | [CelShader3D.json](Materials/CelShader3D/CelShader3D.json) | Cel shader experiment. |
+| [MaterialMaster](Materials/MaterialMaster/) | [Material3DCore.json](Materials/MaterialMaster/Material3DCore.json) | Material 3D Core and its 19 modular material sub-extensions. |
+
+## [Meshes](Meshes/README.md)
+
+| Extension | Import JSON | Purpose |
+| --- | --- | --- |
+| [AutoMeshLOD3D](Meshes/AutoMeshLOD3D/) | [AutoMeshLOD3D.json](Meshes/AutoMeshLOD3D/AutoMeshLOD3D.json) | Mesh simplification and distance-based level of detail. |
+| [MeshDamage3D](Meshes/MeshDamage3D/) | [MeshDamage3D.json](Meshes/MeshDamage3D/MeshDamage3D.json) | Mesh damage and geometry editing. |
+| [MeshDeformation](Meshes/MeshDeformation/) | [MeshDeformation.json](Meshes/MeshDeformation/MeshDeformation.json) | Sculpting, subdivision, surface relief, and deformation. |
+
+## [Effects](Effects/README.md)
+
+| Extension | Import JSON | Purpose |
+| --- | --- | --- |
+| [3d CRT PLUS](Effects/3d%20CRT%20PLUS/) | [3DCRTplus.json](Effects/3d%20CRT%20PLUS/3DCRTplus.json) | CRT and signal post-processing. |
+| [CinematicPostFX3D](Effects/CinematicPostFX3D/) | [CinematicPostFX3D.json](Effects/CinematicPostFX3D/CinematicPostFX3D.json) | Reflections, ambient occlusion, bloom, depth of field, and motion blur. |
+| [ClusteredDetail](Effects/ClusteredDetail/) | [ClusteredDetail.json](Effects/ClusteredDetail/ClusteredDetail.json) | Projected surface decals. |
+| [GraphicBlack3D](Effects/GraphicBlack3D/) | [GraphicBlack3D.json](Effects/GraphicBlack3D/GraphicBlack3D.json) | Comic-style shadow ink, hatching, and grading. |
+| [Outline3D](Effects/Outline3D/) | [Outline3D.json](Effects/Outline3D/Outline3D.json) | Silhouette ink, crease outlines, and selection highlights. |
+| [WeatherFX2D](Effects/WeatherFX2D/) | [WeatherFX2D.json](Effects/WeatherFX2D/WeatherFX2D.json) | 2D weather and screen effects. |
+
+MaterialMaster’s 19 sub-extensions remain inside `Materials/MaterialMaster/sub_extensions/`. See the [suite README](Materials/MaterialMaster/README.md) for their individual import files.
+
+The machine-readable [folder map](docs/extension-layout.json) records previous and current paths. The old `3D/` and `Visual effect/` source categories have been replaced by these purpose-based folders; GDevelop metadata categories are unchanged.

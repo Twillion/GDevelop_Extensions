@@ -1,0 +1,442 @@
+{
+  "$schema": "https://raw.githubusercontent.com/4ian/GDevelop/master/newIDE/app/src/fixtures/extension-schema.json",
+  "name": "AutoMeshLOD3D",
+  "version": "2.0.1",
+  "author": "Twillion",
+  "shortDescription": "Generate and switch distance-based mesh detail levels.",
+  "description": "Generates up to two simplified triangle index buffers for the first eligible indexed mesh, using a Web Worker when available. Switches detail levels based on the 3D camera on the object layer.",
+  "category": "3D",
+  "tags": "3d,lod,qem,mesh,decimation,hlod,performance,optimization,webworker",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsb2RHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjk5MDAiIC8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZjU1MDAiIC8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBvbHlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGVmN2QiIC8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMTk5OGUiIC8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE0MWEyNCIgLz4NCiAgPCEtLSBCYWNrZ3JvdW5kIFdpcmVmcmFtZSBUcmlhbmdsZXMgLS0+DQogIDxwb2x5Z29uIHBvaW50cz0iMzIsOCA1NCw0OCAxMCw0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmMzYjUyIiBzdHJva2Utd2lkdGg9IjEuNSIgLz4NCiAgPGxpbmUgeDE9IjMyIiB5MT0iOCIgeDI9IjMyIiB5Mj0iNDgiIHN0cm9rZT0iIzJjM2I1MiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIyLDIiIC8+DQogIDxsaW5lIHgxPSIxMCIgeTE9IjQ4IiB4Mj0iNDMiIHkyPSIyOCIgc3Ryb2tlPSIjMmMzYjUyIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjIsMiIgLz4NCiAgPGxpbmUgeDE9IjU0IiB5MT0iNDgiIHgyPSIyMSIgeTI9IjI4IiBzdHJva2U9IiMyYzNiNTIiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIiAvPg0KICA8IS0tIEZvcmUvTWlkIFBvbHkgTWVzaCAtLT4NCiAgPHBvbHlnb24gcG9pbnRzPSIzMiwxNiA0OCw0NCAxNiw0NCIgZmlsbD0idXJsKCNwb2x5R3JhZCkiIG9wYWNpdHk9IjAuMzUiIC8+DQogIDxwb2x5Z29uIHBvaW50cz0iMzIsMTYgNDgsNDQgMTYsNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4ZWY3ZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPg0KICA8bGluZSB4MT0iMzIiIHkxPSIxNiIgeDI9IjMyIiB5Mj0iNDQiIHN0cm9rZT0iIzM4ZWY3ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIC8+DQogIDwhLS0gTE9EIExldmVsIEJhZGdlcyAtLT4NCiAgPGNpcmNsZSBjeD0iMTYiIGN5PSI0NCIgcj0iMyIgZmlsbD0iI2ZmOTkwMCIgLz4NCiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0NCIgcj0iMyIgZmlsbD0iI2ZmOTkwMCIgLz4NCiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIxNiIgcj0iMyIgZmlsbD0iI2ZmOTkwMCIgLz4NCiAgPCEtLSBMT0QgU3RlcHBlciBCYXJzIC0tPg0KICA8cmVjdCB4PSIxOCIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjMzhlZjdkIiAvPg0KICA8cmVjdCB4PSIyOSIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjZmZhYTAwIiAvPg0KICA8cmVjdCB4PSI0MCIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjZmY1NTAwIiAvPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsb2RHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjk5MDAiIC8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZjU1MDAiIC8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBvbHlHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4NCiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGVmN2QiIC8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxMTk5OGUiIC8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE0MWEyNCIgLz4NCiAgPCEtLSBCYWNrZ3JvdW5kIFdpcmVmcmFtZSBUcmlhbmdsZXMgLS0+DQogIDxwb2x5Z29uIHBvaW50cz0iMzIsOCA1NCw0OCAxMCw0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmMzYjUyIiBzdHJva2Utd2lkdGg9IjEuNSIgLz4NCiAgPGxpbmUgeDE9IjMyIiB5MT0iOCIgeDI9IjMyIiB5Mj0iNDgiIHN0cm9rZT0iIzJjM2I1MiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSIyLDIiIC8+DQogIDxsaW5lIHgxPSIxMCIgeTE9IjQ4IiB4Mj0iNDMiIHkyPSIyOCIgc3Ryb2tlPSIjMmMzYjUyIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjIsMiIgLz4NCiAgPGxpbmUgeDE9IjU0IiB5MT0iNDgiIHgyPSIyMSIgeTI9IjI4IiBzdHJva2U9IiMyYzNiNTIiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIiAvPg0KICA8IS0tIEZvcmUvTWlkIFBvbHkgTWVzaCAtLT4NCiAgPHBvbHlnb24gcG9pbnRzPSIzMiwxNiA0OCw0NCAxNiw0NCIgZmlsbD0idXJsKCNwb2x5R3JhZCkiIG9wYWNpdHk9IjAuMzUiIC8+DQogIDxwb2x5Z29uIHBvaW50cz0iMzIsMTYgNDgsNDQgMTYsNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM4ZWY3ZCIgc3Ryb2tlLXdpZHRoPSIyIiAvPg0KICA8bGluZSB4MT0iMzIiIHkxPSIxNiIgeDI9IjMyIiB5Mj0iNDQiIHN0cm9rZT0iIzM4ZWY3ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIC8+DQogIDwhLS0gTE9EIExldmVsIEJhZGdlcyAtLT4NCiAgPGNpcmNsZSBjeD0iMTYiIGN5PSI0NCIgcj0iMyIgZmlsbD0iI2ZmOTkwMCIgLz4NCiAgPGNpcmNsZSBjeD0iNDgiIGN5PSI0NCIgcj0iMyIgZmlsbD0iI2ZmOTkwMCIgLz4NCiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIxNiIgcj0iMyIgZmlsbD0iI2ZmOTkwMCIgLz4NCiAgPCEtLSBMT0QgU3RlcHBlciBCYXJzIC0tPg0KICA8cmVjdCB4PSIxOCIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjMzhlZjdkIiAvPg0KICA8cmVjdCB4PSIyOSIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjZmZhYTAwIiAvPg0KICA8cmVjdCB4PSI0MCIgeT0iNTIiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIHJ4PSIxIiBmaWxsPSIjZmY1NTAwIiAvPg0KPC9zdmc+DQo=",
+  "helpPath": "",
+  "eventsBasedBehaviors": [
+    {
+      "name": "AutoMeshLOD3D",
+      "fullName": "Auto Mesh LOD 3D (QEM Decimation & HLOD)",
+      "description": "Generates asynchronous LOD index buffers in Web Workers and manages distance-based LOD swapping.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "LOD1Distance",
+          "label": "LOD1 Distance (Meters)",
+          "description": "Distance where the mesh swaps to LOD1. One metre is 100 GDevelop scene units.",
+          "type": "Number",
+          "value": "25.0",
+          "group": "LOD Distances"
+        },
+        {
+          "name": "LOD1Reduction",
+          "label": "LOD1 Reduction (%)",
+          "description": "Triangle reduction percentage for LOD1 (10% to 90%).",
+          "type": "Number",
+          "value": "50.0",
+          "group": "LOD Reductions"
+        },
+        {
+          "name": "LOD2Distance",
+          "label": "LOD2 Distance (Meters)",
+          "description": "Distance where the mesh swaps to LOD2. One metre is 100 GDevelop scene units.",
+          "type": "Number",
+          "value": "60.0",
+          "group": "LOD Distances"
+        },
+        {
+          "name": "LOD2Reduction",
+          "label": "LOD2 Reduction (%)",
+          "description": "Triangle reduction percentage for LOD2 (10% to 95%).",
+          "type": "Number",
+          "value": "80.0",
+          "group": "LOD Reductions"
+        },
+        {
+          "name": "ShadowCutoff",
+          "label": "Shadow Cutoff Distance (Meters)",
+          "description": "Temporarily suppress existing shadow casting beyond this distance. One metre is 100 GDevelop scene units.",
+          "type": "Number",
+          "value": "40.0",
+          "group": "Optimization"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "onCreated",
+          "fullName": "On Created",
+          "sentence": "",
+          "description": "Initializes the AutoMeshLOD3D background decimation engine.",
+          "functionType": "Action",
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "private": true,
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__autoMeshLOD3D) {\n/**\r\n * AutoMeshLOD3D.worker.js\r\n * High-performance Quadric Error Metric (QEM) Half-Edge Decimator\r\n * Designed for asynchronous Web Worker and main-thread fallback execution.\r\n */\r\n\r\n(function (root, factory) {\r\n  const exports = factory();\r\n  if (typeof module === 'object' && module.exports) {\r\n    module.exports = exports;\r\n  } else if (typeof define === 'function' && define.amd) {\r\n    define([], () => exports);\r\n  }\r\n  if (typeof root !== 'undefined') {\r\n    root.AutoMeshDecimator = exports;\r\n  }\r\n  if (typeof globalThis !== 'undefined') {\r\n    globalThis.AutoMeshDecimator = exports;\r\n  }\r\n  if (typeof self !== 'undefined') {\r\n    self.AutoMeshDecimator = exports;\r\n  }\r\n})(typeof globalThis !== 'undefined' ? globalThis : this, function () {\r\n  'use strict';\r\n\r\n  /**\r\n   * Priority Queue (Min-Heap) implementation for fast edge collapse selection.\r\n   */\r\n  class MinHeap {\r\n    constructor() {\r\n      this.heap = [];\r\n    }\r\n\r\n    push(item) {\r\n      this.heap.push(item);\r\n      this._up(this.heap.length - 1);\r\n    }\r\n\r\n    pop() {\r\n      const heap = this.heap;\r\n      if (heap.length === 0) return null;\r\n      const top = heap[0];\r\n      const bottom = heap.pop();\r\n      if (heap.length > 0) {\r\n        heap[0] = bottom;\r\n        this._down(0);\r\n      }\r\n      return top;\r\n    }\r\n\r\n    get size() {\r\n      return this.heap.length;\r\n    }\r\n\r\n    _up(i) {\r\n      const heap = this.heap;\r\n      while (i > 0) {\r\n        const p = (i - 1) >> 1;\r\n        if (heap[i].cost < heap[p].cost) {\r\n          const tmp = heap[i];\r\n          heap[i] = heap[p];\r\n          heap[p] = tmp;\r\n          i = p;\r\n        } else {\r\n          break;\r\n        }\r\n      }\r\n    }\r\n\r\n    _down(i) {\r\n      const heap = this.heap;\r\n      const len = heap.length;\r\n      while ((i << 1) + 1 < len) {\r\n        let left = (i << 1) + 1;\r\n        let right = left + 1;\r\n        let best = i;\r\n\r\n        if (heap[left].cost < heap[best].cost) best = left;\r\n        if (right < len && heap[right].cost < heap[best].cost) best = right;\r\n\r\n        if (best !== i) {\r\n          const tmp = heap[i];\r\n          heap[i] = heap[best];\r\n          heap[best] = tmp;\r\n          i = best;\r\n        } else {\r\n          break;\r\n        }\r\n      }\r\n    }\r\n  }\r\n\r\n  /**\r\n   * Quadric Matrix operations (Symmetric 4x4 stored as 10 doubles):\r\n   * [ 0  1  2  3 ]\r\n   * [ .  4  5  6 ]\r\n   * [ .  .  7  8 ]\r\n   * [ .  .  .  9 ]\r\n   */\r\n  function createQuadric() {\r\n    return new Float64Array(10);\r\n  }\r\n\r\n  function addQuadric(out, a, b) {\r\n    for (let i = 0; i < 10; i++) {\r\n      out[i] = a[i] + b[i];\r\n    }\r\n    return out;\r\n  }\r\n\r\n  function addPlaneQuadric(q, a, b, c, d, weight) {\r\n    const w = weight || 1.0;\r\n    q[0] += a * a * w;\r\n    q[1] += a * b * w;\r\n    q[2] += a * c * w;\r\n    q[3] += a * d * w;\r\n    q[4] += b * b * w;\r\n    q[5] += b * c * w;\r\n    q[6] += b * d * w;\r\n    q[7] += c * c * w;\r\n    q[8] += c * d * w;\r\n    q[9] += d * d * w;\r\n  }\r\n\r\n  function evaluateQuadric(q, x, y, z) {\r\n    return (\r\n      q[0] * x * x +\r\n      2 * q[1] * x * y +\r\n      2 * q[2] * x * z +\r\n      2 * q[3] * x +\r\n      q[4] * y * y +\r\n      2 * q[5] * y * z +\r\n      2 * q[6] * y +\r\n      q[7] * z * z +\r\n      2 * q[8] * z +\r\n      q[9]\r\n    );\r\n  }\r\n\r\n  /**\r\n   * Core QEM Decimation Function\r\n   *\r\n   * @param {Object} options\r\n   * @param {Float32Array} options.positions - Vertex positions (XYZ)\r\n   * @param {Uint32Array|Uint16Array} options.indices - Triangle indices\r\n   * @param {Float32Array} [options.uvs] - Vertex texture coordinates (UV)\r\n   * @param {Float32Array} [options.normals] - Vertex normals (XYZ)\r\n   * @param {number[]} options.ratios - Sorted reduction ratios, e.g. [0.5, 0.2]\r\n   * @param {boolean} [options.preserveSeams=true] - Preserve borders and UV seams\r\n   * @returns {Object.<number, Uint32Array>} Map of ratio -> simplified index buffer\r\n   */\r\n  function decimate({ positions, indices, uvs, normals, ratios, preserveSeams = true }) {\r\n    if (!positions || !indices || indices.length < 3) {\r\n      return {};\r\n    }\r\n\r\n    const pos = positions instanceof Float32Array ? positions : new Float32Array(positions);\r\n    const vertexCount = pos.length / 3;\r\n    const initialTriangleCount = indices.length / 3;\r\n\r\n    if (initialTriangleCount <= 4) {\r\n      const same = new Uint32Array(indices);\r\n      const out = {};\r\n      for (const r of ratios) out[r] = same;\r\n      return out;\r\n    }\r\n\r\n    // 0. Weld duplicate positions\r\n    const weldRemap = new Uint32Array(vertexCount);\r\n    const isSeamVertex = new Uint8Array(vertexCount);\r\n    {\r\n      const buckets = new Map();\r\n      const bits = new Int32Array(pos.buffer, pos.byteOffset, pos.length);\r\n      const bitAt = (k) => (pos[k] === 0 ? 0 : bits[k]);\r\n      const hasUVs = !!uvs && uvs.length >= vertexCount * 2;\r\n\r\n      for (let i = 0; i < vertexCount; i++) {\r\n        const k = i * 3;\r\n        const h = (\r\n          Math.imul(bitAt(k), 73856093) ^\r\n          Math.imul(bitAt(k + 1), 19349663) ^\r\n          Math.imul(bitAt(k + 2), 83492791)\r\n        ) | 0;\r\n\r\n        const slot = buckets.get(h);\r\n        let rep = -1;\r\n\r\n        if (slot === undefined) {\r\n          buckets.set(h, i);\r\n        } else if (typeof slot === 'number') {\r\n          const c = slot * 3;\r\n          if (pos[c] === pos[k] && pos[c + 1] === pos[k + 1] && pos[c + 2] === pos[k + 2]) rep = slot;\r\n          else buckets.set(h, [slot, i]);\r\n        } else {\r\n          for (let s = 0; s < slot.length; s++) {\r\n            const c = slot[s] * 3;\r\n            if (pos[c] === pos[k] && pos[c + 1] === pos[k + 1] && pos[c + 2] === pos[k + 2]) {\r\n              rep = slot[s];\r\n              break;\r\n            }\r\n          }\r\n          if (rep < 0) slot.push(i);\r\n        }\r\n\r\n        if (rep < 0) {\r\n          weldRemap[i] = i;\r\n          continue;\r\n        }\r\n        weldRemap[i] = rep;\r\n\r\n        if (!hasUVs || uvs[i * 2] !== uvs[rep * 2] || uvs[i * 2 + 1] !== uvs[rep * 2 + 1]) {\r\n          isSeamVertex[rep] = 1;\r\n        }\r\n      }\r\n    }\r\n\r\n    // 1. Vertex state setup\r\n    const remap = new Uint32Array(vertexCount);\r\n    const vertexVersions = new Uint32Array(vertexCount);\r\n    for (let i = 0; i < vertexCount; i++) {\r\n      remap[i] = i;\r\n    }\r\n\r\n    function findRoot(v) {\r\n      let root = v;\r\n      while (root !== remap[root]) {\r\n        root = remap[root];\r\n      }\r\n      let curr = v;\r\n      while (curr !== root) {\r\n        const next = remap[curr];\r\n        remap[curr] = root;\r\n        curr = next;\r\n      }\r\n      return root;\r\n    }\r\n\r\n    // 2. Triangle data setup\r\n    const triangles = [];\r\n    const vertexTriangles = Array.from({ length: vertexCount }, () => []);\r\n    const quadrics = Array.from({ length: vertexCount }, () => createQuadric());\r\n\r\n    for (let i = 0; i < indices.length; i += 3) {\r\n      const o0 = indices[i];\r\n      const o1 = indices[i + 1];\r\n      const o2 = indices[i + 2];\r\n\r\n      const v0 = weldRemap[o0];\r\n      const v1 = weldRemap[o1];\r\n      const v2 = weldRemap[o2];\r\n      if (v0 === v1 || v1 === v2 || v0 === v2) continue;\r\n\r\n      const triIdx = triangles.length;\r\n\r\n      const p0x = pos[v0 * 3], p0y = pos[v0 * 3 + 1], p0z = pos[v0 * 3 + 2];\r\n      const p1x = pos[v1 * 3], p1y = pos[v1 * 3 + 1], p1z = pos[v1 * 3 + 2];\r\n      const p2x = pos[v2 * 3], p2y = pos[v2 * 3 + 1], p2z = pos[v2 * 3 + 2];\r\n\r\n      const e1x = p1x - p0x, e1y = p1y - p0y, e1z = p1z - p0z;\r\n      const e2x = p2x - p0x, e2y = p2y - p0y, e2z = p2z - p0z;\r\n\r\n      let nx = e1y * e2z - e1z * e2y;\r\n      let ny = e1z * e2x - e1x * e2z;\r\n      let nz = e1x * e2y - e1y * e2x;\r\n      const len = Math.sqrt(nx * nx + ny * ny + nz * nz);\r\n\r\n      let area = 0.5 * len;\r\n      if (len > 1e-12) {\r\n        nx /= len;\r\n        ny /= len;\r\n        nz /= len;\r\n      } else {\r\n        nx = 0; ny = 1; nz = 0;\r\n        area = 1e-6;\r\n      }\r\n\r\n      const d = -(nx * p0x + ny * p0y + nz * p0z);\r\n\r\n      const tri = {\r\n        id: triIdx,\r\n        v: [v0, v1, v2],\r\n        ov: [o0, o1, o2],\r\n        nx, ny, nz, d,\r\n        area,\r\n        deleted: false,\r\n      };\r\n\r\n      triangles.push(tri);\r\n      vertexTriangles[v0].push(triIdx);\r\n      vertexTriangles[v1].push(triIdx);\r\n      vertexTriangles[v2].push(triIdx);\r\n\r\n      addPlaneQuadric(quadrics[v0], nx, ny, nz, d, area);\r\n      addPlaneQuadric(quadrics[v1], nx, ny, nz, d, area);\r\n      addPlaneQuadric(quadrics[v2], nx, ny, nz, d, area);\r\n    }\r\n\r\n    // 3. Boundary Edge Detection\r\n    const edgeFaceCount = new Map();\r\n    for (let i = 0; i < triangles.length; i++) {\r\n      const tri = triangles[i];\r\n      for (let j = 0; j < 3; j++) {\r\n        const u = tri.v[j];\r\n        const v = tri.v[(j + 1) % 3];\r\n        const key = u < v ? `${u}_${v}` : `${v}_${u}`;\r\n        edgeFaceCount.set(key, (edgeFaceCount.get(key) || 0) + 1);\r\n      }\r\n    }\r\n\r\n    const isBoundaryVertex = new Uint8Array(vertexCount);\r\n    for (const [key, count] of edgeFaceCount.entries()) {\r\n      if (count === 1) {\r\n        const [u, v] = key.split('_').map(Number);\r\n        isBoundaryVertex[u] = 1;\r\n        isBoundaryVertex[v] = 1;\r\n\r\n        if (preserveSeams) {\r\n          const p0x = pos[u * 3], p0y = pos[u * 3 + 1], p0z = pos[u * 3 + 2];\r\n          const p1x = pos[v * 3], p1y = pos[v * 3 + 1], p1z = pos[v * 3 + 2];\r\n          const edx = p1x - p0x, edy = p1y - p0y, edz = p1z - p0z;\r\n          const edLen = Math.sqrt(edx * edx + edy * edy + edz * edz);\r\n          if (edLen > 1e-8) {\r\n            const tris = vertexTriangles[u];\r\n            for (let t = 0; t < tris.length; t++) {\r\n              const tr = triangles[tris[t]];\r\n              if (tr.v.includes(v)) {\r\n                let px = edy * tr.nz - edz * tr.ny;\r\n                let py = edz * tr.nx - edx * tr.nz;\r\n                let pz = edx * tr.ny - edy * tr.nx;\r\n                const pLen = Math.sqrt(px * px + py * py + pz * pz);\r\n                if (pLen > 1e-8) {\r\n                  px /= pLen; py /= pLen; pz /= pLen;\r\n                  const pd = -(px * p0x + py * p0y + pz * p0z);\r\n                  const boundaryWeight = 1000.0 * edLen;\r\n                  addPlaneQuadric(quadrics[u], px, py, pz, pd, boundaryWeight);\r\n                  addPlaneQuadric(quadrics[v], px, py, pz, pd, boundaryWeight);\r\n                }\r\n                break;\r\n              }\r\n            }\r\n          }\r\n        }\r\n      }\r\n    }\r\n\r\n    // 4. Half-Edge Collapse Cost Evaluation\r\n    const combinedQ = createQuadric();\r\n\r\n    function calculateHalfEdgeCost(u, v) {\r\n      if (preserveSeams) {\r\n        const uPinned = isBoundaryVertex[u] || isSeamVertex[u];\r\n        const vPinned = isBoundaryVertex[v] || isSeamVertex[v];\r\n        if (uPinned && !vPinned) return Infinity;\r\n      }\r\n\r\n      addQuadric(combinedQ, quadrics[u], quadrics[v]);\r\n      const vx = pos[v * 3], vy = pos[v * 3 + 1], vz = pos[v * 3 + 2];\r\n\r\n      let error = evaluateQuadric(combinedQ, vx, vy, vz);\r\n      if (error < 0) error = 0;\r\n\r\n      const tris = vertexTriangles[u];\r\n      for (let i = 0; i < tris.length; i++) {\r\n        const tri = triangles[tris[i]];\r\n        if (tri.deleted) continue;\r\n        if (tri.v.includes(v)) continue;\r\n\r\n        const i0 = tri.v[0] === u ? v : tri.v[0];\r\n        const i1 = tri.v[1] === u ? v : tri.v[1];\r\n        const i2 = tri.v[2] === u ? v : tri.v[2];\r\n\r\n        const p0x = pos[i0 * 3], p0y = pos[i0 * 3 + 1], p0z = pos[i0 * 3 + 2];\r\n        const p1x = pos[i1 * 3], p1y = pos[i1 * 3 + 1], p1z = pos[i1 * 3 + 2];\r\n        const p2x = pos[i2 * 3], p2y = pos[i2 * 3 + 1], p2z = pos[i2 * 3 + 2];\r\n\r\n        const e1x = p1x - p0x, e1y = p1y - p0y, e1z = p1z - p0z;\r\n        const e2x = p2x - p0x, e2y = p2y - p0y, e2z = p2z - p0z;\r\n\r\n        const nx = e1y * e2z - e1z * e2y;\r\n        const ny = e1z * e2x - e1x * e2z;\r\n        const nz = e1x * e2y - e1y * e2x;\r\n        const nLen = Math.sqrt(nx * nx + ny * ny + nz * nz);\r\n\r\n        if (nLen < 1e-12) return Infinity;\r\n\r\n        const dot = (nx * tri.nx + ny * tri.ny + nz * tri.nz) / nLen;\r\n        if (dot < 0.2) {\r\n          return Infinity;\r\n        }\r\n      }\r\n\r\n      return error;\r\n    }\r\n\r\n    // 5. Build Initial Edge Heap\r\n    const heap = new MinHeap();\r\n    const evaluatedEdges = new Set();\r\n\r\n    function pushEdgeCandidates(u, v) {\r\n      const key = `${u}_${v}`;\r\n      if (evaluatedEdges.has(key)) return;\r\n      evaluatedEdges.add(key);\r\n\r\n      const costUV = calculateHalfEdgeCost(u, v);\r\n      if (Number.isFinite(costUV)) {\r\n        heap.push({\r\n          u, v, cost: costUV,\r\n          uVer: vertexVersions[u],\r\n          vVer: vertexVersions[v],\r\n        });\r\n      }\r\n\r\n      const costVU = calculateHalfEdgeCost(v, u);\r\n      if (Number.isFinite(costVU)) {\r\n        heap.push({\r\n          u: v, v: u, cost: costVU,\r\n          uVer: vertexVersions[v],\r\n          vVer: vertexVersions[u],\r\n        });\r\n      }\r\n    }\r\n\r\n    for (let i = 0; i < triangles.length; i++) {\r\n      const tri = triangles[i];\r\n      pushEdgeCandidates(tri.v[0], tri.v[1]);\r\n      pushEdgeCandidates(tri.v[1], tri.v[2]);\r\n      pushEdgeCandidates(tri.v[2], tri.v[0]);\r\n    }\r\n\r\n    // 6. Decimation Loop\r\n    const sortedRatios = [...ratios].sort((a, b) => b - a);\r\n    const targetTriCounts = sortedRatios.map(r => ({\r\n      ratio: r,\r\n      target: Math.max(1, Math.floor(initialTriangleCount * r)),\r\n    }));\r\n\r\n    const results = {};\r\n    let activeTriCount = triangles.length;\r\n    let targetIdx = 0;\r\n\r\n    function snapshotIndexBuffer(ratio) {\r\n      const validIndices = [];\r\n      for (let i = 0; i < triangles.length; i++) {\r\n        const tri = triangles[i];\r\n        if (tri.deleted) continue;\r\n        for (let k = 0; k < 3; k++) {\r\n          const finalRep = findRoot(tri.v[k]);\r\n          const original = tri.ov[k];\r\n          validIndices.push(weldRemap[original] === finalRep ? original : finalRep);\r\n        }\r\n      }\r\n      results[ratio] = new Uint32Array(validIndices);\r\n    }\r\n\r\n    while (targetIdx < targetTriCounts.length && activeTriCount <= targetTriCounts[targetIdx].target) {\r\n      snapshotIndexBuffer(targetTriCounts[targetIdx].ratio);\r\n      targetIdx++;\r\n    }\r\n\r\n    while (heap.size > 0 && targetIdx < targetTriCounts.length) {\r\n      const edge = heap.pop();\r\n      const u = edge.u;\r\n      const v = edge.v;\r\n\r\n      if (vertexVersions[u] !== edge.uVer || vertexVersions[v] !== edge.vVer) continue;\r\n      if (findRoot(u) === findRoot(v)) continue;\r\n\r\n      const cost = calculateHalfEdgeCost(u, v);\r\n      if (!Number.isFinite(cost)) continue;\r\n\r\n      remap[u] = v;\r\n      vertexVersions[u]++;\r\n      vertexVersions[v]++;\r\n      addQuadric(quadrics[v], quadrics[v], quadrics[u]);\r\n      if (isBoundaryVertex[u]) isBoundaryVertex[v] = 1;\r\n      if (isSeamVertex[u]) isSeamVertex[v] = 1;\r\n\r\n      const uTris = vertexTriangles[u];\r\n      const vTris = vertexTriangles[v];\r\n\r\n      for (let i = 0; i < uTris.length; i++) {\r\n        const tri = triangles[uTris[i]];\r\n        if (tri.deleted) continue;\r\n\r\n        if (tri.v.includes(v)) {\r\n          tri.deleted = true;\r\n          activeTriCount--;\r\n        } else {\r\n          if (tri.v[0] === u) tri.v[0] = v;\r\n          if (tri.v[1] === u) tri.v[1] = v;\r\n          if (tri.v[2] === u) tri.v[2] = v;\r\n          vTris.push(tri.id);\r\n        }\r\n      }\r\n\r\n      while (targetIdx < targetTriCounts.length && activeTriCount <= targetTriCounts[targetIdx].target) {\r\n        snapshotIndexBuffer(targetTriCounts[targetIdx].ratio);\r\n        targetIdx++;\r\n      }\r\n\r\n      for (let i = 0; i < vTris.length; i++) {\r\n        const tri = triangles[vTris[i]];\r\n        if (tri.deleted) continue;\r\n        const v0 = tri.v[0], v1 = tri.v[1], v2 = tri.v[2];\r\n        if (v0 === v) {\r\n          pushEdgeCandidates(v, v1);\r\n          pushEdgeCandidates(v, v2);\r\n        } else if (v1 === v) {\r\n          pushEdgeCandidates(v, v0);\r\n          pushEdgeCandidates(v, v2);\r\n        } else if (v2 === v) {\r\n          pushEdgeCandidates(v, v0);\r\n          pushEdgeCandidates(v, v1);\r\n        }\r\n      }\r\n    }\r\n\r\n    while (targetIdx < targetTriCounts.length) {\r\n      snapshotIndexBuffer(targetTriCounts[targetIdx].ratio);\r\n      targetIdx++;\r\n    }\r\n\r\n    return results;\r\n  }\r\n\r\n  if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {\r\n    self.onmessage = function (e) {\r\n      const msg = e.data;\r\n      if (!msg || msg.type !== 'DECIMATE_REQUEST') return;\r\n\r\n      const startTime = typeof performance !== 'undefined' ? performance.now() : Date.now();\r\n      const { jobId, geometry, ratios, preserveSeams } = msg;\r\n\r\n      try {\r\n        const lodResults = decimate({\r\n          positions: geometry.positions,\r\n          indices: geometry.indices,\r\n          uvs: geometry.uvs,\r\n          normals: geometry.normals,\r\n          ratios: ratios || [0.5, 0.2],\r\n          preserveSeams: preserveSeams !== false,\r\n        });\r\n\r\n        const executionTimeMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - startTime;\r\n        const transferable = [];\r\n        const lodIndices = {};\r\n\r\n        for (const [ratio, uintArray] of Object.entries(lodResults)) {\r\n          lodIndices[ratio] = uintArray;\r\n          if (uintArray && uintArray.buffer) {\r\n            transferable.push(uintArray.buffer);\r\n          }\r\n        }\r\n\r\n        self.postMessage({\r\n          type: 'DECIMATE_COMPLETE',\r\n          jobId,\r\n          executionTimeMs,\r\n          lodIndices,\r\n          originalTriangles: geometry.indices.length / 3,\r\n        }, transferable);\r\n      } catch (err) {\r\n        self.postMessage({\r\n          type: 'DECIMATE_ERROR',\r\n          jobId,\r\n          error: err.message || String(err),\r\n        });\r\n      }\r\n    };\r\n  }\r\n\r\n  return {\r\n    decimate,\r\n  };\r\n});\r\n\nconst __AUTOMESH_WORKER_CODE__ = \"/**\\r\\n * AutoMeshLOD3D.worker.js\\r\\n * High-performance Quadric Error Metric (QEM) Half-Edge Decimator\\r\\n * Designed for asynchronous Web Worker and main-thread fallback execution.\\r\\n */\\r\\n\\r\\n(function (root, factory) {\\r\\n  const exports = factory();\\r\\n  if (typeof module === 'object' && module.exports) {\\r\\n    module.exports = exports;\\r\\n  } else if (typeof define === 'function' && define.amd) {\\r\\n    define([], () => exports);\\r\\n  }\\r\\n  if (typeof root !== 'undefined') {\\r\\n    root.AutoMeshDecimator = exports;\\r\\n  }\\r\\n  if (typeof globalThis !== 'undefined') {\\r\\n    globalThis.AutoMeshDecimator = exports;\\r\\n  }\\r\\n  if (typeof self !== 'undefined') {\\r\\n    self.AutoMeshDecimator = exports;\\r\\n  }\\r\\n})(typeof globalThis !== 'undefined' ? globalThis : this, function () {\\r\\n  'use strict';\\r\\n\\r\\n  /**\\r\\n   * Priority Queue (Min-Heap) implementation for fast edge collapse selection.\\r\\n   */\\r\\n  class MinHeap {\\r\\n    constructor() {\\r\\n      this.heap = [];\\r\\n    }\\r\\n\\r\\n    push(item) {\\r\\n      this.heap.push(item);\\r\\n      this._up(this.heap.length - 1);\\r\\n    }\\r\\n\\r\\n    pop() {\\r\\n      const heap = this.heap;\\r\\n      if (heap.length === 0) return null;\\r\\n      const top = heap[0];\\r\\n      const bottom = heap.pop();\\r\\n      if (heap.length > 0) {\\r\\n        heap[0] = bottom;\\r\\n        this._down(0);\\r\\n      }\\r\\n      return top;\\r\\n    }\\r\\n\\r\\n    get size() {\\r\\n      return this.heap.length;\\r\\n    }\\r\\n\\r\\n    _up(i) {\\r\\n      const heap = this.heap;\\r\\n      while (i > 0) {\\r\\n        const p = (i - 1) >> 1;\\r\\n        if (heap[i].cost < heap[p].cost) {\\r\\n          const tmp = heap[i];\\r\\n          heap[i] = heap[p];\\r\\n          heap[p] = tmp;\\r\\n          i = p;\\r\\n        } else {\\r\\n          break;\\r\\n        }\\r\\n      }\\r\\n    }\\r\\n\\r\\n    _down(i) {\\r\\n      const heap = this.heap;\\r\\n      const len = heap.length;\\r\\n      while ((i << 1) + 1 < len) {\\r\\n        let left = (i << 1) + 1;\\r\\n        let right = left + 1;\\r\\n        let best = i;\\r\\n\\r\\n        if (heap[left].cost < heap[best].cost) best = left;\\r\\n        if (right < len && heap[right].cost < heap[best].cost) best = right;\\r\\n\\r\\n        if (best !== i) {\\r\\n          const tmp = heap[i];\\r\\n          heap[i] = heap[best];\\r\\n          heap[best] = tmp;\\r\\n          i = best;\\r\\n        } else {\\r\\n          break;\\r\\n        }\\r\\n      }\\r\\n    }\\r\\n  }\\r\\n\\r\\n  /**\\r\\n   * Quadric Matrix operations (Symmetric 4x4 stored as 10 doubles):\\r\\n   * [ 0  1  2  3 ]\\r\\n   * [ .  4  5  6 ]\\r\\n   * [ .  .  7  8 ]\\r\\n   * [ .  .  .  9 ]\\r\\n   */\\r\\n  function createQuadric() {\\r\\n    return new Float64Array(10);\\r\\n  }\\r\\n\\r\\n  function addQuadric(out, a, b) {\\r\\n    for (let i = 0; i < 10; i++) {\\r\\n      out[i] = a[i] + b[i];\\r\\n    }\\r\\n    return out;\\r\\n  }\\r\\n\\r\\n  function addPlaneQuadric(q, a, b, c, d, weight) {\\r\\n    const w = weight || 1.0;\\r\\n    q[0] += a * a * w;\\r\\n    q[1] += a * b * w;\\r\\n    q[2] += a * c * w;\\r\\n    q[3] += a * d * w;\\r\\n    q[4] += b * b * w;\\r\\n    q[5] += b * c * w;\\r\\n    q[6] += b * d * w;\\r\\n    q[7] += c * c * w;\\r\\n    q[8] += c * d * w;\\r\\n    q[9] += d * d * w;\\r\\n  }\\r\\n\\r\\n  function evaluateQuadric(q, x, y, z) {\\r\\n    return (\\r\\n      q[0] * x * x +\\r\\n      2 * q[1] * x * y +\\r\\n      2 * q[2] * x * z +\\r\\n      2 * q[3] * x +\\r\\n      q[4] * y * y +\\r\\n      2 * q[5] * y * z +\\r\\n      2 * q[6] * y +\\r\\n      q[7] * z * z +\\r\\n      2 * q[8] * z +\\r\\n      q[9]\\r\\n    );\\r\\n  }\\r\\n\\r\\n  /**\\r\\n   * Core QEM Decimation Function\\r\\n   *\\r\\n   * @param {Object} options\\r\\n   * @param {Float32Array} options.positions - Vertex positions (XYZ)\\r\\n   * @param {Uint32Array|Uint16Array} options.indices - Triangle indices\\r\\n   * @param {Float32Array} [options.uvs] - Vertex texture coordinates (UV)\\r\\n   * @param {Float32Array} [options.normals] - Vertex normals (XYZ)\\r\\n   * @param {number[]} options.ratios - Sorted reduction ratios, e.g. [0.5, 0.2]\\r\\n   * @param {boolean} [options.preserveSeams=true] - Preserve borders and UV seams\\r\\n   * @returns {Object.<number, Uint32Array>} Map of ratio -> simplified index buffer\\r\\n   */\\r\\n  function decimate({ positions, indices, uvs, normals, ratios, preserveSeams = true }) {\\r\\n    if (!positions || !indices || indices.length < 3) {\\r\\n      return {};\\r\\n    }\\r\\n\\r\\n    const pos = positions instanceof Float32Array ? positions : new Float32Array(positions);\\r\\n    const vertexCount = pos.length / 3;\\r\\n    const initialTriangleCount = indices.length / 3;\\r\\n\\r\\n    if (initialTriangleCount <= 4) {\\r\\n      const same = new Uint32Array(indices);\\r\\n      const out = {};\\r\\n      for (const r of ratios) out[r] = same;\\r\\n      return out;\\r\\n    }\\r\\n\\r\\n    // 0. Weld duplicate positions\\r\\n    const weldRemap = new Uint32Array(vertexCount);\\r\\n    const isSeamVertex = new Uint8Array(vertexCount);\\r\\n    {\\r\\n      const buckets = new Map();\\r\\n      const bits = new Int32Array(pos.buffer, pos.byteOffset, pos.length);\\r\\n      const bitAt = (k) => (pos[k] === 0 ? 0 : bits[k]);\\r\\n      const hasUVs = !!uvs && uvs.length >= vertexCount * 2;\\r\\n\\r\\n      for (let i = 0; i < vertexCount; i++) {\\r\\n        const k = i * 3;\\r\\n        const h = (\\r\\n          Math.imul(bitAt(k), 73856093) ^\\r\\n          Math.imul(bitAt(k + 1), 19349663) ^\\r\\n          Math.imul(bitAt(k + 2), 83492791)\\r\\n        ) | 0;\\r\\n\\r\\n        const slot = buckets.get(h);\\r\\n        let rep = -1;\\r\\n\\r\\n        if (slot === undefined) {\\r\\n          buckets.set(h, i);\\r\\n        } else if (typeof slot === 'number') {\\r\\n          const c = slot * 3;\\r\\n          if (pos[c] === pos[k] && pos[c + 1] === pos[k + 1] && pos[c + 2] === pos[k + 2]) rep = slot;\\r\\n          else buckets.set(h, [slot, i]);\\r\\n        } else {\\r\\n          for (let s = 0; s < slot.length; s++) {\\r\\n            const c = slot[s] * 3;\\r\\n            if (pos[c] === pos[k] && pos[c + 1] === pos[k + 1] && pos[c + 2] === pos[k + 2]) {\\r\\n              rep = slot[s];\\r\\n              break;\\r\\n            }\\r\\n          }\\r\\n          if (rep < 0) slot.push(i);\\r\\n        }\\r\\n\\r\\n        if (rep < 0) {\\r\\n          weldRemap[i] = i;\\r\\n          continue;\\r\\n        }\\r\\n        weldRemap[i] = rep;\\r\\n\\r\\n        if (!hasUVs || uvs[i * 2] !== uvs[rep * 2] || uvs[i * 2 + 1] !== uvs[rep * 2 + 1]) {\\r\\n          isSeamVertex[rep] = 1;\\r\\n        }\\r\\n      }\\r\\n    }\\r\\n\\r\\n    // 1. Vertex state setup\\r\\n    const remap = new Uint32Array(vertexCount);\\r\\n    const vertexVersions = new Uint32Array(vertexCount);\\r\\n    for (let i = 0; i < vertexCount; i++) {\\r\\n      remap[i] = i;\\r\\n    }\\r\\n\\r\\n    function findRoot(v) {\\r\\n      let root = v;\\r\\n      while (root !== remap[root]) {\\r\\n        root = remap[root];\\r\\n      }\\r\\n      let curr = v;\\r\\n      while (curr !== root) {\\r\\n        const next = remap[curr];\\r\\n        remap[curr] = root;\\r\\n        curr = next;\\r\\n      }\\r\\n      return root;\\r\\n    }\\r\\n\\r\\n    // 2. Triangle data setup\\r\\n    const triangles = [];\\r\\n    const vertexTriangles = Array.from({ length: vertexCount }, () => []);\\r\\n    const quadrics = Array.from({ length: vertexCount }, () => createQuadric());\\r\\n\\r\\n    for (let i = 0; i < indices.length; i += 3) {\\r\\n      const o0 = indices[i];\\r\\n      const o1 = indices[i + 1];\\r\\n      const o2 = indices[i + 2];\\r\\n\\r\\n      const v0 = weldRemap[o0];\\r\\n      const v1 = weldRemap[o1];\\r\\n      const v2 = weldRemap[o2];\\r\\n      if (v0 === v1 || v1 === v2 || v0 === v2) continue;\\r\\n\\r\\n      const triIdx = triangles.length;\\r\\n\\r\\n      const p0x = pos[v0 * 3], p0y = pos[v0 * 3 + 1], p0z = pos[v0 * 3 + 2];\\r\\n      const p1x = pos[v1 * 3], p1y = pos[v1 * 3 + 1], p1z = pos[v1 * 3 + 2];\\r\\n      const p2x = pos[v2 * 3], p2y = pos[v2 * 3 + 1], p2z = pos[v2 * 3 + 2];\\r\\n\\r\\n      const e1x = p1x - p0x, e1y = p1y - p0y, e1z = p1z - p0z;\\r\\n      const e2x = p2x - p0x, e2y = p2y - p0y, e2z = p2z - p0z;\\r\\n\\r\\n      let nx = e1y * e2z - e1z * e2y;\\r\\n      let ny = e1z * e2x - e1x * e2z;\\r\\n      let nz = e1x * e2y - e1y * e2x;\\r\\n      const len = Math.sqrt(nx * nx + ny * ny + nz * nz);\\r\\n\\r\\n      let area = 0.5 * len;\\r\\n      if (len > 1e-12) {\\r\\n        nx /= len;\\r\\n        ny /= len;\\r\\n        nz /= len;\\r\\n      } else {\\r\\n        nx = 0; ny = 1; nz = 0;\\r\\n        area = 1e-6;\\r\\n      }\\r\\n\\r\\n      const d = -(nx * p0x + ny * p0y + nz * p0z);\\r\\n\\r\\n      const tri = {\\r\\n        id: triIdx,\\r\\n        v: [v0, v1, v2],\\r\\n        ov: [o0, o1, o2],\\r\\n        nx, ny, nz, d,\\r\\n        area,\\r\\n        deleted: false,\\r\\n      };\\r\\n\\r\\n      triangles.push(tri);\\r\\n      vertexTriangles[v0].push(triIdx);\\r\\n      vertexTriangles[v1].push(triIdx);\\r\\n      vertexTriangles[v2].push(triIdx);\\r\\n\\r\\n      addPlaneQuadric(quadrics[v0], nx, ny, nz, d, area);\\r\\n      addPlaneQuadric(quadrics[v1], nx, ny, nz, d, area);\\r\\n      addPlaneQuadric(quadrics[v2], nx, ny, nz, d, area);\\r\\n    }\\r\\n\\r\\n    // 3. Boundary Edge Detection\\r\\n    const edgeFaceCount = new Map();\\r\\n    for (let i = 0; i < triangles.length; i++) {\\r\\n      const tri = triangles[i];\\r\\n      for (let j = 0; j < 3; j++) {\\r\\n        const u = tri.v[j];\\r\\n        const v = tri.v[(j + 1) % 3];\\r\\n        const key = u < v ? `${u}_${v}` : `${v}_${u}`;\\r\\n        edgeFaceCount.set(key, (edgeFaceCount.get(key) || 0) + 1);\\r\\n      }\\r\\n    }\\r\\n\\r\\n    const isBoundaryVertex = new Uint8Array(vertexCount);\\r\\n    for (const [key, count] of edgeFaceCount.entries()) {\\r\\n      if (count === 1) {\\r\\n        const [u, v] = key.split('_').map(Number);\\r\\n        isBoundaryVertex[u] = 1;\\r\\n        isBoundaryVertex[v] = 1;\\r\\n\\r\\n        if (preserveSeams) {\\r\\n          const p0x = pos[u * 3], p0y = pos[u * 3 + 1], p0z = pos[u * 3 + 2];\\r\\n          const p1x = pos[v * 3], p1y = pos[v * 3 + 1], p1z = pos[v * 3 + 2];\\r\\n          const edx = p1x - p0x, edy = p1y - p0y, edz = p1z - p0z;\\r\\n          const edLen = Math.sqrt(edx * edx + edy * edy + edz * edz);\\r\\n          if (edLen > 1e-8) {\\r\\n            const tris = vertexTriangles[u];\\r\\n            for (let t = 0; t < tris.length; t++) {\\r\\n              const tr = triangles[tris[t]];\\r\\n              if (tr.v.includes(v)) {\\r\\n                let px = edy * tr.nz - edz * tr.ny;\\r\\n                let py = edz * tr.nx - edx * tr.nz;\\r\\n                let pz = edx * tr.ny - edy * tr.nx;\\r\\n                const pLen = Math.sqrt(px * px + py * py + pz * pz);\\r\\n                if (pLen > 1e-8) {\\r\\n                  px /= pLen; py /= pLen; pz /= pLen;\\r\\n                  const pd = -(px * p0x + py * p0y + pz * p0z);\\r\\n                  const boundaryWeight = 1000.0 * edLen;\\r\\n                  addPlaneQuadric(quadrics[u], px, py, pz, pd, boundaryWeight);\\r\\n                  addPlaneQuadric(quadrics[v], px, py, pz, pd, boundaryWeight);\\r\\n                }\\r\\n                break;\\r\\n              }\\r\\n            }\\r\\n          }\\r\\n        }\\r\\n      }\\r\\n    }\\r\\n\\r\\n    // 4. Half-Edge Collapse Cost Evaluation\\r\\n    const combinedQ = createQuadric();\\r\\n\\r\\n    function calculateHalfEdgeCost(u, v) {\\r\\n      if (preserveSeams) {\\r\\n        const uPinned = isBoundaryVertex[u] || isSeamVertex[u];\\r\\n        const vPinned = isBoundaryVertex[v] || isSeamVertex[v];\\r\\n        if (uPinned && !vPinned) return Infinity;\\r\\n      }\\r\\n\\r\\n      addQuadric(combinedQ, quadrics[u], quadrics[v]);\\r\\n      const vx = pos[v * 3], vy = pos[v * 3 + 1], vz = pos[v * 3 + 2];\\r\\n\\r\\n      let error = evaluateQuadric(combinedQ, vx, vy, vz);\\r\\n      if (error < 0) error = 0;\\r\\n\\r\\n      const tris = vertexTriangles[u];\\r\\n      for (let i = 0; i < tris.length; i++) {\\r\\n        const tri = triangles[tris[i]];\\r\\n        if (tri.deleted) continue;\\r\\n        if (tri.v.includes(v)) continue;\\r\\n\\r\\n        const i0 = tri.v[0] === u ? v : tri.v[0];\\r\\n        const i1 = tri.v[1] === u ? v : tri.v[1];\\r\\n        const i2 = tri.v[2] === u ? v : tri.v[2];\\r\\n\\r\\n        const p0x = pos[i0 * 3], p0y = pos[i0 * 3 + 1], p0z = pos[i0 * 3 + 2];\\r\\n        const p1x = pos[i1 * 3], p1y = pos[i1 * 3 + 1], p1z = pos[i1 * 3 + 2];\\r\\n        const p2x = pos[i2 * 3], p2y = pos[i2 * 3 + 1], p2z = pos[i2 * 3 + 2];\\r\\n\\r\\n        const e1x = p1x - p0x, e1y = p1y - p0y, e1z = p1z - p0z;\\r\\n        const e2x = p2x - p0x, e2y = p2y - p0y, e2z = p2z - p0z;\\r\\n\\r\\n        const nx = e1y * e2z - e1z * e2y;\\r\\n        const ny = e1z * e2x - e1x * e2z;\\r\\n        const nz = e1x * e2y - e1y * e2x;\\r\\n        const nLen = Math.sqrt(nx * nx + ny * ny + nz * nz);\\r\\n\\r\\n        if (nLen < 1e-12) return Infinity;\\r\\n\\r\\n        const dot = (nx * tri.nx + ny * tri.ny + nz * tri.nz) / nLen;\\r\\n        if (dot < 0.2) {\\r\\n          return Infinity;\\r\\n        }\\r\\n      }\\r\\n\\r\\n      return error;\\r\\n    }\\r\\n\\r\\n    // 5. Build Initial Edge Heap\\r\\n    const heap = new MinHeap();\\r\\n    const evaluatedEdges = new Set();\\r\\n\\r\\n    function pushEdgeCandidates(u, v) {\\r\\n      const key = `${u}_${v}`;\\r\\n      if (evaluatedEdges.has(key)) return;\\r\\n      evaluatedEdges.add(key);\\r\\n\\r\\n      const costUV = calculateHalfEdgeCost(u, v);\\r\\n      if (Number.isFinite(costUV)) {\\r\\n        heap.push({\\r\\n          u, v, cost: costUV,\\r\\n          uVer: vertexVersions[u],\\r\\n          vVer: vertexVersions[v],\\r\\n        });\\r\\n      }\\r\\n\\r\\n      const costVU = calculateHalfEdgeCost(v, u);\\r\\n      if (Number.isFinite(costVU)) {\\r\\n        heap.push({\\r\\n          u: v, v: u, cost: costVU,\\r\\n          uVer: vertexVersions[v],\\r\\n          vVer: vertexVersions[u],\\r\\n        });\\r\\n      }\\r\\n    }\\r\\n\\r\\n    for (let i = 0; i < triangles.length; i++) {\\r\\n      const tri = triangles[i];\\r\\n      pushEdgeCandidates(tri.v[0], tri.v[1]);\\r\\n      pushEdgeCandidates(tri.v[1], tri.v[2]);\\r\\n      pushEdgeCandidates(tri.v[2], tri.v[0]);\\r\\n    }\\r\\n\\r\\n    // 6. Decimation Loop\\r\\n    const sortedRatios = [...ratios].sort((a, b) => b - a);\\r\\n    const targetTriCounts = sortedRatios.map(r => ({\\r\\n      ratio: r,\\r\\n      target: Math.max(1, Math.floor(initialTriangleCount * r)),\\r\\n    }));\\r\\n\\r\\n    const results = {};\\r\\n    let activeTriCount = triangles.length;\\r\\n    let targetIdx = 0;\\r\\n\\r\\n    function snapshotIndexBuffer(ratio) {\\r\\n      const validIndices = [];\\r\\n      for (let i = 0; i < triangles.length; i++) {\\r\\n        const tri = triangles[i];\\r\\n        if (tri.deleted) continue;\\r\\n        for (let k = 0; k < 3; k++) {\\r\\n          const finalRep = findRoot(tri.v[k]);\\r\\n          const original = tri.ov[k];\\r\\n          validIndices.push(weldRemap[original] === finalRep ? original : finalRep);\\r\\n        }\\r\\n      }\\r\\n      results[ratio] = new Uint32Array(validIndices);\\r\\n    }\\r\\n\\r\\n    while (targetIdx < targetTriCounts.length && activeTriCount <= targetTriCounts[targetIdx].target) {\\r\\n      snapshotIndexBuffer(targetTriCounts[targetIdx].ratio);\\r\\n      targetIdx++;\\r\\n    }\\r\\n\\r\\n    while (heap.size > 0 && targetIdx < targetTriCounts.length) {\\r\\n      const edge = heap.pop();\\r\\n      const u = edge.u;\\r\\n      const v = edge.v;\\r\\n\\r\\n      if (vertexVersions[u] !== edge.uVer || vertexVersions[v] !== edge.vVer) continue;\\r\\n      if (findRoot(u) === findRoot(v)) continue;\\r\\n\\r\\n      const cost = calculateHalfEdgeCost(u, v);\\r\\n      if (!Number.isFinite(cost)) continue;\\r\\n\\r\\n      remap[u] = v;\\r\\n      vertexVersions[u]++;\\r\\n      vertexVersions[v]++;\\r\\n      addQuadric(quadrics[v], quadrics[v], quadrics[u]);\\r\\n      if (isBoundaryVertex[u]) isBoundaryVertex[v] = 1;\\r\\n      if (isSeamVertex[u]) isSeamVertex[v] = 1;\\r\\n\\r\\n      const uTris = vertexTriangles[u];\\r\\n      const vTris = vertexTriangles[v];\\r\\n\\r\\n      for (let i = 0; i < uTris.length; i++) {\\r\\n        const tri = triangles[uTris[i]];\\r\\n        if (tri.deleted) continue;\\r\\n\\r\\n        if (tri.v.includes(v)) {\\r\\n          tri.deleted = true;\\r\\n          activeTriCount--;\\r\\n        } else {\\r\\n          if (tri.v[0] === u) tri.v[0] = v;\\r\\n          if (tri.v[1] === u) tri.v[1] = v;\\r\\n          if (tri.v[2] === u) tri.v[2] = v;\\r\\n          vTris.push(tri.id);\\r\\n        }\\r\\n      }\\r\\n\\r\\n      while (targetIdx < targetTriCounts.length && activeTriCount <= targetTriCounts[targetIdx].target) {\\r\\n        snapshotIndexBuffer(targetTriCounts[targetIdx].ratio);\\r\\n        targetIdx++;\\r\\n      }\\r\\n\\r\\n      for (let i = 0; i < vTris.length; i++) {\\r\\n        const tri = triangles[vTris[i]];\\r\\n        if (tri.deleted) continue;\\r\\n        const v0 = tri.v[0], v1 = tri.v[1], v2 = tri.v[2];\\r\\n        if (v0 === v) {\\r\\n          pushEdgeCandidates(v, v1);\\r\\n          pushEdgeCandidates(v, v2);\\r\\n        } else if (v1 === v) {\\r\\n          pushEdgeCandidates(v, v0);\\r\\n          pushEdgeCandidates(v, v2);\\r\\n        } else if (v2 === v) {\\r\\n          pushEdgeCandidates(v, v0);\\r\\n          pushEdgeCandidates(v, v1);\\r\\n        }\\r\\n      }\\r\\n    }\\r\\n\\r\\n    while (targetIdx < targetTriCounts.length) {\\r\\n      snapshotIndexBuffer(targetTriCounts[targetIdx].ratio);\\r\\n      targetIdx++;\\r\\n    }\\r\\n\\r\\n    return results;\\r\\n  }\\r\\n\\r\\n  if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {\\r\\n    self.onmessage = function (e) {\\r\\n      const msg = e.data;\\r\\n      if (!msg || msg.type !== 'DECIMATE_REQUEST') return;\\r\\n\\r\\n      const startTime = typeof performance !== 'undefined' ? performance.now() : Date.now();\\r\\n      const { jobId, geometry, ratios, preserveSeams } = msg;\\r\\n\\r\\n      try {\\r\\n        const lodResults = decimate({\\r\\n          positions: geometry.positions,\\r\\n          indices: geometry.indices,\\r\\n          uvs: geometry.uvs,\\r\\n          normals: geometry.normals,\\r\\n          ratios: ratios || [0.5, 0.2],\\r\\n          preserveSeams: preserveSeams !== false,\\r\\n        });\\r\\n\\r\\n        const executionTimeMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - startTime;\\r\\n        const transferable = [];\\r\\n        const lodIndices = {};\\r\\n\\r\\n        for (const [ratio, uintArray] of Object.entries(lodResults)) {\\r\\n          lodIndices[ratio] = uintArray;\\r\\n          if (uintArray && uintArray.buffer) {\\r\\n            transferable.push(uintArray.buffer);\\r\\n          }\\r\\n        }\\r\\n\\r\\n        self.postMessage({\\r\\n          type: 'DECIMATE_COMPLETE',\\r\\n          jobId,\\r\\n          executionTimeMs,\\r\\n          lodIndices,\\r\\n          originalTriangles: geometry.indices.length / 3,\\r\\n        }, transferable);\\r\\n      } catch (err) {\\r\\n        self.postMessage({\\r\\n          type: 'DECIMATE_ERROR',\\r\\n          jobId,\\r\\n          error: err.message || String(err),\\r\\n        });\\r\\n      }\\r\\n    };\\r\\n  }\\r\\n\\r\\n  return {\\r\\n    decimate,\\r\\n  };\\r\\n});\\r\\n\";\n/**\r\n * AutoMeshLOD3D.runtime.js\r\n * \r\n * Background Web Worker QEM Decimator, index switching, and HLOD data generation.\r\n * GDevelop 5 3D WebGL2 Extension Runtime.\r\n */\r\n\r\n(function () {\r\n  'use strict';\r\n\r\n  if (typeof gdjs === 'undefined' || gdjs.__autoMeshLOD3D) return;\r\n\r\n  const NS = (gdjs.__autoMeshLOD3D = gdjs.__autoMeshLOD3D || {});\r\n\r\n  /**\r\n   * Worker Pool & Async Job Management\r\n   */\r\n  let workerInstance = null;\r\n  let workerBlobUrl = null;\r\n  let nextJobId = 1;\r\n  const pendingJobs = new Map();\r\n\r\n  function getOrCreateWorker() {\r\n    if (typeof Worker === 'undefined') return null;\r\n    if (workerInstance) return workerInstance;\r\n\r\n    try {\r\n      if (typeof __AUTOMESH_WORKER_CODE__ === 'string') {\r\n        const blob = new Blob([__AUTOMESH_WORKER_CODE__], { type: 'application/javascript' });\r\n        workerBlobUrl = URL.createObjectURL(blob);\r\n        workerInstance = new Worker(workerBlobUrl);\r\n        URL.revokeObjectURL(workerBlobUrl);\r\n        workerBlobUrl = null;\r\n\r\n        workerInstance.onmessage = function (e) {\r\n          const msg = e.data;\r\n          if (!msg || !msg.jobId) return;\r\n          const handler = pendingJobs.get(msg.jobId);\r\n          if (handler) {\r\n            pendingJobs.delete(msg.jobId);\r\n            if (msg.type === 'DECIMATE_COMPLETE') {\r\n              handler.resolve(msg);\r\n            } else {\r\n              handler.reject(new Error(msg.error || 'Decimation failed'));\r\n            }\r\n          }\r\n        };\r\n\r\n        workerInstance.onerror = function (err) {\r\n          workerInstance.terminate();\r\n          workerInstance = null;\r\n          for (const handler of pendingJobs.values()) handler.reject(new Error(err.message || 'Decimation worker failed'));\r\n          pendingJobs.clear();\r\n        };\r\n      }\r\n    } catch (e) {\r\n      if (workerBlobUrl) URL.revokeObjectURL(workerBlobUrl);\r\n      workerBlobUrl = null;\r\n      console.warn('[AutoMeshLOD3D] Could not initialize Web Worker, falling back to sync:', e);\r\n      workerInstance = null;\r\n    }\r\n\r\n    return workerInstance;\r\n  }\r\n\r\n  function requestDecimation(geometryData, ratios, preserveSeams = true) {\r\n    return new Promise((resolve, reject) => {\r\n      const worker = getOrCreateWorker();\r\n      const jobId = nextJobId++;\r\n\r\n      if (worker) {\r\n        pendingJobs.set(jobId, { resolve, reject });\r\n\r\n        const transferable = [];\r\n        if (geometryData.positions && geometryData.positions.buffer) transferable.push(geometryData.positions.buffer);\r\n        if (geometryData.indices && geometryData.indices.buffer) transferable.push(geometryData.indices.buffer);\r\n        if (geometryData.uvs && geometryData.uvs.buffer) transferable.push(geometryData.uvs.buffer);\r\n        if (geometryData.normals && geometryData.normals.buffer) transferable.push(geometryData.normals.buffer);\r\n\r\n        try { worker.postMessage({\r\n          type: 'DECIMATE_REQUEST',\r\n          jobId,\r\n          geometry: geometryData,\r\n          ratios,\r\n          preserveSeams,\r\n        }, transferable); } catch (error) {\r\n          pendingJobs.delete(jobId);\r\n          reject(error);\r\n        }\r\n      } else {\r\n        // Synchronous fallback via local AutoMeshDecimator\r\n        try {\r\n          const decimator = typeof self !== 'undefined' && self.AutoMeshDecimator\r\n            ? self.AutoMeshDecimator\r\n            : (typeof globalThis !== 'undefined' && globalThis.AutoMeshDecimator ? globalThis.AutoMeshDecimator : null);\r\n\r\n          if (!decimator) {\r\n            return reject(new Error('No decimator engine available.'));\r\n          }\r\n\r\n          const lodResults = decimator.decimate({\r\n            positions: geometryData.positions,\r\n            indices: geometryData.indices,\r\n            uvs: geometryData.uvs,\r\n            normals: geometryData.normals,\r\n            ratios,\r\n            preserveSeams,\r\n          });\r\n\r\n          resolve({\r\n            jobId,\r\n            lodIndices: lodResults,\r\n            originalTriangles: geometryData.indices.length / 3,\r\n            executionTimeMs: 0,\r\n          });\r\n        } catch (err) {\r\n          reject(err);\r\n        }\r\n      }\r\n    });\r\n  }\r\n\r\n  /**\r\n   * Behavior State per 3D Object Instance\r\n   */\r\n  const behaviorStates = new WeakMap();\n  const meshOwners = new WeakMap();\n  const SCENE_UNITS_PER_METRE = 100;\n\n  function rendererRoot(object) {\n    return object.get3DRendererObject?.() || object.getRenderer?.()?.getThreeObject?.() || null;\n  }\n\n  function ownedByDeformation(mesh, state) {\n    return gdjs.__geometryController3D?.isMeshOwnedByOther?.(mesh, state) || false;\n  }\n\n  function findMesh(root, state) {\n    if (!root || root.userData.__isOutline3D) return null;\n    if (root.isMesh && !root.isInstancedMesh && !Array.isArray(root.material) &&\n        !ownedByDeformation(root, state) && !meshOwners.has(root)) {\n      const geometry = root.geometry;\n      const index = geometry?.getIndex();\n      if (geometry?.getAttribute('position') && index?.count >= 3 &&\n          geometry.drawRange.start === 0 && geometry.drawRange.count >= index.count) return root;\n    }\n    for (const child of root.children) {\n      const mesh = findMesh(child, state);\n      if (mesh) return mesh;\n    }\n    return null;\n  }\n\n  function readVectors(attribute, size) {\n    if (!attribute) return undefined;\n    const values = new Float32Array(attribute.count * size);\n    for (let i = 0; i < attribute.count; i++) {\n      values[i * size] = attribute.getX(i);\n      values[i * size + 1] = attribute.getY(i);\n      if (size === 3) values[i * size + 2] = attribute.getZ(i);\n    }\n    return values;\n  }\n\n  function attributeVersion(attribute) {\n    return attribute.isInterleavedBufferAttribute ? attribute.data.version : attribute.version;\n  }\n\n  class AutoMeshLODState {\n    constructor(instance, data) {\n      this.instance = instance;\n      const number = (key, fallback) => {\n        const value = Number(instance['_get' + key]?.() ?? data[key] ?? fallback);\n        return Number.isFinite(value) && value >= 0 ? value : fallback;\n      };\n      this.lod1Distance = number('LOD1Distance', 25);\n      this.lod1Reduction = number('LOD1Reduction', 50);\n      this.lod2Distance = number('LOD2Distance', 60);\n      this.lod2Reduction = number('LOD2Reduction', 80);\n      this.shadowCutoff = number('ShadowCutoff', 40);\n      this.forcedLOD = -1;\n      this.binding = null;\n      this.currentLOD = this.originalTriangles = this.currentTriangles = 0;\n      this.isDecimationComplete = false;\n      this.isDecimating = false;\n    }\n\n    releaseMesh() {\n      const binding = this.binding;\n      if (binding) {\n        const { mesh, source, working } = binding;\n        if (mesh.geometry === working) mesh.geometry = source;\n        // MeshDeformation 1.0.2 releases our binding before it captures its base.\n        // Older builds can hold the private geometry as their restore target.\n        if (!ownedByDeformation(mesh, this)) working?.dispose();\n        if (binding.shadowSuppressed) mesh.castShadow = true;\n        meshOwners.delete(mesh);\n      }\n      this.binding = null;\n      this.currentLOD = this.originalTriangles = this.currentTriangles = 0;\n      this.isDecimationComplete = this.isDecimating = false;\n    }\n\n    initMesh(root) {\n      const mesh = findMesh(root, this);\n      if (!mesh) return;\n      const source = mesh.geometry;\n      const index = source.getIndex();\n      const position = source.getAttribute('position');\n      const binding = {\n        mesh, root, source, index, position,\n        positionVersion: attributeVersion(position), indexVersion: attributeVersion(index),\n        working: null, attributes: [], shadowSuppressed: false,\n      };\n      this.binding = binding;\n      meshOwners.set(mesh, this);\n      this.originalTriangles = this.currentTriangles = index.count / 3;\n\n      const ratio1 = Math.max(.05, Math.min(1, 1 - this.lod1Reduction / 100));\n      const ratio2 = Math.max(.02, Math.min(ratio1, 1 - this.lod2Reduction / 100));\n      const geometryData = {\n        positions: readVectors(position, 3),\n        indices: new Uint32Array(index.array),\n        uvs: readVectors(source.getAttribute('uv'), 2),\n        normals: readVectors(source.getAttribute('normal'), 3),\n      };\n      this.isDecimating = true;\n      requestDecimation(geometryData, [ratio1, ratio2], true).then(result => {\n        if (this.binding !== binding) return;\n        this.isDecimating = false;\n        if (this.bindingIsStale(root) || mesh.geometry !== source) return;\n\n        const IndexArray = position.count <= 65536 ? Uint16Array : Uint32Array;\n        for (const [level, ratio] of [[1, ratio1], [2, ratio2]]) {\n          const reduced = result.lodIndices[ratio];\n          if (reduced?.length && reduced.length < index.count) {\n            binding.attributes[level] = new THREE.BufferAttribute(new IndexArray(reduced), 1);\n          }\n        }\n        this.isDecimationComplete = true;\n      }).catch(error => {\n        if (this.binding !== binding) return;\n        this.isDecimating = false;\n        console.warn('[AutoMeshLOD3D] Decimation error:', error);\n      });\n    }\n\n    bindingIsStale(root) {\n      const { mesh, source, index, position, positionVersion, indexVersion, working } = this.binding;\n      let ancestor = mesh;\n      while (ancestor && ancestor !== root) ancestor = ancestor.parent;\n      return !ancestor || this.binding.root !== root || ownedByDeformation(mesh, this) ||\n        (mesh.geometry !== source && mesh.geometry !== working) ||\n        source.getIndex() !== index || attributeVersion(index) !== indexVersion ||\n        source.getAttribute('position') !== position || attributeVersion(position) !== positionVersion;\n    }\n\n    setLODLevel(level) {\n      if (!this.binding || this.bindingIsStale(rendererRoot(this.instance.owner))) return;\n      const binding = this.binding;\n      const target = binding.attributes[level];\n      const applied = target ? level : 0;\n      if (applied === this.currentLOD) return;\n      if (!binding.working) {\n        binding.working = binding.source.clone();\n        binding.attributes[0] = binding.working.getIndex();\n        binding.mesh.geometry = binding.working;\n      }\n      binding.working.setIndex(binding.attributes[applied]);\n      this.currentLOD = applied;\n      this.currentTriangles = binding.attributes[applied].count / 3;\n    }\n\n    step(runtimeScene) {\n      const object = this.instance.owner;\n      if (!object) return;\n      const root = rendererRoot(object);\n      if (this.binding && this.bindingIsStale(root)) this.releaseMesh();\n      if (!this.binding) this.initMesh(root);\n      if (!this.binding) return;\n      const { mesh } = this.binding;\n\n      const layer = runtimeScene.getLayer(object.getLayer?.() || '');\n      const camera = layer?.getRenderer()?.getThreeCamera?.();\n      if (!camera) {\n        if (this.forcedLOD >= 0) this.setLODLevel(this.forcedLOD);\n        return;\n      }\n\n      const inverseScale = runtimeScene.getRenderer3DInverseWorldScale?.() || .01;\n      const distance = mesh.getWorldPosition(meshPosition).distanceTo(camera.getWorldPosition(cameraPosition)) /\n        (inverseScale * SCENE_UNITS_PER_METRE);\n      if (distance > this.shadowCutoff && mesh.castShadow) {\n        mesh.castShadow = false;\n        this.binding.shadowSuppressed = true;\n      } else if (distance <= this.shadowCutoff && this.binding.shadowSuppressed) {\n        mesh.castShadow = true;\n        this.binding.shadowSuppressed = false;\n      }\n\n      const d1 = this.lod1Distance * (this.currentLOD >= 1 ? .9 : 1);\n      const d2 = Math.max(this.lod1Distance, this.lod2Distance) * (this.currentLOD >= 2 ? .9 : 1);\n      const desired = this.forcedLOD >= 0 ? this.forcedLOD : distance >= d2 ? 2 : distance >= d1 ? 1 : 0;\n      this.setLODLevel(desired);\n    }\n  }\n\n  const meshPosition = typeof THREE === 'undefined' ? null : new THREE.Vector3();\n  const cameraPosition = typeof THREE === 'undefined' ? null : new THREE.Vector3();\n\n  NS.releaseMesh = function (mesh) {\n    meshOwners.get(mesh)?.releaseMesh();\n  };\n\n  /**\r\n   * HLOD Cluster Baker Module for sector streaming\r\n   */\r\n  NS.bakeHLODCluster = async function (objectList, targetTriangleBudget = 1000) {\r\n    if (!objectList || objectList.length === 0) return null;\r\n\r\n    const mergedPositions = [];\r\n    const mergedNormals = [];\r\n    const mergedUvs = [];\r\n    const mergedIndices = [];\r\n    let vertexOffset = 0;\r\n\r\n    for (let i = 0; i < objectList.length; i++) {\r\n      const obj = objectList[i];\r\n      if (!obj) continue;\r\n\r\n      const threeObj = rendererRoot(obj);\r\n      if (!threeObj) continue;\r\n\r\n      threeObj.updateWorldMatrix(true, true);\r\n\r\n      threeObj.traverse((child) => {\r\n        if (child.isMesh && child.geometry && !child.userData.__isOutline3D) {\r\n          const geo = child.geometry;\r\n          const posAttr = geo.getAttribute('position');\r\n          const normAttr = geo.getAttribute('normal');\r\n          const uvAttr = geo.getAttribute('uv');\r\n          const indexAttr = geo.getIndex();\r\n\r\n          if (!posAttr || !indexAttr) return;\r\n\r\n          const matrix = child.matrixWorld;\r\n\r\n          for (let v = 0; v < posAttr.count; v++) {\r\n            const x = posAttr.getX(v);\r\n            const y = posAttr.getY(v);\r\n            const z = posAttr.getZ(v);\r\n\r\n            // Transform to world space\r\n            if (matrix && matrix.elements) {\r\n              const e = matrix.elements;\r\n              const tx = e[0] * x + e[4] * y + e[8] * z + e[12];\r\n              const ty = e[1] * x + e[5] * y + e[9] * z + e[13];\r\n              const tz = e[2] * x + e[6] * y + e[10] * z + e[14];\r\n              mergedPositions.push(tx, ty, tz);\r\n            } else {\r\n              mergedPositions.push(x, y, z);\r\n            }\r\n\r\n            if (normAttr) {\r\n              mergedNormals.push(normAttr.getX(v), normAttr.getY(v), normAttr.getZ(v));\r\n            } else {\r\n              mergedNormals.push(0, 1, 0);\r\n            }\r\n\r\n            if (uvAttr) {\r\n              mergedUvs.push(uvAttr.getX(v), uvAttr.getY(v));\r\n            } else {\r\n              mergedUvs.push(0, 0);\r\n            }\r\n          }\r\n\r\n          for (let idx = 0; idx < indexAttr.count; idx++) {\r\n            mergedIndices.push(indexAttr.getX(idx) + vertexOffset);\r\n          }\r\n\r\n          vertexOffset += posAttr.count;\r\n        }\r\n      });\r\n    }\r\n\r\n    if (mergedIndices.length === 0) return null;\r\n\r\n    const totalTris = mergedIndices.length / 3;\r\n    const targetRatio = Math.min(1.0, Math.max(0.01, targetTriangleBudget / totalTris));\r\n\r\n    const geometryData = {\r\n      positions: new Float32Array(mergedPositions),\r\n      indices: new Uint32Array(mergedIndices),\r\n      uvs: new Float32Array(mergedUvs),\r\n      normals: new Float32Array(mergedNormals),\r\n    };\r\n\r\n    const decimation = await requestDecimation({\r\n      positions: geometryData.positions.slice(),\r\n      indices: geometryData.indices,\r\n      uvs: geometryData.uvs.slice(),\r\n      normals: geometryData.normals.slice(),\r\n    }, [targetRatio], true);\r\n    return {\r\n      positions: geometryData.positions,\r\n      normals: geometryData.normals,\r\n      uvs: geometryData.uvs,\r\n      indices: decimation.lodIndices[targetRatio],\r\n      originalTriangles: totalTris,\r\n      decimatedTriangles: decimation.lodIndices[targetRatio].length / 3,\r\n    };\r\n  };\r\n\r\n  NS.getState = function (behavior) {\r\n    if (!behavior) return null;\r\n    let state = behaviorStates.get(behavior);\r\n    if (!state) {\r\n      state = new AutoMeshLODState(behavior, behavior._data || {});\r\n      behaviorStates.set(behavior, state);\r\n    }\r\n    return state;\r\n  };\r\n\r\n  NS.AutoMeshLODState = AutoMeshLODState;\r\n  NS.releaseBehavior = function (behavior) {\r\n    behaviorStates.get(behavior)?.releaseMesh();\r\n  };\r\n})();\r\n\n}\nconst __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "doStepPostEvents",
+          "fullName": "Post-events step",
+          "sentence": "",
+          "description": "Evaluates camera distance and switches triangle indices.",
+          "functionType": "Action",
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "private": true,
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\nstate.step(runtimeScene);",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "On Destroyed",
+          "sentence": "",
+          "description": "Cleans up LOD buffer attributes.",
+          "functionType": "Action",
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "private": true,
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\nAML.releaseBehavior(behavior);",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDeActivate",
+          "fullName": "On Deactivate",
+          "sentence": "",
+          "description": "Restores the mesh while the behavior is inactive.",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\nAML.releaseBehavior(behavior);",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetLODDistance",
+          "fullName": "Set LOD distance",
+          "sentence": "Set LOD distance on _PARAM0_ (Level: _PARAM1_, Distance: _PARAM2_)",
+          "description": "Dynamically updates the transition distance in meters for a specific LOD tier (1 or 2).",
+          "functionType": "Action",
+          "group": "LOD Control",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            },
+            {
+              "name": "Level",
+              "type": "expression",
+              "description": "LOD Level (1 or 2)",
+              "defaultValue": "1"
+            },
+            {
+              "name": "Distance",
+              "type": "expression",
+              "description": "Transition distance in meters (e.g. 35.0)",
+              "defaultValue": "35.0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\nconst lvl = Number(eventsFunctionContext.getArgument(\"Level\"));\nconst dist = Number(eventsFunctionContext.getArgument(\"Distance\"));\nif (!Number.isFinite(dist) || dist < 0) return;\nif (lvl === 1) state.lod1Distance = dist;\nelse if (lvl === 2) state.lod2Distance = dist;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ForceLODLevel",
+          "fullName": "Force LOD level override",
+          "sentence": "Force LOD level on _PARAM0_ to _PARAM1_",
+          "description": "Manually overrides the active LOD level (-1 = Auto, 0 = Base/Full, 1 = LOD1, 2 = LOD2).",
+          "functionType": "Action",
+          "group": "LOD Control",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            },
+            {
+              "name": "Level",
+              "type": "expression",
+              "description": "LOD tier (-1 for Auto, 0 for Base, 1 for LOD1, 2 for LOD2)",
+              "defaultValue": "-1"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\nconst lvl = Number(eventsFunctionContext.getArgument(\"Level\"));\nif (![-1, 0, 1, 2].includes(lvl)) return;\nstate.forcedLOD = lvl;\nif (lvl >= 0) state.setLODLevel(lvl);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "BakeHLODCluster",
+          "fullName": "Generate HLOD data (legacy)",
+          "sentence": "Generate legacy HLOD data for the scene using _PARAM0_",
+          "description": "Runs the scene mesh data generator and discards the result. This legacy action does not create or update a visible proxy.",
+          "functionType": "Action",
+          "group": "HLOD Tools",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            },
+            {
+              "name": "TriangleBudget",
+              "type": "expression",
+              "description": "Target triangle count budget for cluster (e.g. 1000)",
+              "defaultValue": "1000"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\nconst budget = Number(eventsFunctionContext.getArgument(\"TriangleBudget\")) || 1000;\nconst sceneObjects = runtimeScene.getAdhocListOfAllInstances ? runtimeScene.getAdhocListOfAllInstances() : [];\nAML.bakeHLODCluster(sceneObjects, budget).catch(error => console.warn('[AutoMeshLOD3D] HLOD build failed:', error));\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsLODLevel",
+          "fullName": "Is LOD level active",
+          "sentence": "Is LOD level active on _PARAM0_ (Level: _PARAM1_)",
+          "description": "Checks if the object is currently rendering at the specified LOD level (0, 1, or 2).",
+          "functionType": "Condition",
+          "group": "LOD Control",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            },
+            {
+              "name": "Level",
+              "type": "expression",
+              "description": "LOD level to check (0, 1, or 2)",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\nconst lvl = Number(eventsFunctionContext.getArgument(\"Level\"));\neventsFunctionContext.returnValue = state ? state.currentLOD === lvl : false;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsDecimationComplete",
+          "fullName": "Is background decimation complete",
+          "sentence": "Is background decimation complete on _PARAM0_",
+          "description": "Returns true once the background Web Worker finishes generating index buffers.",
+          "functionType": "Condition",
+          "group": "LOD Control",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\neventsFunctionContext.returnValue = state ? state.isDecimationComplete : false;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentLODLevel",
+          "fullName": "Current LOD level",
+          "sentence": "Get current LOD level on _PARAM0_",
+          "description": "Returns the active LOD level index (0 = Base, 1 = LOD1, 2 = LOD2).",
+          "functionType": "Expression",
+          "group": "LOD Info",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\neventsFunctionContext.returnValue = state ? state.currentLOD : 0;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentTriangleCount",
+          "fullName": "Current triangle count",
+          "sentence": "Get live rendered triangle count on _PARAM0_",
+          "description": "Returns the number of triangles currently being rendered for this model.",
+          "functionType": "Expression",
+          "group": "LOD Info",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\neventsFunctionContext.returnValue = state ? state.currentTriangles : 0;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "OriginalTriangleCount",
+          "fullName": "Original triangle count",
+          "sentence": "Get original baseline triangle count on _PARAM0_",
+          "description": "Returns the un-decimated baseline triangle count of the base 3D model.",
+          "functionType": "Expression",
+          "group": "LOD Info",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "AutoMeshLOD3D::AutoMeshLOD3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __amlObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __amlObjects.length ? __amlObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__autoMeshLOD3D) return;\nconst AML = gdjs.__autoMeshLOD3D;\nconst state = AML.getState(behavior);\neventsFunctionContext.returnValue = state ? state.originalTriangles : 0;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsFunctions": [],
+  "globalVariables": [],
+  "sceneVariables": []
+}

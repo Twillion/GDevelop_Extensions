@@ -24,20 +24,20 @@ built and measured.
 
 | Phase | State | Blocked on |
 | :--- | :--- | :--- |
-| **0** Baseline | **Partial** — metrics, harness, **scenes 2, 3 and 4** | scene 1 (Phase 8 only) not built; GPU-pass timing unavailable (§0.4) |
+| **0** Baseline | **Complete** — metrics, harness, **all four scenes** | GPU-pass timing unavailable (§0.4) |
 | **1** Composition | Landed (§1.9) | §1.10 still owes a GDevelop preview check and the editor re-import case |
 | **2** Specular AA | Landed (§2.9) | — |
 | **3** LUT | Landed (§3.9) | — |
-| **4** Fog | **Cancelled** — AdvancedWeather3D covers it | — |
+| **4** Fog | **Cancelled** — at the author’s direction | — |
 | **5** Blue noise | **GTAO half complete (§5.9) — the answer is "no"** | SSR half not done; §5.1 explains why it is a different question |
 | **6** TAA / SSGI | Deferred by design; §6 records what reopens it | — |
 | **7** MSAA spike | **Complete (§7.9)**; the memory guard it asked for is **built (§7.10)** | — |
-| **8** Radiance Cascades | Not started | scene 1, **and an offline path tracer matched per §8** |
+| **8** Radiance Cascades | Not started | **an offline path tracer matched per §8** — scenes no longer block it; §0.10 removes §11's light-unit doubt |
 
-**Scenes 3 and 4 are built and validated** (`demos/bench/test-scene-emitter.mjs`,
-`test-scene-foliage.mjs`). Only **scene 1** (Cornell box) remains absent, and it gates Phase 8 only.
-A stub for it would be worse than its absence, because a gate would appear to have been evaluated
-(§0.2).
+**All four §0.2 scenes are built and validated.** Scene 1 (`test-scene-cornell.mjs`), scene 2,
+scene 3 (`test-scene-emitter.mjs`) and scene 4 (`test-scene-foliage.mjs`). Each test requires its
+scene to *exhibit* what depends on it, not merely to render. **Phase 0 is complete** apart from
+GPU-pass timing, which §0.4 records as unavailable.
 
 **Phase 7 is done and its answer is recorded in §7.9.** Multisampled depth resolves correctly on
 both SwiftShader and an AMD GPU, and 4x MSAA cuts geometric-edge temporal error 71.6% on scene 4's
@@ -56,7 +56,9 @@ with every pass enabled, CinematicPostFX3D alone occupies **109.4 MB of §0.1's 
 any multisampling**, leaving 18 MB for everything else in a project. That is a budget problem in the
 shipped configuration and it is not caused by anything in this plan.
 
-**Recommended next step: scene 1**, the last unbuilt infrastructure, which gates Phase 8 alone.
+**Recommended next step: the offline path tracer §8 requires.** It is now the only thing between
+the plan and Phase 8 — and §0.10 has removed the reason §11 gave for doubting it can be matched, by
+measuring GDevelop's actual light falloff and publishing it in scene 1's parity manifest.
 
 **Hold Phase 8.** It needs a new baked albedo/emission volume — the existing SDF is single-channel
 distance and carries no radiance — and §11 states that if the offline reference cannot be matched
@@ -65,7 +67,7 @@ phase needs a different acceptance basis before starting.
 
 ### Constraint: MaterialMaster is being worked on elsewhere
 
-**Do not edit `3D/MaterialMaster/` while that work is in flight.** This costs the plan nothing:
+**Do not edit `Materials/MaterialMaster/` while that work is in flight.** This costs the plan nothing:
 per §10's table, only Phases 1 and 2 touch MaterialMaster and both have landed. Phases 5 and 7 are
 CinematicPostFX3D, Phase 8 is AdvancedLighting3D, Phase 0 is `demos/` only.
 
@@ -149,11 +151,12 @@ evaluated.
 | `run-specular-aa.mjs` | Section 2's four-way acceptance comparison |
 | `run-sigma-sweep.mjs` | SIGMA2 sweep against the supersampled reference |
 | **Scene 3 — interior with a bright emitter** | **Built.** A closed room at GDEVELOP PIXEL SCALE (900x520x760 units), polished metal floor, pillars and a slab making floor-contact junctions, and a small bright point emitter. `test-scene-emitter.mjs` validates that it renders, that it is genuinely enclosed (**100% of camera rays hit geometry at every frame of the path**, raycast rather than inferred from background pixels — its corners are almost as dark as its background), that **GTAO does real work (RMSE 6.90 vs off, 45.6% of pixels darkened and 0.0% brightened)**, that **SSR does real work (RMSE 13.23 vs off)**, and that the emitter produces the steep radial falloff §0.3's ringing metric is sampled along (**span 98.1, collapsing to 0.4 with the emitter removed**). |
-| Scene 1 | **Not built.** `benchBuild` throws by name rather than rendering a stand-in |
+| **Scene 1 — Cornell-ish box** | **Built.** Classic 555-unit dimensions, Lambertian throughout, red and green walls, two blocks, a single point light, no ambient. `test-scene-cornell.mjs` validates enclosure, that the coloured walls are strongly saturated, that the **receiving surfaces are colour-neutral under direct light** (chroma 0 on the back wall and ceiling — so any later tint is attributable to bounce), that **11.6% of the frame receives no direct light at all** (the blocks' camera-facing sides, where indirect light shows most), and that its parity manifest's declared light falloff **matches the shader that actually ran**. See §0.10. |
 | `run-msaa.mjs` | Phase 7 item 4: MSAA / SMAA / Phase 2 across scenes 2 and 4, plus the §0.1 memory arithmetic |
 | Post-FX in the bench | `postfx: {...}` splices the **shipped** `CinematicPostFXPass` into the chain where GDevelop splices it — before SMAA and OutputPass — driven through a stub layer renderer. Phase 5 measures the sampling inside GTAO and SSR, so it has to run those passes and not a reimplementation of them. The build result reports `postFxDepthAttached` so a runner can refuse a GTAO or SSR number from a pass whose depth reads were all 0.0. |
 | Stationary camera | `stationary: true` freezes the path at its midpoint, for §5's stationary column and §0.3's raw temporal delta. |
-| `benchRaycastCoverage` | Fraction of camera rays that hit geometry, on a grid across the frustum. How "it is an interior" is proved rather than assumed: a background-colour pixel test cannot tell an opening from a dark corner. |
+| `benchRaycastCoverage` | Fraction of camera rays that hit geometry, on a grid across the frustum, plus the NDC of the misses. How "it is an interior" is proved rather than assumed: a background-colour pixel test cannot tell an opening from a dark corner. It updates world matrices first — without that it raycasts a scene whose meshes are all still stacked at the origin, which reported a false 100% for scene 3 and a false 50% for scene 1. |
+| `benchFrameRGB`, `benchSceneSpec`, `benchSceneDump` | Colour frames (scene 1 measures chroma, which luminance cannot see), the reference-parity manifest of §0.10, and a world-space bounding box per mesh for diagnosing coverage failures. |
 | Composer render path | `path: 'composer'` builds GDevelop's actual chain (EffectComposer → RenderPass → [SMAAPass] → OutputPass) instead of rendering to the canvas. The canvas path is still the default, so every number recorded before Phase 7 comes out of unchanged code. Composer configurations are only ever compared against a composer reference — OutputPass's tone mapping and colour conversion are a systematic difference, and differencing across it would measure the chain rather than the technique. |
 | Backend switch | `CHROME_ANGLE=d3d11` runs the same page on the real GPU. SwiftShader stays the default because it is deterministic, but it is a software rasteriser and pays for multisampling per sample in a way hardware does not, so a SwiftShader cost number and a GPU cost number must never share a column. |
 
@@ -178,6 +181,50 @@ so the reference structurally contains *less* screen-space filtering than any 1x
 RMSE in favour of less filtering. It does not invalidate the comparison, since all configurations
 are measured against the same reference, but it means "RMSE rises" should be read as "drifts from a
 higher-resolution rendering of itself", not as proof of a visual defect.
+
+### 0.10 The light-unit blocker §11 warns about, measured
+
+§11 says that if the offline reference cannot be matched on light units — "including the
+legacy-lights PI factor" — Phase 8's RMSE gates are **not usable at all**. Building scene 1 turned
+that from a caution into a measured fact, and it is worse than a PI factor.
+
+**GDevelop sets `useLegacyLights = true` unconditionally** (`runtimegame-pixi-renderer.js`), while
+a bare three r160 renderer defaults it to **false**. Under that flag three compiles this branch:
+
+```glsl
+float getDistanceAttenuation( lightDistance, cutoffDistance, decayExponent ) {
+  #if defined ( LEGACY_LIGHTS )
+    if ( cutoffDistance > 0.0 && decayExponent > 0.0 ) {
+      return pow( saturate( - lightDistance / cutoffDistance + 1.0 ), decayExponent );
+    }
+    return 1.0;
+  #else
+    float distanceFalloff = 1.0 / max( pow( lightDistance, decayExponent ), 0.01 );
+    ...
+  #endif
+}
+```
+
+Two consequences, both of which would have silently invalidated a Phase 8 comparison:
+
+1. **A point light with `distance = 0` has no falloff whatsoever.** The branch returns 1.0. Scene 1
+   first rendered as a flat white box that did not respond to a tenfold change in light intensity,
+   because every surface was being lit as though it sat at the light.
+2. **With a cutoff set, the falloff is a windowed polynomial, not inverse-square.** A path tracer
+   using physical `1/d²` would not be off by a constant — it would be off by a *shape*, and no
+   exposure adjustment could reconcile the two.
+
+**What scene 1 does about it.** `benchSceneSpec()` publishes the whole configuration in
+machine-readable form — camera, Lambertian albedos, light position, intensity, cutoff, decay, the
+`legacyLights` flag read off the *renderer* rather than off the scene's request, and the
+attenuation formula verbatim. `test-scene-cornell.mjs` then **measures** that formula instead of
+asserting the string: doubling the cutoff changes a probe at a known distance by 1.2715 where the
+declared legacy formula predicts 1.2779 and physical inverse-square predicts 1.0034. The two
+candidate laws are required to predict clearly different ratios, so the check is known to
+discriminate.
+
+This does not unblock Phase 8 — §8 still needs the offline path tracer itself. It removes the
+reason §11 gave for doubting that such a tracer could ever be matched.
 
 ---
 
@@ -615,9 +662,8 @@ expected to be negligible, but that is an expectation and not a measurement.
 
 ## 4. Analytic height fog — CANCELLED
 
-**Cancelled 2026-09-12 at the author's direction: fog is covered by the separate AdvancedWeather3D
-extension.** Nothing in this phase will be built in AdvancedLighting3D. The existing fog actions
-there are untouched; if they later need deprecating that is its own decision, not this phase.
+**Cancelled 2026-09-12 at the author's direction. The separate weather extension originally cited here was removed on 2026-11-25.** Nothing in this phase will be built in AdvancedLighting3D. The disconnected fog
+runtime setters/settings were subsequently removed in 4.3.0 on 2026-11-24 at the user's request.
 
 The original text is kept below for reference only.
 
@@ -821,8 +867,8 @@ re-litigated.
 **Run it:**
 
 ```
-node 3D/CinematicPostFX3D/test-msaa-webgl.mjs          # items 1-3, framebuffer level
-CHROME_ANGLE=d3d11 node 3D/CinematicPostFX3D/test-msaa-webgl.mjs
+node Effects/CinematicPostFX3D/test-msaa-webgl.mjs          # items 1-3, framebuffer level
+CHROME_ANGLE=d3d11 node Effects/CinematicPostFX3D/test-msaa-webgl.mjs
 node demos/bench/run-msaa.mjs                          # item 4, quality and cost
 CHROME_ANGLE=d3d11 node demos/bench/run-msaa.mjs
 ```
@@ -944,7 +990,7 @@ hardware speed.
 
 ### 7.10 The memory guard §7.9 asked for — built
 
-**Run it:** `node 3D/CinematicPostFX3D/test-memory-budget.mjs`
+**Run it:** `node Effects/CinematicPostFX3D/test-memory-budget.mjs`
 
 §7.9 closed by saying the guard, not the multisampling, was the real work. It exists now.
 `ensureComposerDepth` no longer takes `msaaSamples` at face value: it asks `grantMsaaSamples()` what
@@ -1252,7 +1298,7 @@ whole optional features before compilation rather than failing to link, finite-c
 slot selection and map invalidation, and a screen-coverage-driven update throttle. The Sun's cascades
 are likewise rendered by this extension rather than borrowed from Three. The original specification,
 now partly historical, is in
-[../AdvancedLighting3D/LOCAL_SHADOW_MAPS_PLAN.md](../AdvancedLighting3D/LOCAL_SHADOW_MAPS_PLAN.md).
+[../AdvancedLighting3D/LOCAL_SHADOW_MAPS_PLAN.md](../Lighting/AdvancedLighting3D/LOCAL_SHADOW_MAPS_PLAN.md).
 It borrows §0.1's hardware floor and memory ceiling and §0.3's measurement method directly.
 
 ## 11. Open questions before coding

@@ -1,0 +1,663 @@
+{
+  "name": "MaterialRimGlow3D",
+  "fullName": "Material 3D: Rim Glow",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Adds an additive view-dependent Fresnel rim glow to 3D object silhouettes on Material 3D Core.",
+  "description": "**Material 3D: Rim Glow** adds an additive Fresnel silhouette edge emission directly into standard materials.\n\n### Features\n- **Additive Fresnel Glow:** Brightens grazing silhouette edges without blowing out the central diffuse albedo.\n- **Normal-Map Aware:** Highlights fine surface curvature from normal maps.\n- **Zero-Recompile Animation:** Intensity, color, and power are uniforms that update every frame with zero shader recompilations.\n- **ShaderChain Integration:** Injects at Band 630 alongside base emissive maps and Emissive Pulse.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icmltQmciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxNDA3MjciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI3MCUiIHN0b3AtY29sb3I9IiMxZTBiMzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGEwMzE0Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJyaW1HbG93IiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjcwJSIgc3RvcC1jb2xvcj0iI2I0MTRmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iODglIiBzdG9wLWNvbG9yPSIjYjQxNGZmIiBzdG9wLW9wYWNpdHk9IjAuOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMDg0ZmYiIHN0b3Atb3BhY2l0eT0iMSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iY29yZVNwaGVyZSIgY3g9IjQwJSIgY3k9IjM4JSIgcj0iNDglIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJhMTY0ZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iIzEzMDgyOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwODAzMTIiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSJ1cmwoI3JpbUJnKSIvPgogIDwhLS0gQ2VudHJhbCAzRCBzcGhlcmUgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjIiIGZpbGw9InVybCgjY29yZVNwaGVyZSkiLz4KICA8IS0tIEZyZXNuZWwgUmltIEdsb3cgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjIiIGZpbGw9InVybCgjcmltR2xvdykiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA4NGZmIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC45Ii8+CiAgPCEtLSBPdXRlciBhdXJhIC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNDE0ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zNSIvPgo8L3N2Zz4K",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0icmltQmciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxNDA3MjciLz4KICAgICAgPHN0b3Agb2Zmc2V0PSI3MCUiIHN0b3AtY29sb3I9IiMxZTBiMzgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGEwMzE0Ii8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJyaW1HbG93IiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjcwJSIgc3RvcC1jb2xvcj0iI2I0MTRmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iODglIiBzdG9wLWNvbG9yPSIjYjQxNGZmIiBzdG9wLW9wYWNpdHk9IjAuOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlMDg0ZmYiIHN0b3Atb3BhY2l0eT0iMSIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iY29yZVNwaGVyZSIgY3g9IjQwJSIgY3k9IjM4JSIgcj0iNDglIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJhMTY0ZCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iIzEzMDgyOSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwODAzMTIiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSJ1cmwoI3JpbUJnKSIvPgogIDwhLS0gQ2VudHJhbCAzRCBzcGhlcmUgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjIiIGZpbGw9InVybCgjY29yZVNwaGVyZSkiLz4KICA8IS0tIEZyZXNuZWwgUmltIEdsb3cgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjIiIGZpbGw9InVybCgjcmltR2xvdykiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTA4NGZmIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC45Ii8+CiAgPCEtLSBPdXRlciBhdXJhIC0tPgogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNDE0ZmYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4zNSIvPgo8L3N2Zz4K",
+  "tags": [
+    "3D",
+    "material",
+    "fresnel",
+    "rim light",
+    "glow",
+    "silhouette",
+    "halo",
+    "shader"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// RimGlowMaterial3D.runtime.js — Fresnel Rim Glow contributor for Material 3D Suite.\n// Adds view-dependent silhouette edge emission via ShaderChain Band 630.\n\nif (typeof THREE !== 'undefined' && !gdjs.__rimGlowMaterial3D) {\n  gdjs.__rimGlowMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '180;20;255').split(';');\n      var r = clamp(finite(parts[0], 180), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 20), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 255), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:       b._getEnabled       ? !!b._getEnabled() : true,\n        glowColor:     b._getGlowColor     ? String(b._getGlowColor()) : '180;20;255',\n        intensity:     clamp(finite(b._getIntensity ? b._getIntensity() : 2.0, 2.0), 0, 20),\n        power:         clamp(finite(b._getPower ? b._getPower() : 3.0, 3.0), 0.1, 20),\n        targetMode:    b._getTargetMode    ? String(b._getTargetMode()) : 'All materials',\n        materialIndex: b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\n        materialName:  b._getMaterialName  ? String(b._getMaterialName()) : '',\n        meshName:      b._getMeshName      ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__rimGlowState) {\n        b.__rimGlowState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          cachedColor: new THREE.Color(180/255, 20/255, 255/255)\n        };\n      }\n      return b.__rimGlowState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 630 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dRimGlow;\n      if (!s || !s.uniforms) throw new Error('RimGlow state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      shader.fragmentShader =\n        'uniform vec3 uM3DRimColor;\\n' +\n        'uniform float uM3DRimIntensity;\\n' +\n        'uniform float uM3DRimPower;\\n' +\n        shader.fragmentShader;\n\n      if (shader.fragmentShader.indexOf('#include <emissivemap_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <emissivemap_fragment>',\n          [\n            '#include <emissivemap_fragment>',\n            'if (uM3DRimIntensity > 0.0) {',\n            '  vec3 _m3dViewDir = normalize(-vViewPosition);',\n            '  float _m3dDotNV = clamp(dot(normal, _m3dViewDir), 0.0, 1.0);',\n            '  float _m3dRim = pow(1.0 - _m3dDotNV, max(0.01, uM3DRimPower));',\n            '  totalEmissiveRadiance += uM3DRimColor * (_m3dRim * uM3DRimIntensity);',\n            '}'\n          ].join('\\n')\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          [\n            '#include <dithering_fragment>',\n            'if (uM3DRimIntensity > 0.0) {',\n            '  vec3 _m3dViewDir = normalize(-vViewPosition);',\n            '  float _m3dDotNV = clamp(dot(normal, _m3dViewDir), 0.0, 1.0);',\n            '  float _m3dRim = pow(1.0 - _m3dDotNV, max(0.01, uM3DRimPower));',\n            '  gl_FragColor.rgb += uM3DRimColor * (_m3dRim * uM3DRimIntensity);',\n            '}'\n          ].join('\\n')\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'rim-glow',\n        chunk: 'emissivemap_fragment',\n        order: 630,\n        isActive: function (m) {\n          return !!(m && m.__m3dRimGlow && m.__m3dRimGlow.enabled &&\n                    m.__m3dRimGlow.uniforms && m.__m3dRimGlow.uniforms.uM3DRimIntensity.value > 0);\n        },\n        key: function (m) {\n          return m.__m3dRimGlow && m.__m3dRimGlow.enabled ? 'rim-glow-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.glowColor);\n      return {\n        uM3DRimColor:     { value: col },\n        uM3DRimIntensity: { value: params.enabled ? params.intensity : 0.0 },\n        uM3DRimPower:     { value: params.power }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      parseColor(params.glowColor, u.uM3DRimColor.value);\n      u.uM3DRimIntensity.value = params.enabled ? params.intensity : 0.0;\n      u.uM3DRimPower.value = params.power;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dRimGlow;\n      if (!mat.__m3dRimGlow) {\n        mat.__m3dRimGlow = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dRimGlow.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dRimGlow.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dRimGlow) {\n        mat.__m3dRimGlow.enabled = false;\n        if (mat.__m3dRimGlow.uniforms) {\n          mat.__m3dRimGlow.uniforms.uM3DRimIntensity.value = 0.0;\n        }\n        delete mat.__m3dRimGlow;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'rim-glow',\n          order: 630,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dRimGlow && mat.__m3dRimGlow.uniforms) {\n          syncUniforms(mat.__m3dRimGlow.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "RimGlowMaterial3D",
+      "fullName": "Material 3D: Rim Glow",
+      "description": "Adds an additive view-dependent Fresnel rim glow to 3D object silhouettes for sci-fi shields, mystical auras, and dramatic backlighting.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable rim glow.",
+          "value": "true",
+          "group": "Rim Glow"
+        },
+        {
+          "name": "GlowColor",
+          "type": "Color",
+          "label": "Glow color",
+          "description": "Color of the Fresnel rim silhouette (default violet: 180;20;255).",
+          "value": "180;20;255",
+          "group": "Rim Glow"
+        },
+        {
+          "name": "Intensity",
+          "type": "Number",
+          "label": "Intensity",
+          "description": "Brightness of the rim glow (0 to 10).",
+          "value": "2.0",
+          "group": "Rim Glow"
+        },
+        {
+          "name": "Power",
+          "type": "Number",
+          "label": "Fresnel power",
+          "description": "Falloff sharpness of the edge glow (0.5 to 10). Higher values produce a thinner rim.",
+          "value": "3.0",
+          "group": "Rim Glow"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object to apply to.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material slot index",
+          "description": "Used when Target mode is \"Material index\". 0 is first slot.",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Used when Target mode is \"Material name\". Matches authored .glb material name.",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Used when Target mode is \"Mesh name\". Matches authored .glb mesh node name.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// RimGlowMaterial3D.runtime.js — Fresnel Rim Glow contributor for Material 3D Suite.\n// Adds view-dependent silhouette edge emission via ShaderChain Band 630.\n\nif (typeof THREE !== 'undefined' && !gdjs.__rimGlowMaterial3D) {\n  gdjs.__rimGlowMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '180;20;255').split(';');\n      var r = clamp(finite(parts[0], 180), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 20), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 255), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:       b._getEnabled       ? !!b._getEnabled() : true,\n        glowColor:     b._getGlowColor     ? String(b._getGlowColor()) : '180;20;255',\n        intensity:     clamp(finite(b._getIntensity ? b._getIntensity() : 2.0, 2.0), 0, 20),\n        power:         clamp(finite(b._getPower ? b._getPower() : 3.0, 3.0), 0.1, 20),\n        targetMode:    b._getTargetMode    ? String(b._getTargetMode()) : 'All materials',\n        materialIndex: b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\n        materialName:  b._getMaterialName  ? String(b._getMaterialName()) : '',\n        meshName:      b._getMeshName      ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__rimGlowState) {\n        b.__rimGlowState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          cachedColor: new THREE.Color(180/255, 20/255, 255/255)\n        };\n      }\n      return b.__rimGlowState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 630 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dRimGlow;\n      if (!s || !s.uniforms) throw new Error('RimGlow state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      shader.fragmentShader =\n        'uniform vec3 uM3DRimColor;\\n' +\n        'uniform float uM3DRimIntensity;\\n' +\n        'uniform float uM3DRimPower;\\n' +\n        shader.fragmentShader;\n\n      if (shader.fragmentShader.indexOf('#include <emissivemap_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <emissivemap_fragment>',\n          [\n            '#include <emissivemap_fragment>',\n            'if (uM3DRimIntensity > 0.0) {',\n            '  vec3 _m3dViewDir = normalize(-vViewPosition);',\n            '  float _m3dDotNV = clamp(dot(normal, _m3dViewDir), 0.0, 1.0);',\n            '  float _m3dRim = pow(1.0 - _m3dDotNV, max(0.01, uM3DRimPower));',\n            '  totalEmissiveRadiance += uM3DRimColor * (_m3dRim * uM3DRimIntensity);',\n            '}'\n          ].join('\\n')\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          [\n            '#include <dithering_fragment>',\n            'if (uM3DRimIntensity > 0.0) {',\n            '  vec3 _m3dViewDir = normalize(-vViewPosition);',\n            '  float _m3dDotNV = clamp(dot(normal, _m3dViewDir), 0.0, 1.0);',\n            '  float _m3dRim = pow(1.0 - _m3dDotNV, max(0.01, uM3DRimPower));',\n            '  gl_FragColor.rgb += uM3DRimColor * (_m3dRim * uM3DRimIntensity);',\n            '}'\n          ].join('\\n')\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'rim-glow',\n        chunk: 'emissivemap_fragment',\n        order: 630,\n        isActive: function (m) {\n          return !!(m && m.__m3dRimGlow && m.__m3dRimGlow.enabled &&\n                    m.__m3dRimGlow.uniforms && m.__m3dRimGlow.uniforms.uM3DRimIntensity.value > 0);\n        },\n        key: function (m) {\n          return m.__m3dRimGlow && m.__m3dRimGlow.enabled ? 'rim-glow-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.glowColor);\n      return {\n        uM3DRimColor:     { value: col },\n        uM3DRimIntensity: { value: params.enabled ? params.intensity : 0.0 },\n        uM3DRimPower:     { value: params.power }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      parseColor(params.glowColor, u.uM3DRimColor.value);\n      u.uM3DRimIntensity.value = params.enabled ? params.intensity : 0.0;\n      u.uM3DRimPower.value = params.power;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dRimGlow;\n      if (!mat.__m3dRimGlow) {\n        mat.__m3dRimGlow = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dRimGlow.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dRimGlow.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dRimGlow) {\n        mat.__m3dRimGlow.enabled = false;\n        if (mat.__m3dRimGlow.uniforms) {\n          mat.__m3dRimGlow.uniforms.uM3DRimIntensity.value = 0.0;\n        }\n        delete mat.__m3dRimGlow;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'rim-glow',\n          order: 630,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dRimGlow && mat.__m3dRimGlow.uniforms) {\n          syncUniforms(mat.__m3dRimGlow.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__rimGlowMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__rimGlowMaterial3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__rimGlowMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__rimGlowMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set rim glow enabled",
+          "sentence": "Set _PARAM0_ rim glow enabled to _PARAM2_",
+          "description": "Change rim glow enabled.",
+          "functionType": "Action",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "rim glow enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetGlowColor",
+          "fullName": "Set glow color",
+          "sentence": "Set _PARAM0_ glow color to _PARAM2_",
+          "description": "Change glow color.",
+          "functionType": "Action",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "glow color"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setGlowColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetIntensity",
+          "fullName": "Set glow intensity",
+          "sentence": "Set _PARAM0_ glow intensity to _PARAM2_",
+          "description": "Change glow intensity.",
+          "functionType": "Action",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "glow intensity"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setIntensity(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPower",
+          "fullName": "Set Fresnel power",
+          "sentence": "Set _PARAM0_ Fresnel power to _PARAM2_",
+          "description": "Change Fresnel power.",
+          "functionType": "Action",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Fresnel power"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPower(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Change target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Change material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Change material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Change mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__rimGlowMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__rimGlowMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ rim glow is enabled",
+          "description": "True if rim glow is enabled on this object.",
+          "functionType": "Condition",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsActive",
+          "fullName": "Is actively glowing",
+          "sentence": "_PARAM0_ is actively glowing",
+          "description": "True if rim glow is currently active and visible on any material of this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__rimGlowMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__rimGlowMaterial3D.stateOf(b);\n    if (s && s.state === \"Ready\" && s.materials && s.materials.size > 0) {\n      s.materials.forEach(function(m) {\n        if (m.__m3dRimGlow && m.__m3dRimGlow.enabled && m.__m3dRimGlow.uniforms && m.__m3dRimGlow.uniforms.uM3DRimIntensity.value > 0) r = true;\n      });\n    }\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Intensity",
+          "fullName": "Rim intensity",
+          "sentence": "",
+          "description": "Current rim glow intensity.",
+          "functionType": "Expression",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 2.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getIntensity) r = Number(b._getIntensity());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Power",
+          "fullName": "Fresnel power",
+          "sentence": "",
+          "description": "Current Fresnel rim exponent.",
+          "functionType": "Expression",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 3.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getPower) r = Number(b._getPower());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "GlowColor",
+          "fullName": "Glow color",
+          "sentence": "",
+          "description": "Current rim glow color string (R;G;B).",
+          "functionType": "StringExpression",
+          "group": "Rim Glow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"180;20;255\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getGlowColor) r = String(b._getGlowColor());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of the rim glow contributor.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialRimGlow3D::RimGlowMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__rimGlowMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__rimGlowMaterial3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

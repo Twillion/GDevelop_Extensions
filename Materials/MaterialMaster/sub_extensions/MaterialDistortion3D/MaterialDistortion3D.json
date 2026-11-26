@@ -1,0 +1,812 @@
+{
+  "name": "MaterialDistortion3D",
+  "fullName": "Material 3D: UV Distortion",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Animated UV wave and ripple distortion on Material 3D Core.",
+  "description": "**Material 3D: UV Distortion** adds animated sine wave, ripple, and vortex twist coordinate perturbations directly into the texture sampling pipeline.\n\n### Features\n- **Dynamic Wave Modes:** Sine Wave, Center Ripple, and Radial Twist.\n- **Zero-Recompile Animation:** Time, speed, and amplitude are uniforms that update every frame with zero shader recompilations.\n- **ShaderChain Integration:** Injects at Band 360 after base UV animation and before PSX quantization or surface inputs.\n- **RetroPSX Compatible:** Coexists cleanly with PS1 affine texture warping.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZERpc3QiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDBlNWZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjN2M0ZGZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZmMDA3ZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3dEaXN0IiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMS41IiByZXN1bHQ9ImJsdXIiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImJsdXIiIG9wZXJhdG9yPSJvdmVyIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxMjExMWEiIHN0cm9rZT0iIzJhMjU0MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBEaXN0b3J0ZWQgZ3JpZCBsaW5lcyAtLT4KICA8cGF0aCBkPSJNIDEyIDE4IFEgMjQgMjQgMzIgMTggVCA1MiAxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2M0ZGZmIiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC42Ii8+CiAgPHBhdGggZD0iTSAxMiAyOCBRIDI0IDM2IDMyIDI4IFQgNTIgMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNncmFkRGlzdCkiIHN0cm9rZS13aWR0aD0iMi41IiBmaWx0ZXI9InVybCgjZ2xvd0Rpc3QpIi8+CiAgPHBhdGggZD0iTSAxMiAzOCBRIDI0IDQ2IDMyIDM4IFQgNTIgMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNncmFkRGlzdCkiIHN0cm9rZS13aWR0aD0iMi41IiBmaWx0ZXI9InVybCgjZ2xvd0Rpc3QpIi8+CiAgPHBhdGggZD0iTSAxMiA0OCBRIDI0IDU0IDMyIDQ4IFQgNTIgNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmMDA3ZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIG9wYWNpdHk9IjAuNiIvPgogIDwhLS0gVmVydGljYWwgd2F2eSBsaW5lcyAtLT4KICA8cGF0aCBkPSJNIDIwIDEyIFEgMjYgMjQgMjAgMzIgVCAyMCA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBlNWZmIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTSAzMiAxMiBRIDQwIDI0IDMyIDMyIFQgMzIgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjNGRmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjgiLz4KICA8cGF0aCBkPSJNIDQ0IDEyIFEgNTAgMjQgNDQgMzIgVCA0NCA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmYwMDdmIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC41Ii8+Cjwvc3ZnPgo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZERpc3QiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDBlNWZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjN2M0ZGZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZmMDA3ZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3dEaXN0IiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMS41IiByZXN1bHQ9ImJsdXIiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImJsdXIiIG9wZXJhdG9yPSJvdmVyIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxMjExMWEiIHN0cm9rZT0iIzJhMjU0MCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPCEtLSBEaXN0b3J0ZWQgZ3JpZCBsaW5lcyAtLT4KICA8cGF0aCBkPSJNIDEyIDE4IFEgMjQgMjQgMzIgMTggVCA1MiAxOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2M0ZGZmIiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC42Ii8+CiAgPHBhdGggZD0iTSAxMiAyOCBRIDI0IDM2IDMyIDI4IFQgNTIgMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNncmFkRGlzdCkiIHN0cm9rZS13aWR0aD0iMi41IiBmaWx0ZXI9InVybCgjZ2xvd0Rpc3QpIi8+CiAgPHBhdGggZD0iTSAxMiAzOCBRIDI0IDQ2IDMyIDM4IFQgNTIgMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNncmFkRGlzdCkiIHN0cm9rZS13aWR0aD0iMi41IiBmaWx0ZXI9InVybCgjZ2xvd0Rpc3QpIi8+CiAgPHBhdGggZD0iTSAxMiA0OCBRIDI0IDU0IDMyIDQ4IFQgNTIgNDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmMDA3ZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIG9wYWNpdHk9IjAuNiIvPgogIDwhLS0gVmVydGljYWwgd2F2eSBsaW5lcyAtLT4KICA8cGF0aCBkPSJNIDIwIDEyIFEgMjYgMjQgMjAgMzIgVCAyMCA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBlNWZmIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC41Ii8+CiAgPHBhdGggZD0iTSAzMiAxMiBRIDQwIDI0IDMyIDMyIFQgMzIgNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdjNGRmZiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjgiLz4KICA8cGF0aCBkPSJNIDQ0IDEyIFEgNTAgMjQgNDQgMzIgVCA0NCA1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmYwMDdmIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC41Ii8+Cjwvc3ZnPgo=",
+  "tags": [
+    "3D",
+    "material",
+    "distortion",
+    "waves",
+    "ripple",
+    "water",
+    "heat",
+    "warp",
+    "shader"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// DistortionMaterial3D.runtime.js — Animated UV distortion contributor for Material 3D Suite.\n// Provides Sine Wave, Ripple, and Twist UV coordinate warping via ShaderChain Band 360.\n\nif (typeof THREE !== 'undefined' && !gdjs.__distortionMaterial3D) {\n  gdjs.__distortionMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    var TYPES = {\n      'Sine Wave': 0,\n      'Ripple': 1,\n      'Twist': 2\n    };\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var tStr = b._getDistortionType ? String(b._getDistortionType()) : 'Sine Wave';\n      return {\n        enabled:        b._getEnabled        ? !!b._getEnabled() : true,\n        distortionType: TYPES[tStr] !== undefined ? TYPES[tStr] : 0,\n        speed:          finite(b._getSpeed ? b._getSpeed() : 2.0, 2.0),\n        amplitude:      clamp(finite(b._getAmplitude ? b._getAmplitude() : 0.03, 0.03), 0.0, 1.0),\n        uvScaleX:       clamp(finite(b._getUvScaleX ? b._getUvScaleX() : 10.0, 10.0), 0.01, 100.0),\n        uvScaleY:       clamp(finite(b._getUvScaleY ? b._getUvScaleY() : 10.0, 10.0), 0.01, 100.0),\n        targetMode:     b._getTargetMode     ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:  b._getMaterialIndex  ? Number(b._getMaterialIndex()) : 0,\n        materialName:   b._getMaterialName   ? String(b._getMaterialName()) : '',\n        meshName:       b._getMeshName       ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__distortionState) {\n        b.__distortionState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          time: 0.0\n        };\n      }\n      return b.__distortionState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 360 — UV Synthesis) ─────────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dDistortion;\n      if (!s || !s.uniforms) throw new Error('Distortion state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DDistortionTime') < 0) {\n        var header = [\n          'uniform int uM3DDistortionType;',\n          'uniform float uM3DDistortionTime;',\n          'uniform float uM3DDistortionAmplitude;',\n          'uniform vec2 uM3DDistortionScale;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var uvCalc = [\n        '#ifdef USE_MAP',\n        'vec2 _m3dDistortedUv = vMapUv;',\n        'if (uM3DDistortionAmplitude > 0.0) {',\n        '  if (uM3DDistortionType == 0) {',\n        '    _m3dDistortedUv.x += sin(vMapUv.y * uM3DDistortionScale.y + uM3DDistortionTime) * uM3DDistortionAmplitude;',\n        '    _m3dDistortedUv.y += cos(vMapUv.x * uM3DDistortionScale.x + uM3DDistortionTime) * uM3DDistortionAmplitude;',\n        '  } else if (uM3DDistortionType == 1) {',\n        '    vec2 _dCenter = vMapUv - vec2(0.5);',\n        '    float _dDist = length(_dCenter);',\n        '    _m3dDistortedUv += (_dCenter / max(0.001, _dDist)) * sin(_dDist * uM3DDistortionScale.x - uM3DDistortionTime) * uM3DDistortionAmplitude;',\n        '  } else {',\n        '    vec2 _dCenter = vMapUv - vec2(0.5);',\n        '    float _dDist = length(_dCenter);',\n        '    float _dAngle = sin(_dDist * uM3DDistortionScale.x - uM3DDistortionTime) * uM3DDistortionAmplitude * 5.0;',\n        '    float _dCos = cos(_dAngle); float _dSin = sin(_dAngle);',\n        '    _m3dDistortedUv = vec2(0.5) + vec2(_dCenter.x * _dCos - _dCenter.y * _dSin, _dCenter.x * _dSin + _dCenter.y * _dCos);',\n        '  }',\n        '}',\n        '#endif'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <map_fragment>') >= 0) {\n        var mapFrag = (typeof THREE !== 'undefined' && THREE.ShaderChunk && THREE.ShaderChunk.map_fragment)\n          ? THREE.ShaderChunk.map_fragment\n          : [\n              '#ifdef USE_MAP',\n              '  vec4 sampledDiffuseColor = texture2D( map, vMapUv );',\n              '  #ifdef DECODE_VIDEO_TEXTURE',\n              '    sampledDiffuseColor = vec4( mix( pow( sampledDiffuseColor.rgb * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) ), sampledDiffuseColor.rgb * 0.0773993808, vec3( lessThanEqual( sampledDiffuseColor.rgb, vec3( 0.04045 ) ) ) ), sampledDiffuseColor.w );',\n              '  #endif',\n              '  diffuseColor *= sampledDiffuseColor;',\n              '#endif'\n            ].join('\\n');\n        var patchedMapFrag = uvCalc + '\\n' + mapFrag.replace(/texture2D\\(\\s*map\\s*,\\s*vMapUv\\s*\\)/g, 'texture2D( map, _m3dDistortedUv )');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <map_fragment>',\n          patchedMapFrag\n        );\n      } else if (shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;') >= 0) {\n        // RetroPSX composition fallback\n        shader.fragmentShader = shader.fragmentShader.replace(\n          'diffuseColor *= sampledDiffuseColor;',\n          uvCalc + '\\ndiffuseColor *= sampledDiffuseColor;'\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'distortion',\n        chunk: 'map_fragment',\n        order: 360,\n        isActive: function (m) {\n          return !!(m && m.__m3dDistortion && m.__m3dDistortion.enabled);\n        },\n        key: function (m) {\n          return m.__m3dDistortion && m.__m3dDistortion.enabled ? 'distortion-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      return {\n        uM3DDistortionType:      { value: params.distortionType },\n        uM3DDistortionTime:      { value: 0.0 },\n        uM3DDistortionAmplitude: { value: params.enabled ? params.amplitude : 0.0 },\n        uM3DDistortionScale:     { value: new THREE.Vector2(params.uvScaleX, params.uvScaleY) }\n      };\n    }\n\n    function syncUniforms(u, params, time) {\n      u.uM3DDistortionType.value = params.distortionType;\n      u.uM3DDistortionTime.value = time;\n      u.uM3DDistortionAmplitude.value = params.enabled ? params.amplitude : 0.0;\n      u.uM3DDistortionScale.value.set(params.uvScaleX, params.uvScaleY);\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dDistortion;\n      if (!mat.__m3dDistortion) {\n        mat.__m3dDistortion = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dDistortion.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dDistortion.uniforms, s.params, s.time);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dDistortion) {\n        mat.__m3dDistortion.enabled = false;\n        if (mat.__m3dDistortion.uniforms) {\n          mat.__m3dDistortion.uniforms.uM3DDistortionAmplitude.value = 0.0;\n        }\n        delete mat.__m3dDistortion;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'distortion',\n          order: 360,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var delta = typeof dt === 'number' && !isNaN(dt) ? dt : 0.016666;\n      s.time += delta * s.params.speed;\n\n      var p = s.params;\n      var t = s.time;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dDistortion && mat.__m3dDistortion.uniforms) {\n          syncUniforms(mat.__m3dDistortion.uniforms, p, t);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "DistortionMaterial3D",
+      "fullName": "Material 3D: UV Distortion",
+      "description": "Adds animated sine wave, ripple, and twist UV coordinate distortion for water surfaces, heat shimmer, dream sequences, and reality-warping effects.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable UV distortion.",
+          "value": "true",
+          "group": "Distortion"
+        },
+        {
+          "name": "DistortionType",
+          "type": "Choice",
+          "label": "Distortion type",
+          "description": "Wave distortion algorithm.",
+          "value": "Sine Wave",
+          "extraInformation": [
+            "Sine Wave",
+            "Ripple",
+            "Twist"
+          ],
+          "group": "Distortion"
+        },
+        {
+          "name": "Speed",
+          "type": "Number",
+          "label": "Speed",
+          "description": "Animation time speed multiplier.",
+          "value": "2.0",
+          "group": "Distortion"
+        },
+        {
+          "name": "Amplitude",
+          "type": "Number",
+          "label": "Amplitude",
+          "description": "Distortion wave displacement amplitude (0.0 to 0.2 recommended).",
+          "value": "0.03",
+          "group": "Distortion"
+        },
+        {
+          "name": "UvScaleX",
+          "type": "Number",
+          "label": "UV scale X",
+          "description": "Spatial wave frequency along the horizontal texture axis.",
+          "value": "10.0",
+          "group": "Distortion"
+        },
+        {
+          "name": "UvScaleY",
+          "type": "Number",
+          "label": "UV scale Y",
+          "description": "Spatial wave frequency along the vertical texture axis.",
+          "value": "10.0",
+          "group": "Distortion"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object to apply to.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material slot index",
+          "description": "Used when Target mode is \"Material index\". 0 is first slot.",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Used when Target mode is \"Material name\". Matches authored .glb material name.",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Used when Target mode is \"Mesh name\". Matches authored .glb mesh node name.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// DistortionMaterial3D.runtime.js — Animated UV distortion contributor for Material 3D Suite.\n// Provides Sine Wave, Ripple, and Twist UV coordinate warping via ShaderChain Band 360.\n\nif (typeof THREE !== 'undefined' && !gdjs.__distortionMaterial3D) {\n  gdjs.__distortionMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    var TYPES = {\n      'Sine Wave': 0,\n      'Ripple': 1,\n      'Twist': 2\n    };\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var tStr = b._getDistortionType ? String(b._getDistortionType()) : 'Sine Wave';\n      return {\n        enabled:        b._getEnabled        ? !!b._getEnabled() : true,\n        distortionType: TYPES[tStr] !== undefined ? TYPES[tStr] : 0,\n        speed:          finite(b._getSpeed ? b._getSpeed() : 2.0, 2.0),\n        amplitude:      clamp(finite(b._getAmplitude ? b._getAmplitude() : 0.03, 0.03), 0.0, 1.0),\n        uvScaleX:       clamp(finite(b._getUvScaleX ? b._getUvScaleX() : 10.0, 10.0), 0.01, 100.0),\n        uvScaleY:       clamp(finite(b._getUvScaleY ? b._getUvScaleY() : 10.0, 10.0), 0.01, 100.0),\n        targetMode:     b._getTargetMode     ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:  b._getMaterialIndex  ? Number(b._getMaterialIndex()) : 0,\n        materialName:   b._getMaterialName   ? String(b._getMaterialName()) : '',\n        meshName:       b._getMeshName       ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__distortionState) {\n        b.__distortionState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          time: 0.0\n        };\n      }\n      return b.__distortionState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 360 — UV Synthesis) ─────────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dDistortion;\n      if (!s || !s.uniforms) throw new Error('Distortion state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DDistortionTime') < 0) {\n        var header = [\n          'uniform int uM3DDistortionType;',\n          'uniform float uM3DDistortionTime;',\n          'uniform float uM3DDistortionAmplitude;',\n          'uniform vec2 uM3DDistortionScale;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var uvCalc = [\n        '#ifdef USE_MAP',\n        'vec2 _m3dDistortedUv = vMapUv;',\n        'if (uM3DDistortionAmplitude > 0.0) {',\n        '  if (uM3DDistortionType == 0) {',\n        '    _m3dDistortedUv.x += sin(vMapUv.y * uM3DDistortionScale.y + uM3DDistortionTime) * uM3DDistortionAmplitude;',\n        '    _m3dDistortedUv.y += cos(vMapUv.x * uM3DDistortionScale.x + uM3DDistortionTime) * uM3DDistortionAmplitude;',\n        '  } else if (uM3DDistortionType == 1) {',\n        '    vec2 _dCenter = vMapUv - vec2(0.5);',\n        '    float _dDist = length(_dCenter);',\n        '    _m3dDistortedUv += (_dCenter / max(0.001, _dDist)) * sin(_dDist * uM3DDistortionScale.x - uM3DDistortionTime) * uM3DDistortionAmplitude;',\n        '  } else {',\n        '    vec2 _dCenter = vMapUv - vec2(0.5);',\n        '    float _dDist = length(_dCenter);',\n        '    float _dAngle = sin(_dDist * uM3DDistortionScale.x - uM3DDistortionTime) * uM3DDistortionAmplitude * 5.0;',\n        '    float _dCos = cos(_dAngle); float _dSin = sin(_dAngle);',\n        '    _m3dDistortedUv = vec2(0.5) + vec2(_dCenter.x * _dCos - _dCenter.y * _dSin, _dCenter.x * _dSin + _dCenter.y * _dCos);',\n        '  }',\n        '}',\n        '#endif'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <map_fragment>') >= 0) {\n        var mapFrag = (typeof THREE !== 'undefined' && THREE.ShaderChunk && THREE.ShaderChunk.map_fragment)\n          ? THREE.ShaderChunk.map_fragment\n          : [\n              '#ifdef USE_MAP',\n              '  vec4 sampledDiffuseColor = texture2D( map, vMapUv );',\n              '  #ifdef DECODE_VIDEO_TEXTURE',\n              '    sampledDiffuseColor = vec4( mix( pow( sampledDiffuseColor.rgb * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) ), sampledDiffuseColor.rgb * 0.0773993808, vec3( lessThanEqual( sampledDiffuseColor.rgb, vec3( 0.04045 ) ) ) ), sampledDiffuseColor.w );',\n              '  #endif',\n              '  diffuseColor *= sampledDiffuseColor;',\n              '#endif'\n            ].join('\\n');\n        var patchedMapFrag = uvCalc + '\\n' + mapFrag.replace(/texture2D\\(\\s*map\\s*,\\s*vMapUv\\s*\\)/g, 'texture2D( map, _m3dDistortedUv )');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <map_fragment>',\n          patchedMapFrag\n        );\n      } else if (shader.fragmentShader.indexOf('diffuseColor *= sampledDiffuseColor;') >= 0) {\n        // RetroPSX composition fallback\n        shader.fragmentShader = shader.fragmentShader.replace(\n          'diffuseColor *= sampledDiffuseColor;',\n          uvCalc + '\\ndiffuseColor *= sampledDiffuseColor;'\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'distortion',\n        chunk: 'map_fragment',\n        order: 360,\n        isActive: function (m) {\n          return !!(m && m.__m3dDistortion && m.__m3dDistortion.enabled);\n        },\n        key: function (m) {\n          return m.__m3dDistortion && m.__m3dDistortion.enabled ? 'distortion-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      return {\n        uM3DDistortionType:      { value: params.distortionType },\n        uM3DDistortionTime:      { value: 0.0 },\n        uM3DDistortionAmplitude: { value: params.enabled ? params.amplitude : 0.0 },\n        uM3DDistortionScale:     { value: new THREE.Vector2(params.uvScaleX, params.uvScaleY) }\n      };\n    }\n\n    function syncUniforms(u, params, time) {\n      u.uM3DDistortionType.value = params.distortionType;\n      u.uM3DDistortionTime.value = time;\n      u.uM3DDistortionAmplitude.value = params.enabled ? params.amplitude : 0.0;\n      u.uM3DDistortionScale.value.set(params.uvScaleX, params.uvScaleY);\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dDistortion;\n      if (!mat.__m3dDistortion) {\n        mat.__m3dDistortion = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dDistortion.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dDistortion.uniforms, s.params, s.time);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dDistortion) {\n        mat.__m3dDistortion.enabled = false;\n        if (mat.__m3dDistortion.uniforms) {\n          mat.__m3dDistortion.uniforms.uM3DDistortionAmplitude.value = 0.0;\n        }\n        delete mat.__m3dDistortion;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'distortion',\n          order: 360,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var delta = typeof dt === 'number' && !isNaN(dt) ? dt : 0.016666;\n      s.time += delta * s.params.speed;\n\n      var p = s.params;\n      var t = s.time;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dDistortion && mat.__m3dDistortion.uniforms) {\n          syncUniforms(mat.__m3dDistortion.uniforms, p, t);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__distortionMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__distortionMaterial3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__distortionMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__distortionMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set distortion enabled",
+          "sentence": "Set _PARAM0_ distortion enabled to _PARAM2_",
+          "description": "Change distortion enabled.",
+          "functionType": "Action",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "distortion enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDistortionType",
+          "fullName": "Set distortion type",
+          "sentence": "Set _PARAM0_ distortion type to _PARAM2_",
+          "description": "Change distortion type.",
+          "functionType": "Action",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "distortion type",
+              "supplementaryInformation": "[\"Sine Wave\",\"Ripple\",\"Twist\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setDistortionType(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSpeed",
+          "fullName": "Set distortion speed",
+          "sentence": "Set _PARAM0_ distortion speed to _PARAM2_",
+          "description": "Change distortion speed.",
+          "functionType": "Action",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "distortion speed"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSpeed(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAmplitude",
+          "fullName": "Set distortion amplitude",
+          "sentence": "Set _PARAM0_ distortion amplitude to _PARAM2_",
+          "description": "Change distortion amplitude.",
+          "functionType": "Action",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "distortion amplitude"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setAmplitude(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetUvScaleX",
+          "fullName": "Set UV scale X",
+          "sentence": "Set _PARAM0_ UV scale X to _PARAM2_",
+          "description": "Change UV scale X.",
+          "functionType": "Action",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "UV scale X"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setUvScaleX(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetUvScaleY",
+          "fullName": "Set UV scale Y",
+          "sentence": "Set _PARAM0_ UV scale Y to _PARAM2_",
+          "description": "Change UV scale Y.",
+          "functionType": "Action",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "UV scale Y"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setUvScaleY(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Change target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Change material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Change material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Change mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__distortionMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__distortionMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ distortion is enabled",
+          "description": "True if distortion is enabled on this object.",
+          "functionType": "Condition",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsActive",
+          "fullName": "Is actively distorting",
+          "sentence": "_PARAM0_ is actively distorting",
+          "description": "True if distortion is enabled and amplitude is greater than 0.",
+          "functionType": "Condition",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled && b._getEnabled() && b._getAmplitude) {\n    r = Number(b._getAmplitude()) > 0.0;\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Speed",
+          "fullName": "Distortion speed",
+          "sentence": "",
+          "description": "Current animation speed multiplier.",
+          "functionType": "Expression",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 2.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getSpeed) r = Number(b._getSpeed());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Amplitude",
+          "fullName": "Distortion amplitude",
+          "sentence": "",
+          "description": "Current distortion wave amplitude.",
+          "functionType": "Expression",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.03;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getAmplitude) r = Number(b._getAmplitude());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "UvScaleX",
+          "fullName": "UV scale X",
+          "sentence": "",
+          "description": "Current wave spatial frequency along X.",
+          "functionType": "Expression",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 10.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getUvScaleX) r = Number(b._getUvScaleX());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "UvScaleY",
+          "fullName": "UV scale Y",
+          "sentence": "",
+          "description": "Current wave spatial frequency along Y.",
+          "functionType": "Expression",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 10.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getUvScaleY) r = Number(b._getUvScaleY());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "DistortionType",
+          "fullName": "Distortion type",
+          "sentence": "",
+          "description": "Current distortion waveform mode.",
+          "functionType": "StringExpression",
+          "group": "Distortion",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Sine Wave\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getDistortionType) r = String(b._getDistortionType());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of the distortion contributor.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialDistortion3D::DistortionMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__distortionMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__distortionMaterial3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

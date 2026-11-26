@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bgPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22252a"/>
+      <stop offset="55%" stop-color="#14161a"/>
+      <stop offset="100%" stop-color="#07080a"/>
+    </linearGradient>
+    <linearGradient id="sunsetTint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9cb29e"/>
+      <stop offset="55%" stop-color="#766d5a"/>
+      <stop offset="100%" stop-color="#2d241c"/>
+    </linearGradient>
+    <clipPath id="tileClip">
+      <rect x="8" y="8" width="240" height="240" rx="44"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Comic Tile Frame -->
+  <rect width="256" height="256" rx="48" fill="#040405"/>
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#bgPaper)"/>
+
+  <g clip-path="url(#tileClip)">
+    <!-- Graduated Wash Sky Half -->
+    <rect x="8" y="8" width="240" height="240" fill="url(#sunsetTint)" opacity="0.88"/>
+
+    <!-- Comic Pen Crosshatching Lines -->
+    <g stroke="#08080a" stroke-width="3.5" opacity="0.55">
+      <line x1="16" y1="70" x2="120" y2="8"/>
+      <line x1="16" y1="96" x2="160" y2="8"/>
+      <line x1="16" y1="122" x2="200" y2="8"/>
+      <line x1="16" y1="148" x2="240" y2="8"/>
+      <line x1="46" y1="158" x2="248" y2="30"/>
+      <line x1="86" y1="162" x2="248" y2="58"/>
+    </g>
+
+    <!-- Stylized Comic Sphere / Bust Demonstrating 2-Tone Lighting + Heavy Ink Shadow Side -->
+    <circle cx="128" cy="128" r="64" fill="#d9cfc0" stroke="#040405" stroke-width="11"/>
+    <!-- Crushed Graphic Black Shadow Crescent -->
+    <path d="M 142 66 A 64 64 0 0 1 70 156 A 54 60 0 0 0 142 66 Z" fill="#040405"/>
+    <!-- Hard Ink Slash Across Bottom Half -->
+    <path d="M 8 186 L 248 118 L 248 248 L 8 248 Z" fill="#040405"/>
+    <!-- Rim Light Highlight Arc -->
+    <path d="M 74 114 A 54 54 0 0 1 124 72" fill="none" stroke="#f7f2e8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Heavy Hand-Inked Border Accent -->
+  <rect x="10" y="10" width="236" height="236" rx="42" fill="none" stroke="#040405" stroke-width="8"/>
+  <rect x="14" y="14" width="228" height="228" rx="38" fill="none" stroke="#cbbd9e" stroke-width="2" opacity="0.65"/>
+</svg>

@@ -21,14 +21,13 @@ const addonsPath = path.join(repoRoot, 'tools/gdjs-harness/runtime/pixi-renderer
 // Phase 5 measures the sampling inside GTAO and SSR, which only exist in CinematicPostFX3D. The
 // bench runs the SHIPPED pipeline rather than a reimplementation of the passes, for the reason
 // test-msaa-webgl.mjs gives: a copy would pass against the very differences being measured.
-const postFxPath = path.join(repoRoot, '3D/CinematicPostFX3D/CinematicPostFX3D.runtime.js');
-const materialMaster = path.join(repoRoot, '3D/MaterialMaster');
+const postFxPath = path.join(repoRoot, 'Effects/CinematicPostFX3D/CinematicPostFX3D.runtime.js');
 
 export const SCENES = fs.readFileSync(path.join(here, 'scenes.js'), 'utf8');
 
 function buildPage() {
-  const chain = fs.readFileSync(path.join(materialMaster, 'ShaderChain.runtime.js'), 'utf8');
-  const specAA = fs.readFileSync(path.join(materialMaster, 'SpecularAA3D.runtime.js'), 'utf8');
+  const chain = fs.readFileSync(path.join(repoRoot, 'Materials/MaterialMaster/ShaderChain.runtime.js'), 'utf8');
+  const specAA = fs.readFileSync(path.join(repoRoot, 'Materials/MaterialMaster/sub_extensions/MaterialSpecularAA3D/SpecularAA3D.runtime.js'), 'utf8');
   const postFx = fs.readFileSync(postFxPath, 'utf8');
   return `<canvas id=c></canvas>
 <script src="/three.js"></script>
@@ -108,6 +107,8 @@ export async function openHarness() {
 
   return {
     errors,
+    /** Escape hatch for ad-hoc diagnostics during development. */
+    evaluateRaw: (expr) => evaluate(expr),
     /** Which ANGLE backend this harness booted. Recorded with every number it produces. */
     backend: angle,
     /** The GPU string the driver reports, so a result can never be attributed to the wrong one. */
@@ -133,7 +134,17 @@ export async function openHarness() {
     coverage: (index, total, grid = 8) =>
       evaluate(`window.benchRaycastCoverage(${index}, ${total}, ${grid})`),
     /** Pixel position of the scene's declared point of interest, or null if it declares none. */
-    marker: (index, total) => evaluate(`window.benchProjectMarker(${index}, ${total})`),
+    marker: (index, total, point) =>
+      evaluate(`window.benchProjectMarker(${index}, ${total}, ${point ? JSON.stringify(point) : 'null'})`),
+    /** One frame as RGB, 3 bytes per pixel. Only scene 1 needs chroma; see benchFrameRGB. */
+    frameRGB: async (index, total) => {
+      const b64 = await evaluate(`window.benchFrameRGB(${index}, ${total})`);
+      return Buffer.from(b64, 'base64');
+    },
+    /** Every mesh in the built scene with its world bounding box. See benchSceneDump. */
+    dump: () => evaluate(`window.benchSceneDump()`),
+    /** The reference-parity manifest an offline renderer must match, or null. */
+    spec: (index, total) => evaluate(`window.benchSceneSpec(${index}, ${total})`),
     close: () => { try { ws.close(); } catch (e) {} chrome.kill(); server.close(); },
   };
 }

@@ -1,0 +1,732 @@
+[
+  {
+    "names": [],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [],
+    "changedPixels": 0,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [],
+    "changedPixels": 0,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialAnimated3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [],
+    "changedPixels": 1638,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialAnimated3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [],
+    "changedPixels": 1638,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialBRDF3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "brdf"
+    ],
+    "changedPixels": 2484,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialBRDF3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "brdf"
+    ],
+    "changedPixels": 2484,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDecalDamage3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "decal-damage"
+    ],
+    "changedPixels": 3170,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDecalDamage3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "decal-damage"
+    ],
+    "changedPixels": 3170,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDissolve3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "dissolve"
+    ],
+    "changedPixels": 1361,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDissolve3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "dissolve"
+    ],
+    "changedPixels": 1361,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDistortion3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "distortion"
+    ],
+    "changedPixels": 198,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDistortion3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "distortion"
+    ],
+    "changedPixels": 198,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialEmissivePulse3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "emissive-pulse"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialEmissivePulse3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "emissive-pulse"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialHologram3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "hologram"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialHologram3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "hologram"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialMatcap3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "matcap"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialMatcap3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "matcap"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPatterns3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "pattern-material"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPatterns3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "pattern-material"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPhysical3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [],
+    "changedPixels": 3675,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPhysical3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [],
+    "changedPixels": 3675,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPosterize3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "posterize3d"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPosterize3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "posterize3d"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialRetroPSX3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "retro-psx"
+    ],
+    "changedPixels": 1890,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialRetroPSX3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "retro-psx"
+    ],
+    "changedPixels": 1890,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialRimGlow3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "rim-glow"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialRimGlow3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "rim-glow"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialSpecularAA3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "specular-aa"
+    ],
+    "changedPixels": 339,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialSpecularAA3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "specular-aa"
+    ],
+    "changedPixels": 339,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialSubsurface3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "subsurface"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialSubsurface3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "subsurface"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialTextureMaps3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [],
+    "changedPixels": 0,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialTextureMaps3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [],
+    "changedPixels": 0,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialToonRamp3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "toon-ramp"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialToonRamp3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "toon-ramp"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialTriplanar3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [
+      "triplanar"
+    ],
+    "changedPixels": 3693,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialTriplanar3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "triplanar"
+    ],
+    "changedPixels": 3693,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialWetness3D"
+    ],
+    "physical": false,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshStandardMaterial",
+    "injected": [],
+    "changedPixels": 3701,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialWetness3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [],
+    "changedPixels": 3701,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialBRDF3D",
+      "MaterialToonRamp3D",
+      "MaterialSubsurface3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "brdf",
+      "toon-ramp",
+      "subsurface"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialSubsurface3D",
+      "MaterialToonRamp3D",
+      "MaterialBRDF3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "brdf",
+      "toon-ramp",
+      "subsurface"
+    ],
+    "changedPixels": 3699,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPatterns3D",
+      "MaterialWetness3D",
+      "MaterialDecalDamage3D",
+      "MaterialDistortion3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "distortion",
+      "pattern-material",
+      "decal-damage"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDistortion3D",
+      "MaterialDecalDamage3D",
+      "MaterialWetness3D",
+      "MaterialPatterns3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "distortion",
+      "pattern-material",
+      "decal-damage"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialRetroPSX3D",
+      "MaterialPosterize3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "retro-psx",
+      "posterize3d"
+    ],
+    "changedPixels": 3700,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialPosterize3D",
+      "MaterialRetroPSX3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "retro-psx",
+      "posterize3d"
+    ],
+    "changedPixels": 3700,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialHologram3D",
+      "MaterialRimGlow3D",
+      "MaterialEmissivePulse3D",
+      "MaterialDissolve3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "emissive-pulse",
+      "rim-glow",
+      "dissolve",
+      "hologram"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  },
+  {
+    "names": [
+      "MaterialDissolve3D",
+      "MaterialEmissivePulse3D",
+      "MaterialRimGlow3D",
+      "MaterialHologram3D"
+    ],
+    "physical": true,
+    "overrides": {},
+    "revision": "185",
+    "materialClass": "MeshPhysicalMaterial",
+    "injected": [
+      "emissive-pulse",
+      "rim-glow",
+      "dissolve",
+      "hologram"
+    ],
+    "changedPixels": 3704,
+    "errors": [],
+    "warnings": []
+  }
+]

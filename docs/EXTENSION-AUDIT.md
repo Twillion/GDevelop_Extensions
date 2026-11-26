@@ -3,7 +3,7 @@
 > **Update 2026-09-11:** the blueprint-only folders `CascadedShadowMaps3D/`, `MeshDeformation3D/`
 > and `StableShadowAnchor3D/` have since been deleted. The CSM math and API reference was folded
 > into Appendix A of
-> [`AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md`](../AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md).
+> [`AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md`](../Lighting/AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md).
 > `ClusteredDetail/` is the only blueprint-only folder still present. The body below is kept as the
 > record of what was true on 2026-08-28 and is not edited to match.
 

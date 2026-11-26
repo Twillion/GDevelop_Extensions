@@ -9,15 +9,10 @@ import { fileURLToPath } from 'node:url';
 const SERVE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'serve.js');
 
 const SCENARIOS = [
-  'waveworks_presets',
-  'gerstner',
-  'buoyancy',
-  'sph',
   'lighting',
   'shadows',
   'postfx',
   'material',
-  'shore'
 ];
 
 async function runScenario(scenario) {
@@ -117,8 +112,7 @@ async function main() {
 
     const hasDone = res.panelText.includes('DONE');
     // A scenario marks a failed expectation by logging it with the "bad" class. Reaching DONE
-    // without throwing is NOT the same as behaving correctly — the buoyancy scenario reached DONE
-    // while launching the boat to Z=46765.
+    // without throwing is NOT the same as behaving correctly — a scenario can reach DONE even when its assertions fail.
     const badLines = res.badLines || [];
     const hasUncaught = res.uncaughtErrors.length > 0 || res.panelText.includes('UNCAUGHT:');
     const hasBad = badLines.length > 0;

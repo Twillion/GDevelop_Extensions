@@ -35,8 +35,6 @@ mindmap
       MeshDeformation3D (Blacksmithing, Sculpting & Plasticity)
     Post-Processing & Optics
       CinematicPostFX3D (SSR, GTAO, Karis Bloom, Bokeh DOF)
-    Fluids & Water Simulation
-      FluidAndWater3D (Gerstner Oceans, Buoyancy & SPH Pouring)
 ```
 
 ---
@@ -45,17 +43,15 @@ mindmap
 
 | Extension Folder | Primary Focus | Status | Documentation Links |
 | :--- | :--- | :---: | :--- |
-| 📁 **[`AutoMeshLOD3D/`](./AutoMeshLOD3D)** | Single-Model QEM Decimation in Web Workers & Shared Vertex Index Swapping | Complete Blueprint | [README](./AutoMeshLOD3D/README.md) · [Plan](./AutoMeshLOD3D/IMPLEMENTATION_PLAN.md) · [API](./AutoMeshLOD3D/API_REFERENCE.md) |
-| 📁 **[`CameraTweens3d/`](./CameraTweens3d)** | 8-Module Procedural Motion, Shakes, Spring-Dampers & 4 Genre Presets | Implemented | [README](./CameraTweens3d/README.md) · [Plan](./CameraTweens3d/IMPLEMENTATION_PLAN.md) · [API](./CameraTweens3d/API_REFERENCE.md) |
-| 📁 **`CascadedShadowMaps3D/`** *(folder removed)* | 3–4 Depth Cascades, Texel Snapping, 16-Tap Poisson PCF & Contact Shadows | Folded into AdvancedLighting3D | [Shadow Selector Plan, Appendix A](../AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md) |
-| 📁 **[`CinematicPostFX3D/`](./CinematicPostFX3D)** | All-in-One SSR Reflections, GTAO Ambient Occlusion, 13-Tap Karis Bloom, Bokeh DOF | Implemented | [README](./CinematicPostFX3D/README.md) · [Plan](./CinematicPostFX3D/IMPLEMENTATION_PLAN.md) · [API](./CinematicPostFX3D/API_REFERENCE.md) |
-| 📁 **[`ClusteredDetail/`](./ClusteredDetail)** | Clustered Forward Projective Decals (0 Draw Calls, Bullet Holes, Blood, Scorch Marks, Runes) | Complete Blueprint | [README](./ClusteredDetail/README.md) · [Plan](./ClusteredDetail/IMPLEMENTATION_PLAN.md) · [API](./ClusteredDetail/API_REFERENCE.md) |
-| 📁 **[`AdvancedLighting3D/`](./AdvancedLighting3D)** | 16x9x24 Frustum Clustered Multi-Lights (500+ Lights, Karis Area Specular, Volumetric Fog, SSCS) | Complete Blueprint | [README](./AdvancedLighting3D/README.md) · [Plan](./AdvancedLighting3D/IMPLEMENTATION_PLAN.md) · [API](./AdvancedLighting3D/API_REFERENCE.md) |
-| 📁 **[`ExternalSkeletalAnimator3D/`](./ExternalSkeletalAnimator3D)** | Multi-Clip External GLB Animation Player, Bone Sockets & Jolt Ragdoll Physics | Implemented / Active | [README](./ExternalSkeletalAnimator3D/README.md) · [Plan](./ExternalSkeletalAnimator3D/PLAN.md) |
-| 📁 **[`FluidAndWater3D/`](./FluidAndWater3D)** | Sizable Gerstner Oceans, Jolt Buoyancy, Snell's Window & Pourable SPH Liquids | Implemented | [README](./FluidAndWater3D/README.md) · [Plan](./FluidAndWater3D/IMPLEMENTATION_PLAN.md) · [API](./FluidAndWater3D/API_REFERENCE.md) |
+| 📁 **[`AutoMeshLOD3D/`](../Meshes/AutoMeshLOD3D)** | Single-Model QEM Decimation in Web Workers & Shared Vertex Index Swapping | Complete Blueprint | [README](../Meshes/AutoMeshLOD3D/README.md) · [Plan](../Meshes/AutoMeshLOD3D/IMPLEMENTATION_PLAN.md) · [API](../Meshes/AutoMeshLOD3D/API_REFERENCE.md) |
+| 📁 **[`CameraTweens3d/`](../Cameras/CameraTweens3d)** | 8-Module Procedural Motion, Shakes, Spring-Dampers & 4 Genre Presets | Implemented | [README](../Cameras/CameraTweens3d/README.md) · [Plan](../Cameras/CameraTweens3d/IMPLEMENTATION_PLAN.md) · [API](../Cameras/CameraTweens3d/API_REFERENCE.md) |
+| 📁 **`CascadedShadowMaps3D/`** *(folder removed)* | 3–4 Depth Cascades, Texel Snapping, 16-Tap Poisson PCF & Contact Shadows | Folded into AdvancedLighting3D | [Shadow Selector Plan, Appendix A](../Lighting/AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md) |
+| 📁 **[`CinematicPostFX3D/`](../Effects/CinematicPostFX3D)** | All-in-One SSR Reflections, GTAO Ambient Occlusion, 13-Tap Karis Bloom, Bokeh DOF | Implemented | [README](../Effects/CinematicPostFX3D/README.md) · [Plan](../Effects/CinematicPostFX3D/IMPLEMENTATION_PLAN.md) · [API](../Effects/CinematicPostFX3D/API_REFERENCE.md) |
+| 📁 **[`ClusteredDetail/`](../Effects/ClusteredDetail)** | Clustered Forward Projective Decals (0 Draw Calls, Bullet Holes, Blood, Scorch Marks, Runes) | Complete Blueprint | [README](../Effects/ClusteredDetail/README.md) · [Plan](../Effects/ClusteredDetail/IMPLEMENTATION_PLAN.md) · [API](../Effects/ClusteredDetail/API_REFERENCE.md) |
+| 📁 **[`AdvancedLighting3D/`](../Lighting/AdvancedLighting3D)** | 16x9x24 Frustum Clustered Multi-Lights (500+ Lights, Karis Area Specular, Volumetric Fog, SSCS) | Complete Blueprint | [README](../Lighting/AdvancedLighting3D/README.md) · [Plan](../Lighting/AdvancedLighting3D/IMPLEMENTATION_PLAN.md) · [API](../Lighting/AdvancedLighting3D/API_REFERENCE.md) |
+| 📁 **[`ExternalSkeletalAnimator3D/`](../Animation/ExternalSkeletalAnimator3D)** | Multi-Clip External GLB Animation Player, Bone Sockets & Jolt Ragdoll Physics | Implemented / Active | [README](../Animation/ExternalSkeletalAnimator3D/README.md) · [Plan](../Animation/ExternalSkeletalAnimator3D/PLAN.md) |
 | 📁 **[`Material3D/`](./Material3D)** | Universal PBR & BRDF Material Engine + v3.5 FX (POM 3D Relief, SSS Skin, Triplanar, Wetness) | Implemented / Active Plan | [README](./Material3D/README.md) · [v3.5 Plan](./Material3D/ADVANCED_MATERIAL_ENHANCEMENT_PLAN.md) |
 | 📁 **[`MidiSynthPlayer/`](./MidiSynthPlayer)** | WebAudio Algorithmic FM/Chiptune MIDI OST Engine (0 KB Samples, 99% Size Reduction) | Complete Blueprint | [README](./MidiSynthPlayer/README.md) · [Plan](./MidiSynthPlayer/IMPLEMENTATION_PLAN.md) · [API](./MidiSynthPlayer/API_REFERENCE.md) |
-| 📁 **[`WorldPartition3D Suite/`](./Multi%20extension%20work%20space%20folder)** | Multi-Extension Workspace: WorldPartition3D, FloatingOrigin3D & AutoMeshLOD3D | Complete Blueprint | [Workspace Overview](./Multi%20extension%20work%20space%20folder/README.md) · [WorldPartition3D](./Multi%20extension%20work%20space%20folder/WorldPartition3D/README.md) · [FloatingOrigin3D](./Multi%20extension%20work%20space%20folder/FloatingOrigin3D/README.md) |
 
 ---
 
@@ -73,18 +69,6 @@ mindmap
 
 ---
 
-### 1.2 `FloatingOrigin3D` (Infinite Coordinate Stabilizer)
-* **Type:** Global Scene Behavior
-* **Purpose:** Eliminates 32-bit floating-point vertex tearing and physics jitter when traveling far from $(0, 0, 0)$.
-* **Key Features:**
-  - Configurable origin threshold distance (e.g., 2000m).
-  - Automatically shifts the active Three.js scene graph and Jolt physics world back to $(0,0,0)$ seamlessly.
-  - Exposes `GlobalWorldPositionX`, `Y`, `Z` expressions for UI, minimaps, and global coordinate tracking.
-* **Technical Mechanism:** Subtracted delta vector applied to `runtimeScene.getLayer("").getRenderer().getThreeScene().position` and physics rigid body matrices.
-* **Impact / Priority:** ⭐⭐⭐⭐ *(Crucial for continuous open terrain or flight games)*
-
----
-
 ### 1.3 `AntiPortalOccluder3D` (Indoor / Dungeon Culling System)
 * **Type:** Behavior & Object
 * **Purpose:** Completely hides rooms and hallways that are hidden behind walls or closed doors before the GPU draws them.
@@ -99,7 +83,7 @@ mindmap
 
 ## 2. Advanced Lighting & Atmospheric Extensions
 
-### 2.1 `CascadedShadowMaps3D` (CSM Sun Lighting) — *folded into [AdvancedLighting3D/](./AdvancedLighting3D) as the `CSM` shadow mode; spec in [Appendix A](../AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md)*
+### 2.1 `CascadedShadowMaps3D` (CSM Sun Lighting) — *folded into [AdvancedLighting3D/](../Lighting/AdvancedLighting3D) as the `CSM` shadow mode; spec in [Appendix A](../Lighting/AdvancedLighting3D/SHADOW_SELECTOR_IMPLEMENTATION_PLAN.md)*
 * **Type:** Layer Effect / Global Manager
 * **Purpose:** Replaces GDevelop's single directional shadow map with a multi-tier cascaded shadow system for sharp shadows near the player and wide shadows in the distance.
 * **Key Features:**
@@ -113,12 +97,12 @@ mindmap
 
 ---
 
-### 2.2 Probe-Grid Indirect GI — *merged into [AdvancedLighting3D/](./AdvancedLighting3D) as of 2.0.0*
+### 2.2 Probe-Grid Indirect GI — *merged into [AdvancedLighting3D/](../Lighting/AdvancedLighting3D) as of 2.0.0*
 
 > The standalone `LightProbeGrid3D/` folder no longer exists. This half now ships inside
 > AdvancedLighting3D as the `LightProbeVolume3D` and `ReceiveLightProbes` behaviors, sharing one
 > shader injection with the clustered light loop. See
-> [PROBE_IMPLEMENTATION_PLAN.md](./AdvancedLighting3D/PROBE_IMPLEMENTATION_PLAN.md).
+> [PROBE_IMPLEMENTATION_PLAN.md](../Lighting/AdvancedLighting3D/PROBE_IMPLEMENTATION_PLAN.md).
 * **Type:** Global Manager / Behavior
 * **Purpose:** Delivers realistic indirect bounce lighting (colored ambient light from ground, walls, and sky) with near-zero GPU cost via WebGL2 3D textures.
 * **Key Features:**
@@ -130,7 +114,7 @@ mindmap
 
 ---
 
-### 2.3 `AdvancedLighting3D` (100+ Active Dynamic Lights) — *[Folder: AdvancedLighting3D/](./AdvancedLighting3D)*
+### 2.3 `AdvancedLighting3D` (100+ Active Dynamic Lights) — *[Folder: AdvancedLighting3D/](../Lighting/AdvancedLighting3D)*
 * **Type:** Global Scene Manager & Behavior
 * **Purpose:** Allows placing hundreds of dynamic point lights, spotlights, and area lights (torches, streetlamps, neon tubes, campfires) with zero frame drops or shader hitching.
 * **Key Features:**
@@ -170,7 +154,7 @@ mindmap
 
 ## 3. Level of Detail (LOD) & Performance Batching
 
-### 3.1 `AutoMeshLOD3D` (Single-Mesh Dynamic Simplifier) — *[Folder: AutoMeshLOD3D/](./AutoMeshLOD3D)*
+### 3.1 `AutoMeshLOD3D` (Single-Mesh Dynamic Simplifier) — *[Folder: AutoMeshLOD3D/](../Meshes/AutoMeshLOD3D)*
 * **Type:** Behavior
 * **Purpose:** Takes a single 3D `.glb` model and automatically generates optimized lower-polygon index buffers in background Web Workers at runtime.
 * **Key Features:**
@@ -231,7 +215,7 @@ mindmap
 
 ---
 
-### 4.3 `ClusteredDetail` (Clustered Forward Projective Decals) — *[Folder: ClusteredDetail/](./ClusteredDetail)*
+### 4.3 `ClusteredDetail` (Clustered Forward Projective Decals) — *[Folder: ClusteredDetail/](../Effects/ClusteredDetail)*
 * **Type:** Global Scene Manager & Behavior
 * **Purpose:** High-performance 3D projective decal pipeline (bullet holes, footsteps, blood splatters, scorch marks, puddles, glowing runes) rendered with **0 extra draw calls** and **0 geometry slicing hitches**.
 * **Key Features:**
@@ -247,7 +231,7 @@ mindmap
 
 ## 5. Quality-of-Life (QoL), Camera & Developer Tools
 
-### 5.1 `CameraTweens3D` (Procedural Motion, Shakes & FOV) — *[Folder: CameraTweens3d/](./CameraTweens3d)*
+### 5.1 `CameraTweens3D` (Procedural Motion, Shakes & FOV) — *[Folder: CameraTweens3d/](../Cameras/CameraTweens3d)*
 * **Type:** Behavior
 * **Purpose:** Non-destructive procedural camera modifier that adds physical weight, dynamic head bobbing, strafe leaning, jump landing shocks, trauma-based screen shakes, weapon recoil kicks, and smooth FOV transitions to **any** 3D camera.
 * **Key Features:**
@@ -299,7 +283,7 @@ mindmap
 
 ## 7. Physics & Interactive Mesh Deformation
 
-### 7.1 `MeshDeformation3D` (Blacksmithing, Sculpting & Plasticity) — *blueprint folder removed; concept retained, nearest shipped work is [DeformableIngot3D](../Rarely%20used%20extensions/DeformableIngot3D/README.md)*
+### 7.1 `MeshDeformation3D` (Blacksmithing, Sculpting & Plasticity) — *blueprint folder removed; concept retained, current mesh deformation tools are in [MeshDeformation](../Meshes/MeshDeformation/README.md)*
 * **Type:** Custom 3D Object / Behavior
 * **Purpose:** Real-time procedural vertex deformation engine for physical metal blacksmithing, stone statue sculpting, clay modeling, grindstone blade sharpening, and vehicle impact crushing.
 * **Key Features:**
@@ -315,7 +299,7 @@ mindmap
 
 ## 8. Post-Processing, Optics & Screen-Space FX
 
-### 8.1 `CinematicPostFX3D` (SSR, GTAO, Karis Bloom & Bokeh DOF) — *[Folder: CinematicPostFX3D/](./CinematicPostFX3D)*
+### 8.1 `CinematicPostFX3D` (SSR, GTAO, Karis Bloom & Bokeh DOF) — *[Folder: CinematicPostFX3D/](../Effects/CinematicPostFX3D)*
 * **Type:** Layer Effect / Post-Processing Behavior
 * **Purpose:** Consolidated, buffer-sharing AAA optical and screen-space post-processing suite replacing 5 fragmented plugins with a single high-performance compositing pipeline ($< 2.0\text{ ms}$ total frame overhead).
 * **Key Features:**
@@ -330,39 +314,6 @@ mindmap
 
 ---
 
-## 9. Fluid & Water Simulation
-
-### 9.1 `FluidAndWater3D` (Gerstner Oceans, Buoyancy & SPH Pouring) — *[Folder: FluidAndWater3D/](./FluidAndWater3D)*
-* **Type:** Custom 3D Object / Behavior Suite
-* **Purpose:** Dual-mode water and fluid engine uniting large-scale ocean volumes (Gerstner waves, Beer-Lambert depth absorption, underwater camera transition, Jolt multi-probe buoyancy) and micro-scale pourable liquids (SPH particle fluid simulation, container fill tracking, viscosity, SSFR smooth metaball rendering).
-* **Key Features:**
-  - **Sizable 3D Water Volumes:** Resizable boxes/planes for oceans, swimming pools, and lakes.
-  - **Multi-Octave Gerstner Waves:** Sharp-crested GPU wave displacement with synchronized CPU height queries.
-  - **Beer-Lambert Optical Depth:** Real physical depth extinction with screen-space refraction.
-  - **Multi-Point Archimedes Buoyancy:** 4-probe boat hull physics for natural rocking and wave surfing.
-  - **SPH Pourable Liquid Physics:** Pours potions, fills flasks and cauldrons with realistic viscosity, surface tension, and liquid volume accumulation.
-  - **Screen-Space Fluid Meshing (SSFR):** Bilateral depth filtering transforms particle droplets into smooth refractive liquid streams.
-* **Technical Mechanism:** GPU Gerstner vertex displacement + SPH Navier-Stokes particle solver with bilateral depth reconstruction.
-* **Impact / Priority:** ⭐⭐⭐⭐⭐ *(Complete water bodies + interactive potion pouring in 1 extension)*
-
----
-
-## 10. Large-Scale Open World & Sector Streaming
-
-### 10.1 `WorldPartition3D` (Grid Streaming, HLOD Proxies & Clipmaps) — *[Folder: WorldPartition3D/](./WorldPartition3D)*
-* **Type:** Global Scene Manager / Behavior Suite
-* **Purpose:** Unified open-world streaming and rendering suite consolidating Unreal Engine 5 World Partition grid streaming, Delta-State persistence, HLOD distant sector proxy merging, Concentric Geometry Clipmap terrain, and 64-bit Floating Origin coordinate shifts into one cohesive engine.
-* **Key Features:**
-  - **Grid-Based Sector Streaming:** Asynchronous $(X, Y)$ cell streaming with LRU VRAM memory caching.
-  - **Delta-State Persistence:** Remembers dynamic changes (looted chests, dead enemies, broken doors) across chunk unloads and reloads.
-  - **Concentric Geometry Clipmap Terrain:** 4–6 nested concentric geometry rings with GPU height displacement at a constant $O(1)$ 50k triangle budget.
-  - **HLOD Sector Proxy Swapping:** Merges thousands of distant props into 1 draw call per outer sector ($5,000\text{ draw calls} \rightarrow 1\text{ draw call}$).
-  - **FloatingOrigin3D (64-Bit Coordinates):** Re-centers Three.js and Jolt Physics scene origins atomically every $1,000\text{m}$, eliminating 32-bit float vertex jitter forever.
-* **Technical Mechanism:** Multi-tier streaming pipeline integrating `AutoMeshLOD3D` QEM cluster baking with camera-relative 64-bit coordinate shifting.
-* **Impact / Priority:** ⭐⭐⭐⭐⭐ *(Enables massive $20\text{km} \times 20\text{km}+$ open worlds at flat 60–120 FPS in WebGL2)*
-
----
-
 ## 11. Summary Matrix: Extension Possibilities by Priority
 
 | Extension Concept | Primary Category | Complexity | Performance / Value Impact | Status |
@@ -374,8 +325,6 @@ mindmap
 | **`CascadedShadowMaps3D`** | Lighting & Shadows | High | ⭐⭐⭐⭐⭐ (Maximum) | 🔗 Folded into `AdvancedLighting3D/` (Appendix A) |
 | **`MeshDeformation3D`** | Physics & Deformation | Medium | ⭐⭐⭐⭐⭐ (Maximum) | 💡 Explored Blueprint (folder removed) |
 | **`CinematicPostFX3D`** | Post-Processing & Optics| High | ⭐⭐⭐⭐⭐ (Maximum) | ✅ Implemented (`CinematicPostFX3D/`) |
-| **`FluidAndWater3D`** | Fluids & Water | High | ⭐⭐⭐⭐⭐ (Maximum) | ✅ Implemented (`FluidAndWater3D/`) |
-| **`WorldPartition3D`** | Open World / Streaming | High | ⭐⭐⭐⭐⭐ (Maximum) | 📁 Documented (`WorldPartition3D/`) |
 | **`AutoInstancer3D`** | Draw Call Batching | Medium | ⭐⭐⭐⭐⭐ (Maximum) | 💡 Explored Blueprint |
 | **`ProceduralFoliageScatterer3D`** | Environment & Foliage | Medium | ⭐⭐⭐⭐⭐ (Maximum) | 💡 Explored Blueprint |
 | **`SocketBoneAttachment3D`** | Workflow / QoL | Low | ⭐⭐⭐⭐⭐ (Maximum) | 💡 Explored Blueprint |

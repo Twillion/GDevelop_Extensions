@@ -1,0 +1,82 @@
+{
+  "description": "Extension folders grouped by purpose. previousPath records historical locations; extension replacements are noted under migration.",
+  "folders": [
+    {
+      "previousPath": "Animation/ExternalEmote3D",
+      "path": "Animation/FacePerformance3D",
+      "migration": "Replaced by FacePerformance3D, a different extension ID. The MPFB expression pack is bundled; old ExternalEmote3D performance files require conversion."
+    },
+    {
+      "previousPath": "3D/ExternalSkeletalAnimator3D",
+      "path": "Animation/ExternalSkeletalAnimator3D"
+    },
+    {
+      "previousPath": "3D/ProceduralMannequin3D",
+      "path": "Animation/ProceduralMannequin3D"
+    },
+    {
+      "previousPath": "3D/CameraTweens3d",
+      "path": "Cameras/CameraTweens3d"
+    },
+    {
+      "previousPath": "3D/InGameCamera3D",
+      "path": "Cameras/InGameCamera3D"
+    },
+    {
+      "previousPath": "3D/Tween3D",
+      "path": "Cameras/Tween3D"
+    },
+    {
+      "previousPath": "3D/AdvancedLighting3D",
+      "path": "Lighting/AdvancedLighting3D"
+    },
+    {
+      "previousPath": "3D/AnimatedPBR3D",
+      "path": "Materials/AnimatedPBR3D"
+    },
+    {
+      "previousPath": "3D/CelShader3D",
+      "path": "Materials/CelShader3D"
+    },
+    {
+      "previousPath": "3D/MaterialMaster",
+      "path": "Materials/MaterialMaster"
+    },
+    {
+      "previousPath": "3D/AutoMeshLOD3D",
+      "path": "Meshes/AutoMeshLOD3D"
+    },
+    {
+      "previousPath": "3D/MeshDamage3D",
+      "path": "Meshes/MeshDamage3D"
+    },
+    {
+      "previousPath": "3D/MeshDeformation",
+      "path": "Meshes/MeshDeformation"
+    },
+    {
+      "previousPath": "Visual effect/3d CRT PLUS",
+      "path": "Effects/3d CRT PLUS"
+    },
+    {
+      "previousPath": "3D/CinematicPostFX3D",
+      "path": "Effects/CinematicPostFX3D"
+    },
+    {
+      "previousPath": "3D/ClusteredDetail",
+      "path": "Effects/ClusteredDetail"
+    },
+    {
+      "previousPath": "3D/GraphicBlack3D",
+      "path": "Effects/GraphicBlack3D"
+    },
+    {
+      "previousPath": "3D/Outline3D",
+      "path": "Effects/Outline3D"
+    },
+    {
+      "previousPath": "Visual effect/WeatherFX2D",
+      "path": "Effects/WeatherFX2D"
+    }
+  ]
+}

@@ -182,7 +182,7 @@
     H.log('active clustered lights: ' + AL.getActiveLightCount(scene),
       AL.getActiveLightCount(scene) > 0 ? 'ok' : 'bad');
     var st0 = AL.stateOf(scene);
-    var rec = st0.lights && st0.lights[0];
+    var rec = st0.lights && (st0.lights[0] || (st0.lights.values && st0.lights.values().next().value));
     if (rec) {
       H.log('light worldPosition: ' + (rec.worldPosition ? [rec.worldPosition.x.toFixed(0),
         rec.worldPosition.y.toFixed(0), rec.worldPosition.z.toFixed(0)].join(', ') : 'none') +

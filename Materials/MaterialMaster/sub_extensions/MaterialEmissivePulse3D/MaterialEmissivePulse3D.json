@@ -1,0 +1,960 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: Emissive Pulse",
+  "name": "MaterialEmissivePulse3D",
+  "version": "1.0.0",
+  "shortDescription": "Adds animated emissive glow (heartbeats, fluorescent flicker, strobes, breathing) to 3D materials without extra draw calls.",
+  "description": "**Material 3D: Emissive Pulse** adds animated emissive glow waveforms to 3D materials.\n\n### Features\n- **4 Waveform Shapes:** Sine wave, realistic anatomical Heartbeat (double systolic pulse), failing Fluorescent Flicker with ballast dropouts, and sharp Strobe.\n- **HDR Bloom Compatible:** Peak intensities above 1.0 pick up intense CinematicPostFX3D HDR bloom without washing out surrounding surfaces.\n- **Additive Injection:** Composes cleanly with authored GLB emissive maps, Wetness, and ClusteredDetail without overwriting base emission.\n- **Zero Recompile Ticking:** Waveform intensities animate smoothly through GPU uniforms with zero shader recompilations or hitching.\n- Works with **Material 3D: Core** or standalone.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFmMGEyOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzNkMTQ0NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3MDEyMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjMzNjYiIHN0b3Atb3BhY2l0eT0iMC45Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNjAlIiBzdG9wLWNvbG9yPSIjZmYwMDQ0IiBzdG9wLW9wYWNpdHk9IjAuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZjAwNDQiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8IS0tIENhcmRpYWMgUHVsc2UgLyBTaW5lIFdhdmVmb3JtIC0tPgogIDxwYXRoIGQ9Ik0xMCAzMiBMMjAgMzIgTDI0IDI0IEwyOCA0MiBMMzIgMTYgTDM2IDQ2IEw0MCAyOCBMNDQgMzIgTDU0IDMyIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE2IiByPSIzIiBmaWxsPSIjZmZlMDY2Ii8+Cjwvc3ZnPgo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFmMGEyOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzNkMTQ0NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM3MDEyMzUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3ciIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjMzNjYiIHN0b3Atb3BhY2l0eT0iMC45Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNjAlIiBzdG9wLWNvbG9yPSIjZmYwMDQ0IiBzdG9wLW9wYWNpdHk9IjAuNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZjAwNDQiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMjAiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8IS0tIENhcmRpYWMgUHVsc2UgLyBTaW5lIFdhdmVmb3JtIC0tPgogIDxwYXRoIGQ9Ik0xMCAzMiBMMjAgMzIgTDI0IDI0IEwyOCA0MiBMMzIgMTYgTDM2IDQ2IEw0MCAyOCBMNDQgMzIgTDU0IDMyIgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE2IiByPSIzIiBmaWxsPSIjZmZlMDY2Ii8+Cjwvc3ZnPgo=",
+  "tags": [
+    "3D",
+    "material",
+    "emissive",
+    "pulse",
+    "heartbeat",
+    "flicker",
+    "glow",
+    "horror",
+    "sci-fi",
+    "light"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// EmissivePulseMaterial3D.runtime.js — Emissive Pulse contributor for Material 3D Core.\n// Modulates and adds animated emissive glow (Sine, Heartbeat, Flicker, Strobe) via ShaderChain Band 620.\n\nif (typeof THREE !== 'undefined' && !gdjs.__emissivePulseMaterial3D) {\n  gdjs.__emissivePulseMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '255;255;255').split(';');\n      var r = clamp(finite(parts[0], 255), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 255), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 255), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var minI = Math.max(0, finite(b._getMinIntensity ? b._getMinIntensity() : 0.1, 0.1));\n      var maxI = Math.max(minI, finite(b._getMaxIntensity ? b._getMaxIntensity() : 3.0, 3.0));\n      return {\n        enabled:       b._getEnabled       ? !!b._getEnabled() : true,\n        waveform:      b._getWaveform      ? String(b._getWaveform()) : 'Sine',\n        frequency:     Math.max(0.01, finite(b._getFrequency ? b._getFrequency() : 1.5, 1.5)),\n        minIntensity:  minI,\n        maxIntensity:  maxI,\n        colorTint:     b._getColorTint     ? String(b._getColorTint()) : '255;255;255',\n        targetMode:    b._getTargetMode    ? String(b._getTargetMode()) : 'All materials',\n        materialIndex: b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\n        materialName:  b._getMaterialName  ? String(b._getMaterialName()) : '',\n        meshName:      b._getMeshName      ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__emissivePulseState) {\n        b.__emissivePulseState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          time: 0,\n          currentIntensity: 0.1,\n          flickerSeed: Math.random() * 1000,\n          cachedColor: new THREE.Color(1, 1, 1)\n        };\n      }\n      return b.__emissivePulseState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── Waveform Evaluation ─────────────────────────────────────────────\n    function evaluateWaveform(waveform, time, freq, seed) {\n      var period = 1.0 / freq;\n      var phase = (time % period) / period;\n      if (phase < 0) phase += 1.0;\n\n      switch (waveform) {\n        case 'Heartbeat': {\n          // Double systolic pulse in first 35% of cycle, followed by diastolic rest\n          var b1 = Math.exp(-Math.pow((phase - 0.08) / 0.04, 2));\n          var b2 = 0.7 * Math.exp(-Math.pow((phase - 0.22) / 0.04, 2));\n          return clamp(b1 + b2, 0.0, 1.0);\n        }\n        case 'Strobe': {\n          // Sharp flash on for 15% of period\n          return phase < 0.15 ? 1.0 : 0.0;\n        }\n        case 'FluorescentFlicker': {\n          // Fast noise with intermittent dropouts simulating a failing ballast\n          var tStep = Math.floor(time * 24.0);\n          var h = Math.sin(tStep * 12.9898 + seed) * 43758.5453;\n          var rnd = h - Math.floor(h);\n          if (rnd < 0.15) return 0.05; // temporary dropout\n          if (rnd > 0.85) return 1.0;  // bright spike\n          return 0.5 + 0.5 * Math.sin(time * freq * Math.PI * 2.0);\n        }\n        case 'Sine':\n        default: {\n          return 0.5 + 0.5 * Math.sin(time * freq * Math.PI * 2.0);\n        }\n      }\n    }\n\n    // ── ShaderChain Registration (Band 620 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dEmissivePulse;\n      if (!s || !s.uniforms) throw new Error('EmissivePulse state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      // Add uniform declarations in fragment header\n      shader.fragmentShader =\n        'uniform vec3 uM3DPulseColor;\\n' +\n        'uniform float uM3DPulseIntensity;\\n' +\n        shader.fragmentShader;\n\n      // In Three.js r160, totalEmissiveRadiance is declared before map_fragment\n      // and multiplied by emissiveMap in #include <emissivemap_fragment>.\n      // Adding our pulse directly here preserves base emission and emissive maps cleanly.\n      if (shader.fragmentShader.indexOf('#include <emissivemap_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <emissivemap_fragment>',\n          [\n            '#include <emissivemap_fragment>',\n            'if (uM3DPulseIntensity > 0.0) {',\n            '  totalEmissiveRadiance += uM3DPulseColor * uM3DPulseIntensity;',\n            '}'\n          ].join('\\n')\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'emissive-pulse',\n        chunk: 'emissivemap_fragment',\n        order: 620,\n        isActive: function (m) {\n          return !!(m && m.__m3dEmissivePulse && m.__m3dEmissivePulse.enabled);\n        },\n        key: function (m) {\n          return (m && m.__m3dEmissivePulse && m.__m3dEmissivePulse.enabled)\n            ? 'emissive-pulse-v1'\n            : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function cloneColor(c) {\n      var out = new THREE.Color(1, 1, 1);\n      if (c) {\n        if (typeof c.clone === 'function') return c.clone();\n        if (typeof c.copy === 'function') return out.copy(c);\n        if (c.r !== undefined && c.g !== undefined && c.b !== undefined) out.setRGB(c.r, c.g, c.b);\n      }\n      return out;\n    }\n\n    // ── Uniform Management ──────────────────────────────────────────────\n    function makeUniforms(params, initialIntensity, initialColor) {\n      return {\n        uM3DPulseColor:     { value: cloneColor(initialColor) },\n        uM3DPulseIntensity: { value: initialIntensity }\n      };\n    }\n\n    function syncUniforms(u, intensity, color) {\n      u.uM3DPulseIntensity.value = intensity;\n      u.uM3DPulseColor.value.copy(color);\n    }\n\n    // ── Material Attachment / Detachment ────────────────────────────────\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dEmissivePulse;\n      if (firstAttach) {\n        mat.__m3dEmissivePulse = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params, s.currentIntensity, s.cachedColor)\n        };\n      } else {\n        mat.__m3dEmissivePulse.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dEmissivePulse.uniforms, s.currentIntensity, s.cachedColor);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dEmissivePulse) {\n        mat.__m3dEmissivePulse.enabled = false;\n        delete mat.__m3dEmissivePulse;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Synchronization & Lifecycle ─────────────────────────────────────\n    function sync(b, o) {\n      var s = stateOf(b);\n      var root = rootOf(o);\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) gdjs.__materialController3D.unregisterContributor(s.root, b);\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.params = read(b);\n      s.root = root;\n      parseColor(s.params.colorTint, s.cachedColor);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'emissive-pulse',\n          order: 620,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            ctx = ctx || {};\n            ctx.root = root;\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n      gdjs.__materialController3D.registerContributor(root, b, s.contributor);\n\n      var isCorePresent = hasCore(o, root);\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, b)\n        : gdjs.__materialController3D.getTargets(root);\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var targetMats = new Set();\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var tMat = targets[i].material;\n        var ctx = { mesh: targets[i].mesh, slot: targets[i].slot, root: root };\n        if (!isCorePresent && gdjs.__materialController3D.ensureIsolatedMaterial) {\n          tMat = gdjs.__materialController3D.ensureIsolatedMaterial(targets[i], root);\n        }\n        var applied = attachMaterial(s, tMat, ctx);\n        if (applied) targetMats.add(applied);\n      }\n\n      // Detach any materials no longer in target set\n      Array.from(s.materials).forEach(function (mat) {\n        if (!targetMats.has(mat)) detachMaterial(s, mat);\n      });\n\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      s.appliedGeneration = generation;\n      return true;\n    }\n\n    function tick(b, o, dt) {\n      var s = stateOf(b);\n      var root = rootOf(o);\n      if (!root || s.state === 'Uninitialized' || s.root !== root) return sync(b, o);\n\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n      if (generation !== s.appliedGeneration) return sync(b, o);\n\n      // Frame-rate independent time stepping\n      var delta = Number.isFinite(dt) ? Math.max(0, dt) : 0.016666;\n      s.time += delta;\n\n      var p = s.params || (s.params = read(b));\n      if (!p.enabled) {\n        s.currentIntensity = 0.0;\n      } else {\n        var norm = evaluateWaveform(p.waveform, s.time, p.frequency, s.flickerSeed);\n        s.currentIntensity = p.minIntensity + (p.maxIntensity - p.minIntensity) * norm;\n      }\n\n      // Update uniforms on all attached materials without recompiling\n      var curI = s.currentIntensity;\n      var curC = s.cachedColor;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dEmissivePulse && mat.__m3dEmissivePulse.uniforms) {\n          syncUniforms(mat.__m3dEmissivePulse.uniforms, curI, curC);\n        }\n      });\n      return true;\n    }\n\n    function dispose(b) {\n      var s = stateOf(b);\n      detachAll(s);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, b);\n      }\n      s.state = 'Uninitialized';\n      s.root = null;\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      evaluateWaveform: evaluateWaveform\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "EmissivePulseMaterial3D",
+      "fullName": "Emissive Pulse Material 3D",
+      "description": "Adds animated emissive pulsing (Sine, Heartbeat, Fluorescent Flicker, Strobe) to 3D materials via Material 3D Core.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable the emissive pulse.",
+          "value": "true",
+          "group": "Emissive Pulse"
+        },
+        {
+          "name": "Waveform",
+          "type": "Choice",
+          "label": "Waveform",
+          "description": "Waveform shape of the pulse animation.",
+          "value": "Sine",
+          "extraInformation": [
+            "Sine",
+            "Heartbeat",
+            "FluorescentFlicker",
+            "Strobe"
+          ],
+          "group": "Emissive Pulse"
+        },
+        {
+          "name": "Frequency",
+          "type": "Number",
+          "label": "Frequency",
+          "description": "Pulse frequency in Hertz (cycles per second). Must be greater than 0.",
+          "value": "1.5",
+          "group": "Emissive Pulse"
+        },
+        {
+          "name": "MinIntensity",
+          "type": "Number",
+          "label": "Minimum intensity",
+          "description": "Minimum baseline glow intensity.",
+          "value": "0.1",
+          "group": "Emissive Pulse"
+        },
+        {
+          "name": "MaxIntensity",
+          "type": "Number",
+          "label": "Maximum intensity",
+          "description": "Maximum peak glow intensity (values above 1.0 glow brightly with bloom).",
+          "value": "3.0",
+          "group": "Emissive Pulse"
+        },
+        {
+          "name": "ColorTint",
+          "type": "String",
+          "label": "Color tint",
+          "description": "Color of the pulse in \"R;G;B\" format (0-255). Example: \"255;50;20\" for burning red.",
+          "value": "255;255;255",
+          "group": "Emissive Pulse"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object this behavior manages.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot index to target when Target Mode is \"Material index\" (0-based).",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Material name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Mesh name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// EmissivePulseMaterial3D.runtime.js — Emissive Pulse contributor for Material 3D Core.\n// Modulates and adds animated emissive glow (Sine, Heartbeat, Flicker, Strobe) via ShaderChain Band 620.\n\nif (typeof THREE !== 'undefined' && !gdjs.__emissivePulseMaterial3D) {\n  gdjs.__emissivePulseMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '255;255;255').split(';');\n      var r = clamp(finite(parts[0], 255), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 255), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 255), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      var minI = Math.max(0, finite(b._getMinIntensity ? b._getMinIntensity() : 0.1, 0.1));\n      var maxI = Math.max(minI, finite(b._getMaxIntensity ? b._getMaxIntensity() : 3.0, 3.0));\n      return {\n        enabled:       b._getEnabled       ? !!b._getEnabled() : true,\n        waveform:      b._getWaveform      ? String(b._getWaveform()) : 'Sine',\n        frequency:     Math.max(0.01, finite(b._getFrequency ? b._getFrequency() : 1.5, 1.5)),\n        minIntensity:  minI,\n        maxIntensity:  maxI,\n        colorTint:     b._getColorTint     ? String(b._getColorTint()) : '255;255;255',\n        targetMode:    b._getTargetMode    ? String(b._getTargetMode()) : 'All materials',\n        materialIndex: b._getMaterialIndex ? Number(b._getMaterialIndex()) : 0,\n        materialName:  b._getMaterialName  ? String(b._getMaterialName()) : '',\n        meshName:      b._getMeshName      ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__emissivePulseState) {\n        b.__emissivePulseState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          time: 0,\n          currentIntensity: 0.1,\n          flickerSeed: Math.random() * 1000,\n          cachedColor: new THREE.Color(1, 1, 1)\n        };\n      }\n      return b.__emissivePulseState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── Waveform Evaluation ─────────────────────────────────────────────\n    function evaluateWaveform(waveform, time, freq, seed) {\n      var period = 1.0 / freq;\n      var phase = (time % period) / period;\n      if (phase < 0) phase += 1.0;\n\n      switch (waveform) {\n        case 'Heartbeat': {\n          // Double systolic pulse in first 35% of cycle, followed by diastolic rest\n          var b1 = Math.exp(-Math.pow((phase - 0.08) / 0.04, 2));\n          var b2 = 0.7 * Math.exp(-Math.pow((phase - 0.22) / 0.04, 2));\n          return clamp(b1 + b2, 0.0, 1.0);\n        }\n        case 'Strobe': {\n          // Sharp flash on for 15% of period\n          return phase < 0.15 ? 1.0 : 0.0;\n        }\n        case 'FluorescentFlicker': {\n          // Fast noise with intermittent dropouts simulating a failing ballast\n          var tStep = Math.floor(time * 24.0);\n          var h = Math.sin(tStep * 12.9898 + seed) * 43758.5453;\n          var rnd = h - Math.floor(h);\n          if (rnd < 0.15) return 0.05; // temporary dropout\n          if (rnd > 0.85) return 1.0;  // bright spike\n          return 0.5 + 0.5 * Math.sin(time * freq * Math.PI * 2.0);\n        }\n        case 'Sine':\n        default: {\n          return 0.5 + 0.5 * Math.sin(time * freq * Math.PI * 2.0);\n        }\n      }\n    }\n\n    // ── ShaderChain Registration (Band 620 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dEmissivePulse;\n      if (!s || !s.uniforms) throw new Error('EmissivePulse state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      // Add uniform declarations in fragment header\n      shader.fragmentShader =\n        'uniform vec3 uM3DPulseColor;\\n' +\n        'uniform float uM3DPulseIntensity;\\n' +\n        shader.fragmentShader;\n\n      // In Three.js r160, totalEmissiveRadiance is declared before map_fragment\n      // and multiplied by emissiveMap in #include <emissivemap_fragment>.\n      // Adding our pulse directly here preserves base emission and emissive maps cleanly.\n      if (shader.fragmentShader.indexOf('#include <emissivemap_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <emissivemap_fragment>',\n          [\n            '#include <emissivemap_fragment>',\n            'if (uM3DPulseIntensity > 0.0) {',\n            '  totalEmissiveRadiance += uM3DPulseColor * uM3DPulseIntensity;',\n            '}'\n          ].join('\\n')\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'emissive-pulse',\n        chunk: 'emissivemap_fragment',\n        order: 620,\n        isActive: function (m) {\n          return !!(m && m.__m3dEmissivePulse && m.__m3dEmissivePulse.enabled);\n        },\n        key: function (m) {\n          return (m && m.__m3dEmissivePulse && m.__m3dEmissivePulse.enabled)\n            ? 'emissive-pulse-v1'\n            : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function cloneColor(c) {\n      var out = new THREE.Color(1, 1, 1);\n      if (c) {\n        if (typeof c.clone === 'function') return c.clone();\n        if (typeof c.copy === 'function') return out.copy(c);\n        if (c.r !== undefined && c.g !== undefined && c.b !== undefined) out.setRGB(c.r, c.g, c.b);\n      }\n      return out;\n    }\n\n    // ── Uniform Management ──────────────────────────────────────────────\n    function makeUniforms(params, initialIntensity, initialColor) {\n      return {\n        uM3DPulseColor:     { value: cloneColor(initialColor) },\n        uM3DPulseIntensity: { value: initialIntensity }\n      };\n    }\n\n    function syncUniforms(u, intensity, color) {\n      u.uM3DPulseIntensity.value = intensity;\n      u.uM3DPulseColor.value.copy(color);\n    }\n\n    // ── Material Attachment / Detachment ────────────────────────────────\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dEmissivePulse;\n      if (firstAttach) {\n        mat.__m3dEmissivePulse = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params, s.currentIntensity, s.cachedColor)\n        };\n      } else {\n        mat.__m3dEmissivePulse.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dEmissivePulse.uniforms, s.currentIntensity, s.cachedColor);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dEmissivePulse) {\n        mat.__m3dEmissivePulse.enabled = false;\n        delete mat.__m3dEmissivePulse;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Synchronization & Lifecycle ─────────────────────────────────────\n    function sync(b, o) {\n      var s = stateOf(b);\n      var root = rootOf(o);\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) gdjs.__materialController3D.unregisterContributor(s.root, b);\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.params = read(b);\n      s.root = root;\n      parseColor(s.params.colorTint, s.cachedColor);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'emissive-pulse',\n          order: 620,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            ctx = ctx || {};\n            ctx.root = root;\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n      gdjs.__materialController3D.registerContributor(root, b, s.contributor);\n\n      var isCorePresent = hasCore(o, root);\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, b)\n        : gdjs.__materialController3D.getTargets(root);\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var targetMats = new Set();\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var tMat = targets[i].material;\n        var ctx = { mesh: targets[i].mesh, slot: targets[i].slot, root: root };\n        if (!isCorePresent && gdjs.__materialController3D.ensureIsolatedMaterial) {\n          tMat = gdjs.__materialController3D.ensureIsolatedMaterial(targets[i], root);\n        }\n        var applied = attachMaterial(s, tMat, ctx);\n        if (applied) targetMats.add(applied);\n      }\n\n      // Detach any materials no longer in target set\n      Array.from(s.materials).forEach(function (mat) {\n        if (!targetMats.has(mat)) detachMaterial(s, mat);\n      });\n\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      s.appliedGeneration = generation;\n      return true;\n    }\n\n    function tick(b, o, dt) {\n      var s = stateOf(b);\n      var root = rootOf(o);\n      if (!root || s.state === 'Uninitialized' || s.root !== root) return sync(b, o);\n\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n      if (generation !== s.appliedGeneration) return sync(b, o);\n\n      // Frame-rate independent time stepping\n      var delta = Number.isFinite(dt) ? Math.max(0, dt) : 0.016666;\n      s.time += delta;\n\n      var p = s.params || (s.params = read(b));\n      if (!p.enabled) {\n        s.currentIntensity = 0.0;\n      } else {\n        var norm = evaluateWaveform(p.waveform, s.time, p.frequency, s.flickerSeed);\n        s.currentIntensity = p.minIntensity + (p.maxIntensity - p.minIntensity) * norm;\n      }\n\n      // Update uniforms on all attached materials without recompiling\n      var curI = s.currentIntensity;\n      var curC = s.cachedColor;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dEmissivePulse && mat.__m3dEmissivePulse.uniforms) {\n          syncUniforms(mat.__m3dEmissivePulse.uniforms, curI, curC);\n        }\n      });\n      return true;\n    }\n\n    function dispose(b) {\n      var s = stateOf(b);\n      detachAll(s);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, b);\n      }\n      s.state = 'Uninitialized';\n      s.root = null;\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      evaluateWaveform: evaluateWaveform\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__emissivePulseMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__emissivePulseMaterial3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__emissivePulseMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__emissivePulseMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set enabled",
+          "sentence": "Set _PARAM0_ enabled to _PARAM2_",
+          "description": "Change enabled.",
+          "functionType": "Action",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetWaveform",
+          "fullName": "Set waveform",
+          "sentence": "Set _PARAM0_ waveform to _PARAM2_",
+          "description": "Change waveform.",
+          "functionType": "Action",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "waveform",
+              "supplementaryInformation": "[\"Sine\",\"Heartbeat\",\"FluorescentFlicker\",\"Strobe\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setWaveform(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFrequency",
+          "fullName": "Set frequency",
+          "sentence": "Set _PARAM0_ frequency to _PARAM2_",
+          "description": "Change frequency.",
+          "functionType": "Action",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "frequency"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFrequency(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMinIntensity",
+          "fullName": "Set minimum intensity",
+          "sentence": "Set _PARAM0_ minimum intensity to _PARAM2_",
+          "description": "Change minimum intensity.",
+          "functionType": "Action",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "minimum intensity"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMinIntensity(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaxIntensity",
+          "fullName": "Set maximum intensity",
+          "sentence": "Set _PARAM0_ maximum intensity to _PARAM2_",
+          "description": "Change maximum intensity.",
+          "functionType": "Action",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "maximum intensity"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaxIntensity(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetColorTint",
+          "fullName": "Set color tint (R;G;B)",
+          "sentence": "Set _PARAM0_ color tint (R;G;B) to _PARAM2_",
+          "description": "Change color tint (R;G;B).",
+          "functionType": "Action",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "color tint (R;G;B)"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setColorTint(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Frequency",
+          "fullName": "Pulse frequency",
+          "sentence": "",
+          "description": "Current pulse frequency in Hertz (cycles per second).",
+          "functionType": "Expression",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 1.5;\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getFrequency) out = Number(b._getFrequency());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MinIntensity",
+          "fullName": "Minimum intensity",
+          "sentence": "",
+          "description": "Current baseline glow intensity.",
+          "functionType": "Expression",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0.1;\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMinIntensity) out = Number(b._getMinIntensity());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaxIntensity",
+          "fullName": "Maximum intensity",
+          "sentence": "",
+          "description": "Current peak glow intensity.",
+          "functionType": "Expression",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 3.0;\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaxIntensity) out = Number(b._getMaxIntensity());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentIntensity",
+          "fullName": "Current live intensity",
+          "sentence": "",
+          "description": "The current animated intensity value on this frame.",
+          "functionType": "Expression",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0;\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) out = gdjs.__emissivePulseMaterial3D.stateOf(b).currentIntensity || 0;\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Waveform",
+          "fullName": "Active waveform",
+          "sentence": "",
+          "description": "Current waveform shape (Sine, Heartbeat, FluorescentFlicker, Strobe).",
+          "functionType": "StringExpression",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"Sine\";\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getWaveform) out = String(b._getWaveform());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ColorTint",
+          "fullName": "Color tint",
+          "sentence": "",
+          "description": "Active glow tint in R;G;B format.",
+          "functionType": "StringExpression",
+          "group": "Emissive Pulse",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"255;255;255\";\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getColorTint) out = String(b._getColorTint());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Pulse is enabled",
+          "sentence": "_PARAM0_ emissive pulse is enabled",
+          "description": "True when the emissive pulse is active.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__emissivePulseMaterial3D.read(b).enabled;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsReady",
+          "fullName": "Pulse material is ready",
+          "sentence": "_PARAM0_ emissive pulse material is ready",
+          "description": "Contributor is attached to Core or mesh.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__emissivePulseMaterial3D.stateOf(b).state === \"Ready\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "Pulse material state",
+          "sentence": "",
+          "description": "Ready, WaitingForCore, or Uninitialized.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__emissivePulseMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__emissivePulseMaterial3D.stateOf(b).state;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Which materials to drive.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setTargetMode) b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialIndex) b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialName) b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__emissivePulseMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMeshName) b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__emissivePulseMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active targeting mode.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"All materials\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getTargetMode) out = String(b._getTargetMode());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Target material index",
+          "sentence": "",
+          "description": "Target slot index.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialIndex) out = Number(b._getMaterialIndex());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Target material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialName) out = String(b._getMaterialName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Target mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialEmissivePulse3D::EmissivePulseMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMeshName) out = String(b._getMeshName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

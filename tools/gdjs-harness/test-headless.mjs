@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const SERVE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'serve.js');
 
 async function main() {
-  const scenario = process.argv[2] || 'ocean';
+  const scenario = process.argv[2] || 'lighting';
   const server = spawn('node', [SERVE], { stdio: 'pipe' });
   await new Promise(resolve => setTimeout(resolve, 800));
 

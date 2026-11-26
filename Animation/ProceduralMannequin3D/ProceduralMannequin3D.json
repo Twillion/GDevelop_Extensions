@@ -1,0 +1,631 @@
+{
+  "author": "Twillion",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Procedural Mannequin 3D",
+  "name": "ProceduralMannequin3D",
+  "version": "0.1.0",
+  "shortDescription": "Procedural walking animation & modular 2-bone IK driven dynamically by equipped limb objects.",
+  "description": "Build customizable, modular mannequins out of discrete 3D objects with procedural kinematics.\n\nEquip arbitrary objects into joint sockets (Thigh, Shin, Foot, Arm, Hand, Head). The gait engine computes stride reach, pelvis drop, roll tilt, and closed-form 2-bone analytical IK for knees and elbows with zero pre-baked animation clips.\n\nAsymmetric leg lengths produce an emergent limp with real physical weight shifts, foot touchdowns trigger step sound effects, and heavier arm attachments lag with realistic pendulum momentum.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBQcm9jZWR1cmFsIE1hbm5lcXVpbiAzRDogZHluYW1pYyBvYmplY3QtZHJpdmVuIGdhaXQgJiBtb2R1bGFyIGxpbWIgSUsgLS0+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIHJ4PSI0OCIgZmlsbD0iIzExMTExMSIvPgoKICA8IS0tIEdyb3VuZCBQbGFuZSBSZWZlcmVuY2UgLS0+CiAgPGxpbmUgeDE9IjM2IiB5MT0iMjE2IiB4Mj0iMjIwIiB5Mj0iMjE2IiBzdHJva2U9IiM0NDQ0NDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgPCEtLSBIZWFkIC0tPgogIDxjaXJjbGUgY3g9IjEyOCIgY3k9IjUwIiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjciLz4KCiAgPCEtLSBUb3JzbyAmIFBlbHZpcyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iNjYiIHgyPSIxMjgiIHkyPSIxMjAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIFBlbHZpcyBjcm9zc2JhciB0aWx0ZWQgc2xpZ2h0bHkgc2hvd2luZyBkeW5hbWljIHJvbGwgLS0+CiAgPGxpbmUgeDE9IjEwOCIgeTE9IjExNiIgeDI9IjE0OCIgeTI9IjEyNCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgoKICA8IS0tIFNob3VsZGVycyBjcm9zc2JhciAtLT4KICA8bGluZSB4MT0iOTgiIHkxPSI4MCIgeDI9IjE1OCIgeTI9IjgwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CgogIDwhLS0gTGVmdCBBcm0gKGNvbnRyYWxhdGVyYWwgZm9yd2FyZCBzd2luZykgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iOTgsODAgODIsMTA2IDcyLDEzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjgyIiBjeT0iMTA2IiByPSI0IiBmaWxsPSIjZmZmZmZmIi8+CgogIDwhLS0gUmlnaHQgQXJtIChiYWNrd2FyZCBkcmFnKSAtLT4KICA8cG9seWxpbmUgcG9pbnRzPSIxNTgsODAgMTc2LDEwNCAxODYsMTI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTc2IiBjeT0iMTA0IiByPSI0IiBmaWxsPSIjZmZmZmZmIi8+CgogIDwhLS0gTGVmdCBMZWcgKGxvbmcgbGVnLCBmb3J3YXJkIHN3aW5nIGFyYykgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iMTA4LDExNiA4OCwxNjAgMTAyLDIwOCAxMTQsMjEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTA4IiBjeT0iMTE2IiByPSI1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iODgiIGN5PSIxNjAiIHI9IjUiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSIxMDIiIGN5PSIyMDgiIHI9IjQiIGZpbGw9IiNmZmZmZmYiLz4KCiAgPCEtLSBSaWdodCBMZWcgKHNob3J0ZXIvYXN5bW1ldHJpYyBsZWcsIHN0YW5jZSBwbGFudCkgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iMTQ4LDEyNCAxNjIsMTY4IDE1MiwyMTYgMTY2LDIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0OCIgY3k9IjEyNCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjE2MiIgY3k9IjE2OCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjE1MiIgY3k9IjIxNiIgcj0iNCIgZmlsbD0iI2ZmZmZmZiIvPgoKICA8IS0tIER5bmFtaWMgSUsgYXJjIGluZGljYXRvcnMgLS0+CiAgPHBhdGggZD0iTSA4MiAxODUgQSAyNSAyNSAwIDAgMSAxMDYgMTg1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjQiLz4KPC9zdmc+Cg==",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPCEtLSBQcm9jZWR1cmFsIE1hbm5lcXVpbiAzRDogZHluYW1pYyBvYmplY3QtZHJpdmVuIGdhaXQgJiBtb2R1bGFyIGxpbWIgSUsgLS0+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIHJ4PSI0OCIgZmlsbD0iIzExMTExMSIvPgoKICA8IS0tIEdyb3VuZCBQbGFuZSBSZWZlcmVuY2UgLS0+CiAgPGxpbmUgeDE9IjM2IiB5MT0iMjE2IiB4Mj0iMjIwIiB5Mj0iMjE2IiBzdHJva2U9IiM0NDQ0NDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWRhc2hhcnJheT0iOCA2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgPCEtLSBIZWFkIC0tPgogIDxjaXJjbGUgY3g9IjEyOCIgY3k9IjUwIiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjciLz4KCiAgPCEtLSBUb3JzbyAmIFBlbHZpcyAtLT4KICA8bGluZSB4MT0iMTI4IiB5MT0iNjYiIHgyPSIxMjgiIHkyPSIxMjAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIFBlbHZpcyBjcm9zc2JhciB0aWx0ZWQgc2xpZ2h0bHkgc2hvd2luZyBkeW5hbWljIHJvbGwgLS0+CiAgPGxpbmUgeDE9IjEwOCIgeTE9IjExNiIgeDI9IjE0OCIgeTI9IjEyNCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgoKICA8IS0tIFNob3VsZGVycyBjcm9zc2JhciAtLT4KICA8bGluZSB4MT0iOTgiIHkxPSI4MCIgeDI9IjE1OCIgeTI9IjgwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CgogIDwhLS0gTGVmdCBBcm0gKGNvbnRyYWxhdGVyYWwgZm9yd2FyZCBzd2luZykgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iOTgsODAgODIsMTA2IDcyLDEzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjgyIiBjeT0iMTA2IiByPSI0IiBmaWxsPSIjZmZmZmZmIi8+CgogIDwhLS0gUmlnaHQgQXJtIChiYWNrd2FyZCBkcmFnKSAtLT4KICA8cG9seWxpbmUgcG9pbnRzPSIxNTgsODAgMTc2LDEwNCAxODYsMTI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTc2IiBjeT0iMTA0IiByPSI0IiBmaWxsPSIjZmZmZmZmIi8+CgogIDwhLS0gTGVmdCBMZWcgKGxvbmcgbGVnLCBmb3J3YXJkIHN3aW5nIGFyYykgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iMTA4LDExNiA4OCwxNjAgMTAyLDIwOCAxMTQsMjEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTA4IiBjeT0iMTE2IiByPSI1IiBmaWxsPSIjZmZmZmZmIi8+CiAgPGNpcmNsZSBjeD0iODgiIGN5PSIxNjAiIHI9IjUiIGZpbGw9IiNmZmZmZmYiLz4KICA8Y2lyY2xlIGN4PSIxMDIiIGN5PSIyMDgiIHI9IjQiIGZpbGw9IiNmZmZmZmYiLz4KCiAgPCEtLSBSaWdodCBMZWcgKHNob3J0ZXIvYXN5bW1ldHJpYyBsZWcsIHN0YW5jZSBwbGFudCkgLS0+CiAgPHBvbHlsaW5lIHBvaW50cz0iMTQ4LDEyNCAxNjIsMTY4IDE1MiwyMTYgMTY2LDIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0OCIgY3k9IjEyNCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjE2MiIgY3k9IjE2OCIgcj0iNSIgZmlsbD0iI2ZmZmZmZiIvPgogIDxjaXJjbGUgY3g9IjE1MiIgY3k9IjIxNiIgcj0iNCIgZmlsbD0iI2ZmZmZmZiIvPgoKICA8IS0tIER5bmFtaWMgSUsgYXJjIGluZGljYXRvcnMgLS0+CiAgPHBhdGggZD0iTSA4MiAxODUgQSAyNSAyNSAwIDAgMSAxMDYgMTg1IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjQiLz4KPC9zdmc+Cg==",
+  "tags": [
+    "3D",
+    "procedural",
+    "walking",
+    "animation",
+    "IK",
+    "mannequin",
+    "modular",
+    "limbs",
+    "gait",
+    "kinematics"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [],
+  "eventsBasedBehaviors": [
+    {
+      "name": "ProceduralMannequin3D",
+      "fullName": "Procedural Mannequin 3D",
+      "description": "Drives procedural walking animations and modular joint IK directly from equipped 3D limb objects. Emergent limp physics: asymmetric leg lengths automatically produce pelvis drop, lateral roll tilt, and cadence variations.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "PelvisWidth",
+          "type": "Number",
+          "value": "32",
+          "label": "Pelvis width",
+          "description": "Distance between left and right hip sockets."
+        },
+        {
+          "name": "ShoulderWidth",
+          "type": "Number",
+          "value": "44",
+          "label": "Shoulder width",
+          "description": "Distance between left and right shoulder sockets."
+        },
+        {
+          "name": "TorsoHeight",
+          "type": "Number",
+          "value": "50",
+          "label": "Torso height",
+          "description": "Height of the torso from hips to neck."
+        },
+        {
+          "name": "GroundZ",
+          "type": "Number",
+          "value": "0",
+          "label": "Ground Z",
+          "description": "Floor elevation in world units."
+        },
+        {
+          "name": "StepHeight",
+          "type": "Number",
+          "value": "14",
+          "label": "Step height",
+          "description": "Peak vertical clearance of swing foot."
+        },
+        {
+          "name": "StepFrequency",
+          "type": "Number",
+          "value": "1.0",
+          "label": "Step frequency",
+          "description": "Cadence multiplier for walking."
+        },
+        {
+          "name": "ArmSwingDrag",
+          "type": "Number",
+          "value": "0.5",
+          "label": "Arm swing drag",
+          "description": "Mass-inertia damping for arm swing lag."
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "onCreated",
+          "fullName": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "/**\n * ProceduralMannequin3D — runtime engine.\n *\n * Drives dynamic, procedural walking animations and modular joint IK directly\n * from equipped 3D limb objects (Cube3D, Model3D) without pre-baked animation clips.\n *\n * Key capabilities:\n *  - Socket-based attachment hierarchy (Head, Hips, Knees, Feet, Shoulders, Elbows, Hands).\n *  - Ground-displacement driven gait cycle (stance vs swing phase).\n *  - Emergent limp physics: asymmetric leg lengths automatically produce pelvis drop,\n *    lateral roll tilt, and cadence variations.\n *  - Closed-form analytical 2-bone IK for knees and elbows with sagittal bend constraints.\n *  - Contralateral arm swing with mass-inertia lag and drag damping.\n *  - Foot touchdown detection for triggering dynamic footstep audio.\n *  - Limp severity metric (0.0 to 1.0) to drive resident suspicion, stealth penalties,\n *    and audio pitch cues.\n */\n\n/* global gdjs, THREE */\n\nif (!gdjs.__proceduralMannequin3D) {\n  gdjs.__proceduralMannequin3D = (function () {\n    const RAD2DEG = 180 / Math.PI;\n    const DEG2RAD = Math.PI / 180;\n    const TWO_PI = Math.PI * 2;\n\n    // Temporary math objects reused across frames to prevent GC pressure\n    const _vHip = { x: 0, y: 0, z: 0 };\n    const _vKnee = { x: 0, y: 0, z: 0 };\n    const _vFoot = { x: 0, y: 0, z: 0 };\n    const _vDir = { x: 0, y: 0, z: 0 };\n    const _vFwd = { x: 0, y: 0, z: 0 };\n    const _vRight = { x: 0, y: 0, z: 0 };\n\n    // Standard joint socket names\n    const SOCKET_NAMES = [\n      'Head',\n      'Thigh_L', 'Shin_L', 'Foot_L',\n      'Thigh_R', 'Shin_R', 'Foot_R',\n      'UpperArm_L', 'Forearm_L', 'Hand_L',\n      'UpperArm_R', 'Forearm_R', 'Hand_R',\n    ];\n\n    /**\n     * Internal state per behavior instance.\n     */\n    function createState() {\n      return {\n        // Configuration\n        pelvisWidth: 32,\n        shoulderWidth: 44,\n        torsoHeight: 50,\n        groundZ: 0,\n        stepHeight: 14,\n        stepFrequency: 1.0,\n        armSwingDrag: 0.5,\n\n        // Locomotion & Gait State\n        lastX: null,\n        lastY: null,\n        gaitPhase: 0,\n        currentSpeed: 0,\n        pelvisRoll: 0,       // in degrees\n        pelvisPitch: 0,      // in degrees\n        limpSeverity: 0,     // 0.0 to 1.0\n        leftFootPlanted: true,\n        rightFootPlanted: true,\n        leftJustTouchdown: false,\n        rightJustTouchdown: false,\n\n        // Sockets: map of socketName -> { object, length, mass, anchor: [x,y,z] }\n        sockets: new Map(),\n\n        // Dynamic Foot Targets (world space coords)\n        footPlantL: { x: 0, y: 0, z: 0, planted: true },\n        footPlantR: { x: 0, y: 0, z: 0, planted: true },\n        footLiftoffL: { x: 0, y: 0, z: 0 },\n        footLiftoffR: { x: 0, y: 0, z: 0 },\n\n        // Arm swing angles (degrees)\n        armAngleL: 0,\n        armAngleR: 0,\n\n        // Error message\n        error: '',\n      };\n    }\n\n    function getState(behavior) {\n      if (!behavior.__pmState) {\n        behavior.__pmState = createState();\n      }\n      return behavior.__pmState;\n    }\n\n    function dispose(behavior) {\n      if (behavior.__pmState) {\n        behavior.__pmState.sockets.clear();\n        behavior.__pmState = null;\n      }\n    }\n\n    /**\n     * Auto-detect length of a limb object if not explicitly specified.\n     * Checks Depth, Height, or Width in priority order.\n     */\n    function detectLimbLength(obj) {\n      if (!obj) return 30;\n      const d = obj.getDepth ? obj.getDepth() : 0;\n      const h = obj.getHeight ? obj.getHeight() : 0;\n      const w = obj.getWidth ? obj.getWidth() : 0;\n      // In 3D, depth or height typically represents segment length\n      const maxDim = Math.max(d, h, w);\n      return maxDim > 2 ? maxDim : 30;\n    }\n\n    /**\n     * Auto-detect mass of a limb object from custom variable or volume.\n     */\n    function detectLimbMass(obj) {\n      if (!obj) return 1.0;\n      if (obj.hasVariable && obj.hasVariable('Mass')) {\n        const m = obj.getVariables().get('Mass').getAsNumber();\n        if (m > 0) return m;\n      }\n      return 1.0;\n    }\n\n    /**\n     * Measure anchor offset between object position and mesh center.\n     */\n    function measureAnchor(obj) {\n      const anchor = [0, 0, 0];\n      if (!obj) return anchor;\n      const renderer = obj.getRenderer ? obj.getRenderer() : null;\n      const three = renderer && renderer.get3DRendererObject ? renderer.get3DRendererObject() : null;\n      if (three && three.position) {\n        if (renderer.updatePosition) renderer.updatePosition();\n        anchor[0] = three.position.x - obj.getX();\n        anchor[1] = three.position.y - obj.getY();\n        anchor[2] = three.position.z - (obj.getZ ? obj.getZ() : 0);\n      }\n      return anchor;\n    }\n\n    /**\n     * Attach a limb object to a named socket.\n     */\n    function attachLimb(state, obj, socketName, length, mass) {\n      if (!obj) return false;\n      const len = length && length > 0 ? length : detectLimbLength(obj);\n      const m = mass && mass > 0 ? mass : detectLimbMass(obj);\n      const anchor = measureAnchor(obj);\n\n      state.sockets.set(socketName, {\n        object: obj,\n        length: len,\n        mass: m,\n        anchor: anchor,\n      });\n      return true;\n    }\n\n    /**\n     * Detach a limb from a socket.\n     */\n    function detachLimb(state, socketName) {\n      return state.sockets.delete(socketName);\n    }\n\n    /**\n     * Query limb length in a socket.\n     */\n    function getLimbLength(state, socketName) {\n      const slot = state.sockets.get(socketName);\n      return slot ? slot.length : 0;\n    }\n\n    /**\n     * Compute total leg length (Thigh + Shin).\n     */\n    function getLegLength(state, side) {\n      const thigh = getLimbLength(state, 'Thigh_' + side);\n      const shin = getLimbLength(state, 'Shin_' + side);\n      return thigh + shin;\n    }\n\n    /**\n     * Analytical Closed-Form 2-Bone IK Solver (Sagittal Plane Constraint).\n     * Solves Hip -> Knee -> Foot.\n     *\n     * @param {Object} hip   - {x, y, z}\n     * @param {Object} foot  - {x, y, z}\n     * @param {number} l1    - thigh length\n     * @param {number} l2    - shin length\n     * @param {Object} fwd   - {x, y} unit forward vector of torso\n     * @param {Object} outKnee - {x, y, z} destination for calculated knee position\n     */\n    function solveTwoBoneIK(hip, foot, l1, l2, fwd, outKnee) {\n      const dx = foot.x - hip.x;\n      const dy = foot.y - hip.y;\n      const dz = foot.z - hip.z;\n      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);\n\n      // Clamp distance to avoid triangle inequality violations / NaN\n      const minD = Math.max(1, Math.abs(l1 - l2) + 0.1);\n      const maxD = Math.max(minD, l1 + l2 - 0.1);\n      const clampedD = Math.min(Math.max(d, minD), maxD);\n\n      // Law of Cosines for knee interior angle: cos(B) = (l1^2 + l2^2 - d^2) / (2 * l1 * l2)\n      const cosBeta = (l1 * l1 + l2 * l2 - clampedD * clampedD) / (2 * l1 * l2);\n      const clampedCosBeta = Math.min(Math.max(cosBeta, -1), 1);\n      const beta = Math.acos(clampedCosBeta);\n\n      // Angle from hip-to-foot line to thigh: cos(A) = (l1^2 + d^2 - l2^2) / (2 * l1 * d)\n      const cosAlpha = (l1 * l1 + clampedD * clampedD - l2 * l2) / (2 * l1 * clampedD);\n      const clampedCosAlpha = Math.min(Math.max(cosAlpha, -1), 1);\n      const alpha = Math.acos(clampedCosAlpha);\n\n      // Unit vector from hip to foot\n      const invD = 1 / (d > 0.001 ? d : 0.001);\n      const ux = dx * invD;\n      const uy = dy * invD;\n      const uz = dz * invD;\n\n      // Sagittal bend plane: perpendicular to hip-to-foot vector pointing forward\n      // Projected fwd onto plane perpendicular to u: p = fwd - (fwd . u) * u\n      const dot = fwd.x * ux + fwd.y * uy;\n      let px = fwd.x - dot * ux;\n      let py = fwd.y - dot * uy;\n      let pz = -dot * uz;\n      const pLen = Math.sqrt(px * px + py * py + pz * pz);\n      if (pLen > 0.001) {\n        px /= pLen;\n        py /= pLen;\n        pz /= pLen;\n      } else {\n        // Degenerate: pick horizontal forward fallback\n        px = fwd.x;\n        py = fwd.y;\n        pz = 0;\n      }\n\n      // Knee position = hip + (cos(alpha) * u + sin(alpha) * p) * l1\n      const sinAlpha = Math.sin(alpha);\n      const cosA = Math.cos(alpha);\n      outKnee.x = hip.x + (cosA * ux + sinAlpha * px) * l1;\n      outKnee.y = hip.y + (cosA * uy + sinAlpha * py) * l1;\n      outKnee.z = hip.z + (cosA * uz + sinAlpha * pz) * l1;\n    }\n\n    /**\n     * Position and orient a 3D limb segment connecting joint A to joint B.\n     * The segment's depth/length extends from A to B.\n     */\n    function orientSegment(obj, anchor, ax, ay, az, bx, by, bz) {\n      if (!obj || obj._livingOnScene === false) return;\n      const dx = bx - ax;\n      const dy = by - ay;\n      const dz = bz - az;\n      const len = Math.sqrt(dx * dx + dy * dy + dz * dz);\n      if (len < 0.001) return;\n\n      // Position center of segment halfway between A and B\n      const midX = ax + dx * 0.5;\n      const midY = ay + dy * 0.5;\n      const midZ = az + dz * 0.5;\n\n      obj.setX(midX - anchor[0]);\n      obj.setY(midY - anchor[1]);\n      if (obj.setZ) obj.setZ(midZ - anchor[2]);\n\n      // Calculate orientation (Yaw and Pitch)\n      const dxy = Math.sqrt(dx * dx + dy * dy);\n      const yaw = Math.atan2(dy, dx) * RAD2DEG;\n      // In GDevelop: RotationX tilts on X, RotationY tilts on Y, Angle is Z yaw\n      const pitch = Math.atan2(-dz, Math.max(0.001, dxy)) * RAD2DEG;\n\n      if (obj.setRotationX && obj.setRotationY) {\n        // Point depth axis along (dx, dy, dz)\n        obj.setRotationX(pitch);\n        obj.setRotationY(0);\n        obj.setAngle(yaw);\n      } else if (obj.setAngle) {\n        obj.setAngle(yaw);\n      }\n    }\n\n    /**\n     * Main simulation tick running in doStepPreEvents.\n     */\n    function step(owner, behavior) {\n      const state = getState(behavior);\n      if (!owner || owner._livingOnScene === false) return;\n\n      const ownerX = owner.getX();\n      const ownerY = owner.getY();\n      const ownerZ = owner.getZ ? owner.getZ() : 0;\n      const angleRad = (owner.getAngle ? owner.getAngle() : 0) * DEG2RAD;\n\n      // Unit Forward and Right vectors on ground plane\n      _vFwd.x = Math.cos(angleRad);\n      _vFwd.y = Math.sin(angleRad);\n      _vFwd.z = 0;\n\n      // Right is perpendicular (clockwise): (sin, -cos) in standard 2D, (sin, -cos) or (-sin, cos)\n      _vRight.x = -Math.sin(angleRad);\n      _vRight.y = Math.cos(angleRad);\n      _vRight.z = 0;\n\n      // Track horizontal movement delta\n      if (state.lastX === null) {\n        state.lastX = ownerX;\n        state.lastY = ownerY;\n      }\n      const dx = ownerX - state.lastX;\n      const dy = ownerY - state.lastY;\n      const moveDist = Math.sqrt(dx * dx + dy * dy);\n      state.lastX = ownerX;\n      state.lastY = ownerY;\n      state.currentSpeed = moveDist;\n\n      // Measure Leg Lengths\n      const lenL = getLegLength(state, 'L');\n      const lenR = getLegLength(state, 'R');\n      const hasLegL = lenL > 5;\n      const hasLegR = lenR > 5;\n\n      // Calculate Limp Severity: 0.0 = symmetric, 1.0 = missing leg or massive discrepancy\n      if (!hasLegL && !hasLegR) {\n        state.limpSeverity = 1.0;\n      } else if (!hasLegL || !hasLegR) {\n        state.limpSeverity = 1.0;\n      } else {\n        const maxLen = Math.max(lenL, lenR);\n        state.limpSeverity = Math.min(1.0, Math.abs(lenL - lenR) / (maxLen > 0 ? maxLen : 1));\n      }\n\n      // Stride Length Calculation\n      const strideL = hasLegL ? lenL * 0.75 : 30;\n      const strideR = hasLegR ? lenR * 0.75 : 30;\n      const nominalStride = Math.max(20, (strideL + strideR) * 0.5);\n\n      // Advance Gait Phase\n      if (moveDist > 0.01) {\n        const dPhase = (moveDist / nominalStride) * state.stepFrequency;\n        state.gaitPhase = (state.gaitPhase + dPhase) % 1.0;\n      }\n\n      const phase = state.gaitPhase;\n      const halfPelvis = state.pelvisWidth * 0.5;\n\n      // Hip Sockets in World Coordinates\n      const hipLX = ownerX - _vRight.x * halfPelvis;\n      const hipLY = ownerY - _vRight.y * halfPelvis;\n      const hipRX = ownerX + _vRight.x * halfPelvis;\n      const hipRY = ownerY + _vRight.y * halfPelvis;\n\n      // Leg Gait Phases: Left is phase, Right is (phase + 0.5) % 1\n      const phaseL = phase;\n      const phaseR = (phase + 0.5) % 1.0;\n\n      // Leg L Stance vs Swing: [0, 0.5) is Stance, [0.5, 1.0) is Swing\n      const isStanceL = phaseL < 0.5;\n      const isStanceR = phaseR < 0.5;\n\n      state.leftJustTouchdown = false;\n      state.rightJustTouchdown = false;\n\n      // Update Left Foot\n      if (isStanceL) {\n        if (!state.leftFootPlanted) {\n          state.leftFootPlanted = true;\n          state.leftJustTouchdown = true;\n        }\n        // Foot planted on floor, hip travels forward relative to it\n        // Target plant position updates when swing completes\n      } else {\n        // Swing Phase for Left Foot: Normalized progress u in [0, 1]\n        state.leftFootPlanted = false;\n        const u = (phaseL - 0.5) * 2.0;\n\n        // Liftoff point -> Target Landing Point\n        const landX = hipLX + _vFwd.x * (strideL * 0.5);\n        const landY = hipLY + _vFwd.y * (strideL * 0.5);\n\n        if (u < 0.1) {\n          // Initialize liftoff anchor\n          state.footLiftoffL.x = state.footPlantL.x;\n          state.footLiftoffL.y = state.footPlantL.y;\n        }\n\n        // Parabolic step clearance height\n        const liftZ = state.groundZ + 4.0 * state.stepHeight * u * (1.0 - u);\n\n        state.footPlantL.x = state.footLiftoffL.x + (landX - state.footLiftoffL.x) * u;\n        state.footPlantL.y = state.footLiftoffL.y + (landY - state.footLiftoffL.y) * u;\n        state.footPlantL.z = liftZ;\n      }\n\n      // Update Right Foot\n      if (isStanceR) {\n        if (!state.rightFootPlanted) {\n          state.rightFootPlanted = true;\n          state.rightJustTouchdown = true;\n        }\n      } else {\n        state.rightFootPlanted = false;\n        const u = (phaseR - 0.5) * 2.0;\n\n        const landX = hipRX + _vFwd.x * (strideR * 0.5);\n        const landY = hipRY + _vFwd.y * (strideR * 0.5);\n\n        if (u < 0.1) {\n          state.footLiftoffR.x = state.footPlantR.x;\n          state.footLiftoffR.y = state.footPlantR.y;\n        }\n\n        const liftZ = state.groundZ + 4.0 * state.stepHeight * u * (1.0 - u);\n\n        state.footPlantR.x = state.footLiftoffR.x + (landX - state.footLiftoffR.x) * u;\n        state.footPlantR.y = state.footLiftoffR.y + (landY - state.footLiftoffR.y) * u;\n        state.footPlantR.z = liftZ;\n      }\n\n      // When stationary, keep feet under hips\n      if (moveDist < 0.01) {\n        state.footPlantL.x = hipLX;\n        state.footPlantL.y = hipLY;\n        state.footPlantL.z = state.groundZ;\n        state.footPlantR.x = hipRX;\n        state.footPlantR.y = hipRY;\n        state.footPlantR.z = state.groundZ;\n      }\n\n      // Emergent Pelvis Height & Limp Roll Tilt\n      let hipZ_L = state.groundZ + (hasLegL ? lenL * 0.95 : 20);\n      let hipZ_R = state.groundZ + (hasLegR ? lenR * 0.95 : 20);\n\n      // Height bobbing driven by stance leg support\n      if (isStanceL && hasLegL) {\n        const dX = hipLX - state.footPlantL.x;\n        const dY = hipLY - state.footPlantL.y;\n        const dHoriz = Math.sqrt(dX * dX + dY * dY);\n        hipZ_L = state.groundZ + Math.sqrt(Math.max(1, lenL * lenL - dHoriz * dHoriz));\n      }\n      if (isStanceR && hasLegR) {\n        const dX = hipRX - state.footPlantR.x;\n        const dY = hipRY - state.footPlantR.y;\n        const dHoriz = Math.sqrt(dX * dX + dY * dY);\n        hipZ_R = state.groundZ + Math.sqrt(Math.max(1, lenR * lenR - dHoriz * dHoriz));\n      }\n\n      // Torso Root Elevation\n      const nominalPelvisZ = (hipZ_L + hipZ_R) * 0.5;\n      if (owner.setZ) {\n        owner.setZ(nominalPelvisZ);\n      }\n\n      // Pelvis Roll Angle (degrees): Tilt towards shorter leg\n      const zDiff = hipZ_L - hipZ_R;\n      state.pelvisRoll = Math.atan2(zDiff, state.pelvisWidth) * RAD2DEG;\n\n      // Apply tilt to Torso if supported\n      if (owner.setRotationY) {\n        owner.setRotationY(state.pelvisRoll);\n      }\n\n      // Assemble Left Leg IK\n      const l1_L = getLimbLength(state, 'Thigh_L');\n      const l2_L = getLimbLength(state, 'Shin_L');\n      _vHip.x = hipLX; _vHip.y = hipLY; _vHip.z = hipZ_L;\n      _vFoot.x = state.footPlantL.x; _vFoot.y = state.footPlantL.y; _vFoot.z = state.footPlantL.z;\n\n      solveTwoBoneIK(_vHip, _vFoot, l1_L, l2_L, _vFwd, _vKnee);\n\n      const slotThighL = state.sockets.get('Thigh_L');\n      if (slotThighL) {\n        orientSegment(slotThighL.object, slotThighL.anchor, _vHip.x, _vHip.y, _vHip.z, _vKnee.x, _vKnee.y, _vKnee.z);\n      }\n      const slotShinL = state.sockets.get('Shin_L');\n      if (slotShinL) {\n        orientSegment(slotShinL.object, slotShinL.anchor, _vKnee.x, _vKnee.y, _vKnee.z, _vFoot.x, _vFoot.y, _vFoot.z);\n      }\n      const slotFootL = state.sockets.get('Foot_L');\n      if (slotFootL && slotFootL.object && slotFootL.object._livingOnScene !== false) {\n        slotFootL.object.setX(_vFoot.x - slotFootL.anchor[0]);\n        slotFootL.object.setY(_vFoot.y - slotFootL.anchor[1]);\n        if (slotFootL.object.setZ) slotFootL.object.setZ(_vFoot.z - slotFootL.anchor[2]);\n        if (slotFootL.object.setAngle) slotFootL.object.setAngle(owner.getAngle ? owner.getAngle() : 0);\n      }\n\n      // Assemble Right Leg IK\n      const l1_R = getLimbLength(state, 'Thigh_R');\n      const l2_R = getLimbLength(state, 'Shin_R');\n      _vHip.x = hipRX; _vHip.y = hipRY; _vHip.z = hipZ_R;\n      _vFoot.x = state.footPlantR.x; _vFoot.y = state.footPlantR.y; _vFoot.z = state.footPlantR.z;\n\n      solveTwoBoneIK(_vHip, _vFoot, l1_R, l2_R, _vFwd, _vKnee);\n\n      const slotThighR = state.sockets.get('Thigh_R');\n      if (slotThighR) {\n        orientSegment(slotThighR.object, slotThighR.anchor, _vHip.x, _vHip.y, _vHip.z, _vKnee.x, _vKnee.y, _vKnee.z);\n      }\n      const slotShinR = state.sockets.get('Shin_R');\n      if (slotShinR) {\n        orientSegment(slotShinR.object, slotShinR.anchor, _vKnee.x, _vKnee.y, _vKnee.z, _vFoot.x, _vFoot.y, _vFoot.z);\n      }\n      const slotFootR = state.sockets.get('Foot_R');\n      if (slotFootR && slotFootR.object && slotFootR.object._livingOnScene !== false) {\n        slotFootR.object.setX(_vFoot.x - slotFootR.anchor[0]);\n        slotFootR.object.setY(_vFoot.y - slotFootR.anchor[1]);\n        if (slotFootR.object.setZ) slotFootR.object.setZ(_vFoot.z - slotFootR.anchor[2]);\n        if (slotFootR.object.setAngle) slotFootR.object.setAngle(owner.getAngle ? owner.getAngle() : 0);\n      }\n\n      // Head Attachment\n      const slotHead = state.sockets.get('Head');\n      if (slotHead && slotHead.object && slotHead.object._livingOnScene !== false) {\n        const neckZ = nominalPelvisZ + state.torsoHeight;\n        slotHead.object.setX(ownerX - slotHead.anchor[0]);\n        slotHead.object.setY(ownerY - slotHead.anchor[1]);\n        if (slotHead.object.setZ) slotHead.object.setZ(neckZ - slotHead.anchor[2]);\n        if (slotHead.object.setAngle) slotHead.object.setAngle(owner.getAngle ? owner.getAngle() : 0);\n      }\n\n      // Arms Simulation: Contralateral swing with mass inertia lag\n      const halfShoulder = state.shoulderWidth * 0.5;\n      const shoulderZ = nominalPelvisZ + state.torsoHeight * 0.85;\n\n      const shoulderLX = ownerX - _vRight.x * halfShoulder;\n      const shoulderLY = ownerY - _vRight.y * halfShoulder;\n      const shoulderRX = ownerX + _vRight.x * halfShoulder;\n      const shoulderRY = ownerY + _vRight.y * halfShoulder;\n\n      // Target swing angle (contralateral: left arm swings forward with right leg)\n      const targetSwingL = Math.sin(phase * TWO_PI) * 28.0;\n      const targetSwingR = -Math.sin(phase * TWO_PI) * 28.0;\n\n      // Inertia lag filter based on arm mass\n      const slotArmL = state.sockets.get('UpperArm_L');\n      const massL = slotArmL ? slotArmL.mass : 1.0;\n      const lagL = 1.0 / (1.0 + massL * state.armSwingDrag);\n      state.armAngleL += (targetSwingL - state.armAngleL) * lagL;\n\n      const slotArmR = state.sockets.get('UpperArm_R');\n      const massR = slotArmR ? slotArmR.mass : 1.0;\n      const lagR = 1.0 / (1.0 + massR * state.armSwingDrag);\n      state.armAngleR += (targetSwingR - state.armAngleR) * lagR;\n\n      // Position Left Arm\n      if (slotArmL) {\n        const armLen = slotArmL.length;\n        const swingRad = state.armAngleL * DEG2RAD;\n        const handX = shoulderLX + _vFwd.x * Math.sin(swingRad) * armLen;\n        const handY = shoulderLY + _vFwd.y * Math.sin(swingRad) * armLen;\n        const handZ = shoulderZ - Math.cos(swingRad) * armLen;\n        orientSegment(slotArmL.object, slotArmL.anchor, shoulderLX, shoulderLY, shoulderZ, handX, handY, handZ);\n\n        // Forearm / Hand if attached\n        const slotForearmL = state.sockets.get('Forearm_L');\n        if (slotForearmL) {\n          const foreLen = slotForearmL.length;\n          const elbowRad = (state.armAngleL + 20.0) * DEG2RAD;\n          const endX = handX + _vFwd.x * Math.sin(elbowRad) * foreLen;\n          const endY = handY + _vFwd.y * Math.sin(elbowRad) * foreLen;\n          const endZ = handZ - Math.cos(elbowRad) * foreLen;\n          orientSegment(slotForearmL.object, slotForearmL.anchor, handX, handY, handZ, endX, endY, endZ);\n        }\n      }\n\n      // Position Right Arm\n      if (slotArmR) {\n        const armLen = slotArmR.length;\n        const swingRad = state.armAngleR * DEG2RAD;\n        const handX = shoulderRX + _vFwd.x * Math.sin(swingRad) * armLen;\n        const handY = shoulderRY + _vFwd.y * Math.sin(swingRad) * armLen;\n        const handZ = shoulderZ - Math.cos(swingRad) * armLen;\n        orientSegment(slotArmR.object, slotArmR.anchor, shoulderRX, shoulderRY, shoulderZ, handX, handY, handZ);\n\n        const slotForearmR = state.sockets.get('Forearm_R');\n        if (slotForearmR) {\n          const foreLen = slotForearmR.length;\n          const elbowRad = (state.armAngleR + 20.0) * DEG2RAD;\n          const endX = handX + _vFwd.x * Math.sin(elbowRad) * foreLen;\n          const endY = handY + _vFwd.y * Math.sin(elbowRad) * foreLen;\n          const endZ = handZ - Math.cos(elbowRad) * foreLen;\n          orientSegment(slotForearmR.object, slotForearmR.anchor, handX, handY, handZ, endX, endY, endZ);\n        }\n      }\n    }\n\n    return {\n      getState: getState,\n      dispose: dispose,\n      attachLimb: attachLimb,\n      detachLimb: detachLimb,\n      getLimbLength: getLimbLength,\n      getLegLength: getLegLength,\n      solveTwoBoneIK: solveTwoBoneIK,\n      step: step,\n      SOCKET_NAMES: SOCKET_NAMES,\n    };\n  })();\n}\n\nconst __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\n\n// Initialize behavior property defaults\nif (behavior._getPelvisWidth) state.pelvisWidth = behavior._getPelvisWidth();\nif (behavior._getShoulderWidth) state.shoulderWidth = behavior._getShoulderWidth();\nif (behavior._getTorsoHeight) state.torsoHeight = behavior._getTorsoHeight();\nif (behavior._getGroundZ) state.groundZ = behavior._getGroundZ();\nif (behavior._getStepHeight) state.stepHeight = behavior._getStepHeight();\nif (behavior._getStepFrequency) state.stepFrequency = behavior._getStepFrequency();\nif (behavior._getArmSwingDrag) state.armSwingDrag = behavior._getArmSwingDrag();\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "doStepPreEvents",
+          "fullName": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "/**\n * ProceduralMannequin3D — runtime engine.\n *\n * Drives dynamic, procedural walking animations and modular joint IK directly\n * from equipped 3D limb objects (Cube3D, Model3D) without pre-baked animation clips.\n *\n * Key capabilities:\n *  - Socket-based attachment hierarchy (Head, Hips, Knees, Feet, Shoulders, Elbows, Hands).\n *  - Ground-displacement driven gait cycle (stance vs swing phase).\n *  - Emergent limp physics: asymmetric leg lengths automatically produce pelvis drop,\n *    lateral roll tilt, and cadence variations.\n *  - Closed-form analytical 2-bone IK for knees and elbows with sagittal bend constraints.\n *  - Contralateral arm swing with mass-inertia lag and drag damping.\n *  - Foot touchdown detection for triggering dynamic footstep audio.\n *  - Limp severity metric (0.0 to 1.0) to drive resident suspicion, stealth penalties,\n *    and audio pitch cues.\n */\n\n/* global gdjs, THREE */\n\nif (!gdjs.__proceduralMannequin3D) {\n  gdjs.__proceduralMannequin3D = (function () {\n    const RAD2DEG = 180 / Math.PI;\n    const DEG2RAD = Math.PI / 180;\n    const TWO_PI = Math.PI * 2;\n\n    // Temporary math objects reused across frames to prevent GC pressure\n    const _vHip = { x: 0, y: 0, z: 0 };\n    const _vKnee = { x: 0, y: 0, z: 0 };\n    const _vFoot = { x: 0, y: 0, z: 0 };\n    const _vDir = { x: 0, y: 0, z: 0 };\n    const _vFwd = { x: 0, y: 0, z: 0 };\n    const _vRight = { x: 0, y: 0, z: 0 };\n\n    // Standard joint socket names\n    const SOCKET_NAMES = [\n      'Head',\n      'Thigh_L', 'Shin_L', 'Foot_L',\n      'Thigh_R', 'Shin_R', 'Foot_R',\n      'UpperArm_L', 'Forearm_L', 'Hand_L',\n      'UpperArm_R', 'Forearm_R', 'Hand_R',\n    ];\n\n    /**\n     * Internal state per behavior instance.\n     */\n    function createState() {\n      return {\n        // Configuration\n        pelvisWidth: 32,\n        shoulderWidth: 44,\n        torsoHeight: 50,\n        groundZ: 0,\n        stepHeight: 14,\n        stepFrequency: 1.0,\n        armSwingDrag: 0.5,\n\n        // Locomotion & Gait State\n        lastX: null,\n        lastY: null,\n        gaitPhase: 0,\n        currentSpeed: 0,\n        pelvisRoll: 0,       // in degrees\n        pelvisPitch: 0,      // in degrees\n        limpSeverity: 0,     // 0.0 to 1.0\n        leftFootPlanted: true,\n        rightFootPlanted: true,\n        leftJustTouchdown: false,\n        rightJustTouchdown: false,\n\n        // Sockets: map of socketName -> { object, length, mass, anchor: [x,y,z] }\n        sockets: new Map(),\n\n        // Dynamic Foot Targets (world space coords)\n        footPlantL: { x: 0, y: 0, z: 0, planted: true },\n        footPlantR: { x: 0, y: 0, z: 0, planted: true },\n        footLiftoffL: { x: 0, y: 0, z: 0 },\n        footLiftoffR: { x: 0, y: 0, z: 0 },\n\n        // Arm swing angles (degrees)\n        armAngleL: 0,\n        armAngleR: 0,\n\n        // Error message\n        error: '',\n      };\n    }\n\n    function getState(behavior) {\n      if (!behavior.__pmState) {\n        behavior.__pmState = createState();\n      }\n      return behavior.__pmState;\n    }\n\n    function dispose(behavior) {\n      if (behavior.__pmState) {\n        behavior.__pmState.sockets.clear();\n        behavior.__pmState = null;\n      }\n    }\n\n    /**\n     * Auto-detect length of a limb object if not explicitly specified.\n     * Checks Depth, Height, or Width in priority order.\n     */\n    function detectLimbLength(obj) {\n      if (!obj) return 30;\n      const d = obj.getDepth ? obj.getDepth() : 0;\n      const h = obj.getHeight ? obj.getHeight() : 0;\n      const w = obj.getWidth ? obj.getWidth() : 0;\n      // In 3D, depth or height typically represents segment length\n      const maxDim = Math.max(d, h, w);\n      return maxDim > 2 ? maxDim : 30;\n    }\n\n    /**\n     * Auto-detect mass of a limb object from custom variable or volume.\n     */\n    function detectLimbMass(obj) {\n      if (!obj) return 1.0;\n      if (obj.hasVariable && obj.hasVariable('Mass')) {\n        const m = obj.getVariables().get('Mass').getAsNumber();\n        if (m > 0) return m;\n      }\n      return 1.0;\n    }\n\n    /**\n     * Measure anchor offset between object position and mesh center.\n     */\n    function measureAnchor(obj) {\n      const anchor = [0, 0, 0];\n      if (!obj) return anchor;\n      const renderer = obj.getRenderer ? obj.getRenderer() : null;\n      const three = renderer && renderer.get3DRendererObject ? renderer.get3DRendererObject() : null;\n      if (three && three.position) {\n        if (renderer.updatePosition) renderer.updatePosition();\n        anchor[0] = three.position.x - obj.getX();\n        anchor[1] = three.position.y - obj.getY();\n        anchor[2] = three.position.z - (obj.getZ ? obj.getZ() : 0);\n      }\n      return anchor;\n    }\n\n    /**\n     * Attach a limb object to a named socket.\n     */\n    function attachLimb(state, obj, socketName, length, mass) {\n      if (!obj) return false;\n      const len = length && length > 0 ? length : detectLimbLength(obj);\n      const m = mass && mass > 0 ? mass : detectLimbMass(obj);\n      const anchor = measureAnchor(obj);\n\n      state.sockets.set(socketName, {\n        object: obj,\n        length: len,\n        mass: m,\n        anchor: anchor,\n      });\n      return true;\n    }\n\n    /**\n     * Detach a limb from a socket.\n     */\n    function detachLimb(state, socketName) {\n      return state.sockets.delete(socketName);\n    }\n\n    /**\n     * Query limb length in a socket.\n     */\n    function getLimbLength(state, socketName) {\n      const slot = state.sockets.get(socketName);\n      return slot ? slot.length : 0;\n    }\n\n    /**\n     * Compute total leg length (Thigh + Shin).\n     */\n    function getLegLength(state, side) {\n      const thigh = getLimbLength(state, 'Thigh_' + side);\n      const shin = getLimbLength(state, 'Shin_' + side);\n      return thigh + shin;\n    }\n\n    /**\n     * Analytical Closed-Form 2-Bone IK Solver (Sagittal Plane Constraint).\n     * Solves Hip -> Knee -> Foot.\n     *\n     * @param {Object} hip   - {x, y, z}\n     * @param {Object} foot  - {x, y, z}\n     * @param {number} l1    - thigh length\n     * @param {number} l2    - shin length\n     * @param {Object} fwd   - {x, y} unit forward vector of torso\n     * @param {Object} outKnee - {x, y, z} destination for calculated knee position\n     */\n    function solveTwoBoneIK(hip, foot, l1, l2, fwd, outKnee) {\n      const dx = foot.x - hip.x;\n      const dy = foot.y - hip.y;\n      const dz = foot.z - hip.z;\n      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);\n\n      // Clamp distance to avoid triangle inequality violations / NaN\n      const minD = Math.max(1, Math.abs(l1 - l2) + 0.1);\n      const maxD = Math.max(minD, l1 + l2 - 0.1);\n      const clampedD = Math.min(Math.max(d, minD), maxD);\n\n      // Law of Cosines for knee interior angle: cos(B) = (l1^2 + l2^2 - d^2) / (2 * l1 * l2)\n      const cosBeta = (l1 * l1 + l2 * l2 - clampedD * clampedD) / (2 * l1 * l2);\n      const clampedCosBeta = Math.min(Math.max(cosBeta, -1), 1);\n      const beta = Math.acos(clampedCosBeta);\n\n      // Angle from hip-to-foot line to thigh: cos(A) = (l1^2 + d^2 - l2^2) / (2 * l1 * d)\n      const cosAlpha = (l1 * l1 + clampedD * clampedD - l2 * l2) / (2 * l1 * clampedD);\n      const clampedCosAlpha = Math.min(Math.max(cosAlpha, -1), 1);\n      const alpha = Math.acos(clampedCosAlpha);\n\n      // Unit vector from hip to foot\n      const invD = 1 / (d > 0.001 ? d : 0.001);\n      const ux = dx * invD;\n      const uy = dy * invD;\n      const uz = dz * invD;\n\n      // Sagittal bend plane: perpendicular to hip-to-foot vector pointing forward\n      // Projected fwd onto plane perpendicular to u: p = fwd - (fwd . u) * u\n      const dot = fwd.x * ux + fwd.y * uy;\n      let px = fwd.x - dot * ux;\n      let py = fwd.y - dot * uy;\n      let pz = -dot * uz;\n      const pLen = Math.sqrt(px * px + py * py + pz * pz);\n      if (pLen > 0.001) {\n        px /= pLen;\n        py /= pLen;\n        pz /= pLen;\n      } else {\n        // Degenerate: pick horizontal forward fallback\n        px = fwd.x;\n        py = fwd.y;\n        pz = 0;\n      }\n\n      // Knee position = hip + (cos(alpha) * u + sin(alpha) * p) * l1\n      const sinAlpha = Math.sin(alpha);\n      const cosA = Math.cos(alpha);\n      outKnee.x = hip.x + (cosA * ux + sinAlpha * px) * l1;\n      outKnee.y = hip.y + (cosA * uy + sinAlpha * py) * l1;\n      outKnee.z = hip.z + (cosA * uz + sinAlpha * pz) * l1;\n    }\n\n    /**\n     * Position and orient a 3D limb segment connecting joint A to joint B.\n     * The segment's depth/length extends from A to B.\n     */\n    function orientSegment(obj, anchor, ax, ay, az, bx, by, bz) {\n      if (!obj || obj._livingOnScene === false) return;\n      const dx = bx - ax;\n      const dy = by - ay;\n      const dz = bz - az;\n      const len = Math.sqrt(dx * dx + dy * dy + dz * dz);\n      if (len < 0.001) return;\n\n      // Position center of segment halfway between A and B\n      const midX = ax + dx * 0.5;\n      const midY = ay + dy * 0.5;\n      const midZ = az + dz * 0.5;\n\n      obj.setX(midX - anchor[0]);\n      obj.setY(midY - anchor[1]);\n      if (obj.setZ) obj.setZ(midZ - anchor[2]);\n\n      // Calculate orientation (Yaw and Pitch)\n      const dxy = Math.sqrt(dx * dx + dy * dy);\n      const yaw = Math.atan2(dy, dx) * RAD2DEG;\n      // In GDevelop: RotationX tilts on X, RotationY tilts on Y, Angle is Z yaw\n      const pitch = Math.atan2(-dz, Math.max(0.001, dxy)) * RAD2DEG;\n\n      if (obj.setRotationX && obj.setRotationY) {\n        // Point depth axis along (dx, dy, dz)\n        obj.setRotationX(pitch);\n        obj.setRotationY(0);\n        obj.setAngle(yaw);\n      } else if (obj.setAngle) {\n        obj.setAngle(yaw);\n      }\n    }\n\n    /**\n     * Main simulation tick running in doStepPreEvents.\n     */\n    function step(owner, behavior) {\n      const state = getState(behavior);\n      if (!owner || owner._livingOnScene === false) return;\n\n      const ownerX = owner.getX();\n      const ownerY = owner.getY();\n      const ownerZ = owner.getZ ? owner.getZ() : 0;\n      const angleRad = (owner.getAngle ? owner.getAngle() : 0) * DEG2RAD;\n\n      // Unit Forward and Right vectors on ground plane\n      _vFwd.x = Math.cos(angleRad);\n      _vFwd.y = Math.sin(angleRad);\n      _vFwd.z = 0;\n\n      // Right is perpendicular (clockwise): (sin, -cos) in standard 2D, (sin, -cos) or (-sin, cos)\n      _vRight.x = -Math.sin(angleRad);\n      _vRight.y = Math.cos(angleRad);\n      _vRight.z = 0;\n\n      // Track horizontal movement delta\n      if (state.lastX === null) {\n        state.lastX = ownerX;\n        state.lastY = ownerY;\n      }\n      const dx = ownerX - state.lastX;\n      const dy = ownerY - state.lastY;\n      const moveDist = Math.sqrt(dx * dx + dy * dy);\n      state.lastX = ownerX;\n      state.lastY = ownerY;\n      state.currentSpeed = moveDist;\n\n      // Measure Leg Lengths\n      const lenL = getLegLength(state, 'L');\n      const lenR = getLegLength(state, 'R');\n      const hasLegL = lenL > 5;\n      const hasLegR = lenR > 5;\n\n      // Calculate Limp Severity: 0.0 = symmetric, 1.0 = missing leg or massive discrepancy\n      if (!hasLegL && !hasLegR) {\n        state.limpSeverity = 1.0;\n      } else if (!hasLegL || !hasLegR) {\n        state.limpSeverity = 1.0;\n      } else {\n        const maxLen = Math.max(lenL, lenR);\n        state.limpSeverity = Math.min(1.0, Math.abs(lenL - lenR) / (maxLen > 0 ? maxLen : 1));\n      }\n\n      // Stride Length Calculation\n      const strideL = hasLegL ? lenL * 0.75 : 30;\n      const strideR = hasLegR ? lenR * 0.75 : 30;\n      const nominalStride = Math.max(20, (strideL + strideR) * 0.5);\n\n      // Advance Gait Phase\n      if (moveDist > 0.01) {\n        const dPhase = (moveDist / nominalStride) * state.stepFrequency;\n        state.gaitPhase = (state.gaitPhase + dPhase) % 1.0;\n      }\n\n      const phase = state.gaitPhase;\n      const halfPelvis = state.pelvisWidth * 0.5;\n\n      // Hip Sockets in World Coordinates\n      const hipLX = ownerX - _vRight.x * halfPelvis;\n      const hipLY = ownerY - _vRight.y * halfPelvis;\n      const hipRX = ownerX + _vRight.x * halfPelvis;\n      const hipRY = ownerY + _vRight.y * halfPelvis;\n\n      // Leg Gait Phases: Left is phase, Right is (phase + 0.5) % 1\n      const phaseL = phase;\n      const phaseR = (phase + 0.5) % 1.0;\n\n      // Leg L Stance vs Swing: [0, 0.5) is Stance, [0.5, 1.0) is Swing\n      const isStanceL = phaseL < 0.5;\n      const isStanceR = phaseR < 0.5;\n\n      state.leftJustTouchdown = false;\n      state.rightJustTouchdown = false;\n\n      // Update Left Foot\n      if (isStanceL) {\n        if (!state.leftFootPlanted) {\n          state.leftFootPlanted = true;\n          state.leftJustTouchdown = true;\n        }\n        // Foot planted on floor, hip travels forward relative to it\n        // Target plant position updates when swing completes\n      } else {\n        // Swing Phase for Left Foot: Normalized progress u in [0, 1]\n        state.leftFootPlanted = false;\n        const u = (phaseL - 0.5) * 2.0;\n\n        // Liftoff point -> Target Landing Point\n        const landX = hipLX + _vFwd.x * (strideL * 0.5);\n        const landY = hipLY + _vFwd.y * (strideL * 0.5);\n\n        if (u < 0.1) {\n          // Initialize liftoff anchor\n          state.footLiftoffL.x = state.footPlantL.x;\n          state.footLiftoffL.y = state.footPlantL.y;\n        }\n\n        // Parabolic step clearance height\n        const liftZ = state.groundZ + 4.0 * state.stepHeight * u * (1.0 - u);\n\n        state.footPlantL.x = state.footLiftoffL.x + (landX - state.footLiftoffL.x) * u;\n        state.footPlantL.y = state.footLiftoffL.y + (landY - state.footLiftoffL.y) * u;\n        state.footPlantL.z = liftZ;\n      }\n\n      // Update Right Foot\n      if (isStanceR) {\n        if (!state.rightFootPlanted) {\n          state.rightFootPlanted = true;\n          state.rightJustTouchdown = true;\n        }\n      } else {\n        state.rightFootPlanted = false;\n        const u = (phaseR - 0.5) * 2.0;\n\n        const landX = hipRX + _vFwd.x * (strideR * 0.5);\n        const landY = hipRY + _vFwd.y * (strideR * 0.5);\n\n        if (u < 0.1) {\n          state.footLiftoffR.x = state.footPlantR.x;\n          state.footLiftoffR.y = state.footPlantR.y;\n        }\n\n        const liftZ = state.groundZ + 4.0 * state.stepHeight * u * (1.0 - u);\n\n        state.footPlantR.x = state.footLiftoffR.x + (landX - state.footLiftoffR.x) * u;\n        state.footPlantR.y = state.footLiftoffR.y + (landY - state.footLiftoffR.y) * u;\n        state.footPlantR.z = liftZ;\n      }\n\n      // When stationary, keep feet under hips\n      if (moveDist < 0.01) {\n        state.footPlantL.x = hipLX;\n        state.footPlantL.y = hipLY;\n        state.footPlantL.z = state.groundZ;\n        state.footPlantR.x = hipRX;\n        state.footPlantR.y = hipRY;\n        state.footPlantR.z = state.groundZ;\n      }\n\n      // Emergent Pelvis Height & Limp Roll Tilt\n      let hipZ_L = state.groundZ + (hasLegL ? lenL * 0.95 : 20);\n      let hipZ_R = state.groundZ + (hasLegR ? lenR * 0.95 : 20);\n\n      // Height bobbing driven by stance leg support\n      if (isStanceL && hasLegL) {\n        const dX = hipLX - state.footPlantL.x;\n        const dY = hipLY - state.footPlantL.y;\n        const dHoriz = Math.sqrt(dX * dX + dY * dY);\n        hipZ_L = state.groundZ + Math.sqrt(Math.max(1, lenL * lenL - dHoriz * dHoriz));\n      }\n      if (isStanceR && hasLegR) {\n        const dX = hipRX - state.footPlantR.x;\n        const dY = hipRY - state.footPlantR.y;\n        const dHoriz = Math.sqrt(dX * dX + dY * dY);\n        hipZ_R = state.groundZ + Math.sqrt(Math.max(1, lenR * lenR - dHoriz * dHoriz));\n      }\n\n      // Torso Root Elevation\n      const nominalPelvisZ = (hipZ_L + hipZ_R) * 0.5;\n      if (owner.setZ) {\n        owner.setZ(nominalPelvisZ);\n      }\n\n      // Pelvis Roll Angle (degrees): Tilt towards shorter leg\n      const zDiff = hipZ_L - hipZ_R;\n      state.pelvisRoll = Math.atan2(zDiff, state.pelvisWidth) * RAD2DEG;\n\n      // Apply tilt to Torso if supported\n      if (owner.setRotationY) {\n        owner.setRotationY(state.pelvisRoll);\n      }\n\n      // Assemble Left Leg IK\n      const l1_L = getLimbLength(state, 'Thigh_L');\n      const l2_L = getLimbLength(state, 'Shin_L');\n      _vHip.x = hipLX; _vHip.y = hipLY; _vHip.z = hipZ_L;\n      _vFoot.x = state.footPlantL.x; _vFoot.y = state.footPlantL.y; _vFoot.z = state.footPlantL.z;\n\n      solveTwoBoneIK(_vHip, _vFoot, l1_L, l2_L, _vFwd, _vKnee);\n\n      const slotThighL = state.sockets.get('Thigh_L');\n      if (slotThighL) {\n        orientSegment(slotThighL.object, slotThighL.anchor, _vHip.x, _vHip.y, _vHip.z, _vKnee.x, _vKnee.y, _vKnee.z);\n      }\n      const slotShinL = state.sockets.get('Shin_L');\n      if (slotShinL) {\n        orientSegment(slotShinL.object, slotShinL.anchor, _vKnee.x, _vKnee.y, _vKnee.z, _vFoot.x, _vFoot.y, _vFoot.z);\n      }\n      const slotFootL = state.sockets.get('Foot_L');\n      if (slotFootL && slotFootL.object && slotFootL.object._livingOnScene !== false) {\n        slotFootL.object.setX(_vFoot.x - slotFootL.anchor[0]);\n        slotFootL.object.setY(_vFoot.y - slotFootL.anchor[1]);\n        if (slotFootL.object.setZ) slotFootL.object.setZ(_vFoot.z - slotFootL.anchor[2]);\n        if (slotFootL.object.setAngle) slotFootL.object.setAngle(owner.getAngle ? owner.getAngle() : 0);\n      }\n\n      // Assemble Right Leg IK\n      const l1_R = getLimbLength(state, 'Thigh_R');\n      const l2_R = getLimbLength(state, 'Shin_R');\n      _vHip.x = hipRX; _vHip.y = hipRY; _vHip.z = hipZ_R;\n      _vFoot.x = state.footPlantR.x; _vFoot.y = state.footPlantR.y; _vFoot.z = state.footPlantR.z;\n\n      solveTwoBoneIK(_vHip, _vFoot, l1_R, l2_R, _vFwd, _vKnee);\n\n      const slotThighR = state.sockets.get('Thigh_R');\n      if (slotThighR) {\n        orientSegment(slotThighR.object, slotThighR.anchor, _vHip.x, _vHip.y, _vHip.z, _vKnee.x, _vKnee.y, _vKnee.z);\n      }\n      const slotShinR = state.sockets.get('Shin_R');\n      if (slotShinR) {\n        orientSegment(slotShinR.object, slotShinR.anchor, _vKnee.x, _vKnee.y, _vKnee.z, _vFoot.x, _vFoot.y, _vFoot.z);\n      }\n      const slotFootR = state.sockets.get('Foot_R');\n      if (slotFootR && slotFootR.object && slotFootR.object._livingOnScene !== false) {\n        slotFootR.object.setX(_vFoot.x - slotFootR.anchor[0]);\n        slotFootR.object.setY(_vFoot.y - slotFootR.anchor[1]);\n        if (slotFootR.object.setZ) slotFootR.object.setZ(_vFoot.z - slotFootR.anchor[2]);\n        if (slotFootR.object.setAngle) slotFootR.object.setAngle(owner.getAngle ? owner.getAngle() : 0);\n      }\n\n      // Head Attachment\n      const slotHead = state.sockets.get('Head');\n      if (slotHead && slotHead.object && slotHead.object._livingOnScene !== false) {\n        const neckZ = nominalPelvisZ + state.torsoHeight;\n        slotHead.object.setX(ownerX - slotHead.anchor[0]);\n        slotHead.object.setY(ownerY - slotHead.anchor[1]);\n        if (slotHead.object.setZ) slotHead.object.setZ(neckZ - slotHead.anchor[2]);\n        if (slotHead.object.setAngle) slotHead.object.setAngle(owner.getAngle ? owner.getAngle() : 0);\n      }\n\n      // Arms Simulation: Contralateral swing with mass inertia lag\n      const halfShoulder = state.shoulderWidth * 0.5;\n      const shoulderZ = nominalPelvisZ + state.torsoHeight * 0.85;\n\n      const shoulderLX = ownerX - _vRight.x * halfShoulder;\n      const shoulderLY = ownerY - _vRight.y * halfShoulder;\n      const shoulderRX = ownerX + _vRight.x * halfShoulder;\n      const shoulderRY = ownerY + _vRight.y * halfShoulder;\n\n      // Target swing angle (contralateral: left arm swings forward with right leg)\n      const targetSwingL = Math.sin(phase * TWO_PI) * 28.0;\n      const targetSwingR = -Math.sin(phase * TWO_PI) * 28.0;\n\n      // Inertia lag filter based on arm mass\n      const slotArmL = state.sockets.get('UpperArm_L');\n      const massL = slotArmL ? slotArmL.mass : 1.0;\n      const lagL = 1.0 / (1.0 + massL * state.armSwingDrag);\n      state.armAngleL += (targetSwingL - state.armAngleL) * lagL;\n\n      const slotArmR = state.sockets.get('UpperArm_R');\n      const massR = slotArmR ? slotArmR.mass : 1.0;\n      const lagR = 1.0 / (1.0 + massR * state.armSwingDrag);\n      state.armAngleR += (targetSwingR - state.armAngleR) * lagR;\n\n      // Position Left Arm\n      if (slotArmL) {\n        const armLen = slotArmL.length;\n        const swingRad = state.armAngleL * DEG2RAD;\n        const handX = shoulderLX + _vFwd.x * Math.sin(swingRad) * armLen;\n        const handY = shoulderLY + _vFwd.y * Math.sin(swingRad) * armLen;\n        const handZ = shoulderZ - Math.cos(swingRad) * armLen;\n        orientSegment(slotArmL.object, slotArmL.anchor, shoulderLX, shoulderLY, shoulderZ, handX, handY, handZ);\n\n        // Forearm / Hand if attached\n        const slotForearmL = state.sockets.get('Forearm_L');\n        if (slotForearmL) {\n          const foreLen = slotForearmL.length;\n          const elbowRad = (state.armAngleL + 20.0) * DEG2RAD;\n          const endX = handX + _vFwd.x * Math.sin(elbowRad) * foreLen;\n          const endY = handY + _vFwd.y * Math.sin(elbowRad) * foreLen;\n          const endZ = handZ - Math.cos(elbowRad) * foreLen;\n          orientSegment(slotForearmL.object, slotForearmL.anchor, handX, handY, handZ, endX, endY, endZ);\n        }\n      }\n\n      // Position Right Arm\n      if (slotArmR) {\n        const armLen = slotArmR.length;\n        const swingRad = state.armAngleR * DEG2RAD;\n        const handX = shoulderRX + _vFwd.x * Math.sin(swingRad) * armLen;\n        const handY = shoulderRY + _vFwd.y * Math.sin(swingRad) * armLen;\n        const handZ = shoulderZ - Math.cos(swingRad) * armLen;\n        orientSegment(slotArmR.object, slotArmR.anchor, shoulderRX, shoulderRY, shoulderZ, handX, handY, handZ);\n\n        const slotForearmR = state.sockets.get('Forearm_R');\n        if (slotForearmR) {\n          const foreLen = slotForearmR.length;\n          const elbowRad = (state.armAngleR + 20.0) * DEG2RAD;\n          const endX = handX + _vFwd.x * Math.sin(elbowRad) * foreLen;\n          const endY = handY + _vFwd.y * Math.sin(elbowRad) * foreLen;\n          const endZ = handZ - Math.cos(elbowRad) * foreLen;\n          orientSegment(slotForearmR.object, slotForearmR.anchor, handX, handY, handZ, endX, endY, endZ);\n        }\n      }\n    }\n\n    return {\n      getState: getState,\n      dispose: dispose,\n      attachLimb: attachLimb,\n      detachLimb: detachLimb,\n      getLimbLength: getLimbLength,\n      getLegLength: getLegLength,\n      solveTwoBoneIK: solveTwoBoneIK,\n      step: step,\n      SOCKET_NAMES: SOCKET_NAMES,\n    };\n  })();\n}\n\nconst __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nconst PM = gdjs.__proceduralMannequin3D;\nPM.step(object, behavior);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\ngdjs.__proceduralMannequin3D.dispose(behavior);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "AttachLimb",
+          "fullName": "Attach limb to socket",
+          "description": "Attach 3D limb _PARAM2_ to socket _PARAM3_ of _PARAM0_ (length: _PARAM4_, mass: _PARAM5_)",
+          "functionType": "Action",
+          "group": "Sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "LimbObject",
+              "type": "object",
+              "description": "3D limb object to attach"
+            },
+            {
+              "name": "SocketName",
+              "type": "stringWithSelector",
+              "description": "Target joint socket",
+              "supplementaryInformation": "[\"Head\",\"Thigh_L\",\"Shin_L\",\"Foot_L\",\"Thigh_R\",\"Shin_R\",\"Foot_R\",\"UpperArm_L\",\"Forearm_L\",\"Hand_L\",\"UpperArm_R\",\"Forearm_R\",\"Hand_R\"]"
+            },
+            {
+              "name": "Length",
+              "type": "expression",
+              "description": "Custom segment length (0 = auto-detect from depth)",
+              "defaultValue": "0"
+            },
+            {
+              "name": "Mass",
+              "type": "expression",
+              "description": "Custom mass inertia (0 = auto-detect)",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\nconst limbObjs = eventsFunctionContext.getObjects(\"LimbObject\");\nconst limbObj = limbObjs.length ? limbObjs[0] : null;\nif (limbObj) {\n  const socketName = eventsFunctionContext.getArgument(\"SocketName\");\n  const len = eventsFunctionContext.getArgument(\"Length\");\n  const mass = eventsFunctionContext.getArgument(\"Mass\");\n  PM.attachLimb(state, limbObj, socketName, len, mass);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "DetachLimb",
+          "fullName": "Detach limb from socket",
+          "description": "Detach limb from socket _PARAM2_ of _PARAM0_",
+          "functionType": "Action",
+          "group": "Sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "SocketName",
+              "type": "stringWithSelector",
+              "description": "Joint socket name",
+              "supplementaryInformation": "[\"Head\",\"Thigh_L\",\"Shin_L\",\"Foot_L\",\"Thigh_R\",\"Shin_R\",\"Foot_R\",\"UpperArm_L\",\"Forearm_L\",\"Hand_L\",\"UpperArm_R\",\"Forearm_R\",\"Hand_R\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\nconst socketName = eventsFunctionContext.getArgument(\"SocketName\");\nPM.detachLimb(state, socketName);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetGroundZ",
+          "fullName": "Set ground Z elevation",
+          "description": "Set ground floor Z elevation for _PARAM0_ to _PARAM2_",
+          "functionType": "Action",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "GroundZ",
+              "type": "expression",
+              "description": "Ground elevation in world units",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\nconst gz = eventsFunctionContext.getArgument(\"GroundZ\");\nif (Number.isFinite(gz)) state.groundZ = gz;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetStepHeight",
+          "fullName": "Set swing foot clearance height",
+          "description": "Set swing foot clearance height of _PARAM0_ to _PARAM2_",
+          "functionType": "Action",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "StepHeight",
+              "type": "expression",
+              "description": "Peak clearance height in world units",
+              "defaultValue": "14"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\nconst h = eventsFunctionContext.getArgument(\"StepHeight\");\nif (Number.isFinite(h) && h >= 0) state.stepHeight = h;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetStepFrequency",
+          "fullName": "Set step cadence frequency",
+          "description": "Set step cadence multiplier of _PARAM0_ to _PARAM2_",
+          "functionType": "Action",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Frequency",
+              "type": "expression",
+              "description": "Cadence multiplier",
+              "defaultValue": "1.0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\nconst f = eventsFunctionContext.getArgument(\"Frequency\");\nif (Number.isFinite(f) && f > 0) state.stepFrequency = f;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsLimbAttached",
+          "fullName": "Is limb attached",
+          "description": "A limb is attached to socket _PARAM2_ of _PARAM0_",
+          "functionType": "Condition",
+          "group": "Sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "SocketName",
+              "type": "stringWithSelector",
+              "description": "Joint socket name",
+              "supplementaryInformation": "[\"Head\",\"Thigh_L\",\"Shin_L\",\"Foot_L\",\"Thigh_R\",\"Shin_R\",\"Foot_R\",\"UpperArm_L\",\"Forearm_L\",\"Hand_L\",\"UpperArm_R\",\"Forearm_R\",\"Hand_R\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\neventsFunctionContext.returnValue = state.sockets.has(eventsFunctionContext.getArgument(\"SocketName\"));\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsLimping",
+          "fullName": "Is limping",
+          "description": "_PARAM0_ is limping with severity >= _PARAM2_",
+          "functionType": "Condition",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Threshold",
+              "type": "expression",
+              "description": "Limp threshold (0.0 to 1.0)",
+              "defaultValue": "0.25"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\neventsFunctionContext.returnValue = state.limpSeverity >= eventsFunctionContext.getArgument(\"Threshold\");\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsFootPlanted",
+          "fullName": "Is foot planted",
+          "description": "The _PARAM2_ foot of _PARAM0_ is planted on the ground",
+          "functionType": "Condition",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Side",
+              "type": "stringWithSelector",
+              "description": "Foot side",
+              "supplementaryInformation": "[\"Left\",\"Right\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\nconst side = eventsFunctionContext.getArgument(\"Side\");\neventsFunctionContext.returnValue = side === \"Left\" ? state.leftFootPlanted : state.rightFootPlanted;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "FootTouchdown",
+          "fullName": "Foot just touched down",
+          "description": "The _PARAM2_ foot of _PARAM0_ touched down on the floor this frame",
+          "functionType": "Condition",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Side",
+              "type": "stringWithSelector",
+              "description": "Foot side",
+              "supplementaryInformation": "[\"Left\",\"Right\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\nconst side = eventsFunctionContext.getArgument(\"Side\");\neventsFunctionContext.returnValue = side === \"Left\" ? state.leftJustTouchdown : state.rightJustTouchdown;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "LimpSeverity",
+          "fullName": "Limp severity",
+          "description": "Limp severity of the mannequin from 0 (none) to 1 (severe)",
+          "functionType": "Expression",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\neventsFunctionContext.returnValue = state.limpSeverity;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PelvisRollAngle",
+          "fullName": "Pelvis roll angle",
+          "description": "Dynamic roll tilt angle of the pelvis in degrees",
+          "functionType": "Expression",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\neventsFunctionContext.returnValue = state.pelvisRoll;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "GaitPhase",
+          "fullName": "Gait cycle phase",
+          "description": "Current gait cycle phase from 0.0 to 1.0",
+          "functionType": "Expression",
+          "group": "Gait",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\neventsFunctionContext.returnValue = state.gaitPhase;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "LimbLength",
+          "fullName": "Limb length",
+          "description": "Length of the limb attached to a socket",
+          "functionType": "Expression",
+          "group": "Sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "SocketName",
+              "type": "stringWithSelector",
+              "description": "Socket name",
+              "supplementaryInformation": "[\"Head\",\"Thigh_L\",\"Shin_L\",\"Foot_L\",\"Thigh_R\",\"Shin_R\",\"Foot_R\",\"UpperArm_L\",\"Forearm_L\",\"Hand_L\",\"UpperArm_R\",\"Forearm_R\",\"Hand_R\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\neventsFunctionContext.returnValue = PM.getLimbLength(state, eventsFunctionContext.getArgument(\"SocketName\"));\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TotalLegLength",
+          "fullName": "Total leg length",
+          "description": "Total extended leg length (Thigh + Shin) for Left or Right",
+          "functionType": "Expression",
+          "group": "Sockets",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior"
+            },
+            {
+              "name": "Side",
+              "type": "stringWithSelector",
+              "description": "Leg side (L or R)",
+              "supplementaryInformation": "[\"L\",\"R\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "const __pmObjects = eventsFunctionContext.getObjects(\"Object\");\nconst object = __pmObjects.length ? __pmObjects[0] : null;\nif (!object) return;\nconst behavior = object.getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (!behavior) return;\nif (!gdjs.__proceduralMannequin3D) return;\nconst PM = gdjs.__proceduralMannequin3D;\nconst state = PM.getState(behavior);\neventsFunctionContext.returnValue = PM.getLegLength(state, eventsFunctionContext.getArgument(\"Side\"));\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

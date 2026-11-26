@@ -1,0 +1,1821 @@
+{
+  "name": "MeshDamage3D",
+  "fullName": "3D Physical Mesh Damage & Softbody Deformation",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Physical 3D mesh deformation, dents, craters, softbody pillow dynamics, and Jolt physics collider updates.",
+  "description": "**MeshDamage3D** provides real-time physical vertex deformation and softbody dynamics for 3D meshes in GDevelop.\n\n### Features\n- **Physical Deformation Modes:** Dent (metal impact with plastic flow rim), Crumple (vehicle crash accordion fold), Crater (ballistic puncture), Blast (spherical shockwave), and Chip (brittle stone fracture).\n- **Material Physics:** Tune Hardness (indentation resistance), Toughness (ductility vs brittle chipping), Density (inertia), Plasticity (permanent deformation vs elastic springback), YieldStrength, and MaxDeformationDepth.\n- **Softbody & Pillow Dynamics:** Procedural mesh subdivision / remeshing for low-poly boxes, plush pillow puffing with seam tension and corner rounding, and spring-damper jiggle simulation.\n- **Jolt Physics Integration:** Listens to physics collisions and automatically overrides Jolt collision shapes (`bodyInterface.SetShape`) with the deformed geometry.\n- **Single Ownership:** Exclusively mutates geometry; compatible with all Material 3D shaders and extensions.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW1wYWN0R3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmYzYjMwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjZmY5NTAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2FmNTJkZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGlsbG93R3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNTg1NmQ2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwN2FmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIiByZXN1bHQ9ImJsdXIiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImJsdXIiIG9wZXJhdG9yPSJvdmVyIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxODE5MjYiIHN0cm9rZT0iIzJlMzQ0MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8IS0tIERlbnRlZCBwb2x5Z29uIGdyaWQgLS0+CiAgPHBhdGggZD0iTTE0IDI0IFEyNCAyMCAzMiAyMCBRNDAgMjAgNTAgMjQgUTUyIDM2IDUwIDQ2IFEzMiA1NCAxNCA0NiBRMTIgMzYgMTQgMjQgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGM1NjZhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDwhLS0gUGlsbG93IHB1ZmZ5IGN1cnZlcyAtLT4KICA8cGF0aCBkPSJNMTQgMjQgUTMyIDMwIDUwIDI0IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcGlsbG93R3JhZCkiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHBhdGggZD0iTTE0IDQ2IFEzMiA0MCA1MCA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3BpbGxvd0dyYWQpIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogIDxwYXRoIGQ9Ik0yMiAyMiBRMjQgMzUgMjIgNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRjNTY2YSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8cGF0aCBkPSJNNDIgMjIgUTQwIDM1IDQyIDQ3IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YzU2NmEiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPCEtLSBQaHlzaWNhbCBEZW50IC8gQ3JhdGVyIEltcGFjdCBhdCBjZW50ZXIgLS0+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzQiIHJ4PSI5IiByeT0iNSIgZmlsbD0iIzBmMTExYSIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsdGVyPSJ1cmwoI2dsb3cpIi8+CiAgPHBhdGggZD0iTTMyIDIwIEwzMiAyOSIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPHBhdGggZD0iTTMyIDM5IEwzMiA1MCIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPHBhdGggZD0iTTIzIDM0IEwxNCAzNCIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPHBhdGggZD0iTTQxIDM0IEw1MCAzNCIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPCEtLSBJbXBhY3Qgc3BhcmsgdmVydGljZXMgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNCIgcj0iMi41IiBmaWxsPSIjZmZjYzAwIi8+CiAgPGNpcmNsZSBjeD0iMjMiIGN5PSIzNCIgcj0iMS44IiBmaWxsPSIjZmY5NTAwIi8+CiAgPGNpcmNsZSBjeD0iNDEiIGN5PSIzNCIgcj0iMS44IiBmaWxsPSIjZmY5NTAwIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyOSIgcj0iMS44IiBmaWxsPSIjZmYzYjMwIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzOSIgcj0iMS44IiBmaWxsPSIjZmYzYjMwIi8+Cjwvc3ZnPgo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW1wYWN0R3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmYzYjMwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjZmY5NTAwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2FmNTJkZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGlsbG93R3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNTg1NmQ2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwN2FmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9Imdsb3ciIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIyIiByZXN1bHQ9ImJsdXIiLz4KICAgICAgPGZlQ29tcG9zaXRlIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImJsdXIiIG9wZXJhdG9yPSJvdmVyIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTIiIGZpbGw9IiMxODE5MjYiIHN0cm9rZT0iIzJlMzQ0MCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8IS0tIERlbnRlZCBwb2x5Z29uIGdyaWQgLS0+CiAgPHBhdGggZD0iTTE0IDI0IFEyNCAyMCAzMiAyMCBRNDAgMjAgNTAgMjQgUTUyIDM2IDUwIDQ2IFEzMiA1NCAxNCA0NiBRMTIgMzYgMTQgMjQgWiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGM1NjZhIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDwhLS0gUGlsbG93IHB1ZmZ5IGN1cnZlcyAtLT4KICA8cGF0aCBkPSJNMTQgMjQgUTMyIDMwIDUwIDI0IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcGlsbG93R3JhZCkiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPHBhdGggZD0iTTE0IDQ2IFEzMiA0MCA1MCA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3BpbGxvd0dyYWQpIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogIDxwYXRoIGQ9Ik0yMiAyMiBRMjQgMzUgMjIgNDciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRjNTY2YSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz4KICA8cGF0aCBkPSJNNDIgMjIgUTQwIDM1IDQyIDQ3IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YzU2NmEiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPCEtLSBQaHlzaWNhbCBEZW50IC8gQ3JhdGVyIEltcGFjdCBhdCBjZW50ZXIgLS0+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iMzQiIHJ4PSI5IiByeT0iNSIgZmlsbD0iIzBmMTExYSIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsdGVyPSJ1cmwoI2dsb3cpIi8+CiAgPHBhdGggZD0iTTMyIDIwIEwzMiAyOSIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPHBhdGggZD0iTTMyIDM5IEwzMiA1MCIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPHBhdGggZD0iTTIzIDM0IEwxNCAzNCIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPHBhdGggZD0iTTQxIDM0IEw1MCAzNCIgc3Ryb2tlPSJ1cmwoI2ltcGFjdEdyYWQpIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iMiwyIi8+CiAgPCEtLSBJbXBhY3Qgc3BhcmsgdmVydGljZXMgLS0+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNCIgcj0iMi41IiBmaWxsPSIjZmZjYzAwIi8+CiAgPGNpcmNsZSBjeD0iMjMiIGN5PSIzNCIgcj0iMS44IiBmaWxsPSIjZmY5NTAwIi8+CiAgPGNpcmNsZSBjeD0iNDEiIGN5PSIzNCIgcj0iMS44IiBmaWxsPSIjZmY5NTAwIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIyOSIgcj0iMS44IiBmaWxsPSIjZmYzYjMwIi8+CiAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzOSIgcj0iMS44IiBmaWxsPSIjZmYzYjMwIi8+Cjwvc3ZnPgo=",
+  "tags": [
+    "3D",
+    "mesh",
+    "deformation",
+    "damage",
+    "dent",
+    "crumple",
+    "softbody",
+    "pillow",
+    "jolt",
+    "physics"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// GeometryDamageController3D.runtime.js — Physical 3D geometry deformation, procedural remeshing,\n// pillow puffing dynamics, softbody spring-damper simulation, and Jolt physics collider integration.\n// Adheres strictly to single-ownership: mutates mesh.geometry attributes, never alters mesh.material.\n\nif (typeof gdjs !== 'undefined' && !gdjs.__geometryDamageController3D) {\n  gdjs.__geometryDamageController3D = (function () {\n    'use strict';\n\n    // Registries keyed by root THREE.Object3D -> Map(mesh -> GeometryDamageRecord)\n    var rootRegistries = new WeakMap();\n    var meshOwners = new WeakMap();\n\n    // ------------------------------------------------------------- 3D Gradient / Simplex Noise\n    var PERM = new Uint8Array([\n      151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,\n      8,99,37,240,21,10,23,190,6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,\n      35,11,32,57,177,33,88,237,149,56,87,174,20,125,136,171,168,68,175,74,165,71,\n      134,139,48,27,166,77,146,158,231,83,111,229,122,60,211,133,230,220,105,92,41,\n      55,46,245,40,244,102,143,54,65,25,63,161,1,216,80,73,209,76,132,187,208,89,\n      18,169,200,196,135,130,116,188,159,86,164,100,109,198,173,186,3,64,52,217,226,\n      250,124,123,5,202,38,147,118,126,255,82,85,212,207,206,59,227,47,16,58,17,182,\n      189,28,42,223,183,170,213,119,248,152,2,44,154,163,70,221,153,101,155,167,43,\n      172,9,129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,218,246,97,\n      228,251,34,242,193,238,210,144,12,191,179,162,241,81,51,145,235,249,14,239,\n      107,49,192,214,31,181,199,106,157,184,84,204,176,115,121,50,45,127,4,150,254,\n      138,236,205,93,222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180\n    ]);\n\n    var GRAD3 = [\n      [1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],\n      [1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],\n      [0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]\n    ];\n\n    function perm(i, seed) {\n      var s = Math.floor(Math.abs(seed || 0)) % 256;\n      return PERM[(i + s) & 255];\n    }\n\n    function dot3(g, x, y, z) {\n      return g[0] * x + g[1] * y + g[2] * z;\n    }\n\n    function noise3D(x, y, z, seed) {\n      var X = Math.floor(x) & 255;\n      var Y = Math.floor(y) & 255;\n      var Z = Math.floor(z) & 255;\n\n      var fx = x - Math.floor(x);\n      var fy = y - Math.floor(y);\n      var fz = z - Math.floor(z);\n\n      var u = fx * fx * fx * (fx * (fx * 6 - 15) + 10);\n      var v = fy * fy * fy * (fy * (fy * 6 - 15) + 10);\n      var w = fz * fz * fz * (fz * (fz * 6 - 15) + 10);\n\n      var A  = perm(X, seed) + Y;\n      var AA = perm(A, seed) + Z;\n      var AB = perm(A + 1, seed) + Z;\n      var B  = perm(X + 1, seed) + Y;\n      var BA = perm(B, seed) + Z;\n      var BB = perm(B + 1, seed) + Z;\n\n      var g000 = GRAD3[perm(AA, seed) % 12];\n      var g100 = GRAD3[perm(BA, seed) % 12];\n      var g010 = GRAD3[perm(AB, seed) % 12];\n      var g110 = GRAD3[perm(BB, seed) % 12];\n      var g001 = GRAD3[perm(AA + 1, seed) % 12];\n      var g101 = GRAD3[perm(BA + 1, seed) % 12];\n      var g011 = GRAD3[perm(AB + 1, seed) % 12];\n      var g111 = GRAD3[perm(BB + 1, seed) % 12];\n\n      var d000 = dot3(g000, fx, fy, fz);\n      var d100 = dot3(g100, fx - 1, fy, fz);\n      var d010 = dot3(g010, fx, fy - 1, fz);\n      var d110 = dot3(g110, fx - 1, fy - 1, fz);\n      var d001 = dot3(g001, fx, fy, fz - 1);\n      var d101 = dot3(g101, fx - 1, fy, fz - 1);\n      var d011 = dot3(g011, fx, fy - 1, fz - 1);\n      var d111 = dot3(g111, fx - 1, fy - 1, fz - 1);\n\n      var nx00 = d000 + u * (d100 - d000);\n      var nx01 = d001 + u * (d101 - d001);\n      var nx10 = d010 + u * (d110 - d010);\n      var nx11 = d011 + u * (d111 - d011);\n\n      var nxy0 = nx00 + v * (nx10 - nx00);\n      var nxy1 = nx01 + v * (nx11 - nx01);\n\n      return nxy0 + w * (nxy1 - nxy0);\n    }\n\n    function fbm3D(x, y, z, octaves, lacunarity, gain, seed) {\n      var sum = 0.0;\n      var amp = 1.0;\n      var freq = 1.0;\n      var totalAmp = 0.0;\n      var oct = Math.max(1, Math.min(6, Math.floor(octaves || 3)));\n      var lac = lacunarity || 2.0;\n      var gn = gain || 0.5;\n\n      for (var i = 0; i < oct; i++) {\n        sum += noise3D(x * freq, y * freq, z * freq, (seed || 0) + i * 31) * amp;\n        totalAmp += amp;\n        amp *= gn;\n        freq *= lac;\n      }\n      return totalAmp > 0 ? sum / totalAmp : 0;\n    }\n\n    // ------------------------------------------------------------- Registry & Ownership\n    function getRegistry(root, create) {\n      if (!root || (typeof root !== 'object' && typeof root !== 'function')) return null;\n      var reg = rootRegistries.get(root);\n      if (!reg && create !== false) {\n        reg = new Map();\n        rootRegistries.set(root, reg);\n      }\n      return reg || null;\n    }\n\n    /**\n     * Clones pristine geometry to an isolated working geometry with its own position & normal arrays.\n     */\n    function cloneGeometry(srcGeo) {\n      if (!srcGeo || !srcGeo.clone) return null;\n      var clone = srcGeo.clone();\n      if (clone.attributes.position) {\n        var pos = clone.attributes.position;\n        clone.attributes.position = new THREE.BufferAttribute(new Float32Array(pos.array), pos.itemSize);\n      }\n      if (clone.attributes.normal) {\n        var norm = clone.attributes.normal;\n        clone.attributes.normal = new THREE.BufferAttribute(new Float32Array(norm.array), norm.itemSize);\n      }\n      return clone;\n    }\n\n    /**\n     * Subdivides triangular geometry to increase vertex density for smooth deformations.\n     */\n    function subdivideGeometry(geometry, levels) {\n      if (!geometry || levels <= 0) return geometry;\n      var posAttr = geometry.attributes.position;\n      if (!posAttr || !posAttr.count) return geometry;\n\n      var currentGeo = geometry;\n      var maxVertices = 65534; // keep within Uint16 limit for standard buffers\n\n      for (var lvl = 0; lvl < levels; lvl++) {\n        var pos = currentGeo.attributes.position;\n        var norm = currentGeo.attributes.normal;\n        var uv = currentGeo.attributes.uv;\n        var index = currentGeo.index;\n\n        var numIndices = index ? index.count : pos.count;\n        var numTris = Math.floor(numIndices / 3);\n\n        // Projected vertices: 4x triangles\n        if (numTris * 3 * 4 > maxVertices) break;\n\n        var newPositions = [];\n        var newNormals = norm ? [] : null;\n        var newUVs = uv ? [] : null;\n        var newIndices = [];\n\n        var edgeMap = new Map();\n        var nextVertexIdx = 0;\n\n        function addVertex(x, y, z, nx, ny, nz, u, v) {\n          newPositions.push(x, y, z);\n          if (newNormals) newNormals.push(nx, ny, nz);\n          if (newUVs) newUVs.push(u, v);\n          return nextVertexIdx++;\n        }\n\n        // Add all existing vertices\n        for (var i = 0; i < pos.count; i++) {\n          addVertex(\n            pos.getX(i), pos.getY(i), pos.getZ(i),\n            norm ? norm.getX(i) : 0, norm ? norm.getY(i) : 1, norm ? norm.getZ(i) : 0,\n            uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0\n          );\n        }\n\n        function getMidpointIndex(iA, iB) {\n          var k = iA < iB ? iA + '_' + iB : iB + '_' + iA;\n          if (edgeMap.has(k)) return edgeMap.get(k);\n\n          var mx = (pos.getX(iA) + pos.getX(iB)) * 0.5;\n          var my = (pos.getY(iA) + pos.getY(iB)) * 0.5;\n          var mz = (pos.getZ(iA) + pos.getZ(iB)) * 0.5;\n\n          var mnx = norm ? (norm.getX(iA) + norm.getX(iB)) * 0.5 : 0;\n          var mny = norm ? (norm.getY(iA) + norm.getY(iB)) * 0.5 : 1;\n          var mnz = norm ? (norm.getZ(iA) + norm.getZ(iB)) * 0.5 : 0;\n          var l = Math.sqrt(mnx * mnx + mny * mny + mnz * mnz);\n          if (l > 1e-6) { mnx /= l; mny /= l; mnz /= l; }\n\n          var mu = uv ? (uv.getX(iA) + uv.getX(iB)) * 0.5 : 0;\n          var mv = uv ? (uv.getY(iA) + uv.getY(iB)) * 0.5 : 0;\n\n          var idx = addVertex(mx, my, mz, mnx, mny, mnz, mu, mv);\n          edgeMap.set(k, idx);\n          return idx;\n        }\n\n        for (var t = 0; t < numTris; t++) {\n          var i0 = index ? index.getX(t * 3) : t * 3;\n          var i1 = index ? index.getX(t * 3 + 1) : t * 3 + 1;\n          var i2 = index ? index.getX(t * 3 + 2) : t * 3 + 2;\n\n          var m01 = getMidpointIndex(i0, i1);\n          var m12 = getMidpointIndex(i1, i2);\n          var m20 = getMidpointIndex(i2, i0);\n\n          // 4 sub-triangles\n          newIndices.push(i0, m01, m20);\n          newIndices.push(i1, m12, m01);\n          newIndices.push(i2, m20, m12);\n          newIndices.push(m01, m12, m20);\n        }\n\n        var newGeo = new THREE.BufferGeometry();\n        newGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(newPositions), 3));\n        if (newNormals) newGeo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(newNormals), 3));\n        if (newUVs) newGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(newUVs), 2));\n        newGeo.setIndex(new THREE.BufferAttribute(new Uint16Array(newIndices), 1));\n        newGeo.groups = currentGeo.groups ? currentGeo.groups.map(function (g) { return Object.assign({}, g); }) : [];\n\n        if (currentGeo !== geometry && typeof currentGeo.dispose === 'function') {\n          try { currentGeo.dispose(); } catch (e) {}\n        }\n        currentGeo = newGeo;\n      }\n\n      currentGeo.computeVertexNormals();\n      return currentGeo;\n    }\n\n    /**\n     * Acquires single-ownership of mesh.geometry, backing up pristine base arrays.\n     */\n    function acquireMesh(root, owner, mesh, subdivideLevels) {\n      if (!root || !owner || !mesh) return null;\n\n      var existingOwner = meshOwners.get(mesh);\n      if (existingOwner && existingOwner !== owner) {\n        return null; // Already claimed by another behavior\n      }\n\n      var reg = getRegistry(root, true);\n      var record = reg.get(mesh);\n\n      if (!record) {\n        var orig = mesh.geometry;\n        var working = cloneGeometry(orig);\n\n        if (subdivideLevels && subdivideLevels > 0) {\n          working = subdivideGeometry(working, subdivideLevels);\n        }\n\n        mesh.geometry = working;\n\n        var vCount = working.attributes.position.count;\n        var basePos = new Float32Array(working.attributes.position.array);\n        var baseNorm = working.attributes.normal ? new Float32Array(working.attributes.normal.array) : new Float32Array(vCount * 3);\n        var damageOffsets = new Float32Array(vCount * 3);\n        var puffOffsets = new Float32Array(vCount * 3);\n        var elasticOffsets = new Float32Array(vCount * 3);\n        var elasticVelocities = new Float32Array(vCount * 3);\n\n        record = {\n          mesh: mesh,\n          owner: owner,\n          originalGeometry: orig,\n          workingGeometry: working,\n          vertexCount: vCount,\n          basePositions: basePos,\n          baseNormals: baseNorm,\n          damageOffsets: damageOffsets,\n          puffOffsets: puffOffsets,\n          elasticOffsets: elasticOffsets,\n          elasticVelocities: elasticVelocities,\n          subdivisionLevels: subdivideLevels || 0,\n          totalDeformationMagnitude: 0.0,\n          impactCount: 0,\n          lastImpactTime: 0,\n          isSoftbodyActive: false\n        };\n\n        reg.set(mesh, record);\n        meshOwners.set(mesh, owner);\n      }\n\n      return record;\n    }\n\n    function getRecord(root, mesh) {\n      var reg = getRegistry(root, false);\n      return reg ? (reg.get(mesh) || null) : null;\n    }\n\n    function restoreMesh(root, owner, mesh) {\n      var reg = getRegistry(root, false);\n      if (!reg) return false;\n      var record = reg.get(mesh);\n      if (!record || record.owner !== owner) return false;\n\n      try {\n        if (mesh && record.originalGeometry) {\n          mesh.geometry = record.originalGeometry;\n        }\n      } catch (e) {}\n\n      if (record.workingGeometry && record.workingGeometry !== record.originalGeometry) {\n        try { record.workingGeometry.dispose(); } catch (e) {}\n      }\n\n      reg.delete(mesh);\n      meshOwners.delete(mesh);\n      return true;\n    }\n\n    function releaseOwnership(root, owner) {\n      var reg = getRegistry(root, false);\n      if (!reg) return true;\n\n      var toRemove = [];\n      reg.forEach(function (rec, m) {\n        if (rec.owner === owner) toRemove.push({ mesh: m, record: rec });\n      });\n\n      for (var i = 0; i < toRemove.length; i++) {\n        restoreMesh(root, owner, toRemove[i].mesh);\n      }\n      return true;\n    }\n\n    // ------------------------------------------------------------- Pillow Puffing Dynamics\n    /**\n     * Computes pillow puffing expansion: internal plush inflation along vertex normal,\n     * scaled by edge proximity / seam tension so seams stay taut and face centers puff out.\n     */\n    function applyPillowPuff(record, params) {\n      if (!record || !record.workingGeometry) return;\n\n      var puffAmount = Number(params.puffAmount || 0.0);\n      var seamTension = Math.max(0.5, Number(params.seamTension || 2.0));\n      var cornerRounding = Math.max(0.0, Math.min(1.0, Number(params.cornerRounding || 0.0)));\n\n      var geo = record.workingGeometry;\n      var pos = geo.attributes.position.array;\n      var norm = geo.attributes.normal ? geo.attributes.normal.array : null;\n      var basePos = record.basePositions;\n      var baseNorm = record.baseNormals;\n      var puffOffsets = record.puffOffsets;\n      var vCount = record.vertexCount;\n\n      // Compute bounding box extents of base mesh\n      var minX = Infinity, minY = Infinity, minZ = Infinity;\n      var maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        var bx = basePos[idx], by = basePos[idx + 1], bz = basePos[idx + 2];\n        if (bx < minX) minX = bx; if (bx > maxX) maxX = bx;\n        if (by < minY) minY = by; if (by > maxY) maxY = by;\n        if (bz < minZ) minZ = bz; if (bz > maxZ) maxZ = bz;\n      }\n\n      var cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5, cz = (minZ + maxZ) * 0.5;\n      var hx = Math.max(0.001, (maxX - minX) * 0.5);\n      var hy = Math.max(0.001, (maxY - minY) * 0.5);\n      var hz = Math.max(0.001, (maxZ - minZ) * 0.5);\n      var sphereR = Math.sqrt(hx * hx + hy * hy + hz * hz);\n\n      for (var vi = 0; vi < vCount; vi++) {\n        var vIdx = vi * 3;\n        var nx = baseNorm[vIdx], ny = baseNorm[vIdx + 1], nz = baseNorm[vIdx + 2];\n        var x = basePos[vIdx], y = basePos[vIdx + 1], z = basePos[vIdx + 2];\n\n        if (puffAmount === 0.0 && cornerRounding === 0.0) {\n          puffOffsets[vIdx] = 0;\n          puffOffsets[vIdx + 1] = 0;\n          puffOffsets[vIdx + 2] = 0;\n          continue;\n        }\n\n        // Normalized distance from center in [-1, 1]\n        var rx = Math.abs((x - cx) / hx);\n        var ry = Math.abs((y - cy) / hy);\n        var rz = Math.abs((z - cz) / hz);\n\n        // Seam proximity factor: 0 at edges/corners, 1 at face centers\n        var p = seamTension;\n        var edgeDistX = Math.max(0.0, 1.0 - Math.pow(Math.min(1.0, rx), p));\n        var edgeDistY = Math.max(0.0, 1.0 - Math.pow(Math.min(1.0, ry), p));\n        var edgeDistZ = Math.max(0.0, 1.0 - Math.pow(Math.min(1.0, rz), p));\n\n        // On the dominant normal axis, the orthogonal axes govern seam tension\n        var seamWeight = 1.0;\n        var absNx = Math.abs(nx), absNy = Math.abs(ny), absNz = Math.abs(nz);\n\n        if (absNx >= absNy && absNx >= absNz) {\n          seamWeight = edgeDistY * edgeDistZ;\n        } else if (absNy >= absNx && absNy >= absNz) {\n          seamWeight = edgeDistX * edgeDistZ;\n        } else {\n          seamWeight = edgeDistX * edgeDistY;\n        }\n\n        var puff = puffAmount * seamWeight;\n        var px = nx * puff;\n        var py = ny * puff;\n        var pz = nz * puff;\n\n        // Corner rounding: push vertex towards spherical contour\n        if (cornerRounding > 0.0) {\n          var dx = (x + px) - cx, dy = (y + py) - cy, dz = (z + pz) - cz;\n          var dist = Math.sqrt(dx * dx + dy * dy + dz * dz);\n          if (dist > 1e-5) {\n            var targetX = cx + (dx / dist) * sphereR;\n            var targetY = cy + (dy / dist) * sphereR;\n            var targetZ = cz + (dz / dist) * sphereR;\n\n            px += (targetX - (x + px)) * cornerRounding * (1.0 - seamWeight);\n            py += (targetY - (y + py)) * cornerRounding * (1.0 - seamWeight);\n            pz += (targetZ - (z + pz)) * cornerRounding * (1.0 - seamWeight);\n          }\n        }\n\n        puffOffsets[vIdx] = px;\n        puffOffsets[vIdx + 1] = py;\n        puffOffsets[vIdx + 2] = pz;\n      }\n\n      composePositions(record);\n    }\n\n    // ------------------------------------------------------------- Physical Deformation Modes\n    /**\n     * Applies a localized physical deformation (Dent, Crumple, Crater, Blast, Chip)\n     * at given local coordinates with material physics properties.\n     */\n    function applyDeformation(record, opts) {\n      if (!record || !record.workingGeometry) return 0;\n\n      var mode = opts.mode || 'Dent';\n      var cx = Number(opts.x || 0.0);\n      var cy = Number(opts.y || 0.0);\n      var cz = Number(opts.z || 0.0);\n      var inx = Number(opts.nx || 0.0);\n      var iny = Number(opts.ny || -1.0);\n      var inz = Number(opts.nz || 0.0);\n      var nLen = Math.sqrt(inx * inx + iny * iny + inz * inz);\n      if (nLen > 1e-6) { inx /= nLen; iny /= nLen; inz /= nLen; }\n\n      var radius = Math.max(0.1, Number(opts.radius || 10.0));\n      var depth = Number(opts.depth || 5.0);\n\n      // Material properties\n      var hardness = Math.max(1, Math.min(100, Number(opts.hardness !== undefined ? opts.hardness : 50)));\n      var toughness = Math.max(1, Math.min(100, Number(opts.toughness !== undefined ? opts.toughness : 50)));\n      var plasticity = Math.max(0, Math.min(100, Number(opts.plasticity !== undefined ? opts.plasticity : 70))) / 100;\n      var yieldStrength = Math.max(0, Number(opts.yieldStrength || 0.0));\n      var maxDepth = Math.max(0.5, Number(opts.maxDepth || 50.0));\n\n      // Effective depth modulated by material hardness\n      var effDepth = depth / (1.0 + (hardness / 25.0));\n\n      // If effective depth is less than yield strength, only elastic flex occurs\n      var isPlastic = effDepth >= yieldStrength;\n      var permRatio = isPlastic ? plasticity : 0.0;\n      var elasticRatio = 1.0 - permRatio;\n\n      var permDepth = Math.min(maxDepth, effDepth * permRatio);\n      var elastDepth = Math.min(maxDepth, effDepth * elasticRatio);\n\n      // Tangents for orthogonal crumple noise\n      var t1x = 1, t1y = 0, t1z = 0;\n      if (Math.abs(inx) > 0.9) { t1x = 0; t1y = 1; t1z = 0; }\n      var dotT = t1x * inx + t1y * iny + t1z * inz;\n      t1x -= dotT * inx; t1y -= dotT * iny; t1z -= dotT * inz;\n      var t1Len = Math.sqrt(t1x * t1x + t1y * t1y + t1z * t1z);\n      if (t1Len > 1e-6) { t1x /= t1Len; t1y /= t1Len; t1z /= t1Len; }\n      var t2x = iny * t1z - inz * t1y;\n      var t2y = inz * t1x - inx * t1z;\n      var t2z = inx * t1y - iny * t1x;\n\n      var geo = record.workingGeometry;\n      var basePos = record.basePositions;\n      var puffOffsets = record.puffOffsets;\n      var damageOffsets = record.damageOffsets;\n      var elasticOffsets = record.elasticOffsets;\n      var elasticVel = record.elasticVelocities;\n      var vCount = record.vertexCount;\n\n      var affected = 0;\n      var radiusSq = radius * radius;\n      var seed = (opts.seed || 0) + record.impactCount * 17;\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        // Vertex rest position including puff\n        var vx = basePos[idx] + puffOffsets[idx] + damageOffsets[idx];\n        var vy = basePos[idx + 1] + puffOffsets[idx + 1] + damageOffsets[idx + 1];\n        var vz = basePos[idx + 2] + puffOffsets[idx + 2] + damageOffsets[idx + 2];\n\n        var dx = vx - cx, dy = vy - cy, dz = vz - cz;\n        var distSq = dx * dx + dy * dy + dz * dz;\n        if (distSq > radiusSq) continue;\n\n        var dist = Math.sqrt(distSq);\n        var s = dist / radius; // normalized distance [0, 1]\n        affected++;\n\n        var dispX = 0, dispY = 0, dispZ = 0;\n\n        if (mode === 'Dent') {\n          // Inward parabolic depression + displaced material rim ridge\n          var dentFalloff = -Math.pow(1.0 - s * s, 2);\n          var ridge = 4.0 * s * Math.pow(1.0 - s, 2) * 0.25; // raised rim\n          var netFactor = dentFalloff + ridge;\n          dispX = inx * netFactor;\n          dispY = iny * netFactor;\n          dispZ = inz * netFactor;\n        } else if (mode === 'Crumple') {\n          // Accordion vehicle crash fold\n          var foldFreq = 4.0 / radius;\n          var wrinkleNoise = (100.0 - toughness) / 100.0; // low toughness = more jagged\n          var wrinkle = Math.sin(foldFreq * (dx * t1x + dy * t1y + dz * t1z) * 10.0) *\n                        Math.cos(foldFreq * (dx * t2x + dy * t2y + dz * t2z) * 10.0);\n          var crumpleFalloff = -(1.0 - s) * (1.0 + wrinkleNoise * wrinkle);\n          dispX = inx * crumpleFalloff + t1x * (wrinkle * 0.2);\n          dispY = iny * crumpleFalloff + t1y * (wrinkle * 0.2);\n          dispZ = inz * crumpleFalloff + t1z * (wrinkle * 0.2);\n        } else if (mode === 'Crater') {\n          // Sharp ballistic puncture with steep walls and high ejecta lip\n          var craterFactor;\n          if (s < 0.75) {\n            craterFactor = -Math.pow(1.0 - s / 0.75, 1.8);\n          } else {\n            craterFactor = 0.35 * Math.sin(Math.PI * (s - 0.75) / 0.25);\n          }\n          dispX = inx * craterFactor;\n          dispY = iny * craterFactor;\n          dispZ = inz * craterFactor;\n        } else if (mode === 'Blast') {\n          // Spherical shockwave pushing outward radially from origin\n          if (dist > 1e-5) {\n            var blastDirX = dx / dist, blastDirY = dy / dist, blastDirZ = dz / dist;\n            var blastFalloff = Math.pow(1.0 - s, 2);\n            dispX = blastDirX * blastFalloff;\n            dispY = blastDirY * blastFalloff;\n            dispZ = blastDirZ * blastFalloff;\n          }\n        } else if (mode === 'Chip') {\n          // Brittle fracture cleavage with jagged edge noise\n          var chipNoise = noise3D(dx * 0.2, dy * 0.2, dz * 0.2, seed) * ((100.0 - toughness) / 50.0);\n          var chipFactor = -(1.0 - s) * (0.8 + 0.4 * chipNoise);\n          dispX = inx * chipFactor;\n          dispY = iny * chipFactor;\n          dispZ = inz * chipFactor;\n        }\n\n        // Apply permanent deformation\n        damageOffsets[idx] += dispX * permDepth;\n        damageOffsets[idx + 1] += dispY * permDepth;\n        damageOffsets[idx + 2] += dispZ * permDepth;\n\n        // Clamp total permanent damage to maxDepth\n        var totalPermDist = Math.sqrt(\n          damageOffsets[idx] * damageOffsets[idx] +\n          damageOffsets[idx + 1] * damageOffsets[idx + 1] +\n          damageOffsets[idx + 2] * damageOffsets[idx + 2]\n        );\n        if (totalPermDist > maxDepth) {\n          var sc = maxDepth / totalPermDist;\n          damageOffsets[idx] *= sc;\n          damageOffsets[idx + 1] *= sc;\n          damageOffsets[idx + 2] *= sc;\n        }\n\n        // Apply elastic impulse / velocity for softbody vibration\n        if (elastDepth > 0.0) {\n          elasticVel[idx] += dispX * elastDepth * 25.0;\n          elasticVel[idx + 1] += dispY * elastDepth * 25.0;\n          elasticVel[idx + 2] += dispZ * elastDepth * 25.0;\n          record.isSoftbodyActive = true;\n        }\n      }\n\n      record.impactCount++;\n      record.totalDeformationMagnitude += effDepth;\n      composePositions(record);\n      return affected;\n    }\n\n    // ------------------------------------------------------------- Softbody Spring-Damper Simulation\n    /**\n     * Ticks spring-damper softbody jiggle for all elastic vertices.\n     */\n    function tickSoftbody(record, dt, params) {\n      if (!record || !record.isSoftbodyActive) return;\n\n      var stiffness = Math.max(1.0, Number(params.stiffness || 50.0));\n      var damping = Math.max(0.1, Number(params.damping || 5.0));\n      var density = Math.max(1.0, Number(params.density || 50.0));\n      var volumePreserve = Number(params.volumePreservation || 0.0);\n\n      var mass = density * 0.02;\n      var k = stiffness * 8.0;\n      var c = damping * 1.5;\n\n      var elasticOffsets = record.elasticOffsets;\n      var elasticVel = record.elasticVelocities;\n      var vCount = record.vertexCount;\n      var maxVel = 0.0;\n      var maxOffset = 0.0;\n\n      var subDt = Math.min(0.033, Math.max(0.001, dt));\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        var ex = elasticOffsets[idx], ey = elasticOffsets[idx + 1], ez = elasticOffsets[idx + 2];\n        var vx = elasticVel[idx], vy = elasticVel[idx + 1], vz = elasticVel[idx + 2];\n\n        if (ex === 0 && ey === 0 && ez === 0 && vx === 0 && vy === 0 && vz === 0) continue;\n\n        // F = -k*x - c*v\n        var ax = (-k * ex - c * vx) / mass;\n        var ay = (-k * ey - c * vy) / mass;\n        var az = (-k * ez - c * vz) / mass;\n\n        vx += ax * subDt;\n        vy += ay * subDt;\n        vz += az * subDt;\n\n        ex += vx * subDt;\n        ey += vy * subDt;\n        ez += vz * subDt;\n\n        elasticVel[idx] = vx;\n        elasticVel[idx + 1] = vy;\n        elasticVel[idx + 2] = vz;\n\n        elasticOffsets[idx] = ex;\n        elasticOffsets[idx + 1] = ey;\n        elasticOffsets[idx + 2] = ez;\n\n        var vMag = vx * vx + vy * vy + vz * vz;\n        var oMag = ex * ex + ey * ey + ez * ez;\n        if (vMag > maxVel) maxVel = vMag;\n        if (oMag > maxOffset) maxOffset = oMag;\n      }\n\n      // Put softbody to sleep if kinetic & potential energy have dissipated\n      if (maxVel < 1e-4 && maxOffset < 1e-4) {\n        for (var j = 0; j < vCount * 3; j++) {\n          elasticOffsets[j] = 0;\n          elasticVel[j] = 0;\n        }\n        record.isSoftbodyActive = false;\n      }\n\n      composePositions(record);\n    }\n\n    /**\n     * Composes basePositions + puffOffsets + damageOffsets + elasticOffsets into workingGeometry.position\n     * and recomputes normals.\n     */\n    function composePositions(record) {\n      if (!record || !record.workingGeometry) return;\n      var geo = record.workingGeometry;\n      var pos = geo.attributes.position.array;\n      var basePos = record.basePositions;\n      var puff = record.puffOffsets;\n      var damage = record.damageOffsets;\n      var elastic = record.elasticOffsets;\n      var vCount = record.vertexCount;\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        pos[idx]     = basePos[idx]     + puff[idx]     + damage[idx]     + elastic[idx];\n        pos[idx + 1] = basePos[idx + 1] + puff[idx + 1] + damage[idx + 1] + elastic[idx + 1];\n        pos[idx + 2] = basePos[idx + 2] + puff[idx + 2] + damage[idx + 2] + elastic[idx + 2];\n      }\n\n      geo.attributes.position.needsUpdate = true;\n      if (geo.computeVertexNormals) {\n        geo.computeVertexNormals();\n        if (geo.attributes.normal) geo.attributes.normal.needsUpdate = true;\n      }\n      if (geo.computeBoundingBox) geo.computeBoundingBox();\n      if (geo.computeBoundingSphere) geo.computeBoundingSphere();\n    }\n\n    /**\n     * Resets all permanent damage and elastic displacements back to pristine base geometry.\n     */\n    function resetDeformation(record) {\n      if (!record || !record.workingGeometry) return;\n      var vCount = record.vertexCount;\n      for (var i = 0; i < vCount * 3; i++) {\n        record.damageOffsets[i] = 0;\n        record.elasticOffsets[i] = 0;\n        record.elasticVelocities[i] = 0;\n      }\n      record.totalDeformationMagnitude = 0;\n      record.impactCount = 0;\n      record.isSoftbodyActive = false;\n      composePositions(record);\n    }\n\n    // ------------------------------------------------------------- Jolt Physics Collider Override\n    /**\n     * Builds dynamic Jolt MeshShapeSettings from deformed geometry and overrides body collider.\n     */\n    function syncJoltCollider(physicsBehavior, workingGeometry, object) {\n      if (typeof Jolt === 'undefined' || !physicsBehavior || !physicsBehavior._sharedData || !physicsBehavior._body) {\n        return false;\n      }\n\n      var sharedData = physicsBehavior._sharedData;\n      var bodyInterface = sharedData.bodyInterface;\n      if (!bodyInterface) return false;\n\n      var worldInvScale = sharedData.worldInvScale || 1.0;\n      var scaleX = (object.getScaleX ? object.getScaleX() : 1.0) * (object.isFlippedX && object.isFlippedX() ? -1.0 : 1.0) * worldInvScale;\n      var scaleY = (object.getScaleY ? object.getScaleY() : 1.0) * (object.isFlippedY && object.isFlippedY() ? -1.0 : 1.0) * worldInvScale;\n      var scaleZ = (object.getScaleZ ? object.getScaleZ() : 1.0) * (object.isFlippedZ && object.isFlippedZ() ? -1.0 : 1.0) * worldInvScale;\n      var flipTriangles = scaleX * scaleY * scaleZ < 0;\n\n      var posAttr = workingGeometry.attributes.position;\n      if (!posAttr || !posAttr.count) return false;\n\n      var index = workingGeometry.index;\n      var vCount = posAttr.count;\n\n      var vertexList = new Jolt.VertexList();\n      var float3 = new Jolt.Float3(0, 0, 0);\n      var indexedTriangle = new Jolt.IndexedTriangle();\n      var indexedTriangleList = new Jolt.IndexedTriangleList();\n      var physicsMaterialList = new Jolt.PhysicsMaterialList();\n\n      var cx = 0, cy = 0, cz = 0;\n      if (workingGeometry.boundingBox) {\n        cx = (workingGeometry.boundingBox.min.x + workingGeometry.boundingBox.max.x) * 0.5;\n        cy = (workingGeometry.boundingBox.min.y + workingGeometry.boundingBox.max.y) * 0.5;\n        cz = (workingGeometry.boundingBox.min.z + workingGeometry.boundingBox.max.z) * 0.5;\n      }\n\n      for (var vi = 0; vi < vCount; vi++) {\n        float3.x = (posAttr.getX(vi) - cx) * scaleX;\n        float3.y = (posAttr.getY(vi) - cy) * scaleY;\n        float3.z = (posAttr.getZ(vi) - cz) * scaleZ;\n        vertexList.push_back(float3);\n      }\n\n      var triCount = index ? Math.floor(index.count / 3) : Math.floor(vCount / 3);\n      for (var ti = 0; ti < triCount; ti++) {\n        var a = index ? index.getX(ti * 3) : ti * 3;\n        var b = index ? index.getX(ti * 3 + 1) : ti * 3 + 1;\n        var c = index ? index.getX(ti * 3 + 2) : ti * 3 + 2;\n\n        indexedTriangle.set_mIdx(0, flipTriangles ? b : a);\n        indexedTriangle.set_mIdx(1, flipTriangles ? a : b);\n        indexedTriangle.set_mIdx(2, c);\n        indexedTriangleList.push_back(indexedTriangle);\n      }\n\n      var meshSettings = new Jolt.MeshShapeSettings(vertexList, indexedTriangleList, physicsMaterialList);\n      if (meshSettings.Sanitize) meshSettings.Sanitize();\n\n      Jolt.destroy(vertexList);\n      Jolt.destroy(float3);\n      Jolt.destroy(indexedTriangle);\n      Jolt.destroy(indexedTriangleList);\n      Jolt.destroy(physicsMaterialList);\n\n      var createResult = meshSettings.Create();\n      if (!createResult || (createResult.IsValid && !createResult.IsValid())) {\n        Jolt.destroy(meshSettings);\n        return false;\n      }\n\n      var shape = createResult.Get();\n      Jolt.destroy(meshSettings);\n\n      bodyInterface.SetShape(physicsBehavior._body.GetID(), shape, true, Jolt.EActivation_Activate);\n      return true;\n    }\n\n    return {\n      acquireMesh: acquireMesh,\n      getRecord: getRecord,\n      restoreMesh: restoreMesh,\n      releaseOwnership: releaseOwnership,\n      subdivideGeometry: subdivideGeometry,\n      applyPillowPuff: applyPillowPuff,\n      applyDeformation: applyDeformation,\n      tickSoftbody: tickSoftbody,\n      composePositions: composePositions,\n      resetDeformation: resetDeformation,\n      syncJoltCollider: syncJoltCollider,\n      fbm3D: fbm3D\n    };\n  })();\n}\n\n// MeshDamage3D.runtime.js — GDevelop behavior runtime for 3D physical mesh deformation,\n// pillow puffing, softbody dynamics, and Jolt physics collider integration.\n\nif (typeof gdjs !== 'undefined' && !gdjs.__meshDamage3D) {\n  gdjs.__meshDamage3D = (function () {\n    'use strict';\n\n    var CTL = gdjs.__geometryDamageController3D;\n\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    function findTargetMesh(root, targetName) {\n      if (!root) return null;\n      var found = null;\n      var name = String(targetName || '').trim();\n\n      root.traverse(function (child) {\n        if (found) return;\n        if (child && child.isMesh && child.geometry) {\n          if (!name || child.name === name) {\n            found = child;\n          }\n        }\n      });\n      return found;\n    }\n\n    function read(b) {\n      return {\n        enabled:              b._getEnabled              ? !!b._getEnabled() : true,\n        deformationMode:      b._getDeformationMode      ? String(b._getDeformationMode()) : 'Dent',\n        hardness:             clamp(finite(b._getHardness             ? b._getHardness() : 50.0, 50.0), 1.0, 100.0),\n        toughness:            clamp(finite(b._getToughness            ? b._getToughness() : 50.0, 50.0), 1.0, 100.0),\n        density:              clamp(finite(b._getDensity              ? b._getDensity() : 50.0, 50.0), 1.0, 100.0),\n        plasticity:           clamp(finite(b._getPlasticity           ? b._getPlasticity() : 70.0, 70.0), 0.0, 100.0),\n        yieldStrength:        Math.max(0.0, finite(b._getYieldStrength        ? b._getYieldStrength() : 20.0, 20.0)),\n        punctureThreshold:    Math.max(0.0, finite(b._getPunctureThreshold    ? b._getPunctureThreshold() : 80.0, 80.0)),\n        maxDeformationDepth:  Math.max(0.1, finite(b._getMaxDeformationDepth  ? b._getMaxDeformationDepth() : 50.0, 50.0)),\n        subdivideLevels:      clamp(Math.floor(finite(b._getSubdivideLevels   ? b._getSubdivideLevels() : 0, 0)), 0, 3),\n        autoPillowPuff:       b._getAutoPillowPuff       ? !!b._getAutoPillowPuff() : false,\n        pillowPuffAmount:     finite(b._getPillowPuffAmount      ? b._getPillowPuffAmount() : 5.0, 5.0),\n        pillowSeamTension:    Math.max(0.5, finite(b._getPillowSeamTension     ? b._getPillowSeamTension() : 2.0, 2.0)),\n        pillowCornerRounding: clamp(finite(b._getPillowCornerRounding ? b._getPillowCornerRounding() : 0.2, 0.2), 0.0, 1.0),\n        softbodyStiffness:    Math.max(1.0, finite(b._getSoftbodyStiffness    ? b._getSoftbodyStiffness() : 50.0, 50.0)),\n        softbodyDamping:      Math.max(0.1, finite(b._getSoftbodyDamping      ? b._getSoftbodyDamping() : 5.0, 5.0)),\n        autoSyncPhysics:      b._getAutoSyncPhysics      ? !!b._getAutoSyncPhysics() : true,\n        targetMeshName:       b._getTargetMeshName       ? String(b._getTargetMeshName()) : ''\n      };\n    }\n\n    function stateOf(b) {\n      if (!b.__meshDamageState) {\n        b.__meshDamageState = {\n          params: null,\n          root: null,\n          mesh: null,\n          record: null,\n          state: 'Uninitialized',\n          error: '',\n          prevVelX: 0,\n          prevVelY: 0,\n          prevVelZ: 0,\n          hasPrevVel: false,\n          physicsSynced: false\n        };\n      }\n      return b.__meshDamageState;\n    }\n\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root) {\n        s.state = 'WaitingForMesh';\n        return false;\n      }\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      var mesh = findTargetMesh(root, p.targetMeshName);\n      if (!mesh) {\n        s.state = 'NoMeshFound';\n        return false;\n      }\n\n      // If root or mesh changed, acquire geometry ownership\n      if (s.root !== root || s.mesh !== mesh || !s.record) {\n        if (s.root && s.mesh) {\n          CTL.restoreMesh(s.root, behavior, s.mesh);\n        }\n\n        s.root = root;\n        s.mesh = mesh;\n        s.record = CTL.acquireMesh(root, behavior, mesh, p.subdivideLevels);\n\n        if (!s.record) {\n          s.state = 'Error';\n          s.error = 'Could not acquire geometry ownership (mesh already owned).';\n          return false;\n        }\n\n        // Apply pillow puff if enabled\n        if (p.autoPillowPuff && (p.pillowPuffAmount !== 0 || p.pillowCornerRounding !== 0)) {\n          CTL.applyPillowPuff(s.record, {\n            puffAmount: p.pillowPuffAmount,\n            seamTension: p.pillowSeamTension,\n            cornerRounding: p.pillowCornerRounding\n          });\n        }\n\n        s.state = 'Ready';\n        s.error = '';\n\n        if (p.autoSyncPhysics) {\n          syncPhysics(behavior, object);\n        }\n      }\n\n      return true;\n    }\n\n    function getPhysicsBehavior(object) {\n      if (!object || typeof object.getBehavior !== 'function') return null;\n      try {\n        if (object.hasBehavior && object.hasBehavior('Physics3D')) {\n          return object.getBehavior('Physics3D');\n        }\n      } catch (e) {}\n      return null;\n    }\n\n    function syncPhysics(behavior, object) {\n      var s = stateOf(behavior);\n      if (!s.record || !s.record.workingGeometry) return false;\n\n      var pb = getPhysicsBehavior(object);\n      if (!pb) {\n        s.physicsSynced = false;\n        return false;\n      }\n\n      var success = CTL.syncJoltCollider(pb, s.record.workingGeometry, object);\n      s.physicsSynced = success;\n      return success;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready' || !s.record) return;\n\n      var p = s.params || read(behavior);\n      if (!p.enabled) return;\n\n      // Softbody spring-damper jiggle simulation\n      if (s.record.isSoftbodyActive) {\n        CTL.tickSoftbody(s.record, dt, {\n          stiffness: p.softbodyStiffness,\n          damping: p.softbodyDamping,\n          density: p.density\n        });\n      }\n\n      // Physics velocity shock detection\n      var pb = getPhysicsBehavior(object);\n      if (pb && pb._body && typeof pb.getLinearVelocityX === 'function') {\n        var vx = pb.getLinearVelocityX();\n        var vy = pb.getLinearVelocityY();\n        var vz = pb.getLinearVelocityZ();\n\n        if (s.hasPrevVel) {\n          var dvx = vx - s.prevVelX;\n          var dvy = vy - s.prevVelY;\n          var dvz = vz - s.prevVelZ;\n          var deltaV = Math.sqrt(dvx * dvx + dvy * dvy + dvz * dvz);\n\n          // If velocity impulse exceeds yield strength, automatically deform\n          if (deltaV >= p.yieldStrength && deltaV > 1.0) {\n            var normLen = deltaV;\n            var nx = -dvx / normLen;\n            var ny = -dvy / normLen;\n            var nz = -dvz / normLen;\n\n            // Point of contact approximated along the impact normal on mesh bounding box\n            var bx = 0, by = 0, bz = 0;\n            if (s.mesh.geometry && s.mesh.geometry.boundingBox) {\n              var bb = s.mesh.geometry.boundingBox;\n              bx = nx > 0 ? bb.max.x : (nx < 0 ? bb.min.x : 0);\n              by = ny > 0 ? bb.max.y : (ny < 0 ? bb.min.y : 0);\n              bz = nz > 0 ? bb.max.z : (nz < 0 ? bb.min.z : 0);\n            }\n\n            var impactRadius = Math.max(5.0, deltaV * 1.2);\n            var impactDepth = Math.min(p.maxDeformationDepth, deltaV * 0.8);\n\n            CTL.applyDeformation(s.record, {\n              mode: p.deformationMode,\n              x: bx, y: by, z: bz,\n              nx: nx, ny: ny, nz: nz,\n              radius: impactRadius,\n              depth: impactDepth,\n              hardness: p.hardness,\n              toughness: p.toughness,\n              plasticity: p.plasticity,\n              yieldStrength: p.yieldStrength,\n              maxDepth: p.maxDeformationDepth\n            });\n\n            if (p.autoSyncPhysics) {\n              syncPhysics(behavior, object);\n            }\n          }\n        }\n\n        s.prevVelX = vx;\n        s.prevVelY = vy;\n        s.prevVelZ = vz;\n        s.hasPrevVel = true;\n      }\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && s.mesh) {\n        CTL.restoreMesh(s.root, behavior, s.mesh);\n      }\n      s.root = null;\n      s.mesh = null;\n      s.record = null;\n      s.state = 'Uninitialized';\n    }\n\n    // ------------------------------------------------------------- Manual Deformation API\n    function applyDent(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Dent',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyCrumple(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Crumple',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyCrater(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Crater',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyBlast(behavior, object, x, y, z, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Blast',\n        x: x, y: y, z: z,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyChip(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Chip',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyPillowPuff(behavior, object, puffAmount, seamTension, cornerRounding) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return;\n\n      CTL.applyPillowPuff(s.record, {\n        puffAmount: puffAmount,\n        seamTension: seamTension,\n        cornerRounding: cornerRounding\n      });\n\n      var p = s.params || read(behavior);\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n    }\n\n    function triggerSoftbodyJiggle(behavior, object, impulseX, impulseY, impulseZ) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return;\n\n      var vel = s.record.elasticVelocities;\n      var vCount = s.record.vertexCount;\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        vel[idx] += impulseX;\n        vel[idx + 1] += impulseY;\n        vel[idx + 2] += impulseZ;\n      }\n      s.record.isSoftbodyActive = true;\n    }\n\n    function resetDeformation(behavior, object) {\n      var s = stateOf(behavior);\n      if (!s.record) return;\n      CTL.resetDeformation(s.record);\n      var p = s.params || read(behavior);\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      syncPhysics: syncPhysics,\n      applyDent: applyDent,\n      applyCrumple: applyCrumple,\n      applyCrater: applyCrater,\n      applyBlast: applyBlast,\n      applyChip: applyChip,\n      applyPillowPuff: applyPillowPuff,\n      triggerSoftbodyJiggle: triggerSoftbodyJiggle,\n      resetDeformation: resetDeformation\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "MeshDamage3D",
+      "fullName": "3D Physical Mesh Damage & Softbody",
+      "description": "Physical 3D geometry deformation (Dent, Crumple, Crater, Blast, Chip) with material physics (Hardness, Toughness, Plasticity), procedural remeshing, plush pillow puffing, softbody jiggle dynamics, and Jolt physics collider override.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable physical mesh deformation.",
+          "value": "true",
+          "group": "General"
+        },
+        {
+          "name": "DeformationMode",
+          "type": "Choice",
+          "label": "Deformation mode",
+          "description": "Deformation style: Dent (impact depression + rim), Crumple (crash accordion fold), Crater (ballistic puncture), Blast (shockwave), Chip (brittle stone fracture).",
+          "value": "Dent",
+          "extraInformation": [
+            "Dent",
+            "Crumple",
+            "Crater",
+            "Blast",
+            "Chip"
+          ],
+          "group": "Deformation"
+        },
+        {
+          "name": "Hardness",
+          "type": "Number",
+          "label": "Hardness",
+          "description": "Resistance to indentation (1=soft foam/clay, 100=reinforced hardened armor).",
+          "value": "50",
+          "group": "Material Physics"
+        },
+        {
+          "name": "Toughness",
+          "type": "Number",
+          "label": "Toughness",
+          "description": "Ductile energy absorption vs brittle fracture (1=brittle stone/glass, 100=ductile titanium/rubber).",
+          "value": "50",
+          "group": "Material Physics"
+        },
+        {
+          "name": "Density",
+          "type": "Number",
+          "label": "Density",
+          "description": "Material mass density (affects softbody inertia and impact resistance).",
+          "value": "50",
+          "group": "Material Physics"
+        },
+        {
+          "name": "Plasticity",
+          "type": "Number",
+          "label": "Plasticity",
+          "description": "Percentage of deformation that remains permanent (0%=fully elastic rubber, 100%=permanent lead/clay).",
+          "value": "70",
+          "group": "Material Physics"
+        },
+        {
+          "name": "YieldStrength",
+          "type": "Number",
+          "label": "Yield strength",
+          "description": "Minimum impact velocity or impulse required before permanent plastic deformation begins.",
+          "value": "20",
+          "group": "Material Physics"
+        },
+        {
+          "name": "PunctureThreshold",
+          "type": "Number",
+          "label": "Puncture threshold",
+          "description": "Impact force required to penetrate and crater through geometry.",
+          "value": "80",
+          "group": "Material Physics"
+        },
+        {
+          "name": "MaxDeformationDepth",
+          "type": "Number",
+          "label": "Max deformation depth",
+          "description": "Maximum displacement clamp preventing mesh inversion or inside-out faces.",
+          "value": "50",
+          "group": "Material Physics"
+        },
+        {
+          "name": "SubdivideLevels",
+          "type": "Number",
+          "label": "Subdivide levels",
+          "description": "Procedural mesh subdivision levels (0=original mesh, 1=4x triangles, 2=16x triangles) to allow smooth deformation on low-poly meshes.",
+          "value": "0",
+          "group": "Remeshing & Pillow"
+        },
+        {
+          "name": "AutoPillowPuff",
+          "type": "Boolean",
+          "label": "Auto pillow puff",
+          "description": "Automatically inflates the mesh geometry into a plush pillow shape on start.",
+          "value": "false",
+          "group": "Remeshing & Pillow"
+        },
+        {
+          "name": "PillowPuffAmount",
+          "type": "Number",
+          "label": "Pillow puff amount",
+          "description": "Outward expansion distance along normals at face centers.",
+          "value": "5.0",
+          "group": "Remeshing & Pillow"
+        },
+        {
+          "name": "PillowSeamTension",
+          "type": "Number",
+          "label": "Pillow seam tension",
+          "description": "Seam tightness exponent keeping borders and seams taut.",
+          "value": "2.0",
+          "group": "Remeshing & Pillow"
+        },
+        {
+          "name": "PillowCornerRounding",
+          "type": "Number",
+          "label": "Pillow corner rounding",
+          "description": "Spherical rounding factor applied to mesh corners (0.0=flat, 1.0=curved).",
+          "value": "0.2",
+          "group": "Remeshing & Pillow"
+        },
+        {
+          "name": "SoftbodyStiffness",
+          "type": "Number",
+          "label": "Softbody stiffness",
+          "description": "Spring constant k for dynamic softbody elastic jiggle.",
+          "value": "50",
+          "group": "Softbody"
+        },
+        {
+          "name": "SoftbodyDamping",
+          "type": "Number",
+          "label": "Softbody damping",
+          "description": "Oscillation damping c dissipating jiggle energy over time.",
+          "value": "5",
+          "group": "Softbody"
+        },
+        {
+          "name": "AutoSyncPhysics",
+          "type": "Boolean",
+          "label": "Auto sync physics",
+          "description": "Automatically updates the Jolt Physics3D collision mesh whenever geometry is deformed.",
+          "value": "true",
+          "group": "Physics"
+        },
+        {
+          "name": "TargetMeshName",
+          "type": "String",
+          "label": "Target mesh node name",
+          "description": "Optional child mesh node name to deform. Leave blank to target the first mesh found.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// GeometryDamageController3D.runtime.js — Physical 3D geometry deformation, procedural remeshing,\n// pillow puffing dynamics, softbody spring-damper simulation, and Jolt physics collider integration.\n// Adheres strictly to single-ownership: mutates mesh.geometry attributes, never alters mesh.material.\n\nif (typeof gdjs !== 'undefined' && !gdjs.__geometryDamageController3D) {\n  gdjs.__geometryDamageController3D = (function () {\n    'use strict';\n\n    // Registries keyed by root THREE.Object3D -> Map(mesh -> GeometryDamageRecord)\n    var rootRegistries = new WeakMap();\n    var meshOwners = new WeakMap();\n\n    // ------------------------------------------------------------- 3D Gradient / Simplex Noise\n    var PERM = new Uint8Array([\n      151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,\n      8,99,37,240,21,10,23,190,6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,\n      35,11,32,57,177,33,88,237,149,56,87,174,20,125,136,171,168,68,175,74,165,71,\n      134,139,48,27,166,77,146,158,231,83,111,229,122,60,211,133,230,220,105,92,41,\n      55,46,245,40,244,102,143,54,65,25,63,161,1,216,80,73,209,76,132,187,208,89,\n      18,169,200,196,135,130,116,188,159,86,164,100,109,198,173,186,3,64,52,217,226,\n      250,124,123,5,202,38,147,118,126,255,82,85,212,207,206,59,227,47,16,58,17,182,\n      189,28,42,223,183,170,213,119,248,152,2,44,154,163,70,221,153,101,155,167,43,\n      172,9,129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,218,246,97,\n      228,251,34,242,193,238,210,144,12,191,179,162,241,81,51,145,235,249,14,239,\n      107,49,192,214,31,181,199,106,157,184,84,204,176,115,121,50,45,127,4,150,254,\n      138,236,205,93,222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180\n    ]);\n\n    var GRAD3 = [\n      [1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],\n      [1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],\n      [0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]\n    ];\n\n    function perm(i, seed) {\n      var s = Math.floor(Math.abs(seed || 0)) % 256;\n      return PERM[(i + s) & 255];\n    }\n\n    function dot3(g, x, y, z) {\n      return g[0] * x + g[1] * y + g[2] * z;\n    }\n\n    function noise3D(x, y, z, seed) {\n      var X = Math.floor(x) & 255;\n      var Y = Math.floor(y) & 255;\n      var Z = Math.floor(z) & 255;\n\n      var fx = x - Math.floor(x);\n      var fy = y - Math.floor(y);\n      var fz = z - Math.floor(z);\n\n      var u = fx * fx * fx * (fx * (fx * 6 - 15) + 10);\n      var v = fy * fy * fy * (fy * (fy * 6 - 15) + 10);\n      var w = fz * fz * fz * (fz * (fz * 6 - 15) + 10);\n\n      var A  = perm(X, seed) + Y;\n      var AA = perm(A, seed) + Z;\n      var AB = perm(A + 1, seed) + Z;\n      var B  = perm(X + 1, seed) + Y;\n      var BA = perm(B, seed) + Z;\n      var BB = perm(B + 1, seed) + Z;\n\n      var g000 = GRAD3[perm(AA, seed) % 12];\n      var g100 = GRAD3[perm(BA, seed) % 12];\n      var g010 = GRAD3[perm(AB, seed) % 12];\n      var g110 = GRAD3[perm(BB, seed) % 12];\n      var g001 = GRAD3[perm(AA + 1, seed) % 12];\n      var g101 = GRAD3[perm(BA + 1, seed) % 12];\n      var g011 = GRAD3[perm(AB + 1, seed) % 12];\n      var g111 = GRAD3[perm(BB + 1, seed) % 12];\n\n      var d000 = dot3(g000, fx, fy, fz);\n      var d100 = dot3(g100, fx - 1, fy, fz);\n      var d010 = dot3(g010, fx, fy - 1, fz);\n      var d110 = dot3(g110, fx - 1, fy - 1, fz);\n      var d001 = dot3(g001, fx, fy, fz - 1);\n      var d101 = dot3(g101, fx - 1, fy, fz - 1);\n      var d011 = dot3(g011, fx, fy - 1, fz - 1);\n      var d111 = dot3(g111, fx - 1, fy - 1, fz - 1);\n\n      var nx00 = d000 + u * (d100 - d000);\n      var nx01 = d001 + u * (d101 - d001);\n      var nx10 = d010 + u * (d110 - d010);\n      var nx11 = d011 + u * (d111 - d011);\n\n      var nxy0 = nx00 + v * (nx10 - nx00);\n      var nxy1 = nx01 + v * (nx11 - nx01);\n\n      return nxy0 + w * (nxy1 - nxy0);\n    }\n\n    function fbm3D(x, y, z, octaves, lacunarity, gain, seed) {\n      var sum = 0.0;\n      var amp = 1.0;\n      var freq = 1.0;\n      var totalAmp = 0.0;\n      var oct = Math.max(1, Math.min(6, Math.floor(octaves || 3)));\n      var lac = lacunarity || 2.0;\n      var gn = gain || 0.5;\n\n      for (var i = 0; i < oct; i++) {\n        sum += noise3D(x * freq, y * freq, z * freq, (seed || 0) + i * 31) * amp;\n        totalAmp += amp;\n        amp *= gn;\n        freq *= lac;\n      }\n      return totalAmp > 0 ? sum / totalAmp : 0;\n    }\n\n    // ------------------------------------------------------------- Registry & Ownership\n    function getRegistry(root, create) {\n      if (!root || (typeof root !== 'object' && typeof root !== 'function')) return null;\n      var reg = rootRegistries.get(root);\n      if (!reg && create !== false) {\n        reg = new Map();\n        rootRegistries.set(root, reg);\n      }\n      return reg || null;\n    }\n\n    /**\n     * Clones pristine geometry to an isolated working geometry with its own position & normal arrays.\n     */\n    function cloneGeometry(srcGeo) {\n      if (!srcGeo || !srcGeo.clone) return null;\n      var clone = srcGeo.clone();\n      if (clone.attributes.position) {\n        var pos = clone.attributes.position;\n        clone.attributes.position = new THREE.BufferAttribute(new Float32Array(pos.array), pos.itemSize);\n      }\n      if (clone.attributes.normal) {\n        var norm = clone.attributes.normal;\n        clone.attributes.normal = new THREE.BufferAttribute(new Float32Array(norm.array), norm.itemSize);\n      }\n      return clone;\n    }\n\n    /**\n     * Subdivides triangular geometry to increase vertex density for smooth deformations.\n     */\n    function subdivideGeometry(geometry, levels) {\n      if (!geometry || levels <= 0) return geometry;\n      var posAttr = geometry.attributes.position;\n      if (!posAttr || !posAttr.count) return geometry;\n\n      var currentGeo = geometry;\n      var maxVertices = 65534; // keep within Uint16 limit for standard buffers\n\n      for (var lvl = 0; lvl < levels; lvl++) {\n        var pos = currentGeo.attributes.position;\n        var norm = currentGeo.attributes.normal;\n        var uv = currentGeo.attributes.uv;\n        var index = currentGeo.index;\n\n        var numIndices = index ? index.count : pos.count;\n        var numTris = Math.floor(numIndices / 3);\n\n        // Projected vertices: 4x triangles\n        if (numTris * 3 * 4 > maxVertices) break;\n\n        var newPositions = [];\n        var newNormals = norm ? [] : null;\n        var newUVs = uv ? [] : null;\n        var newIndices = [];\n\n        var edgeMap = new Map();\n        var nextVertexIdx = 0;\n\n        function addVertex(x, y, z, nx, ny, nz, u, v) {\n          newPositions.push(x, y, z);\n          if (newNormals) newNormals.push(nx, ny, nz);\n          if (newUVs) newUVs.push(u, v);\n          return nextVertexIdx++;\n        }\n\n        // Add all existing vertices\n        for (var i = 0; i < pos.count; i++) {\n          addVertex(\n            pos.getX(i), pos.getY(i), pos.getZ(i),\n            norm ? norm.getX(i) : 0, norm ? norm.getY(i) : 1, norm ? norm.getZ(i) : 0,\n            uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0\n          );\n        }\n\n        function getMidpointIndex(iA, iB) {\n          var k = iA < iB ? iA + '_' + iB : iB + '_' + iA;\n          if (edgeMap.has(k)) return edgeMap.get(k);\n\n          var mx = (pos.getX(iA) + pos.getX(iB)) * 0.5;\n          var my = (pos.getY(iA) + pos.getY(iB)) * 0.5;\n          var mz = (pos.getZ(iA) + pos.getZ(iB)) * 0.5;\n\n          var mnx = norm ? (norm.getX(iA) + norm.getX(iB)) * 0.5 : 0;\n          var mny = norm ? (norm.getY(iA) + norm.getY(iB)) * 0.5 : 1;\n          var mnz = norm ? (norm.getZ(iA) + norm.getZ(iB)) * 0.5 : 0;\n          var l = Math.sqrt(mnx * mnx + mny * mny + mnz * mnz);\n          if (l > 1e-6) { mnx /= l; mny /= l; mnz /= l; }\n\n          var mu = uv ? (uv.getX(iA) + uv.getX(iB)) * 0.5 : 0;\n          var mv = uv ? (uv.getY(iA) + uv.getY(iB)) * 0.5 : 0;\n\n          var idx = addVertex(mx, my, mz, mnx, mny, mnz, mu, mv);\n          edgeMap.set(k, idx);\n          return idx;\n        }\n\n        for (var t = 0; t < numTris; t++) {\n          var i0 = index ? index.getX(t * 3) : t * 3;\n          var i1 = index ? index.getX(t * 3 + 1) : t * 3 + 1;\n          var i2 = index ? index.getX(t * 3 + 2) : t * 3 + 2;\n\n          var m01 = getMidpointIndex(i0, i1);\n          var m12 = getMidpointIndex(i1, i2);\n          var m20 = getMidpointIndex(i2, i0);\n\n          // 4 sub-triangles\n          newIndices.push(i0, m01, m20);\n          newIndices.push(i1, m12, m01);\n          newIndices.push(i2, m20, m12);\n          newIndices.push(m01, m12, m20);\n        }\n\n        var newGeo = new THREE.BufferGeometry();\n        newGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(newPositions), 3));\n        if (newNormals) newGeo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(newNormals), 3));\n        if (newUVs) newGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(newUVs), 2));\n        newGeo.setIndex(new THREE.BufferAttribute(new Uint16Array(newIndices), 1));\n        newGeo.groups = currentGeo.groups ? currentGeo.groups.map(function (g) { return Object.assign({}, g); }) : [];\n\n        if (currentGeo !== geometry && typeof currentGeo.dispose === 'function') {\n          try { currentGeo.dispose(); } catch (e) {}\n        }\n        currentGeo = newGeo;\n      }\n\n      currentGeo.computeVertexNormals();\n      return currentGeo;\n    }\n\n    /**\n     * Acquires single-ownership of mesh.geometry, backing up pristine base arrays.\n     */\n    function acquireMesh(root, owner, mesh, subdivideLevels) {\n      if (!root || !owner || !mesh) return null;\n\n      var existingOwner = meshOwners.get(mesh);\n      if (existingOwner && existingOwner !== owner) {\n        return null; // Already claimed by another behavior\n      }\n\n      var reg = getRegistry(root, true);\n      var record = reg.get(mesh);\n\n      if (!record) {\n        var orig = mesh.geometry;\n        var working = cloneGeometry(orig);\n\n        if (subdivideLevels && subdivideLevels > 0) {\n          working = subdivideGeometry(working, subdivideLevels);\n        }\n\n        mesh.geometry = working;\n\n        var vCount = working.attributes.position.count;\n        var basePos = new Float32Array(working.attributes.position.array);\n        var baseNorm = working.attributes.normal ? new Float32Array(working.attributes.normal.array) : new Float32Array(vCount * 3);\n        var damageOffsets = new Float32Array(vCount * 3);\n        var puffOffsets = new Float32Array(vCount * 3);\n        var elasticOffsets = new Float32Array(vCount * 3);\n        var elasticVelocities = new Float32Array(vCount * 3);\n\n        record = {\n          mesh: mesh,\n          owner: owner,\n          originalGeometry: orig,\n          workingGeometry: working,\n          vertexCount: vCount,\n          basePositions: basePos,\n          baseNormals: baseNorm,\n          damageOffsets: damageOffsets,\n          puffOffsets: puffOffsets,\n          elasticOffsets: elasticOffsets,\n          elasticVelocities: elasticVelocities,\n          subdivisionLevels: subdivideLevels || 0,\n          totalDeformationMagnitude: 0.0,\n          impactCount: 0,\n          lastImpactTime: 0,\n          isSoftbodyActive: false\n        };\n\n        reg.set(mesh, record);\n        meshOwners.set(mesh, owner);\n      }\n\n      return record;\n    }\n\n    function getRecord(root, mesh) {\n      var reg = getRegistry(root, false);\n      return reg ? (reg.get(mesh) || null) : null;\n    }\n\n    function restoreMesh(root, owner, mesh) {\n      var reg = getRegistry(root, false);\n      if (!reg) return false;\n      var record = reg.get(mesh);\n      if (!record || record.owner !== owner) return false;\n\n      try {\n        if (mesh && record.originalGeometry) {\n          mesh.geometry = record.originalGeometry;\n        }\n      } catch (e) {}\n\n      if (record.workingGeometry && record.workingGeometry !== record.originalGeometry) {\n        try { record.workingGeometry.dispose(); } catch (e) {}\n      }\n\n      reg.delete(mesh);\n      meshOwners.delete(mesh);\n      return true;\n    }\n\n    function releaseOwnership(root, owner) {\n      var reg = getRegistry(root, false);\n      if (!reg) return true;\n\n      var toRemove = [];\n      reg.forEach(function (rec, m) {\n        if (rec.owner === owner) toRemove.push({ mesh: m, record: rec });\n      });\n\n      for (var i = 0; i < toRemove.length; i++) {\n        restoreMesh(root, owner, toRemove[i].mesh);\n      }\n      return true;\n    }\n\n    // ------------------------------------------------------------- Pillow Puffing Dynamics\n    /**\n     * Computes pillow puffing expansion: internal plush inflation along vertex normal,\n     * scaled by edge proximity / seam tension so seams stay taut and face centers puff out.\n     */\n    function applyPillowPuff(record, params) {\n      if (!record || !record.workingGeometry) return;\n\n      var puffAmount = Number(params.puffAmount || 0.0);\n      var seamTension = Math.max(0.5, Number(params.seamTension || 2.0));\n      var cornerRounding = Math.max(0.0, Math.min(1.0, Number(params.cornerRounding || 0.0)));\n\n      var geo = record.workingGeometry;\n      var pos = geo.attributes.position.array;\n      var norm = geo.attributes.normal ? geo.attributes.normal.array : null;\n      var basePos = record.basePositions;\n      var baseNorm = record.baseNormals;\n      var puffOffsets = record.puffOffsets;\n      var vCount = record.vertexCount;\n\n      // Compute bounding box extents of base mesh\n      var minX = Infinity, minY = Infinity, minZ = Infinity;\n      var maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        var bx = basePos[idx], by = basePos[idx + 1], bz = basePos[idx + 2];\n        if (bx < minX) minX = bx; if (bx > maxX) maxX = bx;\n        if (by < minY) minY = by; if (by > maxY) maxY = by;\n        if (bz < minZ) minZ = bz; if (bz > maxZ) maxZ = bz;\n      }\n\n      var cx = (minX + maxX) * 0.5, cy = (minY + maxY) * 0.5, cz = (minZ + maxZ) * 0.5;\n      var hx = Math.max(0.001, (maxX - minX) * 0.5);\n      var hy = Math.max(0.001, (maxY - minY) * 0.5);\n      var hz = Math.max(0.001, (maxZ - minZ) * 0.5);\n      var sphereR = Math.sqrt(hx * hx + hy * hy + hz * hz);\n\n      for (var vi = 0; vi < vCount; vi++) {\n        var vIdx = vi * 3;\n        var nx = baseNorm[vIdx], ny = baseNorm[vIdx + 1], nz = baseNorm[vIdx + 2];\n        var x = basePos[vIdx], y = basePos[vIdx + 1], z = basePos[vIdx + 2];\n\n        if (puffAmount === 0.0 && cornerRounding === 0.0) {\n          puffOffsets[vIdx] = 0;\n          puffOffsets[vIdx + 1] = 0;\n          puffOffsets[vIdx + 2] = 0;\n          continue;\n        }\n\n        // Normalized distance from center in [-1, 1]\n        var rx = Math.abs((x - cx) / hx);\n        var ry = Math.abs((y - cy) / hy);\n        var rz = Math.abs((z - cz) / hz);\n\n        // Seam proximity factor: 0 at edges/corners, 1 at face centers\n        var p = seamTension;\n        var edgeDistX = Math.max(0.0, 1.0 - Math.pow(Math.min(1.0, rx), p));\n        var edgeDistY = Math.max(0.0, 1.0 - Math.pow(Math.min(1.0, ry), p));\n        var edgeDistZ = Math.max(0.0, 1.0 - Math.pow(Math.min(1.0, rz), p));\n\n        // On the dominant normal axis, the orthogonal axes govern seam tension\n        var seamWeight = 1.0;\n        var absNx = Math.abs(nx), absNy = Math.abs(ny), absNz = Math.abs(nz);\n\n        if (absNx >= absNy && absNx >= absNz) {\n          seamWeight = edgeDistY * edgeDistZ;\n        } else if (absNy >= absNx && absNy >= absNz) {\n          seamWeight = edgeDistX * edgeDistZ;\n        } else {\n          seamWeight = edgeDistX * edgeDistY;\n        }\n\n        var puff = puffAmount * seamWeight;\n        var px = nx * puff;\n        var py = ny * puff;\n        var pz = nz * puff;\n\n        // Corner rounding: push vertex towards spherical contour\n        if (cornerRounding > 0.0) {\n          var dx = (x + px) - cx, dy = (y + py) - cy, dz = (z + pz) - cz;\n          var dist = Math.sqrt(dx * dx + dy * dy + dz * dz);\n          if (dist > 1e-5) {\n            var targetX = cx + (dx / dist) * sphereR;\n            var targetY = cy + (dy / dist) * sphereR;\n            var targetZ = cz + (dz / dist) * sphereR;\n\n            px += (targetX - (x + px)) * cornerRounding * (1.0 - seamWeight);\n            py += (targetY - (y + py)) * cornerRounding * (1.0 - seamWeight);\n            pz += (targetZ - (z + pz)) * cornerRounding * (1.0 - seamWeight);\n          }\n        }\n\n        puffOffsets[vIdx] = px;\n        puffOffsets[vIdx + 1] = py;\n        puffOffsets[vIdx + 2] = pz;\n      }\n\n      composePositions(record);\n    }\n\n    // ------------------------------------------------------------- Physical Deformation Modes\n    /**\n     * Applies a localized physical deformation (Dent, Crumple, Crater, Blast, Chip)\n     * at given local coordinates with material physics properties.\n     */\n    function applyDeformation(record, opts) {\n      if (!record || !record.workingGeometry) return 0;\n\n      var mode = opts.mode || 'Dent';\n      var cx = Number(opts.x || 0.0);\n      var cy = Number(opts.y || 0.0);\n      var cz = Number(opts.z || 0.0);\n      var inx = Number(opts.nx || 0.0);\n      var iny = Number(opts.ny || -1.0);\n      var inz = Number(opts.nz || 0.0);\n      var nLen = Math.sqrt(inx * inx + iny * iny + inz * inz);\n      if (nLen > 1e-6) { inx /= nLen; iny /= nLen; inz /= nLen; }\n\n      var radius = Math.max(0.1, Number(opts.radius || 10.0));\n      var depth = Number(opts.depth || 5.0);\n\n      // Material properties\n      var hardness = Math.max(1, Math.min(100, Number(opts.hardness !== undefined ? opts.hardness : 50)));\n      var toughness = Math.max(1, Math.min(100, Number(opts.toughness !== undefined ? opts.toughness : 50)));\n      var plasticity = Math.max(0, Math.min(100, Number(opts.plasticity !== undefined ? opts.plasticity : 70))) / 100;\n      var yieldStrength = Math.max(0, Number(opts.yieldStrength || 0.0));\n      var maxDepth = Math.max(0.5, Number(opts.maxDepth || 50.0));\n\n      // Effective depth modulated by material hardness\n      var effDepth = depth / (1.0 + (hardness / 25.0));\n\n      // If effective depth is less than yield strength, only elastic flex occurs\n      var isPlastic = effDepth >= yieldStrength;\n      var permRatio = isPlastic ? plasticity : 0.0;\n      var elasticRatio = 1.0 - permRatio;\n\n      var permDepth = Math.min(maxDepth, effDepth * permRatio);\n      var elastDepth = Math.min(maxDepth, effDepth * elasticRatio);\n\n      // Tangents for orthogonal crumple noise\n      var t1x = 1, t1y = 0, t1z = 0;\n      if (Math.abs(inx) > 0.9) { t1x = 0; t1y = 1; t1z = 0; }\n      var dotT = t1x * inx + t1y * iny + t1z * inz;\n      t1x -= dotT * inx; t1y -= dotT * iny; t1z -= dotT * inz;\n      var t1Len = Math.sqrt(t1x * t1x + t1y * t1y + t1z * t1z);\n      if (t1Len > 1e-6) { t1x /= t1Len; t1y /= t1Len; t1z /= t1Len; }\n      var t2x = iny * t1z - inz * t1y;\n      var t2y = inz * t1x - inx * t1z;\n      var t2z = inx * t1y - iny * t1x;\n\n      var geo = record.workingGeometry;\n      var basePos = record.basePositions;\n      var puffOffsets = record.puffOffsets;\n      var damageOffsets = record.damageOffsets;\n      var elasticOffsets = record.elasticOffsets;\n      var elasticVel = record.elasticVelocities;\n      var vCount = record.vertexCount;\n\n      var affected = 0;\n      var radiusSq = radius * radius;\n      var seed = (opts.seed || 0) + record.impactCount * 17;\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        // Vertex rest position including puff\n        var vx = basePos[idx] + puffOffsets[idx] + damageOffsets[idx];\n        var vy = basePos[idx + 1] + puffOffsets[idx + 1] + damageOffsets[idx + 1];\n        var vz = basePos[idx + 2] + puffOffsets[idx + 2] + damageOffsets[idx + 2];\n\n        var dx = vx - cx, dy = vy - cy, dz = vz - cz;\n        var distSq = dx * dx + dy * dy + dz * dz;\n        if (distSq > radiusSq) continue;\n\n        var dist = Math.sqrt(distSq);\n        var s = dist / radius; // normalized distance [0, 1]\n        affected++;\n\n        var dispX = 0, dispY = 0, dispZ = 0;\n\n        if (mode === 'Dent') {\n          // Inward parabolic depression + displaced material rim ridge\n          var dentFalloff = -Math.pow(1.0 - s * s, 2);\n          var ridge = 4.0 * s * Math.pow(1.0 - s, 2) * 0.25; // raised rim\n          var netFactor = dentFalloff + ridge;\n          dispX = inx * netFactor;\n          dispY = iny * netFactor;\n          dispZ = inz * netFactor;\n        } else if (mode === 'Crumple') {\n          // Accordion vehicle crash fold\n          var foldFreq = 4.0 / radius;\n          var wrinkleNoise = (100.0 - toughness) / 100.0; // low toughness = more jagged\n          var wrinkle = Math.sin(foldFreq * (dx * t1x + dy * t1y + dz * t1z) * 10.0) *\n                        Math.cos(foldFreq * (dx * t2x + dy * t2y + dz * t2z) * 10.0);\n          var crumpleFalloff = -(1.0 - s) * (1.0 + wrinkleNoise * wrinkle);\n          dispX = inx * crumpleFalloff + t1x * (wrinkle * 0.2);\n          dispY = iny * crumpleFalloff + t1y * (wrinkle * 0.2);\n          dispZ = inz * crumpleFalloff + t1z * (wrinkle * 0.2);\n        } else if (mode === 'Crater') {\n          // Sharp ballistic puncture with steep walls and high ejecta lip\n          var craterFactor;\n          if (s < 0.75) {\n            craterFactor = -Math.pow(1.0 - s / 0.75, 1.8);\n          } else {\n            craterFactor = 0.35 * Math.sin(Math.PI * (s - 0.75) / 0.25);\n          }\n          dispX = inx * craterFactor;\n          dispY = iny * craterFactor;\n          dispZ = inz * craterFactor;\n        } else if (mode === 'Blast') {\n          // Spherical shockwave pushing outward radially from origin\n          if (dist > 1e-5) {\n            var blastDirX = dx / dist, blastDirY = dy / dist, blastDirZ = dz / dist;\n            var blastFalloff = Math.pow(1.0 - s, 2);\n            dispX = blastDirX * blastFalloff;\n            dispY = blastDirY * blastFalloff;\n            dispZ = blastDirZ * blastFalloff;\n          }\n        } else if (mode === 'Chip') {\n          // Brittle fracture cleavage with jagged edge noise\n          var chipNoise = noise3D(dx * 0.2, dy * 0.2, dz * 0.2, seed) * ((100.0 - toughness) / 50.0);\n          var chipFactor = -(1.0 - s) * (0.8 + 0.4 * chipNoise);\n          dispX = inx * chipFactor;\n          dispY = iny * chipFactor;\n          dispZ = inz * chipFactor;\n        }\n\n        // Apply permanent deformation\n        damageOffsets[idx] += dispX * permDepth;\n        damageOffsets[idx + 1] += dispY * permDepth;\n        damageOffsets[idx + 2] += dispZ * permDepth;\n\n        // Clamp total permanent damage to maxDepth\n        var totalPermDist = Math.sqrt(\n          damageOffsets[idx] * damageOffsets[idx] +\n          damageOffsets[idx + 1] * damageOffsets[idx + 1] +\n          damageOffsets[idx + 2] * damageOffsets[idx + 2]\n        );\n        if (totalPermDist > maxDepth) {\n          var sc = maxDepth / totalPermDist;\n          damageOffsets[idx] *= sc;\n          damageOffsets[idx + 1] *= sc;\n          damageOffsets[idx + 2] *= sc;\n        }\n\n        // Apply elastic impulse / velocity for softbody vibration\n        if (elastDepth > 0.0) {\n          elasticVel[idx] += dispX * elastDepth * 25.0;\n          elasticVel[idx + 1] += dispY * elastDepth * 25.0;\n          elasticVel[idx + 2] += dispZ * elastDepth * 25.0;\n          record.isSoftbodyActive = true;\n        }\n      }\n\n      record.impactCount++;\n      record.totalDeformationMagnitude += effDepth;\n      composePositions(record);\n      return affected;\n    }\n\n    // ------------------------------------------------------------- Softbody Spring-Damper Simulation\n    /**\n     * Ticks spring-damper softbody jiggle for all elastic vertices.\n     */\n    function tickSoftbody(record, dt, params) {\n      if (!record || !record.isSoftbodyActive) return;\n\n      var stiffness = Math.max(1.0, Number(params.stiffness || 50.0));\n      var damping = Math.max(0.1, Number(params.damping || 5.0));\n      var density = Math.max(1.0, Number(params.density || 50.0));\n      var volumePreserve = Number(params.volumePreservation || 0.0);\n\n      var mass = density * 0.02;\n      var k = stiffness * 8.0;\n      var c = damping * 1.5;\n\n      var elasticOffsets = record.elasticOffsets;\n      var elasticVel = record.elasticVelocities;\n      var vCount = record.vertexCount;\n      var maxVel = 0.0;\n      var maxOffset = 0.0;\n\n      var subDt = Math.min(0.033, Math.max(0.001, dt));\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        var ex = elasticOffsets[idx], ey = elasticOffsets[idx + 1], ez = elasticOffsets[idx + 2];\n        var vx = elasticVel[idx], vy = elasticVel[idx + 1], vz = elasticVel[idx + 2];\n\n        if (ex === 0 && ey === 0 && ez === 0 && vx === 0 && vy === 0 && vz === 0) continue;\n\n        // F = -k*x - c*v\n        var ax = (-k * ex - c * vx) / mass;\n        var ay = (-k * ey - c * vy) / mass;\n        var az = (-k * ez - c * vz) / mass;\n\n        vx += ax * subDt;\n        vy += ay * subDt;\n        vz += az * subDt;\n\n        ex += vx * subDt;\n        ey += vy * subDt;\n        ez += vz * subDt;\n\n        elasticVel[idx] = vx;\n        elasticVel[idx + 1] = vy;\n        elasticVel[idx + 2] = vz;\n\n        elasticOffsets[idx] = ex;\n        elasticOffsets[idx + 1] = ey;\n        elasticOffsets[idx + 2] = ez;\n\n        var vMag = vx * vx + vy * vy + vz * vz;\n        var oMag = ex * ex + ey * ey + ez * ez;\n        if (vMag > maxVel) maxVel = vMag;\n        if (oMag > maxOffset) maxOffset = oMag;\n      }\n\n      // Put softbody to sleep if kinetic & potential energy have dissipated\n      if (maxVel < 1e-4 && maxOffset < 1e-4) {\n        for (var j = 0; j < vCount * 3; j++) {\n          elasticOffsets[j] = 0;\n          elasticVel[j] = 0;\n        }\n        record.isSoftbodyActive = false;\n      }\n\n      composePositions(record);\n    }\n\n    /**\n     * Composes basePositions + puffOffsets + damageOffsets + elasticOffsets into workingGeometry.position\n     * and recomputes normals.\n     */\n    function composePositions(record) {\n      if (!record || !record.workingGeometry) return;\n      var geo = record.workingGeometry;\n      var pos = geo.attributes.position.array;\n      var basePos = record.basePositions;\n      var puff = record.puffOffsets;\n      var damage = record.damageOffsets;\n      var elastic = record.elasticOffsets;\n      var vCount = record.vertexCount;\n\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        pos[idx]     = basePos[idx]     + puff[idx]     + damage[idx]     + elastic[idx];\n        pos[idx + 1] = basePos[idx + 1] + puff[idx + 1] + damage[idx + 1] + elastic[idx + 1];\n        pos[idx + 2] = basePos[idx + 2] + puff[idx + 2] + damage[idx + 2] + elastic[idx + 2];\n      }\n\n      geo.attributes.position.needsUpdate = true;\n      if (geo.computeVertexNormals) {\n        geo.computeVertexNormals();\n        if (geo.attributes.normal) geo.attributes.normal.needsUpdate = true;\n      }\n      if (geo.computeBoundingBox) geo.computeBoundingBox();\n      if (geo.computeBoundingSphere) geo.computeBoundingSphere();\n    }\n\n    /**\n     * Resets all permanent damage and elastic displacements back to pristine base geometry.\n     */\n    function resetDeformation(record) {\n      if (!record || !record.workingGeometry) return;\n      var vCount = record.vertexCount;\n      for (var i = 0; i < vCount * 3; i++) {\n        record.damageOffsets[i] = 0;\n        record.elasticOffsets[i] = 0;\n        record.elasticVelocities[i] = 0;\n      }\n      record.totalDeformationMagnitude = 0;\n      record.impactCount = 0;\n      record.isSoftbodyActive = false;\n      composePositions(record);\n    }\n\n    // ------------------------------------------------------------- Jolt Physics Collider Override\n    /**\n     * Builds dynamic Jolt MeshShapeSettings from deformed geometry and overrides body collider.\n     */\n    function syncJoltCollider(physicsBehavior, workingGeometry, object) {\n      if (typeof Jolt === 'undefined' || !physicsBehavior || !physicsBehavior._sharedData || !physicsBehavior._body) {\n        return false;\n      }\n\n      var sharedData = physicsBehavior._sharedData;\n      var bodyInterface = sharedData.bodyInterface;\n      if (!bodyInterface) return false;\n\n      var worldInvScale = sharedData.worldInvScale || 1.0;\n      var scaleX = (object.getScaleX ? object.getScaleX() : 1.0) * (object.isFlippedX && object.isFlippedX() ? -1.0 : 1.0) * worldInvScale;\n      var scaleY = (object.getScaleY ? object.getScaleY() : 1.0) * (object.isFlippedY && object.isFlippedY() ? -1.0 : 1.0) * worldInvScale;\n      var scaleZ = (object.getScaleZ ? object.getScaleZ() : 1.0) * (object.isFlippedZ && object.isFlippedZ() ? -1.0 : 1.0) * worldInvScale;\n      var flipTriangles = scaleX * scaleY * scaleZ < 0;\n\n      var posAttr = workingGeometry.attributes.position;\n      if (!posAttr || !posAttr.count) return false;\n\n      var index = workingGeometry.index;\n      var vCount = posAttr.count;\n\n      var vertexList = new Jolt.VertexList();\n      var float3 = new Jolt.Float3(0, 0, 0);\n      var indexedTriangle = new Jolt.IndexedTriangle();\n      var indexedTriangleList = new Jolt.IndexedTriangleList();\n      var physicsMaterialList = new Jolt.PhysicsMaterialList();\n\n      var cx = 0, cy = 0, cz = 0;\n      if (workingGeometry.boundingBox) {\n        cx = (workingGeometry.boundingBox.min.x + workingGeometry.boundingBox.max.x) * 0.5;\n        cy = (workingGeometry.boundingBox.min.y + workingGeometry.boundingBox.max.y) * 0.5;\n        cz = (workingGeometry.boundingBox.min.z + workingGeometry.boundingBox.max.z) * 0.5;\n      }\n\n      for (var vi = 0; vi < vCount; vi++) {\n        float3.x = (posAttr.getX(vi) - cx) * scaleX;\n        float3.y = (posAttr.getY(vi) - cy) * scaleY;\n        float3.z = (posAttr.getZ(vi) - cz) * scaleZ;\n        vertexList.push_back(float3);\n      }\n\n      var triCount = index ? Math.floor(index.count / 3) : Math.floor(vCount / 3);\n      for (var ti = 0; ti < triCount; ti++) {\n        var a = index ? index.getX(ti * 3) : ti * 3;\n        var b = index ? index.getX(ti * 3 + 1) : ti * 3 + 1;\n        var c = index ? index.getX(ti * 3 + 2) : ti * 3 + 2;\n\n        indexedTriangle.set_mIdx(0, flipTriangles ? b : a);\n        indexedTriangle.set_mIdx(1, flipTriangles ? a : b);\n        indexedTriangle.set_mIdx(2, c);\n        indexedTriangleList.push_back(indexedTriangle);\n      }\n\n      var meshSettings = new Jolt.MeshShapeSettings(vertexList, indexedTriangleList, physicsMaterialList);\n      if (meshSettings.Sanitize) meshSettings.Sanitize();\n\n      Jolt.destroy(vertexList);\n      Jolt.destroy(float3);\n      Jolt.destroy(indexedTriangle);\n      Jolt.destroy(indexedTriangleList);\n      Jolt.destroy(physicsMaterialList);\n\n      var createResult = meshSettings.Create();\n      if (!createResult || (createResult.IsValid && !createResult.IsValid())) {\n        Jolt.destroy(meshSettings);\n        return false;\n      }\n\n      var shape = createResult.Get();\n      Jolt.destroy(meshSettings);\n\n      bodyInterface.SetShape(physicsBehavior._body.GetID(), shape, true, Jolt.EActivation_Activate);\n      return true;\n    }\n\n    return {\n      acquireMesh: acquireMesh,\n      getRecord: getRecord,\n      restoreMesh: restoreMesh,\n      releaseOwnership: releaseOwnership,\n      subdivideGeometry: subdivideGeometry,\n      applyPillowPuff: applyPillowPuff,\n      applyDeformation: applyDeformation,\n      tickSoftbody: tickSoftbody,\n      composePositions: composePositions,\n      resetDeformation: resetDeformation,\n      syncJoltCollider: syncJoltCollider,\n      fbm3D: fbm3D\n    };\n  })();\n}\n\n// MeshDamage3D.runtime.js — GDevelop behavior runtime for 3D physical mesh deformation,\n// pillow puffing, softbody dynamics, and Jolt physics collider integration.\n\nif (typeof gdjs !== 'undefined' && !gdjs.__meshDamage3D) {\n  gdjs.__meshDamage3D = (function () {\n    'use strict';\n\n    var CTL = gdjs.__geometryDamageController3D;\n\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n\n    function findTargetMesh(root, targetName) {\n      if (!root) return null;\n      var found = null;\n      var name = String(targetName || '').trim();\n\n      root.traverse(function (child) {\n        if (found) return;\n        if (child && child.isMesh && child.geometry) {\n          if (!name || child.name === name) {\n            found = child;\n          }\n        }\n      });\n      return found;\n    }\n\n    function read(b) {\n      return {\n        enabled:              b._getEnabled              ? !!b._getEnabled() : true,\n        deformationMode:      b._getDeformationMode      ? String(b._getDeformationMode()) : 'Dent',\n        hardness:             clamp(finite(b._getHardness             ? b._getHardness() : 50.0, 50.0), 1.0, 100.0),\n        toughness:            clamp(finite(b._getToughness            ? b._getToughness() : 50.0, 50.0), 1.0, 100.0),\n        density:              clamp(finite(b._getDensity              ? b._getDensity() : 50.0, 50.0), 1.0, 100.0),\n        plasticity:           clamp(finite(b._getPlasticity           ? b._getPlasticity() : 70.0, 70.0), 0.0, 100.0),\n        yieldStrength:        Math.max(0.0, finite(b._getYieldStrength        ? b._getYieldStrength() : 20.0, 20.0)),\n        punctureThreshold:    Math.max(0.0, finite(b._getPunctureThreshold    ? b._getPunctureThreshold() : 80.0, 80.0)),\n        maxDeformationDepth:  Math.max(0.1, finite(b._getMaxDeformationDepth  ? b._getMaxDeformationDepth() : 50.0, 50.0)),\n        subdivideLevels:      clamp(Math.floor(finite(b._getSubdivideLevels   ? b._getSubdivideLevels() : 0, 0)), 0, 3),\n        autoPillowPuff:       b._getAutoPillowPuff       ? !!b._getAutoPillowPuff() : false,\n        pillowPuffAmount:     finite(b._getPillowPuffAmount      ? b._getPillowPuffAmount() : 5.0, 5.0),\n        pillowSeamTension:    Math.max(0.5, finite(b._getPillowSeamTension     ? b._getPillowSeamTension() : 2.0, 2.0)),\n        pillowCornerRounding: clamp(finite(b._getPillowCornerRounding ? b._getPillowCornerRounding() : 0.2, 0.2), 0.0, 1.0),\n        softbodyStiffness:    Math.max(1.0, finite(b._getSoftbodyStiffness    ? b._getSoftbodyStiffness() : 50.0, 50.0)),\n        softbodyDamping:      Math.max(0.1, finite(b._getSoftbodyDamping      ? b._getSoftbodyDamping() : 5.0, 5.0)),\n        autoSyncPhysics:      b._getAutoSyncPhysics      ? !!b._getAutoSyncPhysics() : true,\n        targetMeshName:       b._getTargetMeshName       ? String(b._getTargetMeshName()) : ''\n      };\n    }\n\n    function stateOf(b) {\n      if (!b.__meshDamageState) {\n        b.__meshDamageState = {\n          params: null,\n          root: null,\n          mesh: null,\n          record: null,\n          state: 'Uninitialized',\n          error: '',\n          prevVelX: 0,\n          prevVelY: 0,\n          prevVelZ: 0,\n          hasPrevVel: false,\n          physicsSynced: false\n        };\n      }\n      return b.__meshDamageState;\n    }\n\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root) {\n        s.state = 'WaitingForMesh';\n        return false;\n      }\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      var mesh = findTargetMesh(root, p.targetMeshName);\n      if (!mesh) {\n        s.state = 'NoMeshFound';\n        return false;\n      }\n\n      // If root or mesh changed, acquire geometry ownership\n      if (s.root !== root || s.mesh !== mesh || !s.record) {\n        if (s.root && s.mesh) {\n          CTL.restoreMesh(s.root, behavior, s.mesh);\n        }\n\n        s.root = root;\n        s.mesh = mesh;\n        s.record = CTL.acquireMesh(root, behavior, mesh, p.subdivideLevels);\n\n        if (!s.record) {\n          s.state = 'Error';\n          s.error = 'Could not acquire geometry ownership (mesh already owned).';\n          return false;\n        }\n\n        // Apply pillow puff if enabled\n        if (p.autoPillowPuff && (p.pillowPuffAmount !== 0 || p.pillowCornerRounding !== 0)) {\n          CTL.applyPillowPuff(s.record, {\n            puffAmount: p.pillowPuffAmount,\n            seamTension: p.pillowSeamTension,\n            cornerRounding: p.pillowCornerRounding\n          });\n        }\n\n        s.state = 'Ready';\n        s.error = '';\n\n        if (p.autoSyncPhysics) {\n          syncPhysics(behavior, object);\n        }\n      }\n\n      return true;\n    }\n\n    function getPhysicsBehavior(object) {\n      if (!object || typeof object.getBehavior !== 'function') return null;\n      try {\n        if (object.hasBehavior && object.hasBehavior('Physics3D')) {\n          return object.getBehavior('Physics3D');\n        }\n      } catch (e) {}\n      return null;\n    }\n\n    function syncPhysics(behavior, object) {\n      var s = stateOf(behavior);\n      if (!s.record || !s.record.workingGeometry) return false;\n\n      var pb = getPhysicsBehavior(object);\n      if (!pb) {\n        s.physicsSynced = false;\n        return false;\n      }\n\n      var success = CTL.syncJoltCollider(pb, s.record.workingGeometry, object);\n      s.physicsSynced = success;\n      return success;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready' || !s.record) return;\n\n      var p = s.params || read(behavior);\n      if (!p.enabled) return;\n\n      // Softbody spring-damper jiggle simulation\n      if (s.record.isSoftbodyActive) {\n        CTL.tickSoftbody(s.record, dt, {\n          stiffness: p.softbodyStiffness,\n          damping: p.softbodyDamping,\n          density: p.density\n        });\n      }\n\n      // Physics velocity shock detection\n      var pb = getPhysicsBehavior(object);\n      if (pb && pb._body && typeof pb.getLinearVelocityX === 'function') {\n        var vx = pb.getLinearVelocityX();\n        var vy = pb.getLinearVelocityY();\n        var vz = pb.getLinearVelocityZ();\n\n        if (s.hasPrevVel) {\n          var dvx = vx - s.prevVelX;\n          var dvy = vy - s.prevVelY;\n          var dvz = vz - s.prevVelZ;\n          var deltaV = Math.sqrt(dvx * dvx + dvy * dvy + dvz * dvz);\n\n          // If velocity impulse exceeds yield strength, automatically deform\n          if (deltaV >= p.yieldStrength && deltaV > 1.0) {\n            var normLen = deltaV;\n            var nx = -dvx / normLen;\n            var ny = -dvy / normLen;\n            var nz = -dvz / normLen;\n\n            // Point of contact approximated along the impact normal on mesh bounding box\n            var bx = 0, by = 0, bz = 0;\n            if (s.mesh.geometry && s.mesh.geometry.boundingBox) {\n              var bb = s.mesh.geometry.boundingBox;\n              bx = nx > 0 ? bb.max.x : (nx < 0 ? bb.min.x : 0);\n              by = ny > 0 ? bb.max.y : (ny < 0 ? bb.min.y : 0);\n              bz = nz > 0 ? bb.max.z : (nz < 0 ? bb.min.z : 0);\n            }\n\n            var impactRadius = Math.max(5.0, deltaV * 1.2);\n            var impactDepth = Math.min(p.maxDeformationDepth, deltaV * 0.8);\n\n            CTL.applyDeformation(s.record, {\n              mode: p.deformationMode,\n              x: bx, y: by, z: bz,\n              nx: nx, ny: ny, nz: nz,\n              radius: impactRadius,\n              depth: impactDepth,\n              hardness: p.hardness,\n              toughness: p.toughness,\n              plasticity: p.plasticity,\n              yieldStrength: p.yieldStrength,\n              maxDepth: p.maxDeformationDepth\n            });\n\n            if (p.autoSyncPhysics) {\n              syncPhysics(behavior, object);\n            }\n          }\n        }\n\n        s.prevVelX = vx;\n        s.prevVelY = vy;\n        s.prevVelZ = vz;\n        s.hasPrevVel = true;\n      }\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && s.mesh) {\n        CTL.restoreMesh(s.root, behavior, s.mesh);\n      }\n      s.root = null;\n      s.mesh = null;\n      s.record = null;\n      s.state = 'Uninitialized';\n    }\n\n    // ------------------------------------------------------------- Manual Deformation API\n    function applyDent(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Dent',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyCrumple(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Crumple',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyCrater(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Crater',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyBlast(behavior, object, x, y, z, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Blast',\n        x: x, y: y, z: z,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyChip(behavior, object, x, y, z, nx, ny, nz, radius, depth) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return 0;\n      var p = s.params || read(behavior);\n\n      var count = CTL.applyDeformation(s.record, {\n        mode: 'Chip',\n        x: x, y: y, z: z,\n        nx: nx, ny: ny, nz: nz,\n        radius: radius,\n        depth: depth,\n        hardness: p.hardness,\n        toughness: p.toughness,\n        plasticity: p.plasticity,\n        yieldStrength: p.yieldStrength,\n        maxDepth: p.maxDeformationDepth\n      });\n\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n      return count;\n    }\n\n    function applyPillowPuff(behavior, object, puffAmount, seamTension, cornerRounding) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return;\n\n      CTL.applyPillowPuff(s.record, {\n        puffAmount: puffAmount,\n        seamTension: seamTension,\n        cornerRounding: cornerRounding\n      });\n\n      var p = s.params || read(behavior);\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n    }\n\n    function triggerSoftbodyJiggle(behavior, object, impulseX, impulseY, impulseZ) {\n      var s = stateOf(behavior);\n      if (!s.record) sync(behavior, object);\n      if (!s.record) return;\n\n      var vel = s.record.elasticVelocities;\n      var vCount = s.record.vertexCount;\n      for (var i = 0; i < vCount; i++) {\n        var idx = i * 3;\n        vel[idx] += impulseX;\n        vel[idx + 1] += impulseY;\n        vel[idx + 2] += impulseZ;\n      }\n      s.record.isSoftbodyActive = true;\n    }\n\n    function resetDeformation(behavior, object) {\n      var s = stateOf(behavior);\n      if (!s.record) return;\n      CTL.resetDeformation(s.record);\n      var p = s.params || read(behavior);\n      if (p.autoSyncPhysics) syncPhysics(behavior, object);\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose,\n      syncPhysics: syncPhysics,\n      applyDent: applyDent,\n      applyCrumple: applyCrumple,\n      applyCrater: applyCrater,\n      applyBlast: applyBlast,\n      applyChip: applyChip,\n      applyPillowPuff: applyPillowPuff,\n      triggerSoftbodyJiggle: triggerSoftbodyJiggle,\n      resetDeformation: resetDeformation\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__meshDamage3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__meshDamage3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__meshDamage3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__meshDamage3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ApplyDent",
+          "fullName": "Apply dent deformation",
+          "sentence": "Dent _PARAM0_ at local (_PARAM2_, _PARAM3_, _PARAM4_) with direction (_PARAM5_, _PARAM6_, _PARAM7_), radius _PARAM8_, depth _PARAM9_",
+          "description": "Applies a local dent deformation with plastic displacement and raised flow rim.",
+          "functionType": "Action",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "X",
+              "type": "expression",
+              "description": "Local X coordinate"
+            },
+            {
+              "name": "Y",
+              "type": "expression",
+              "description": "Local Y coordinate"
+            },
+            {
+              "name": "Z",
+              "type": "expression",
+              "description": "Local Z coordinate"
+            },
+            {
+              "name": "NormalX",
+              "type": "expression",
+              "description": "Impact normal X",
+              "defaultValue": "0"
+            },
+            {
+              "name": "NormalY",
+              "type": "expression",
+              "description": "Impact normal Y",
+              "defaultValue": "-1"
+            },
+            {
+              "name": "NormalZ",
+              "type": "expression",
+              "description": "Impact normal Z",
+              "defaultValue": "0"
+            },
+            {
+              "name": "Radius",
+              "type": "expression",
+              "description": "Deformation radius",
+              "defaultValue": "10"
+            },
+            {
+              "name": "Depth",
+              "type": "expression",
+              "description": "Deformation depth",
+              "defaultValue": "5"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.applyDent(b, o[i], eventsFunctionContext.getArgument(\"X\"), eventsFunctionContext.getArgument(\"Y\"), eventsFunctionContext.getArgument(\"Z\"), eventsFunctionContext.getArgument(\"NormalX\"), eventsFunctionContext.getArgument(\"NormalY\"), eventsFunctionContext.getArgument(\"NormalZ\"), eventsFunctionContext.getArgument(\"Radius\"), eventsFunctionContext.getArgument(\"Depth\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ApplyCrumple",
+          "fullName": "Apply crumple deformation",
+          "sentence": "Crumple _PARAM0_ at local (_PARAM2_, _PARAM3_, _PARAM4_) with direction (_PARAM5_, _PARAM6_, _PARAM7_), radius _PARAM8_, depth _PARAM9_",
+          "description": "Applies an accordion-style vehicle crash crumple with folding wrinkles.",
+          "functionType": "Action",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "X",
+              "type": "expression",
+              "description": "Local X coordinate"
+            },
+            {
+              "name": "Y",
+              "type": "expression",
+              "description": "Local Y coordinate"
+            },
+            {
+              "name": "Z",
+              "type": "expression",
+              "description": "Local Z coordinate"
+            },
+            {
+              "name": "NormalX",
+              "type": "expression",
+              "description": "Impact normal X",
+              "defaultValue": "0"
+            },
+            {
+              "name": "NormalY",
+              "type": "expression",
+              "description": "Impact normal Y",
+              "defaultValue": "-1"
+            },
+            {
+              "name": "NormalZ",
+              "type": "expression",
+              "description": "Impact normal Z",
+              "defaultValue": "0"
+            },
+            {
+              "name": "Radius",
+              "type": "expression",
+              "description": "Deformation radius",
+              "defaultValue": "15"
+            },
+            {
+              "name": "Depth",
+              "type": "expression",
+              "description": "Deformation depth",
+              "defaultValue": "8"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.applyCrumple(b, o[i], eventsFunctionContext.getArgument(\"X\"), eventsFunctionContext.getArgument(\"Y\"), eventsFunctionContext.getArgument(\"Z\"), eventsFunctionContext.getArgument(\"NormalX\"), eventsFunctionContext.getArgument(\"NormalY\"), eventsFunctionContext.getArgument(\"NormalZ\"), eventsFunctionContext.getArgument(\"Radius\"), eventsFunctionContext.getArgument(\"Depth\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ApplyCrater",
+          "fullName": "Apply crater puncture",
+          "sentence": "Crater _PARAM0_ at local (_PARAM2_, _PARAM3_, _PARAM4_) with direction (_PARAM5_, _PARAM6_, _PARAM7_), radius _PARAM8_, depth _PARAM9_",
+          "description": "Applies a ballistic puncture crater with steep walls and raised ejecta lip.",
+          "functionType": "Action",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "X",
+              "type": "expression",
+              "description": "Local X coordinate"
+            },
+            {
+              "name": "Y",
+              "type": "expression",
+              "description": "Local Y coordinate"
+            },
+            {
+              "name": "Z",
+              "type": "expression",
+              "description": "Local Z coordinate"
+            },
+            {
+              "name": "NormalX",
+              "type": "expression",
+              "description": "Impact normal X",
+              "defaultValue": "0"
+            },
+            {
+              "name": "NormalY",
+              "type": "expression",
+              "description": "Impact normal Y",
+              "defaultValue": "-1"
+            },
+            {
+              "name": "NormalZ",
+              "type": "expression",
+              "description": "Impact normal Z",
+              "defaultValue": "0"
+            },
+            {
+              "name": "Radius",
+              "type": "expression",
+              "description": "Crater radius",
+              "defaultValue": "8"
+            },
+            {
+              "name": "Depth",
+              "type": "expression",
+              "description": "Crater depth",
+              "defaultValue": "12"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.applyCrater(b, o[i], eventsFunctionContext.getArgument(\"X\"), eventsFunctionContext.getArgument(\"Y\"), eventsFunctionContext.getArgument(\"Z\"), eventsFunctionContext.getArgument(\"NormalX\"), eventsFunctionContext.getArgument(\"NormalY\"), eventsFunctionContext.getArgument(\"NormalZ\"), eventsFunctionContext.getArgument(\"Radius\"), eventsFunctionContext.getArgument(\"Depth\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ApplyBlast",
+          "fullName": "Apply blast shockwave",
+          "sentence": "Blast shockwave on _PARAM0_ from local (_PARAM2_, _PARAM3_, _PARAM4_) with radius _PARAM5_, depth _PARAM6_",
+          "description": "Applies a radial explosive shockwave displacement pushed outward from origin.",
+          "functionType": "Action",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "X",
+              "type": "expression",
+              "description": "Origin X coordinate"
+            },
+            {
+              "name": "Y",
+              "type": "expression",
+              "description": "Origin Y coordinate"
+            },
+            {
+              "name": "Z",
+              "type": "expression",
+              "description": "Origin Z coordinate"
+            },
+            {
+              "name": "Radius",
+              "type": "expression",
+              "description": "Blast radius",
+              "defaultValue": "20"
+            },
+            {
+              "name": "Depth",
+              "type": "expression",
+              "description": "Blast displacement",
+              "defaultValue": "10"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.applyBlast(b, o[i], eventsFunctionContext.getArgument(\"X\"), eventsFunctionContext.getArgument(\"Y\"), eventsFunctionContext.getArgument(\"Z\"), eventsFunctionContext.getArgument(\"Radius\"), eventsFunctionContext.getArgument(\"Depth\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ApplyChip",
+          "fullName": "Apply brittle chip fracture",
+          "sentence": "Chip fracture on _PARAM0_ at local (_PARAM2_, _PARAM3_, _PARAM4_) with normal (_PARAM5_, _PARAM6_, _PARAM7_), radius _PARAM8_, depth _PARAM9_",
+          "description": "Chips away stone or concrete with brittle cleavage fracture.",
+          "functionType": "Action",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "X",
+              "type": "expression",
+              "description": "Local X coordinate"
+            },
+            {
+              "name": "Y",
+              "type": "expression",
+              "description": "Local Y coordinate"
+            },
+            {
+              "name": "Z",
+              "type": "expression",
+              "description": "Local Z coordinate"
+            },
+            {
+              "name": "NormalX",
+              "type": "expression",
+              "description": "Normal X",
+              "defaultValue": "0"
+            },
+            {
+              "name": "NormalY",
+              "type": "expression",
+              "description": "Normal Y",
+              "defaultValue": "-1"
+            },
+            {
+              "name": "NormalZ",
+              "type": "expression",
+              "description": "Normal Z",
+              "defaultValue": "0"
+            },
+            {
+              "name": "Radius",
+              "type": "expression",
+              "description": "Fracture radius",
+              "defaultValue": "10"
+            },
+            {
+              "name": "Depth",
+              "type": "expression",
+              "description": "Fracture depth",
+              "defaultValue": "6"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.applyChip(b, o[i], eventsFunctionContext.getArgument(\"X\"), eventsFunctionContext.getArgument(\"Y\"), eventsFunctionContext.getArgument(\"Z\"), eventsFunctionContext.getArgument(\"NormalX\"), eventsFunctionContext.getArgument(\"NormalY\"), eventsFunctionContext.getArgument(\"NormalZ\"), eventsFunctionContext.getArgument(\"Radius\"), eventsFunctionContext.getArgument(\"Depth\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ApplyPillowPuff",
+          "fullName": "Puff out mesh as pillow",
+          "sentence": "Puff _PARAM0_ with amount _PARAM2_, seam tension _PARAM3_, corner rounding _PARAM4_",
+          "description": "Inflates the 3D mesh like a plush pillow with edge seam tension and rounded corners.",
+          "functionType": "Action",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "PuffAmount",
+              "type": "expression",
+              "description": "Puff amount",
+              "defaultValue": "5"
+            },
+            {
+              "name": "SeamTension",
+              "type": "expression",
+              "description": "Seam tension exponent",
+              "defaultValue": "2"
+            },
+            {
+              "name": "CornerRounding",
+              "type": "expression",
+              "description": "Corner rounding factor (0-1)",
+              "defaultValue": "0.2"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.applyPillowPuff(b, o[i], eventsFunctionContext.getArgument(\"PuffAmount\"), eventsFunctionContext.getArgument(\"SeamTension\"), eventsFunctionContext.getArgument(\"CornerRounding\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TriggerSoftbodyJiggle",
+          "fullName": "Trigger softbody jiggle impulse",
+          "sentence": "Trigger jiggle on _PARAM0_ with impulse (_PARAM2_, _PARAM3_, _PARAM4_)",
+          "description": "Imparts a dynamic spring-damper vibration or jiggle to the softbody vertices.",
+          "functionType": "Action",
+          "group": "Softbody",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "ImpulseX",
+              "type": "expression",
+              "description": "Impulse X",
+              "defaultValue": "0"
+            },
+            {
+              "name": "ImpulseY",
+              "type": "expression",
+              "description": "Impulse Y",
+              "defaultValue": "10"
+            },
+            {
+              "name": "ImpulseZ",
+              "type": "expression",
+              "description": "Impulse Z",
+              "defaultValue": "0"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.triggerSoftbodyJiggle(b, o[i], eventsFunctionContext.getArgument(\"ImpulseX\"), eventsFunctionContext.getArgument(\"ImpulseY\"), eventsFunctionContext.getArgument(\"ImpulseZ\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ResetDeformation",
+          "fullName": "Reset mesh deformation",
+          "sentence": "Reset deformation on _PARAM0_ back to pristine base geometry",
+          "description": "Clears all dents, crumples, and elastic displacements back to pristine geometry.",
+          "functionType": "Action",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.resetDeformation(b, o[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SyncPhysicsCollider",
+          "fullName": "Sync physics collision shape",
+          "sentence": "Sync Jolt physics collision mesh for _PARAM0_",
+          "description": "Rebuilds the Jolt Physics3D collision mesh to precisely match current deformed geometry.",
+          "functionType": "Action",
+          "group": "Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) gdjs.__meshDamage3D.syncPhysics(b, o[i]);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set deformation enabled",
+          "sentence": "Set _PARAM0_ deformation enabled to _PARAM2_",
+          "description": "Change deformation enabled.",
+          "functionType": "Action",
+          "group": "General",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "deformation enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDeformationMode",
+          "fullName": "Set deformation mode",
+          "sentence": "Set _PARAM0_ deformation mode to _PARAM2_",
+          "description": "Change deformation mode.",
+          "functionType": "Action",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "deformation mode",
+              "supplementaryInformation": "[\"Dent\",\"Crumple\",\"Crater\",\"Blast\",\"Chip\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setDeformationMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetHardness",
+          "fullName": "Set hardness",
+          "sentence": "Set _PARAM0_ hardness to _PARAM2_",
+          "description": "Change hardness.",
+          "functionType": "Action",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "hardness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setHardness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetToughness",
+          "fullName": "Set toughness",
+          "sentence": "Set _PARAM0_ toughness to _PARAM2_",
+          "description": "Change toughness.",
+          "functionType": "Action",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "toughness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setToughness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDensity",
+          "fullName": "Set density",
+          "sentence": "Set _PARAM0_ density to _PARAM2_",
+          "description": "Change density.",
+          "functionType": "Action",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "density"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setDensity(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPlasticity",
+          "fullName": "Set plasticity",
+          "sentence": "Set _PARAM0_ plasticity to _PARAM2_",
+          "description": "Change plasticity.",
+          "functionType": "Action",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "plasticity"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPlasticity(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetYieldStrength",
+          "fullName": "Set yield strength",
+          "sentence": "Set _PARAM0_ yield strength to _PARAM2_",
+          "description": "Change yield strength.",
+          "functionType": "Action",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "yield strength"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setYieldStrength(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPunctureThreshold",
+          "fullName": "Set puncture threshold",
+          "sentence": "Set _PARAM0_ puncture threshold to _PARAM2_",
+          "description": "Change puncture threshold.",
+          "functionType": "Action",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "puncture threshold"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPunctureThreshold(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaxDeformationDepth",
+          "fullName": "Set max deformation depth",
+          "sentence": "Set _PARAM0_ max deformation depth to _PARAM2_",
+          "description": "Change max deformation depth.",
+          "functionType": "Action",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "max deformation depth"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaxDeformationDepth(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSubdivideLevels",
+          "fullName": "Set subdivide levels",
+          "sentence": "Set _PARAM0_ subdivide levels to _PARAM2_",
+          "description": "Change subdivide levels.",
+          "functionType": "Action",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "subdivide levels"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSubdivideLevels(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAutoPillowPuff",
+          "fullName": "Set auto pillow puff",
+          "sentence": "Set _PARAM0_ auto pillow puff to _PARAM2_",
+          "description": "Change auto pillow puff.",
+          "functionType": "Action",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "auto pillow puff"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setAutoPillowPuff(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPillowPuffAmount",
+          "fullName": "Set pillow puff amount",
+          "sentence": "Set _PARAM0_ pillow puff amount to _PARAM2_",
+          "description": "Change pillow puff amount.",
+          "functionType": "Action",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "pillow puff amount"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPillowPuffAmount(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPillowSeamTension",
+          "fullName": "Set pillow seam tension",
+          "sentence": "Set _PARAM0_ pillow seam tension to _PARAM2_",
+          "description": "Change pillow seam tension.",
+          "functionType": "Action",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "pillow seam tension"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPillowSeamTension(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPillowCornerRounding",
+          "fullName": "Set pillow corner rounding",
+          "sentence": "Set _PARAM0_ pillow corner rounding to _PARAM2_",
+          "description": "Change pillow corner rounding.",
+          "functionType": "Action",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "pillow corner rounding"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPillowCornerRounding(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSoftbodyStiffness",
+          "fullName": "Set softbody stiffness",
+          "sentence": "Set _PARAM0_ softbody stiffness to _PARAM2_",
+          "description": "Change softbody stiffness.",
+          "functionType": "Action",
+          "group": "Softbody",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "softbody stiffness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSoftbodyStiffness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSoftbodyDamping",
+          "fullName": "Set softbody damping",
+          "sentence": "Set _PARAM0_ softbody damping to _PARAM2_",
+          "description": "Change softbody damping.",
+          "functionType": "Action",
+          "group": "Softbody",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "softbody damping"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSoftbodyDamping(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetAutoSyncPhysics",
+          "fullName": "Set auto sync physics",
+          "sentence": "Set _PARAM0_ auto sync physics to _PARAM2_",
+          "description": "Change auto sync physics.",
+          "functionType": "Action",
+          "group": "Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "auto sync physics"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setAutoSyncPhysics(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMeshName",
+          "fullName": "Set target mesh name",
+          "sentence": "Set _PARAM0_ target mesh name to _PARAM2_",
+          "description": "Change target mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "target mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__meshDamage3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__meshDamage3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ mesh deformation is enabled",
+          "description": "True if mesh deformation is enabled on this object.",
+          "functionType": "Condition",
+          "group": "General",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "HasDeformation",
+          "fullName": "Has active deformation",
+          "sentence": "_PARAM0_ has accumulated permanent deformation",
+          "description": "True if permanent deformation depth is greater than 0.",
+          "functionType": "Condition",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__meshDamage3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__meshDamage3D.stateOf(b);\n    r = !!(s && s.record && s.record.totalDeformationMagnitude > 0.0);\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsSoftbodyActive",
+          "fullName": "Is softbody jiggling",
+          "sentence": "_PARAM0_ is currently simulating softbody jiggle",
+          "description": "True if softbody spring-damper jiggle is active and vibrating.",
+          "functionType": "Condition",
+          "group": "Softbody",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__meshDamage3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__meshDamage3D.stateOf(b);\n    r = !!(s && s.record && s.record.isSoftbodyActive);\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsPhysicsSynced",
+          "fullName": "Is physics shape synced",
+          "sentence": "_PARAM0_ Jolt physics shape is synced with deformed mesh",
+          "description": "True if Jolt collision collider has been successfully overridden with deformed mesh shape.",
+          "functionType": "Condition",
+          "group": "Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__meshDamage3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__meshDamage3D.stateOf(b);\n    r = !!(s && s.physicsSynced);\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TotalDeformation",
+          "fullName": "Total deformation magnitude",
+          "sentence": "",
+          "description": "Total accumulated deformation depth on this mesh.",
+          "functionType": "Expression",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.0;\nif (o.length && gdjs.__meshDamage3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__meshDamage3D.stateOf(b);\n    if (s && s.record) r = Number(s.record.totalDeformationMagnitude || 0.0);\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ImpactCount",
+          "fullName": "Impact count",
+          "sentence": "",
+          "description": "Number of deformation impacts applied to this mesh.",
+          "functionType": "Expression",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0;\nif (o.length && gdjs.__meshDamage3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__meshDamage3D.stateOf(b);\n    if (s && s.record) r = Number(s.record.impactCount || 0);\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "VertexCount",
+          "fullName": "Vertex count",
+          "sentence": "",
+          "description": "Total number of vertices in the working mesh geometry.",
+          "functionType": "Expression",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0;\nif (o.length && gdjs.__meshDamage3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__meshDamage3D.stateOf(b);\n    if (s && s.record) r = Number(s.record.vertexCount || 0);\n  }\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Hardness",
+          "fullName": "Hardness",
+          "sentence": "",
+          "description": "Current material hardness resistance.",
+          "functionType": "Expression",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 50.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getHardness) r = Number(b._getHardness());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Toughness",
+          "fullName": "Toughness",
+          "sentence": "",
+          "description": "Current material toughness factor.",
+          "functionType": "Expression",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 50.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getToughness) r = Number(b._getToughness());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Density",
+          "fullName": "Density",
+          "sentence": "",
+          "description": "Current material density.",
+          "functionType": "Expression",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 50.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getDensity) r = Number(b._getDensity());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Plasticity",
+          "fullName": "Plasticity",
+          "sentence": "",
+          "description": "Current material plasticity percentage.",
+          "functionType": "Expression",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 70.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getPlasticity) r = Number(b._getPlasticity());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "YieldStrength",
+          "fullName": "Yield strength",
+          "sentence": "",
+          "description": "Current elastic yield threshold before damage begins.",
+          "functionType": "Expression",
+          "group": "Material Physics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 20.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getYieldStrength) r = Number(b._getYieldStrength());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PuffAmount",
+          "fullName": "Puff amount",
+          "sentence": "",
+          "description": "Current pillow puff expansion amount.",
+          "functionType": "Expression",
+          "group": "Remeshing & Pillow",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 5.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getPillowPuffAmount) r = Number(b._getPillowPuffAmount());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of mesh damage controller.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__meshDamage3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__meshDamage3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "DeformationMode",
+          "fullName": "Deformation mode",
+          "sentence": "",
+          "description": "Current deformation mode preset.",
+          "functionType": "StringExpression",
+          "group": "Deformation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MeshDamage3D::MeshDamage3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Dent\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getDeformationMode) r = String(b._getDeformationMode());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1461 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: Animated UV & Video",
+  "name": "MaterialAnimated3D",
+  "version": "1.0.0",
+  "shortDescription": "Adds UV transforms, scrolling, flipbook spritesheet animation, and video textures to Material 3D Core.",
+  "description": "**Material 3D: Animated UV & Video** adds dynamic texture transforms and video playback to 3D surfaces.\n\n### Features\n- **UV Transforms:** Tiling, Offset, Rotation, and Rotation Pivot Center.\n- **UV Scrolling:** Continuous horizontal, vertical, and rotational UV scrolling for conveyor belts, water, and moving textures.\n- **Flipbook Spritesheets:** Grid-based spritesheet animation across 3D surfaces with customizable FPS and looping.\n- **Video Textures:** Stream HTML5 video directly onto 3D materials with play, pause, seek, and loop controls.\n- Requires **Material 3D: Core** on the target object.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "tags": [
+    "3D",
+    "material",
+    "UV",
+    "scroll",
+    "flipbook",
+    "video",
+    "animation"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// AnimatedMaterial3D.runtime.js — UV, flipbook and video contributor for Material 3D Core.\r\nif (typeof THREE !== 'undefined' && !gdjs.__animatedMaterial3D) {\r\n  gdjs.__animatedMaterial3D = (function () {\r\n    var MAPS = ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'];\r\n    function finite(v,d){v=Number(v);return Number.isFinite(v)?v:d;}\r\n    function rootOf(o){if(!o||typeof o.get3DRendererObject!=='function')return null;try{return o.get3DRendererObject()||null;}catch(e){return null;}}\r\n    function read(b){return{\r\n      tilingX:finite(b._getTilingX(),1),tilingY:finite(b._getTilingY(),1),offsetX:finite(b._getOffsetX(),0),offsetY:finite(b._getOffsetY(),0),\r\n      rotation:finite(b._getRotationAngle(),0),centerX:finite(b._getRotationCenterX(),.5),centerY:finite(b._getRotationCenterY(),.5),\r\n      scroll:!!b._getEnableScroll(),speedX:finite(b._getScrollSpeedX(),0),speedY:finite(b._getScrollSpeedY(),0),rotSpeed:finite(b._getScrollRotationSpeed(),0),\r\n      flipbook:!!b._getEnableFlipbook(),columns:Math.max(1,Math.floor(finite(b._getFlipbookColumns(),1))),rows:Math.max(1,Math.floor(finite(b._getFlipbookRows(),1))),\r\n      fps:Math.max(.01,finite(b._getFlipbookFPS(),12)),loop:!!b._getFlipbookLoop(),frames:Math.max(0,Math.floor(finite(b._getFlipbookTotalFrames(),0))),\r\n      anisotropicFiltering:b._getAnisotropicFiltering?String(b._getAnisotropicFiltering()):'16x',\r\n      targetMode:b._getTargetMode?String(b._getTargetMode()):'All materials',\r\n      materialIndex:b._getMaterialIndex?Number(b._getMaterialIndex()):0,\r\n      materialName:b._getMaterialName?String(b._getMaterialName()):'',\r\n      meshName:b._getMeshName?String(b._getMeshName()):''\r\n    };}\r\n    function matchesTarget(p,mat,ctx){if(!p)return true;var m=p.targetMode||'All materials';if(m==='All materials')return true;if(m==='First material')return ctx&&ctx.slot!==undefined?ctx.slot===0:true;if(m==='Material index'){var idx=Number(p.materialIndex||0);return ctx&&ctx.slot!==undefined?ctx.slot===idx:true;}if(m==='Material name'){var n=String(p.materialName||'');return mat&&mat.name===n;}if(m==='Mesh name'){var mn=String(p.meshName||'');return ctx&&ctx.mesh&&ctx.mesh.name===mn;}return true;}\r\n    function hasCore(o,root){if(root&&root.__m3dHasCore)return true;if(o&&typeof o.hasBehavior==='function'){return o.hasBehavior('MaterialCore3D')||o.hasBehavior('MaterialMaster');}return false;}\r\n    function stateOf(b){if(!b.__animatedMaterial3DState)b.__animatedMaterial3DState={root:null,params:null,contributor:null,textures:[],x:0,y:0,rotation:0,frame:0,timer:0,playing:true,finished:false,video:null,videoTexture:null,state:'Uninitialized',error:'',appliedGeneration:-1};return b.__animatedMaterial3DState;}\r\n    function transform(s){var p=s.params,rx=p.tilingX,ry=p.tilingY,ox=p.offsetX+s.x,oy=p.offsetY+s.y;if(p.flipbook){var total=p.frames>0?Math.min(p.frames,p.columns*p.rows):p.columns*p.rows;var f=Math.min(s.frame,Math.max(0,total-1));rx/=p.columns;ry/=p.rows;ox+=(f%p.columns)/p.columns;oy+=1-1/p.rows-Math.floor(f/p.columns)/p.rows;}for(var i=0;i<s.textures.length;i++){var t=s.textures[i];if(t.repeat&&t.repeat.set)t.repeat.set(rx,ry);if(t.offset&&t.offset.set)t.offset.set(ox,oy);t.rotation=(p.rotation+s.rotation)*Math.PI/180;if(t.center&&t.center.set)t.center.set(p.centerX,p.centerY);}}\r\n    function attach(s,mat,ctx){if(!mat)return;if(!matchesTarget(s.params,mat,ctx))return;if(ctx&&ctx.mesh&&gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial({mesh:ctx.mesh,slot:ctx.slot,material:mat},ctx.root);}if(!mat.__m3dAnimatedOriginalMaps)mat.__m3dAnimatedOriginalMaps={};for(var i=0;i<MAPS.length;i++){var k=MAPS[i],source=mat[k];if(!source)continue;if(!mat.__m3dAnimatedOriginalMaps[k])mat.__m3dAnimatedOriginalMaps[k]=source;var clone=gdjs.__materialController3D.acquireTextureClone(ctx.root,s,mat.__m3dAnimatedOriginalMaps[k]);if(clone){mat[k]=clone;if(s.textures.indexOf(clone)<0)s.textures.push(clone);}}if(s.videoTexture){mat.map=s.videoTexture;if(s.textures.indexOf(s.videoTexture)<0)s.textures.push(s.videoTexture);}transform(s);mat.needsUpdate=true;}\r\n    function detach(s,mat,ctx){if(!mat||!mat.__m3dAnimatedOriginalMaps)return;if(!matchesTarget(s.params,mat,ctx))return;for(var i=0;i<MAPS.length;i++){var k=MAPS[i];if(mat.__m3dAnimatedOriginalMaps[k])mat[k]=mat.__m3dAnimatedOriginalMaps[k];}delete mat.__m3dAnimatedOriginalMaps;mat.needsUpdate=true;}\r\n    function sync(b,o){var s=stateOf(b),root=rootOf(o);if(!root||!gdjs.__materialController3D){s.state='WaitingForCore';s.error=root?'Material 3D controller is not loaded.':'No 3D renderer is available.';return false;}s.root=root;s.params=read(b);if(!s.contributor)s.contributor={id:'animated',order:350,requiresPhysical:function(){return false;},attach:function(m,c){attach(s,m,c);},detach:function(m,c){detach(s,m,c);}};gdjs.__materialController3D.registerContributor(root,b,s.contributor);var isCorePresent=hasCore(o,root);var coreTargets=gdjs.__materialController3D.getTargets(root);if(isCorePresent&&!coreTargets.length){s.state='WaitingForCore';s.error='';return true;}var ts=gdjs.__materialController3D.resolveBehaviorTargets?gdjs.__materialController3D.resolveBehaviorTargets(root,b):coreTargets;if(!ts.length&&!isCorePresent){s.state='WaitingForMesh';s.error='No 3D meshes found on object.';return false;}s.textures.length=0;var cs=gdjs.__materialController3D.getState(root,false);for(var i=0;i<ts.length;i++){var mat=ts[i].material;if(!isCorePresent&&gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial(ts[i],root);}attach(s,mat,{root:root,mesh:ts[i].mesh,slot:ts[i].slot,generation:cs?cs.generation:0});} s.appliedGeneration=cs?cs.generation:0;s.state=ts.length?'Ready':(isCorePresent?'WaitingForCore':'WaitingForMesh');s.error='';return true;}\r\n    function tick(b,o,dt){var s=stateOf(b),root=rootOf(o),cs=root&&gdjs.__materialController3D?gdjs.__materialController3D.getState(root,false):null,g=cs?cs.generation:0;if(!root||s.state==='Uninitialized'||s.root!==root||g!==s.appliedGeneration)sync(b,o);if(s.state!=='Ready')return;var p=s.params,dirty=false;if(p.scroll){s.x=(s.x+p.speedX*dt)%1;s.y=(s.y+p.speedY*dt)%1;s.rotation=(s.rotation+p.rotSpeed*dt)%360;dirty=true;}if(p.flipbook&&s.playing&&!s.finished){var total=p.frames>0?Math.min(p.frames,p.columns*p.rows):p.columns*p.rows;s.timer+=dt;var n=Math.floor(s.timer*p.fps);if(n>0){s.timer-=n/p.fps;s.frame+=n;if(s.frame>=total){if(p.loop)s.frame%=total;else{s.frame=Math.max(0,total-1);s.finished=true;s.playing=false;}}dirty=true;}}if(s.videoTexture&&typeof s.videoTexture.update==='function')s.videoTexture.update();if(dirty)transform(s);}\r\n    function setVideo(b,o,url,loop,muted){var s=stateOf(b);sync(b,o);if(!s.root||typeof document==='undefined')return false;if(s.video){try{s.video.pause();s.video.removeAttribute('src');s.video.load();}catch(e){}}var v=document.createElement('video');v.crossOrigin='anonymous';v.playsInline=true;v.loop=!!loop;v.muted=!!muted;v.src=String(url);var t=new THREE.VideoTexture(v);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;var af=gdjs.__materialController3D?gdjs.__materialController3D.resolveAnisotropy(gdjs.__materialController3D.getObjectAnisotropy(s.root)):null;if(af!==null)t.anisotropy=af;s.video=v;s.videoTexture=t;gdjs.__materialController3D.ownResource(s.root,s,v);gdjs.__materialController3D.ownResource(s.root,s,t);var play=v.play();if(play&&play.catch)play.catch(function(e){s.error='Video playback blocked: '+e;});sync(b,o);return true;}\r\n    function playVideo(b){var s=stateOf(b);if(!s.video)return false;var play=s.video.play();if(play&&play.catch)play.catch(function(e){s.error='Video playback blocked: '+e;});return true;}\r\n    function pauseVideo(b){var s=stateOf(b);if(!s.video)return false;try{s.video.pause();return true;}catch(e){s.error='Video pause failed: '+e;return false;}}\r\n    function dispose(b){var s=stateOf(b);if(s.root&&gdjs.__materialController3D){var ts=gdjs.__materialController3D.resolveBehaviorTargets?gdjs.__materialController3D.resolveBehaviorTargets(s.root,b):gdjs.__materialController3D.getTargets(s.root);for(var i=0;i<ts.length;i++)detach(s,ts[i].material,{root:s.root,mesh:ts[i].mesh,slot:ts[i].slot});gdjs.__materialController3D.unregisterContributor(s.root,b);gdjs.__materialController3D.releaseOwnedResources(s.root,s);}s.root=null;s.textures=[];s.video=null;s.videoTexture=null;s.state='Uninitialized';}\r\n    return{read:read,stateOf:stateOf,sync:sync,tick:tick,transform:transform,setVideo:setVideo,playVideo:playVideo,pauseVideo:pauseVideo,dispose:dispose};\r\n  })();\r\n}\r\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "AnimatedMaterial3D",
+      "fullName": "Animated Material 3D",
+      "description": "Adds independent UV transforms, scrolling, flipbooks and video to Material 3D Core.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "TilingX",
+          "type": "Number",
+          "label": "Tiling X",
+          "description": "Tiling X",
+          "value": "1",
+          "group": "UV Transform"
+        },
+        {
+          "name": "TilingY",
+          "type": "Number",
+          "label": "Tiling Y",
+          "description": "Tiling Y",
+          "value": "1",
+          "group": "UV Transform"
+        },
+        {
+          "name": "OffsetX",
+          "type": "Number",
+          "label": "Offset X",
+          "description": "Offset X",
+          "value": "0",
+          "group": "UV Transform"
+        },
+        {
+          "name": "OffsetY",
+          "type": "Number",
+          "label": "Offset Y",
+          "description": "Offset Y",
+          "value": "0",
+          "group": "UV Transform"
+        },
+        {
+          "name": "RotationAngle",
+          "type": "Number",
+          "label": "Rotation (degrees)",
+          "description": "Rotation (degrees)",
+          "value": "0",
+          "group": "UV Transform"
+        },
+        {
+          "name": "RotationCenterX",
+          "type": "Number",
+          "label": "Rotation centre X",
+          "description": "Rotation centre X",
+          "value": "0.5",
+          "group": "UV Transform"
+        },
+        {
+          "name": "RotationCenterY",
+          "type": "Number",
+          "label": "Rotation centre Y",
+          "description": "Rotation centre Y",
+          "value": "0.5",
+          "group": "UV Transform"
+        },
+        {
+          "name": "ScrollSpeedX",
+          "type": "Number",
+          "label": "Scroll speed X",
+          "description": "Scroll speed X",
+          "value": "0",
+          "group": "UV Transform"
+        },
+        {
+          "name": "ScrollSpeedY",
+          "type": "Number",
+          "label": "Scroll speed Y",
+          "description": "Scroll speed Y",
+          "value": "0",
+          "group": "UV Transform"
+        },
+        {
+          "name": "ScrollRotationSpeed",
+          "type": "Number",
+          "label": "Scroll rotation speed",
+          "description": "Scroll rotation speed",
+          "value": "0",
+          "group": "UV Transform"
+        },
+        {
+          "name": "FlipbookColumns",
+          "type": "Number",
+          "label": "Flipbook columns",
+          "description": "Flipbook columns",
+          "value": "1",
+          "group": "Flipbook"
+        },
+        {
+          "name": "FlipbookRows",
+          "type": "Number",
+          "label": "Flipbook rows",
+          "description": "Flipbook rows",
+          "value": "1",
+          "group": "Flipbook"
+        },
+        {
+          "name": "FlipbookFPS",
+          "type": "Number",
+          "label": "Flipbook FPS",
+          "description": "Flipbook FPS",
+          "value": "12",
+          "group": "Flipbook"
+        },
+        {
+          "name": "FlipbookTotalFrames",
+          "type": "Number",
+          "label": "Flipbook frames",
+          "description": "Flipbook frames",
+          "value": "0",
+          "group": "Flipbook"
+        },
+        {
+          "name": "EnableScroll",
+          "type": "Boolean",
+          "label": "Enable scrolling",
+          "description": "Continuously scroll UV coordinates.",
+          "value": "false",
+          "group": "UV Scrolling"
+        },
+        {
+          "name": "EnableFlipbook",
+          "type": "Boolean",
+          "label": "Enable flipbook",
+          "description": "Animate a texture atlas.",
+          "value": "false",
+          "group": "Flipbook"
+        },
+        {
+          "name": "FlipbookLoop",
+          "type": "Boolean",
+          "label": "Loop flipbook",
+          "description": "Loop at the final frame.",
+          "value": "true",
+          "group": "Flipbook"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object this behavior manages.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot index to target when Target Mode is \"Material index\" (0-based).",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Material name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Mesh name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// AnimatedMaterial3D.runtime.js — UV, flipbook and video contributor for Material 3D Core.\r\nif (typeof THREE !== 'undefined' && !gdjs.__animatedMaterial3D) {\r\n  gdjs.__animatedMaterial3D = (function () {\r\n    var MAPS = ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'];\r\n    function finite(v,d){v=Number(v);return Number.isFinite(v)?v:d;}\r\n    function rootOf(o){if(!o||typeof o.get3DRendererObject!=='function')return null;try{return o.get3DRendererObject()||null;}catch(e){return null;}}\r\n    function read(b){return{\r\n      tilingX:finite(b._getTilingX(),1),tilingY:finite(b._getTilingY(),1),offsetX:finite(b._getOffsetX(),0),offsetY:finite(b._getOffsetY(),0),\r\n      rotation:finite(b._getRotationAngle(),0),centerX:finite(b._getRotationCenterX(),.5),centerY:finite(b._getRotationCenterY(),.5),\r\n      scroll:!!b._getEnableScroll(),speedX:finite(b._getScrollSpeedX(),0),speedY:finite(b._getScrollSpeedY(),0),rotSpeed:finite(b._getScrollRotationSpeed(),0),\r\n      flipbook:!!b._getEnableFlipbook(),columns:Math.max(1,Math.floor(finite(b._getFlipbookColumns(),1))),rows:Math.max(1,Math.floor(finite(b._getFlipbookRows(),1))),\r\n      fps:Math.max(.01,finite(b._getFlipbookFPS(),12)),loop:!!b._getFlipbookLoop(),frames:Math.max(0,Math.floor(finite(b._getFlipbookTotalFrames(),0))),\r\n      anisotropicFiltering:b._getAnisotropicFiltering?String(b._getAnisotropicFiltering()):'16x',\r\n      targetMode:b._getTargetMode?String(b._getTargetMode()):'All materials',\r\n      materialIndex:b._getMaterialIndex?Number(b._getMaterialIndex()):0,\r\n      materialName:b._getMaterialName?String(b._getMaterialName()):'',\r\n      meshName:b._getMeshName?String(b._getMeshName()):''\r\n    };}\r\n    function matchesTarget(p,mat,ctx){if(!p)return true;var m=p.targetMode||'All materials';if(m==='All materials')return true;if(m==='First material')return ctx&&ctx.slot!==undefined?ctx.slot===0:true;if(m==='Material index'){var idx=Number(p.materialIndex||0);return ctx&&ctx.slot!==undefined?ctx.slot===idx:true;}if(m==='Material name'){var n=String(p.materialName||'');return mat&&mat.name===n;}if(m==='Mesh name'){var mn=String(p.meshName||'');return ctx&&ctx.mesh&&ctx.mesh.name===mn;}return true;}\r\n    function hasCore(o,root){if(root&&root.__m3dHasCore)return true;if(o&&typeof o.hasBehavior==='function'){return o.hasBehavior('MaterialCore3D')||o.hasBehavior('MaterialMaster');}return false;}\r\n    function stateOf(b){if(!b.__animatedMaterial3DState)b.__animatedMaterial3DState={root:null,params:null,contributor:null,textures:[],x:0,y:0,rotation:0,frame:0,timer:0,playing:true,finished:false,video:null,videoTexture:null,state:'Uninitialized',error:'',appliedGeneration:-1};return b.__animatedMaterial3DState;}\r\n    function transform(s){var p=s.params,rx=p.tilingX,ry=p.tilingY,ox=p.offsetX+s.x,oy=p.offsetY+s.y;if(p.flipbook){var total=p.frames>0?Math.min(p.frames,p.columns*p.rows):p.columns*p.rows;var f=Math.min(s.frame,Math.max(0,total-1));rx/=p.columns;ry/=p.rows;ox+=(f%p.columns)/p.columns;oy+=1-1/p.rows-Math.floor(f/p.columns)/p.rows;}for(var i=0;i<s.textures.length;i++){var t=s.textures[i];if(t.repeat&&t.repeat.set)t.repeat.set(rx,ry);if(t.offset&&t.offset.set)t.offset.set(ox,oy);t.rotation=(p.rotation+s.rotation)*Math.PI/180;if(t.center&&t.center.set)t.center.set(p.centerX,p.centerY);}}\r\n    function attach(s,mat,ctx){if(!mat)return;if(!matchesTarget(s.params,mat,ctx))return;if(ctx&&ctx.mesh&&gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial({mesh:ctx.mesh,slot:ctx.slot,material:mat},ctx.root);}if(!mat.__m3dAnimatedOriginalMaps)mat.__m3dAnimatedOriginalMaps={};for(var i=0;i<MAPS.length;i++){var k=MAPS[i],source=mat[k];if(!source)continue;if(!mat.__m3dAnimatedOriginalMaps[k])mat.__m3dAnimatedOriginalMaps[k]=source;var clone=gdjs.__materialController3D.acquireTextureClone(ctx.root,s,mat.__m3dAnimatedOriginalMaps[k]);if(clone){mat[k]=clone;if(s.textures.indexOf(clone)<0)s.textures.push(clone);}}if(s.videoTexture){mat.map=s.videoTexture;if(s.textures.indexOf(s.videoTexture)<0)s.textures.push(s.videoTexture);}transform(s);mat.needsUpdate=true;}\r\n    function detach(s,mat,ctx){if(!mat||!mat.__m3dAnimatedOriginalMaps)return;if(!matchesTarget(s.params,mat,ctx))return;for(var i=0;i<MAPS.length;i++){var k=MAPS[i];if(mat.__m3dAnimatedOriginalMaps[k])mat[k]=mat.__m3dAnimatedOriginalMaps[k];}delete mat.__m3dAnimatedOriginalMaps;mat.needsUpdate=true;}\r\n    function sync(b,o){var s=stateOf(b),root=rootOf(o);if(!root||!gdjs.__materialController3D){s.state='WaitingForCore';s.error=root?'Material 3D controller is not loaded.':'No 3D renderer is available.';return false;}s.root=root;s.params=read(b);if(!s.contributor)s.contributor={id:'animated',order:350,requiresPhysical:function(){return false;},attach:function(m,c){attach(s,m,c);},detach:function(m,c){detach(s,m,c);}};gdjs.__materialController3D.registerContributor(root,b,s.contributor);var isCorePresent=hasCore(o,root);var coreTargets=gdjs.__materialController3D.getTargets(root);if(isCorePresent&&!coreTargets.length){s.state='WaitingForCore';s.error='';return true;}var ts=gdjs.__materialController3D.resolveBehaviorTargets?gdjs.__materialController3D.resolveBehaviorTargets(root,b):coreTargets;if(!ts.length&&!isCorePresent){s.state='WaitingForMesh';s.error='No 3D meshes found on object.';return false;}s.textures.length=0;var cs=gdjs.__materialController3D.getState(root,false);for(var i=0;i<ts.length;i++){var mat=ts[i].material;if(!isCorePresent&&gdjs.__materialController3D&&gdjs.__materialController3D.ensureIsolatedMaterial){mat=gdjs.__materialController3D.ensureIsolatedMaterial(ts[i],root);}attach(s,mat,{root:root,mesh:ts[i].mesh,slot:ts[i].slot,generation:cs?cs.generation:0});} s.appliedGeneration=cs?cs.generation:0;s.state=ts.length?'Ready':(isCorePresent?'WaitingForCore':'WaitingForMesh');s.error='';return true;}\r\n    function tick(b,o,dt){var s=stateOf(b),root=rootOf(o),cs=root&&gdjs.__materialController3D?gdjs.__materialController3D.getState(root,false):null,g=cs?cs.generation:0;if(!root||s.state==='Uninitialized'||s.root!==root||g!==s.appliedGeneration)sync(b,o);if(s.state!=='Ready')return;var p=s.params,dirty=false;if(p.scroll){s.x=(s.x+p.speedX*dt)%1;s.y=(s.y+p.speedY*dt)%1;s.rotation=(s.rotation+p.rotSpeed*dt)%360;dirty=true;}if(p.flipbook&&s.playing&&!s.finished){var total=p.frames>0?Math.min(p.frames,p.columns*p.rows):p.columns*p.rows;s.timer+=dt;var n=Math.floor(s.timer*p.fps);if(n>0){s.timer-=n/p.fps;s.frame+=n;if(s.frame>=total){if(p.loop)s.frame%=total;else{s.frame=Math.max(0,total-1);s.finished=true;s.playing=false;}}dirty=true;}}if(s.videoTexture&&typeof s.videoTexture.update==='function')s.videoTexture.update();if(dirty)transform(s);}\r\n    function setVideo(b,o,url,loop,muted){var s=stateOf(b);sync(b,o);if(!s.root||typeof document==='undefined')return false;if(s.video){try{s.video.pause();s.video.removeAttribute('src');s.video.load();}catch(e){}}var v=document.createElement('video');v.crossOrigin='anonymous';v.playsInline=true;v.loop=!!loop;v.muted=!!muted;v.src=String(url);var t=new THREE.VideoTexture(v);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;var af=gdjs.__materialController3D?gdjs.__materialController3D.resolveAnisotropy(gdjs.__materialController3D.getObjectAnisotropy(s.root)):null;if(af!==null)t.anisotropy=af;s.video=v;s.videoTexture=t;gdjs.__materialController3D.ownResource(s.root,s,v);gdjs.__materialController3D.ownResource(s.root,s,t);var play=v.play();if(play&&play.catch)play.catch(function(e){s.error='Video playback blocked: '+e;});sync(b,o);return true;}\r\n    function playVideo(b){var s=stateOf(b);if(!s.video)return false;var play=s.video.play();if(play&&play.catch)play.catch(function(e){s.error='Video playback blocked: '+e;});return true;}\r\n    function pauseVideo(b){var s=stateOf(b);if(!s.video)return false;try{s.video.pause();return true;}catch(e){s.error='Video pause failed: '+e;return false;}}\r\n    function dispose(b){var s=stateOf(b);if(s.root&&gdjs.__materialController3D){var ts=gdjs.__materialController3D.resolveBehaviorTargets?gdjs.__materialController3D.resolveBehaviorTargets(s.root,b):gdjs.__materialController3D.getTargets(s.root);for(var i=0;i<ts.length;i++)detach(s,ts[i].material,{root:s.root,mesh:ts[i].mesh,slot:ts[i].slot});gdjs.__materialController3D.unregisterContributor(s.root,b);gdjs.__materialController3D.releaseOwnedResources(s.root,s);}s.root=null;s.textures=[];s.video=null;s.videoTexture=null;s.state='Uninitialized';}\r\n    return{read:read,stateOf:stateOf,sync:sync,tick:tick,transform:transform,setVideo:setVideo,playVideo:playVideo,pauseVideo:pauseVideo,dispose:dispose};\r\n  })();\r\n}\r\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b && gdjs.__animatedMaterial3D) gdjs.__animatedMaterial3D.tick(b, o[0], runtimeScene.getTimeManager().getElapsedTime() / 1000);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__animatedMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__animatedMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTilingX",
+          "fullName": "Set tiling X",
+          "sentence": "Set _PARAM0_ tiling X to _PARAM2_",
+          "description": "Change tiling X.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "tiling X"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTilingX(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTilingY",
+          "fullName": "Set tiling Y",
+          "sentence": "Set _PARAM0_ tiling Y to _PARAM2_",
+          "description": "Change tiling Y.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "tiling Y"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTilingY(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetOffsetX",
+          "fullName": "Set offset X",
+          "sentence": "Set _PARAM0_ offset X to _PARAM2_",
+          "description": "Change offset X.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "offset X"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setOffsetX(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetOffsetY",
+          "fullName": "Set offset Y",
+          "sentence": "Set _PARAM0_ offset Y to _PARAM2_",
+          "description": "Change offset Y.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "offset Y"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setOffsetY(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRotationAngle",
+          "fullName": "Set rotation",
+          "sentence": "Set _PARAM0_ rotation to _PARAM2_",
+          "description": "Change rotation.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "rotation"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setRotationAngle(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRotationCenterX",
+          "fullName": "Set rotation centre X",
+          "sentence": "Set _PARAM0_ rotation centre X to _PARAM2_",
+          "description": "Change rotation centre X.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "rotation centre X"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setRotationCenterX(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetRotationCenterY",
+          "fullName": "Set rotation centre Y",
+          "sentence": "Set _PARAM0_ rotation centre Y to _PARAM2_",
+          "description": "Change rotation centre Y.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "rotation centre Y"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setRotationCenterY(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScrollSpeedX",
+          "fullName": "Set scroll speed X",
+          "sentence": "Set _PARAM0_ scroll speed X to _PARAM2_",
+          "description": "Change scroll speed X.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scroll speed X"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScrollSpeedX(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScrollSpeedY",
+          "fullName": "Set scroll speed Y",
+          "sentence": "Set _PARAM0_ scroll speed Y to _PARAM2_",
+          "description": "Change scroll speed Y.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scroll speed Y"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScrollSpeedY(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScrollRotationSpeed",
+          "fullName": "Set scroll rotation speed",
+          "sentence": "Set _PARAM0_ scroll rotation speed to _PARAM2_",
+          "description": "Change scroll rotation speed.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scroll rotation speed"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScrollRotationSpeed(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFlipbookColumns",
+          "fullName": "Set flipbook columns",
+          "sentence": "Set _PARAM0_ flipbook columns to _PARAM2_",
+          "description": "Change flipbook columns.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "flipbook columns"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFlipbookColumns(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFlipbookRows",
+          "fullName": "Set flipbook rows",
+          "sentence": "Set _PARAM0_ flipbook rows to _PARAM2_",
+          "description": "Change flipbook rows.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "flipbook rows"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFlipbookRows(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFlipbookFPS",
+          "fullName": "Set flipbook FPS",
+          "sentence": "Set _PARAM0_ flipbook FPS to _PARAM2_",
+          "description": "Change flipbook FPS.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "flipbook FPS"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFlipbookFPS(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFlipbookTotalFrames",
+          "fullName": "Set flipbook frame count",
+          "sentence": "Set _PARAM0_ flipbook frame count to _PARAM2_",
+          "description": "Change flipbook frame count.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "flipbook frame count"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFlipbookTotalFrames(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnableScroll",
+          "fullName": "Set UV scrolling",
+          "sentence": "Set _PARAM0_ UV scrolling to _PARAM2_",
+          "description": "Change UV scrolling.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "UV scrolling"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnableScroll(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnableFlipbook",
+          "fullName": "Set flipbook",
+          "sentence": "Set _PARAM0_ flipbook to _PARAM2_",
+          "description": "Change flipbook.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "flipbook"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnableFlipbook(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFlipbookLoop",
+          "fullName": "Set flipbook looping",
+          "sentence": "Set _PARAM0_ flipbook looping to _PARAM2_",
+          "description": "Change flipbook looping.",
+          "functionType": "Action",
+          "group": "Animation",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "flipbook looping"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFlipbookLoop(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PlayFlipbook",
+          "fullName": "Play flipbook",
+          "sentence": "Play _PARAM0_ flipbook",
+          "description": "Resume flipbook playback.",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__animatedMaterial3D.stateOf(b);\n    s.playing = true;\n    s.finished = false;\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PauseFlipbook",
+          "fullName": "Pause flipbook",
+          "sentence": "Pause _PARAM0_ flipbook",
+          "description": "Pause flipbook playback.",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) gdjs.__animatedMaterial3D.stateOf(b).playing = false;\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFrame",
+          "fullName": "Set flipbook frame",
+          "sentence": "Set _PARAM0_ frame to _PARAM2_",
+          "description": "Set current zero-based frame.",
+          "functionType": "Action",
+          "group": "Playback",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Frame",
+              "type": "expression",
+              "description": "Frame index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) {\n    var s = gdjs.__animatedMaterial3D.stateOf(b);\n    s.frame = Math.max(0, Math.floor(eventsFunctionContext.getArgument(\"Frame\")));\n    gdjs.__animatedMaterial3D.transform(s);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetVideoTexture",
+          "fullName": "Set video texture",
+          "sentence": "Set _PARAM0_ video texture to _PARAM2_",
+          "description": "Use a video URL as the albedo map.",
+          "functionType": "Action",
+          "group": "Video",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "URL",
+              "type": "string",
+              "description": "Video URL"
+            },
+            {
+              "name": "Loop",
+              "type": "yesorno",
+              "description": "Loop video"
+            },
+            {
+              "name": "Muted",
+              "type": "yesorno",
+              "description": "Mute video"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) gdjs.__animatedMaterial3D.setVideo(b, o[0], eventsFunctionContext.getArgument(\"URL\"), eventsFunctionContext.getArgument(\"Loop\"), eventsFunctionContext.getArgument(\"Muted\"));\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PlayVideo",
+          "fullName": "Play video texture",
+          "sentence": "Play _PARAM0_ video texture",
+          "description": "Resume the current video texture.",
+          "functionType": "Action",
+          "group": "Video",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) gdjs.__animatedMaterial3D.playVideo(b);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "PauseVideo",
+          "fullName": "Pause video texture",
+          "sentence": "Pause _PARAM0_ video texture",
+          "description": "Pause the current video texture.",
+          "functionType": "Action",
+          "group": "Video",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) gdjs.__animatedMaterial3D.pauseVideo(b);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsReady",
+          "fullName": "Animated material is ready",
+          "sentence": "_PARAM0_ animated material is ready",
+          "description": "Contributor is attached to Core.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__animatedMaterial3D.stateOf(b).state === \"Ready\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsFlipbookPlaying",
+          "fullName": "Flipbook is playing",
+          "sentence": "_PARAM0_ flipbook is playing",
+          "description": "Flipbook is advancing.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__animatedMaterial3D.stateOf(b).playing;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is attached to this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "CurrentFrame",
+          "fullName": "Current frame",
+          "sentence": "",
+          "description": "Current zero-based frame.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0;\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__animatedMaterial3D.stateOf(b).frame;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "Animated material state",
+          "sentence": "",
+          "description": "Ready, WaitingForCore, or Uninitialized.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__animatedMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__animatedMaterial3D.stateOf(b).state;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Which materials to drive.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setTargetMode) b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialIndex) b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialName) b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__animatedMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMeshName) b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__animatedMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active targeting mode.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"All materials\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getTargetMode) out = String(b._getTargetMode());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Target material index",
+          "sentence": "",
+          "description": "Target slot index.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialIndex) out = Number(b._getMaterialIndex());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Target material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialName) out = String(b._getMaterialName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Target mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialAnimated3D::AnimatedMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMeshName) out = String(b._getMeshName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

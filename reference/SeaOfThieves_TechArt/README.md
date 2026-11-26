@@ -13,7 +13,7 @@
 - [📄 Full Timecoded Transcript (TRANSCRIPT.md)](TRANSCRIPT.md)
 - [🔬 Academic Sources, Math & Shader Deep Dive (DEEP_DIVE_SOURCES.md)](DEEP_DIVE_SOURCES.md)
 - [🌊 Open-Source Ocean Recreations & Repositories (OPEN_SOURCE_OCEAN_RECREATIONS.md)](OPEN_SOURCE_OCEAN_RECREATIONS.md)
-- [🖼️ Frames Directory (201 Images)](frames/)
+- [🖼️ Frames Directory (201 Images)](frames)
 - [📋 Frames Index Data (frames_index.json)](frames_index.json)
 
 ---

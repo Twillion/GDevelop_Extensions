@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="disBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1f0a04"/>
+      <stop offset="70%" stop-color="#120401"/>
+      <stop offset="100%" stop-color="#050100"/>
+    </radialGradient>
+    <linearGradient id="disCore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3d4452"/>
+      <stop offset="50%" stop-color="#212631"/>
+      <stop offset="100%" stop-color="#13161c"/>
+    </linearGradient>
+    <linearGradient id="burnEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffcc00"/>
+      <stop offset="50%" stop-color="#ff5500"/>
+      <stop offset="100%" stop-color="#cc1100"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#disBg)"/>
+  <!-- Remaining solid surface -->
+  <path d="M14 14 L50 14 L50 28 C42 26 38 34 32 30 C26 26 22 38 14 42 Z" fill="url(#disCore)"/>
+  <!-- Burning dissolve edge -->
+  <path d="M14 42 C22 38 26 26 32 30 C38 34 42 26 50 28 L50 32 C42 30 38 38 32 34 C26 30 22 42 14 46 Z" fill="url(#burnEdge)"/>
+  <!-- Embers / Ash Particles -->
+  <circle cx="28" cy="46" r="1.5" fill="#ffcc00"/>
+  <circle cx="36" cy="42" r="2" fill="#ff7700"/>
+  <circle cx="44" cy="38" r="1.2" fill="#ffbb00"/>
+  <circle cx="22" cy="52" r="1.8" fill="#ff4400"/>
+  <circle cx="33" cy="54" r="1.2" fill="#ffaa00"/>
+  <circle cx="48" cy="48" r="1.5" fill="#ff3300"/>
+</svg>

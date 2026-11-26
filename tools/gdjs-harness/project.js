@@ -20,7 +20,7 @@ var HARNESS_CONFIG = (function () {
     y: num('y', 0),
     z: num('z', 0),
     // Which scenario module to run once the scene is up.
-    scenario: q.get('scenario') || 'ocean',
+    scenario: q.get('scenario') || 'lighting',
   };
 })();
 

@@ -32,16 +32,10 @@
 <div id="toolbar">
   <label for="scenarioSelect">Scenario:</label>
   <select id="scenarioSelect">
-    <option value="waveworks_presets">🌊 OceanWaveWorks3D (preset sweep + shader link)</option>
-    <option value="gerstner">🌊 WaterBody3D (Gerstner Octaves)</option>
-    <option value="buoyancy">🚤 Buoyancy3D (4-Probe Floating Boat)</option>
-    <option value="sph">🧪 PourableLiquid3D (SPH Droplets & Cauldron)</option>
     <option value="lighting">💡 AdvancedLighting3D (Clustered & GI)</option>
   <option value="shadows">shadows &mdash; AdvancedLighting3D shadow maps (PCF / VSM / owned backend)</option>
     <option value="postfx">🎬 CinematicPostFX3D (Bokeh & Bloom)</option>
     <option value="material">✨ Material3D (BRDF & Physical Shaders)</option>
-    <option value="shore">🏖️ WaterEdge3D (Shore Foam)</option>
-    <option value="deformable_ingot">🔨 DeformableIngot3D (Raycast Hammer & Remesh)</option>
   </select>
 
   <button id="reloadBtn" class="secondary">🔄 Reload</button>
@@ -91,8 +85,7 @@ document.getElementById('reloadBtn').addEventListener('click', function () {
     var text = Array.prototype.map.call(arguments, function (a) {
       return (a && a.stack) ? a.stack : (typeof a === 'object' ? JSON.stringify(a) : String(a));
     }).join(' ');
-    if (text.indexOf('[FluidAndWater3D]') === 0 ||
-        text.indexOf('[AdvancedLighting3D]') === 0 ||
+    if (text.indexOf('[AdvancedLighting3D]') === 0 ||
         text.indexOf('[CinematicPostFX3D]') === 0 ||
         text.indexOf('[Material3D]') === 0 ||
         level === 'warn' || level === 'error') {
@@ -115,12 +108,10 @@ window.addEventListener('error', function (e) {
      clustered lighting, probes and SDF/local shadows are all silently skipped and the scene
      renders unlit rather than erroring in any way a scenario would notice. -->
 <script src="/ext/MaterialMaster/ShaderChain.runtime.js"></script>
-<script src="/ext/FluidAndWater3D/FluidAndWater3D.runtime.js"></script>
 <script src="/ext/AdvancedLighting3D/AdvancedLighting3D.runtime.js"></script>
 <script src="/ext/CinematicPostFX3D/CinematicPostFX3D.runtime.js"></script>
-<script src="/ext/MaterialMaster/BRDFMaterial.runtime.js"></script>
-<script src="/ext/MaterialMaster/MaterialMaster.runtime.js"></script>
-<script src="/ext/DeformableIngot3D/DeformableIngot3D.runtime.js"></script>
+<script src="/ext/MaterialMaster/MaterialController3D.runtime.js"></script>
+<script src="/ext/MaterialMaster/MaterialCore3D.runtime.js"></script>
 
 <script>
 h2('Engine & Runtimes');
@@ -128,11 +119,9 @@ log('gdjs: ' + (typeof gdjs !== 'undefined') + '   PIXI: ' + (typeof PIXI !== 'u
     '   THREE: ' + (typeof THREE !== 'undefined' ? 'r' + THREE.REVISION : 'MISSING'),
     (typeof gdjs !== 'undefined' && typeof PIXI !== 'undefined' && typeof THREE !== 'undefined') ? 'ok' : 'bad');
 
-log('Runtimes: FluidAndWater3D=' + (!!gdjs.__fluidAndWater3D) +
-    '  AdvancedLighting=' + (!!gdjs.__advancedLighting3D) +
+log('Runtimes: AdvancedLighting=' + (!!gdjs.__advancedLighting3D) +
     '  CinematicPostFX=' + (!!gdjs.__cinematicPostFX3D) +
-    '  Material3D=' + (!!gdjs.__material3D) +
-    '  DeformableIngot3D=' + (!!gdjs.__deformableIngot3D), 'ok');
+    '  Material3D=' + (!!gdjs.__material3D), 'ok');
 
 var game, scene;
 try {
@@ -210,7 +199,7 @@ if (game) {
       });
 
       var s = document.createElement('script');
-      s.src = './scenarios/' + HARNESS_CONFIG.scenario + '.js?v=' + Date.now();
+      s.src = './scenarios' + HARNESS_CONFIG.scenario + '.js?v=' + Date.now();
       s.onerror = function () { log('scenario "' + HARNESS_CONFIG.scenario + '" not found', 'bad'); };
       document.body.appendChild(s);
     }, 120);

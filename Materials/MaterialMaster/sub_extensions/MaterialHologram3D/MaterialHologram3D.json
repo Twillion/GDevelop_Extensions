@@ -1,0 +1,890 @@
+{
+  "name": "MaterialHologram3D",
+  "fullName": "Material 3D: Hologram",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Sci-fi hologram with scanlines and glitch flicker on Material 3D Core.",
+  "description": "**Material 3D: Hologram** transforms meshes into luminous sci-fi holographic transmissions.\n\n### Features\n- **Animated Horizontal Scanlines:** Scrolling cathode-ray style scanlines.\n- **Glitch Flicker & Jitter:** Subtle transmission signal dropouts and flickering.\n- **Fresnel Edge Alpha:** Brighter silhouette rims with transparent interior.\n- **Zero-Recompile Animation:** Updates time, color, and alpha seamlessly without shader recompilation.\n- **ShaderChain Integration:** Injects at Band 870 at the final dithering and output stage.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaG9sb0dyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzAwODhmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDMzYWEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJob2xvR2xvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjEuNSIgcmVzdWx0PSJibHVyIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJibHVyIiBvcGVyYXRvcj0ib3ZlciIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjEyIiBmaWxsPSIjMDYwYzE4IiBzdHJva2U9IiMwZTJhNGEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gSG9sb2dyYXBoaWMgcHJvamVjdG9yIGJhc2UgLS0+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iNTIiIHJ4PSIxOCIgcnk9IjUiIGZpbGw9IiMwODE4MmIiIHN0cm9rZT0iIzAwZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNyIvPgogIDwhLS0gSG9sb2dyYXBoaWMgY29uZSBiZWFtIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMTgsNTIgNDYsNTIgNTAsMTYgMTQsMTYiIGZpbGw9InVybCgjaG9sb0dyYWQpIiBvcGFjaXR5PSIwLjI1Ii8+CiAgPCEtLSBQcm9qZWN0ZWQgc2NhbmxpbmVzIC0tPgogIDxsaW5lIHgxPSIxNiIgeTE9IjIwIiB4Mj0iNDgiIHkyPSIyMCIgc3Ryb2tlPSIjMDBmZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbHRlcj0idXJsKCNob2xvR2xvdykiLz4KICA8bGluZSB4MT0iMTgiIHkxPSIyOCIgeDI9IjQ2IiB5Mj0iMjgiIHN0cm9rZT0iIzAwZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDxsaW5lIHgxPSIyMCIgeTE9IjM2IiB4Mj0iNDQiIHkyPSIzNiIgc3Ryb2tlPSIjMDBmZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbHRlcj0idXJsKCNob2xvR2xvdykiLz4KICA8bGluZSB4MT0iMjIiIHkxPSI0NCIgeDI9IjQyIiB5Mj0iNDQiIHN0cm9rZT0iIzAwZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDwhLS0gR2xpdGNoIGFiZXJyYXRpb24gbGluZSAtLT4KICA8bGluZSB4MT0iMTIiIHkxPSIzMiIgeDI9IjUyIiB5Mj0iMzIiIHN0cm9rZT0iI2ZmMDBmZiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjgiLz4KPC9zdmc+Cg==",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaG9sb0dyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjUwJSIgc3RvcC1jb2xvcj0iIzAwODhmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMDMzYWEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJob2xvR2xvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjEuNSIgcmVzdWx0PSJibHVyIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJibHVyIiBvcGVyYXRvcj0ib3ZlciIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjEyIiBmaWxsPSIjMDYwYzE4IiBzdHJva2U9IiMwZTJhNGEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gSG9sb2dyYXBoaWMgcHJvamVjdG9yIGJhc2UgLS0+CiAgPGVsbGlwc2UgY3g9IjMyIiBjeT0iNTIiIHJ4PSIxOCIgcnk9IjUiIGZpbGw9IiMwODE4MmIiIHN0cm9rZT0iIzAwZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNyIvPgogIDwhLS0gSG9sb2dyYXBoaWMgY29uZSBiZWFtIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iMTgsNTIgNDYsNTIgNTAsMTYgMTQsMTYiIGZpbGw9InVybCgjaG9sb0dyYWQpIiBvcGFjaXR5PSIwLjI1Ii8+CiAgPCEtLSBQcm9qZWN0ZWQgc2NhbmxpbmVzIC0tPgogIDxsaW5lIHgxPSIxNiIgeTE9IjIwIiB4Mj0iNDgiIHkyPSIyMCIgc3Ryb2tlPSIjMDBmZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbHRlcj0idXJsKCNob2xvR2xvdykiLz4KICA8bGluZSB4MT0iMTgiIHkxPSIyOCIgeDI9IjQ2IiB5Mj0iMjgiIHN0cm9rZT0iIzAwZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDxsaW5lIHgxPSIyMCIgeTE9IjM2IiB4Mj0iNDQiIHkyPSIzNiIgc3Ryb2tlPSIjMDBmZmZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbHRlcj0idXJsKCNob2xvR2xvdykiLz4KICA8bGluZSB4MT0iMjIiIHkxPSI0NCIgeDI9IjQyIiB5Mj0iNDQiIHN0cm9rZT0iIzAwZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNiIvPgogIDwhLS0gR2xpdGNoIGFiZXJyYXRpb24gbGluZSAtLT4KICA8bGluZSB4MT0iMTIiIHkxPSIzMiIgeDI9IjUyIiB5Mj0iMzIiIHN0cm9rZT0iI2ZmMDBmZiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjgiLz4KPC9zdmc+Cg==",
+  "tags": [
+    "3D",
+    "material",
+    "hologram",
+    "scifi",
+    "scanlines",
+    "glitch",
+    "flicker",
+    "fresnel",
+    "shader"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// HologramMaterial3D.runtime.js — Sci-fi hologram transmission contributor for Material 3D Suite.\n// Provides scanlines, glitch flicker, tint, and Fresnel edge transparency via ShaderChain Band 870.\n\nif (typeof THREE !== 'undefined' && !gdjs.__hologramMaterial3D) {\n  gdjs.__hologramMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '0;255;200').split(';');\n      var r = clamp(finite(parts[0], 0), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 255), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 200), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:         b._getEnabled         ? !!b._getEnabled() : true,\n        color:           b._getColor           ? String(b._getColor()) : '0;255;200',\n        scanlineDensity: clamp(finite(b._getScanlineDensity ? b._getScanlineDensity() : 30.0, 30.0), 0.1, 200.0),\n        scanlineSpeed:   finite(b._getScanlineSpeed ? b._getScanlineSpeed() : 4.0, 4.0),\n        flickerRate:     clamp(finite(b._getFlickerRate ? b._getFlickerRate() : 8.0, 8.0), 0.0, 60.0),\n        fresnelAlpha:    b._getFresnelAlpha    ? !!b._getFresnelAlpha() : true,\n        fresnelPower:    clamp(finite(b._getFresnelPower ? b._getFresnelPower() : 2.0, 2.0), 0.1, 10.0),\n        baseAlpha:       clamp(finite(b._getBaseAlpha ? b._getBaseAlpha() : 0.65, 0.65), 0.0, 1.0),\n        targetMode:      b._getTargetMode      ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:   b._getMaterialIndex   ? Number(b._getMaterialIndex()) : 0,\n        materialName:    b._getMaterialName    ? String(b._getMaterialName()) : '',\n        meshName:        b._getMeshName        ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__hologramState) {\n        b.__hologramState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          time: 0.0\n        };\n      }\n      return b.__hologramState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 870 — Overrides) ────────────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dHologram;\n      if (!s || !s.uniforms) throw new Error('Hologram state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DHologramEnabled') < 0) {\n        var header = [\n          'uniform float uM3DHologramEnabled;',\n          'uniform vec3 uM3DHologramColor;',\n          'uniform float uM3DHologramScanDensity;',\n          'uniform float uM3DHologramScanSpeed;',\n          'uniform float uM3DHologramTime;',\n          'uniform float uM3DHologramFlickerRate;',\n          'uniform float uM3DHologramFresnel;',\n          'uniform float uM3DHologramFresnelPower;',\n          'uniform float uM3DHologramBaseAlpha;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DHologramEnabled > 0.5) {',\n        '  float _hlScan = sin(gl_FragCoord.y * uM3DHologramScanDensity - uM3DHologramTime * uM3DHologramScanSpeed) * 0.5 + 0.5;',\n        '  _hlScan = pow(_hlScan, 1.5);',\n        '  float _hlFlicker = (uM3DHologramFlickerRate > 0.0) ? (1.0 - fract(sin(floor(uM3DHologramTime * uM3DHologramFlickerRate) * 43.21) * 43758.54) * 0.25) : 1.0;',\n        '  vec3 _hlView = normalize(-vViewPosition);',\n        '  float _hlDot = clamp(abs(dot(normal, _hlView)), 0.0, 1.0);',\n        '  float _hlFresnel = (uM3DHologramFresnel > 0.5) ? pow(1.0 - _hlDot, uM3DHologramFresnelPower) : 0.0;',\n        '  vec3 _hlFinalColor = uM3DHologramColor * (_hlScan * 0.6 + 0.4 + _hlFresnel * 0.8);',\n        '  gl_FragColor.rgb = _hlFinalColor * _hlFlicker;',\n        '  gl_FragColor.a = clamp(uM3DHologramBaseAlpha * (_hlScan * 0.5 + 0.5 + _hlFresnel * 0.8), 0.0, 1.0);',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + body\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'hologram',\n        chunk: 'dithering_fragment',\n        order: 870,\n        isActive: function (m) {\n          return !!(m && m.__m3dHologram && m.__m3dHologram.enabled);\n        },\n        key: function (m) {\n          return m.__m3dHologram && m.__m3dHologram.enabled ? 'hologram-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.color);\n      return {\n        uM3DHologramEnabled:      { value: params.enabled ? 1.0 : 0.0 },\n        uM3DHologramColor:        { value: col },\n        uM3DHologramScanDensity:  { value: params.scanlineDensity },\n        uM3DHologramScanSpeed:    { value: params.scanlineSpeed },\n        uM3DHologramTime:         { value: 0.0 },\n        uM3DHologramFlickerRate:  { value: params.flickerRate },\n        uM3DHologramFresnel:      { value: params.fresnelAlpha ? 1.0 : 0.0 },\n        uM3DHologramFresnelPower: { value: params.fresnelPower },\n        uM3DHologramBaseAlpha:    { value: params.baseAlpha }\n      };\n    }\n\n    function syncUniforms(u, params, time) {\n      u.uM3DHologramEnabled.value = params.enabled ? 1.0 : 0.0;\n      parseColor(params.color, u.uM3DHologramColor.value);\n      u.uM3DHologramScanDensity.value = params.scanlineDensity;\n      u.uM3DHologramScanSpeed.value = params.scanlineSpeed;\n      u.uM3DHologramTime.value = time;\n      u.uM3DHologramFlickerRate.value = params.flickerRate;\n      u.uM3DHologramFresnel.value = params.fresnelAlpha ? 1.0 : 0.0;\n      u.uM3DHologramFresnelPower.value = params.fresnelPower;\n      u.uM3DHologramBaseAlpha.value = params.baseAlpha;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dHologram;\n      if (!mat.__m3dHologram) {\n        mat.__m3dHologramOrig = {\n          transparent: mat.transparent,\n          depthWrite: mat.depthWrite,\n          side: mat.side\n        };\n        mat.__m3dHologram = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dHologram.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dHologram.uniforms, s.params, s.time);\n      }\n\n      if (s.params.enabled) {\n        mat.transparent = true;\n        mat.depthWrite = false;\n        mat.side = THREE.DoubleSide;\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dHologramOrig) {\n        mat.transparent = mat.__m3dHologramOrig.transparent;\n        mat.depthWrite = mat.__m3dHologramOrig.depthWrite;\n        mat.side = mat.__m3dHologramOrig.side;\n        delete mat.__m3dHologramOrig;\n      }\n      if (mat.__m3dHologram) {\n        mat.__m3dHologram.enabled = false;\n        if (mat.__m3dHologram.uniforms) {\n          mat.__m3dHologram.uniforms.uM3DHologramEnabled.value = 0.0;\n        }\n        delete mat.__m3dHologram;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'hologram',\n          order: 870,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var delta = typeof dt === 'number' && !isNaN(dt) ? dt : 0.016666;\n      s.time += delta;\n\n      var p = s.params;\n      var t = s.time;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dHologram && mat.__m3dHologram.uniforms) {\n          syncUniforms(mat.__m3dHologram.uniforms, p, t);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "HologramMaterial3D",
+      "fullName": "Material 3D: Hologram",
+      "description": "Converts standard materials into animated sci-fi holograms with scanlines, glitch flicker, tint, and Fresnel edge transparency.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable hologram effect.",
+          "value": "true",
+          "group": "Hologram"
+        },
+        {
+          "name": "Color",
+          "type": "Color",
+          "label": "Hologram color",
+          "description": "Glow color of the holographic transmission (default cyan: 0;255;200).",
+          "value": "0;255;200",
+          "group": "Hologram"
+        },
+        {
+          "name": "ScanlineDensity",
+          "type": "Number",
+          "label": "Scanline density",
+          "description": "Frequency of horizontal scanline bands across the screen.",
+          "value": "30.0",
+          "group": "Hologram"
+        },
+        {
+          "name": "ScanlineSpeed",
+          "type": "Number",
+          "label": "Scanline speed",
+          "description": "Vertical scroll rate of scanline bands.",
+          "value": "4.0",
+          "group": "Hologram"
+        },
+        {
+          "name": "FlickerRate",
+          "type": "Number",
+          "label": "Flicker rate",
+          "description": "Frequency of transmission glitch flickering (0 to disable flicker).",
+          "value": "8.0",
+          "group": "Hologram"
+        },
+        {
+          "name": "FresnelAlpha",
+          "type": "Boolean",
+          "label": "Fresnel edge alpha",
+          "description": "Enhance silhouette edge visibility using Fresnel falloff.",
+          "value": "true",
+          "group": "Hologram"
+        },
+        {
+          "name": "FresnelPower",
+          "type": "Number",
+          "label": "Fresnel power",
+          "description": "Sharpness of the Fresnel silhouette edge falloff.",
+          "value": "2.0",
+          "group": "Hologram"
+        },
+        {
+          "name": "BaseAlpha",
+          "type": "Number",
+          "label": "Base alpha",
+          "description": "Overall opacity of the hologram from 0.0 (completely clear) to 1.0 (opaque).",
+          "value": "0.65",
+          "group": "Hologram"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object to apply to.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material slot index",
+          "description": "Used when Target mode is \"Material index\". 0 is first slot.",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Used when Target mode is \"Material name\". Matches authored .glb material name.",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Used when Target mode is \"Mesh name\". Matches authored .glb mesh node name.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// HologramMaterial3D.runtime.js — Sci-fi hologram transmission contributor for Material 3D Suite.\n// Provides scanlines, glitch flicker, tint, and Fresnel edge transparency via ShaderChain Band 870.\n\nif (typeof THREE !== 'undefined' && !gdjs.__hologramMaterial3D) {\n  gdjs.__hologramMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '0;255;200').split(';');\n      var r = clamp(finite(parts[0], 0), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 255), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 200), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:         b._getEnabled         ? !!b._getEnabled() : true,\n        color:           b._getColor           ? String(b._getColor()) : '0;255;200',\n        scanlineDensity: clamp(finite(b._getScanlineDensity ? b._getScanlineDensity() : 30.0, 30.0), 0.1, 200.0),\n        scanlineSpeed:   finite(b._getScanlineSpeed ? b._getScanlineSpeed() : 4.0, 4.0),\n        flickerRate:     clamp(finite(b._getFlickerRate ? b._getFlickerRate() : 8.0, 8.0), 0.0, 60.0),\n        fresnelAlpha:    b._getFresnelAlpha    ? !!b._getFresnelAlpha() : true,\n        fresnelPower:    clamp(finite(b._getFresnelPower ? b._getFresnelPower() : 2.0, 2.0), 0.1, 10.0),\n        baseAlpha:       clamp(finite(b._getBaseAlpha ? b._getBaseAlpha() : 0.65, 0.65), 0.0, 1.0),\n        targetMode:      b._getTargetMode      ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:   b._getMaterialIndex   ? Number(b._getMaterialIndex()) : 0,\n        materialName:    b._getMaterialName    ? String(b._getMaterialName()) : '',\n        meshName:        b._getMeshName        ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__hologramState) {\n        b.__hologramState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set(),\n          time: 0.0\n        };\n      }\n      return b.__hologramState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 870 — Overrides) ────────────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dHologram;\n      if (!s || !s.uniforms) throw new Error('Hologram state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DHologramEnabled') < 0) {\n        var header = [\n          'uniform float uM3DHologramEnabled;',\n          'uniform vec3 uM3DHologramColor;',\n          'uniform float uM3DHologramScanDensity;',\n          'uniform float uM3DHologramScanSpeed;',\n          'uniform float uM3DHologramTime;',\n          'uniform float uM3DHologramFlickerRate;',\n          'uniform float uM3DHologramFresnel;',\n          'uniform float uM3DHologramFresnelPower;',\n          'uniform float uM3DHologramBaseAlpha;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DHologramEnabled > 0.5) {',\n        '  float _hlScan = sin(gl_FragCoord.y * uM3DHologramScanDensity - uM3DHologramTime * uM3DHologramScanSpeed) * 0.5 + 0.5;',\n        '  _hlScan = pow(_hlScan, 1.5);',\n        '  float _hlFlicker = (uM3DHologramFlickerRate > 0.0) ? (1.0 - fract(sin(floor(uM3DHologramTime * uM3DHologramFlickerRate) * 43.21) * 43758.54) * 0.25) : 1.0;',\n        '  vec3 _hlView = normalize(-vViewPosition);',\n        '  float _hlDot = clamp(abs(dot(normal, _hlView)), 0.0, 1.0);',\n        '  float _hlFresnel = (uM3DHologramFresnel > 0.5) ? pow(1.0 - _hlDot, uM3DHologramFresnelPower) : 0.0;',\n        '  vec3 _hlFinalColor = uM3DHologramColor * (_hlScan * 0.6 + 0.4 + _hlFresnel * 0.8);',\n        '  gl_FragColor.rgb = _hlFinalColor * _hlFlicker;',\n        '  gl_FragColor.a = clamp(uM3DHologramBaseAlpha * (_hlScan * 0.5 + 0.5 + _hlFresnel * 0.8), 0.0, 1.0);',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + body\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'hologram',\n        chunk: 'dithering_fragment',\n        order: 870,\n        isActive: function (m) {\n          return !!(m && m.__m3dHologram && m.__m3dHologram.enabled);\n        },\n        key: function (m) {\n          return m.__m3dHologram && m.__m3dHologram.enabled ? 'hologram-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.color);\n      return {\n        uM3DHologramEnabled:      { value: params.enabled ? 1.0 : 0.0 },\n        uM3DHologramColor:        { value: col },\n        uM3DHologramScanDensity:  { value: params.scanlineDensity },\n        uM3DHologramScanSpeed:    { value: params.scanlineSpeed },\n        uM3DHologramTime:         { value: 0.0 },\n        uM3DHologramFlickerRate:  { value: params.flickerRate },\n        uM3DHologramFresnel:      { value: params.fresnelAlpha ? 1.0 : 0.0 },\n        uM3DHologramFresnelPower: { value: params.fresnelPower },\n        uM3DHologramBaseAlpha:    { value: params.baseAlpha }\n      };\n    }\n\n    function syncUniforms(u, params, time) {\n      u.uM3DHologramEnabled.value = params.enabled ? 1.0 : 0.0;\n      parseColor(params.color, u.uM3DHologramColor.value);\n      u.uM3DHologramScanDensity.value = params.scanlineDensity;\n      u.uM3DHologramScanSpeed.value = params.scanlineSpeed;\n      u.uM3DHologramTime.value = time;\n      u.uM3DHologramFlickerRate.value = params.flickerRate;\n      u.uM3DHologramFresnel.value = params.fresnelAlpha ? 1.0 : 0.0;\n      u.uM3DHologramFresnelPower.value = params.fresnelPower;\n      u.uM3DHologramBaseAlpha.value = params.baseAlpha;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dHologram;\n      if (!mat.__m3dHologram) {\n        mat.__m3dHologramOrig = {\n          transparent: mat.transparent,\n          depthWrite: mat.depthWrite,\n          side: mat.side\n        };\n        mat.__m3dHologram = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dHologram.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dHologram.uniforms, s.params, s.time);\n      }\n\n      if (s.params.enabled) {\n        mat.transparent = true;\n        mat.depthWrite = false;\n        mat.side = THREE.DoubleSide;\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dHologramOrig) {\n        mat.transparent = mat.__m3dHologramOrig.transparent;\n        mat.depthWrite = mat.__m3dHologramOrig.depthWrite;\n        mat.side = mat.__m3dHologramOrig.side;\n        delete mat.__m3dHologramOrig;\n      }\n      if (mat.__m3dHologram) {\n        mat.__m3dHologram.enabled = false;\n        if (mat.__m3dHologram.uniforms) {\n          mat.__m3dHologram.uniforms.uM3DHologramEnabled.value = 0.0;\n        }\n        delete mat.__m3dHologram;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'hologram',\n          order: 870,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var delta = typeof dt === 'number' && !isNaN(dt) ? dt : 0.016666;\n      s.time += delta;\n\n      var p = s.params;\n      var t = s.time;\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dHologram && mat.__m3dHologram.uniforms) {\n          syncUniforms(mat.__m3dHologram.uniforms, p, t);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__hologramMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__hologramMaterial3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__hologramMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__hologramMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set hologram enabled",
+          "sentence": "Set _PARAM0_ hologram enabled to _PARAM2_",
+          "description": "Change hologram enabled.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "hologram enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetColor",
+          "fullName": "Set hologram color",
+          "sentence": "Set _PARAM0_ hologram color to _PARAM2_",
+          "description": "Change hologram color.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "hologram color"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScanlineDensity",
+          "fullName": "Set scanline density",
+          "sentence": "Set _PARAM0_ scanline density to _PARAM2_",
+          "description": "Change scanline density.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scanline density"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScanlineDensity(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScanlineSpeed",
+          "fullName": "Set scanline speed",
+          "sentence": "Set _PARAM0_ scanline speed to _PARAM2_",
+          "description": "Change scanline speed.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scanline speed"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScanlineSpeed(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFlickerRate",
+          "fullName": "Set flicker rate",
+          "sentence": "Set _PARAM0_ flicker rate to _PARAM2_",
+          "description": "Change flicker rate.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "flicker rate"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFlickerRate(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFresnelAlpha",
+          "fullName": "Set Fresnel edge alpha",
+          "sentence": "Set _PARAM0_ Fresnel edge alpha to _PARAM2_",
+          "description": "Change Fresnel edge alpha.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "Fresnel edge alpha"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFresnelAlpha(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetFresnelPower",
+          "fullName": "Set Fresnel power",
+          "sentence": "Set _PARAM0_ Fresnel power to _PARAM2_",
+          "description": "Change Fresnel power.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Fresnel power"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setFresnelPower(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetBaseAlpha",
+          "fullName": "Set base alpha",
+          "sentence": "Set _PARAM0_ base alpha to _PARAM2_",
+          "description": "Change base alpha.",
+          "functionType": "Action",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "base alpha"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setBaseAlpha(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Change target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Change material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Change material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Change mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__hologramMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__hologramMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ hologram is enabled",
+          "description": "True if hologram effect is enabled on this object.",
+          "functionType": "Condition",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ScanlineDensity",
+          "fullName": "Scanline density",
+          "sentence": "",
+          "description": "Current horizontal scanline frequency.",
+          "functionType": "Expression",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 30.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getScanlineDensity) r = Number(b._getScanlineDensity());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ScanlineSpeed",
+          "fullName": "Scanline speed",
+          "sentence": "",
+          "description": "Current scanline vertical scrolling speed.",
+          "functionType": "Expression",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 4.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getScanlineSpeed) r = Number(b._getScanlineSpeed());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "FlickerRate",
+          "fullName": "Flicker rate",
+          "sentence": "",
+          "description": "Frequency of glitch flickering.",
+          "functionType": "Expression",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 8.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getFlickerRate) r = Number(b._getFlickerRate());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "FresnelPower",
+          "fullName": "Fresnel power",
+          "sentence": "",
+          "description": "Current Fresnel silhouette sharpness.",
+          "functionType": "Expression",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 2.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getFresnelPower) r = Number(b._getFresnelPower());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "BaseAlpha",
+          "fullName": "Base alpha",
+          "sentence": "",
+          "description": "Overall transparency of the hologram (0 to 1).",
+          "functionType": "Expression",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.65;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getBaseAlpha) r = Number(b._getBaseAlpha());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Color",
+          "fullName": "Hologram color",
+          "sentence": "",
+          "description": "Current tint color of the hologram projection (R;G;B).",
+          "functionType": "StringExpression",
+          "group": "Hologram",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"0;255;200\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getColor) r = String(b._getColor());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of the hologram contributor.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialHologram3D::HologramMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__hologramMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__hologramMaterial3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

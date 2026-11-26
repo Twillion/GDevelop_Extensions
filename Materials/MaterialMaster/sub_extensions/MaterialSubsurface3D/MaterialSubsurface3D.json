@@ -1,0 +1,706 @@
+{
+  "name": "MaterialSubsurface3D",
+  "fullName": "Material 3D: Subsurface Scattering",
+  "version": "1.0.0",
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "shortDescription": "Translucent subsurface scattering approximation on Material 3D Core.",
+  "description": "**Material 3D: Subsurface Scattering** approximates translucent internal light transport for organic surfaces.\n\n### Features\n- **Wrapped Diffuse Lighting:** Softens harsh shadow terminators on curved organic surfaces.\n- **Backlight Transmission:** Simulates strong light passing through thin ears, membranes, and leaves.\n- **Zero-Recompile Animation:** Adjust scattering color, wrap, and strength smoothly in real-time.\n- **ShaderChain Integration:** Injects at Band 650 alongside lighting add-ons.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic3NzR2xvdyIgY3g9IjY1JSIgY3k9IjM1JSIgcj0iNjUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjMwJSIgc3RvcC1jb2xvcj0iI2ZmOTk0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjcwJSIgc3RvcC1jb2xvcj0iI2NjMjIwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzA1MDAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzc3NCbHVyIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMiIgcmVzdWx0PSJibHVyIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJibHVyIiBvcGVyYXRvcj0ib3ZlciIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjEyIiBmaWxsPSIjMTIwYzBjIiBzdHJva2U9IiMyZTFhMWEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gVHJhbnNsdWNlbnQgb3JnYW5pYyBtZW1icmFuZSBzaGFwZSAtLT4KICA8cGF0aCBkPSJNIDIwIDQ4IEMgMTQgMzYgMTggMjAgMzAgMTQgQyA0MiA4IDUwIDE4IDQ4IDMyIEMgNDYgNDQgMzIgNTIgMjAgNDggWiIgZmlsbD0idXJsKCNzc3NHbG93KSIgZmlsdGVyPSJ1cmwoI3Nzc0JsdXIpIi8+CiAgPCEtLSBJbnRlcm5hbCB2ZWluIC8gc2NhdHRlcmluZyBmaWxhbWVudCAtLT4KICA8cGF0aCBkPSJNIDI4IDQyIFEgMzIgMzAgMzggMjQgUSA0MiAyMCA0NCAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmYzMzAwIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC42Ii8+CiAgPHBhdGggZD0iTSAzNCAzMiBRIDM4IDI4IDQyIDI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU1MDAiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0ic3NzR2xvdyIgY3g9IjY1JSIgY3k9IjM1JSIgcj0iNjUlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjMwJSIgc3RvcC1jb2xvcj0iI2ZmOTk0NCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjcwJSIgc3RvcC1jb2xvcj0iI2NjMjIwMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMzMzA1MDAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzc3NCbHVyIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMiIgcmVzdWx0PSJibHVyIi8+CiAgICAgIDxmZUNvbXBvc2l0ZSBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJibHVyIiBvcGVyYXRvcj0ib3ZlciIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI1NiIgaGVpZ2h0PSI1NiIgcng9IjEyIiBmaWxsPSIjMTIwYzBjIiBzdHJva2U9IiMyZTFhMWEiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0gVHJhbnNsdWNlbnQgb3JnYW5pYyBtZW1icmFuZSBzaGFwZSAtLT4KICA8cGF0aCBkPSJNIDIwIDQ4IEMgMTQgMzYgMTggMjAgMzAgMTQgQyA0MiA4IDUwIDE4IDQ4IDMyIEMgNDYgNDQgMzIgNTIgMjAgNDggWiIgZmlsbD0idXJsKCNzc3NHbG93KSIgZmlsdGVyPSJ1cmwoI3Nzc0JsdXIpIi8+CiAgPCEtLSBJbnRlcm5hbCB2ZWluIC8gc2NhdHRlcmluZyBmaWxhbWVudCAtLT4KICA8cGF0aCBkPSJNIDI4IDQyIFEgMzIgMzAgMzggMjQgUSA0MiAyMCA0NCAxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmYzMzAwIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC42Ii8+CiAgPHBhdGggZD0iTSAzNCAzMiBRIDM4IDI4IDQyIDI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjU1MDAiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIwLjUiLz4KPC9zdmc+Cg==",
+  "tags": [
+    "3D",
+    "material",
+    "subsurface",
+    "sss",
+    "skin",
+    "translucent",
+    "wax",
+    "foliage",
+    "shader"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// SubsurfaceMaterial3D.runtime.js — Translucency & subsurface scattering contributor for Material 3D Suite.\n// Simulates wrapped diffuse transmission through skin, wax, jade, and foliage via ShaderChain Band 650.\n\nif (typeof THREE !== 'undefined' && !gdjs.__subsurfaceMaterial3D) {\n  gdjs.__subsurfaceMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '255;80;40').split(';');\n      var r = clamp(finite(parts[0], 255), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 80), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 40), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:            b._getEnabled            ? !!b._getEnabled() : true,\n        subsurfaceColor:    b._getSubsurfaceColor    ? String(b._getSubsurfaceColor()) : '255;80;40',\n        scatteringStrength: clamp(finite(b._getScatteringStrength ? b._getScatteringStrength() : 0.7, 0.7), 0.0, 5.0),\n        wrapFactor:         clamp(finite(b._getWrapFactor ? b._getWrapFactor() : 0.4, 0.4), 0.0, 1.0),\n        transmissionPower:  clamp(finite(b._getTransmissionPower ? b._getTransmissionPower() : 2.0, 2.0), 0.1, 10.0),\n        targetMode:         b._getTargetMode         ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:      b._getMaterialIndex      ? Number(b._getMaterialIndex()) : 0,\n        materialName:       b._getMaterialName       ? String(b._getMaterialName()) : '',\n        meshName:           b._getMeshName           ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__subsurfaceState) {\n        b.__subsurfaceState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return b.__subsurfaceState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 650 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dSubsurface;\n      if (!s || !s.uniforms) throw new Error('Subsurface state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DSubsurfaceStrength') < 0) {\n        var header = [\n          'uniform vec3 uM3DSubsurfaceColor;',\n          'uniform float uM3DSubsurfaceStrength;',\n          'uniform float uM3DSubsurfaceWrap;',\n          'uniform float uM3DSubsurfacePower;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DSubsurfaceStrength > 0.0) {',\n        '  vec3 _sssView = normalize(-vViewPosition);',\n        '  float _sssScatter = pow(clamp(dot(_sssView, -normal) + uM3DSubsurfaceWrap, 0.0, 1.0) / (1.0 + uM3DSubsurfaceWrap), uM3DSubsurfacePower);',\n        '  vec3 _sssRadiance = uM3DSubsurfaceColor * (_sssScatter * uM3DSubsurfaceStrength);',\n        '  reflectedLight.directDiffuse += _sssRadiance;',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <lights_fragment_end>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <lights_fragment_end>',\n          '#include <lights_fragment_end>\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('#include <emissivemap_fragment>') >= 0) {\n        var emBody = body.replace('reflectedLight.directDiffuse +=', 'totalEmissiveRadiance +=');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <emissivemap_fragment>',\n          '#include <emissivemap_fragment>\\n' + emBody\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var ditherBody = body.replace('reflectedLight.directDiffuse +=', 'gl_FragColor.rgb +=');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + ditherBody\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'subsurface',\n        chunk: 'lights_fragment_end',\n        order: 650,\n        isActive: function (m) {\n          return !!(m && m.__m3dSubsurface && m.__m3dSubsurface.enabled &&\n                    m.__m3dSubsurface.uniforms && m.__m3dSubsurface.uniforms.uM3DSubsurfaceStrength.value > 0);\n        },\n        key: function (m) {\n          return m.__m3dSubsurface && m.__m3dSubsurface.enabled ? 'subsurface-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.subsurfaceColor);\n      return {\n        uM3DSubsurfaceColor:    { value: col },\n        uM3DSubsurfaceStrength: { value: params.enabled ? params.scatteringStrength : 0.0 },\n        uM3DSubsurfaceWrap:     { value: params.wrapFactor },\n        uM3DSubsurfacePower:    { value: params.transmissionPower }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      parseColor(params.subsurfaceColor, u.uM3DSubsurfaceColor.value);\n      u.uM3DSubsurfaceStrength.value = params.enabled ? params.scatteringStrength : 0.0;\n      u.uM3DSubsurfaceWrap.value = params.wrapFactor;\n      u.uM3DSubsurfacePower.value = params.transmissionPower;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dSubsurface;\n      if (!mat.__m3dSubsurface) {\n        mat.__m3dSubsurface = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dSubsurface.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dSubsurface.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dSubsurface) {\n        mat.__m3dSubsurface.enabled = false;\n        if (mat.__m3dSubsurface.uniforms) {\n          mat.__m3dSubsurface.uniforms.uM3DSubsurfaceStrength.value = 0.0;\n        }\n        delete mat.__m3dSubsurface;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'subsurface',\n          order: 650,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dSubsurface && mat.__m3dSubsurface.uniforms) {\n          syncUniforms(mat.__m3dSubsurface.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "SubsurfaceMaterial3D",
+      "fullName": "Material 3D: Subsurface Scattering",
+      "description": "Simulates translucent backlight transmission and wrapped diffuse lighting for skin, wax, jade, foliage, and organic horror creatures.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Enabled",
+          "type": "Boolean",
+          "label": "Enabled",
+          "description": "Enable or disable subsurface scattering approximation.",
+          "value": "true",
+          "group": "Subsurface"
+        },
+        {
+          "name": "SubsurfaceColor",
+          "type": "Color",
+          "label": "Subsurface color",
+          "description": "Internal scatter color (default amber flesh: 255;80;40).",
+          "value": "255;80;40",
+          "group": "Subsurface"
+        },
+        {
+          "name": "ScatteringStrength",
+          "type": "Number",
+          "label": "Scattering strength",
+          "description": "Intensity multiplier of internal light scatter (0 to 5).",
+          "value": "0.7",
+          "group": "Subsurface"
+        },
+        {
+          "name": "WrapFactor",
+          "type": "Number",
+          "label": "Wrap factor",
+          "description": "Diffuse lighting wrap around shadow terminators (0.0 = hard shadow, 0.5 = soft wrap).",
+          "value": "0.4",
+          "group": "Subsurface"
+        },
+        {
+          "name": "TransmissionPower",
+          "type": "Number",
+          "label": "Transmission power",
+          "description": "Sharpness of backlight transmission through thin silhouettes (higher = sharper).",
+          "value": "2.0",
+          "group": "Subsurface"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object to apply to.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material slot index",
+          "description": "Used when Target mode is \"Material index\". 0 is first slot.",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Used when Target mode is \"Material name\". Matches authored .glb material name.",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Used when Target mode is \"Mesh name\". Matches authored .glb mesh node name.",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// SubsurfaceMaterial3D.runtime.js — Translucency & subsurface scattering contributor for Material 3D Suite.\n// Simulates wrapped diffuse transmission through skin, wax, jade, and foliage via ShaderChain Band 650.\n\nif (typeof THREE !== 'undefined' && !gdjs.__subsurfaceMaterial3D) {\n  gdjs.__subsurfaceMaterial3D = (function () {\n    // ── Helpers ──────────────────────────────────────────────────────────\n    function finite(v, d) {\n      var n = Number(v);\n      return Number.isFinite(n) ? n : d;\n    }\n    function clamp(v, min, max) {\n      return Math.max(min, Math.min(max, v));\n    }\n    function rootOf(o) {\n      if (!o || typeof o.get3DRendererObject !== 'function') return null;\n      try { return o.get3DRendererObject() || null; } catch (e) { return null; }\n    }\n    function parseColor(str, target) {\n      var parts = String(str || '255;80;40').split(';');\n      var r = clamp(finite(parts[0], 255), 0, 255) / 255;\n      var g = clamp(finite(parts[1], 80), 0, 255) / 255;\n      var b = clamp(finite(parts[2], 40), 0, 255) / 255;\n      if (target) {\n        target.setRGB(r, g, b);\n        return target;\n      }\n      return new THREE.Color(r, g, b);\n    }\n\n    // ── Parameter reading ───────────────────────────────────────────────\n    function read(b) {\n      return {\n        enabled:            b._getEnabled            ? !!b._getEnabled() : true,\n        subsurfaceColor:    b._getSubsurfaceColor    ? String(b._getSubsurfaceColor()) : '255;80;40',\n        scatteringStrength: clamp(finite(b._getScatteringStrength ? b._getScatteringStrength() : 0.7, 0.7), 0.0, 5.0),\n        wrapFactor:         clamp(finite(b._getWrapFactor ? b._getWrapFactor() : 0.4, 0.4), 0.0, 1.0),\n        transmissionPower:  clamp(finite(b._getTransmissionPower ? b._getTransmissionPower() : 2.0, 2.0), 0.1, 10.0),\n        targetMode:         b._getTargetMode         ? String(b._getTargetMode()) : 'All materials',\n        materialIndex:      b._getMaterialIndex      ? Number(b._getMaterialIndex()) : 0,\n        materialName:       b._getMaterialName       ? String(b._getMaterialName()) : '',\n        meshName:           b._getMeshName           ? String(b._getMeshName()) : ''\n      };\n    }\n\n    // ── Per-behavior state bag ──────────────────────────────────────────\n    function stateOf(b) {\n      if (!b.__subsurfaceState) {\n        b.__subsurfaceState = {\n          params: null,\n          contributor: null,\n          root: null,\n          state: 'Uninitialized',\n          error: '',\n          appliedGeneration: -1,\n          materials: new Set()\n        };\n      }\n      return b.__subsurfaceState;\n    }\n\n    function matchesTarget(p, mat, ctx) {\n      if (!p) return true;\n      var m = p.targetMode || 'All materials';\n      if (m === 'All materials') return true;\n      if (m === 'First material') return ctx && ctx.slot !== undefined ? ctx.slot === 0 : true;\n      if (m === 'Material index') {\n        var idx = Number(p.materialIndex || 0);\n        return ctx && ctx.slot !== undefined ? ctx.slot === idx : true;\n      }\n      if (m === 'Material name') {\n        var n = String(p.materialName || '');\n        return mat && mat.name === n;\n      }\n      if (m === 'Mesh name') {\n        var mn = String(p.meshName || '');\n        return ctx && ctx.mesh && ctx.mesh.name === mn;\n      }\n      return true;\n    }\n\n    function hasCore(o, root) {\n      if (root && root.__m3dHasCore) return true;\n      if (o && typeof o.hasBehavior === 'function') {\n        return o.hasBehavior('MaterialCore3D') || o.hasBehavior('MaterialMaster');\n      }\n      return false;\n    }\n\n    // ── ShaderChain Registration (Band 650 — Lighting Add-ons) ─────────\n    function injectShader(shader, mat) {\n      var s = mat.__m3dSubsurface;\n      if (!s || !s.uniforms) throw new Error('Subsurface state missing on material');\n      Object.assign(shader.uniforms, s.uniforms);\n\n      if (shader.fragmentShader.indexOf('uM3DSubsurfaceStrength') < 0) {\n        var header = [\n          'uniform vec3 uM3DSubsurfaceColor;',\n          'uniform float uM3DSubsurfaceStrength;',\n          'uniform float uM3DSubsurfaceWrap;',\n          'uniform float uM3DSubsurfacePower;'\n        ].join('\\n') + '\\n';\n        shader.fragmentShader = header + shader.fragmentShader;\n      }\n\n      var body = [\n        'if (uM3DSubsurfaceStrength > 0.0) {',\n        '  vec3 _sssView = normalize(-vViewPosition);',\n        '  float _sssScatter = pow(clamp(dot(_sssView, -normal) + uM3DSubsurfaceWrap, 0.0, 1.0) / (1.0 + uM3DSubsurfaceWrap), uM3DSubsurfacePower);',\n        '  vec3 _sssRadiance = uM3DSubsurfaceColor * (_sssScatter * uM3DSubsurfaceStrength);',\n        '  reflectedLight.directDiffuse += _sssRadiance;',\n        '}'\n      ].join('\\n');\n\n      if (shader.fragmentShader.indexOf('#include <lights_fragment_end>') >= 0) {\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <lights_fragment_end>',\n          '#include <lights_fragment_end>\\n' + body\n        );\n      } else if (shader.fragmentShader.indexOf('#include <emissivemap_fragment>') >= 0) {\n        var emBody = body.replace('reflectedLight.directDiffuse +=', 'totalEmissiveRadiance +=');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <emissivemap_fragment>',\n          '#include <emissivemap_fragment>\\n' + emBody\n        );\n      } else if (shader.fragmentShader.indexOf('#include <dithering_fragment>') >= 0) {\n        var ditherBody = body.replace('reflectedLight.directDiffuse +=', 'gl_FragColor.rgb +=');\n        shader.fragmentShader = shader.fragmentShader.replace(\n          '#include <dithering_fragment>',\n          '#include <dithering_fragment>\\n' + ditherBody\n        );\n      }\n    }\n\n    if (gdjs.__m3dShaderChain) {\n      gdjs.__m3dShaderChain.register({\n        id: 'subsurface',\n        chunk: 'lights_fragment_end',\n        order: 650,\n        isActive: function (m) {\n          return !!(m && m.__m3dSubsurface && m.__m3dSubsurface.enabled &&\n                    m.__m3dSubsurface.uniforms && m.__m3dSubsurface.uniforms.uM3DSubsurfaceStrength.value > 0);\n        },\n        key: function (m) {\n          return m.__m3dSubsurface && m.__m3dSubsurface.enabled ? 'subsurface-v1' : 'off';\n        },\n        inject: injectShader\n      });\n    }\n\n    function makeUniforms(params) {\n      var col = parseColor(params.subsurfaceColor);\n      return {\n        uM3DSubsurfaceColor:    { value: col },\n        uM3DSubsurfaceStrength: { value: params.enabled ? params.scatteringStrength : 0.0 },\n        uM3DSubsurfaceWrap:     { value: params.wrapFactor },\n        uM3DSubsurfacePower:    { value: params.transmissionPower }\n      };\n    }\n\n    function syncUniforms(u, params) {\n      parseColor(params.subsurfaceColor, u.uM3DSubsurfaceColor.value);\n      u.uM3DSubsurfaceStrength.value = params.enabled ? params.scatteringStrength : 0.0;\n      u.uM3DSubsurfaceWrap.value = params.wrapFactor;\n      u.uM3DSubsurfacePower.value = params.transmissionPower;\n    }\n\n    function attachMaterial(s, mat, ctx) {\n      if (!mat) return null;\n      if (!matchesTarget(s.params, mat, ctx)) return null;\n\n      if (ctx && ctx.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\n        mat = gdjs.__materialController3D.ensureIsolatedMaterial(\n          { mesh: ctx.mesh, slot: ctx.slot, material: mat }, ctx.root);\n      }\n      if (!mat) return null;\n\n      var firstAttach = !mat.__m3dSubsurface;\n      if (!mat.__m3dSubsurface) {\n        mat.__m3dSubsurface = {\n          enabled: s.params.enabled,\n          uniforms: makeUniforms(s.params)\n        };\n      } else {\n        mat.__m3dSubsurface.enabled = s.params.enabled;\n        syncUniforms(mat.__m3dSubsurface.uniforms, s.params);\n      }\n\n      if (gdjs.__m3dShaderChain && !gdjs.__m3dShaderChain.isInstalled(mat)) {\n        gdjs.__m3dShaderChain.install(mat);\n      }\n      if (firstAttach) mat.needsUpdate = true;\n\n      s.materials.add(mat);\n      return mat;\n    }\n\n    function detachMaterial(s, mat) {\n      if (!mat || !s.materials.has(mat)) return;\n      if (mat.__m3dSubsurface) {\n        mat.__m3dSubsurface.enabled = false;\n        if (mat.__m3dSubsurface.uniforms) {\n          mat.__m3dSubsurface.uniforms.uM3DSubsurfaceStrength.value = 0.0;\n        }\n        delete mat.__m3dSubsurface;\n      }\n      mat.needsUpdate = true;\n      s.materials.delete(mat);\n    }\n\n    function detachAll(s) {\n      Array.from(s.materials).forEach(function (mat) { detachMaterial(s, mat); });\n    }\n\n    // ── Lifecycle ───────────────────────────────────────────────────────\n    function sync(behavior, object) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n\n      if (!root || !gdjs.__materialController3D) {\n        if (s.root && gdjs.__materialController3D) {\n          gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n        }\n        detachAll(s);\n        s.state = 'WaitingForCore';\n        s.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\n        return false;\n      }\n\n      s.root = root;\n      s.params = read(behavior);\n\n      if (!s.contributor) {\n        s.contributor = {\n          id: 'subsurface',\n          order: 650,\n          requiresPhysical: function () { return false; },\n          attach: function (mat, ctx) {\n            attachMaterial(s, mat, ctx);\n          },\n          detach: function (mat, ctx) {\n            detachMaterial(s, mat);\n          }\n        };\n      }\n\n      gdjs.__materialController3D.registerContributor(root, behavior, s.contributor);\n\n      var isCorePresent = hasCore(object, root);\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\n\n      if (isCorePresent && !coreTargets.length) {\n        s.state = 'WaitingForCore';\n        s.error = '';\n        return true;\n      }\n\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\n        : coreTargets;\n\n      if (!targets.length && !isCorePresent) {\n        s.state = 'WaitingForMesh';\n        s.error = 'No 3D meshes found on object.';\n        return false;\n      }\n\n      var controllerState = gdjs.__materialController3D.getState(root, false);\n      var generation = controllerState ? controllerState.generation : 0;\n\n      for (var i = 0; i < targets.length; i++) {\n        var t = targets[i];\n        attachMaterial(s, t.material, { root: root, mesh: t.mesh, slot: t.slot, generation: generation });\n      }\n\n      s.appliedGeneration = generation;\n      s.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\n      s.error = '';\n      return true;\n    }\n\n    function tick(behavior, object, dt) {\n      var s = stateOf(behavior);\n      var root = rootOf(object);\n      var cs = root && gdjs.__materialController3D ? gdjs.__materialController3D.getState(root, false) : null;\n      var g = cs ? cs.generation : 0;\n\n      if (!root || s.state === 'Uninitialized' || s.root !== root || g !== s.appliedGeneration) {\n        sync(behavior, object);\n      }\n      if (s.state !== 'Ready') return;\n\n      s.params = read(behavior);\n      var p = s.params;\n\n      s.materials.forEach(function (mat) {\n        if (mat.__m3dSubsurface && mat.__m3dSubsurface.uniforms) {\n          syncUniforms(mat.__m3dSubsurface.uniforms, p);\n        }\n      });\n    }\n\n    function dispose(behavior) {\n      var s = stateOf(behavior);\n      if (s.root && gdjs.__materialController3D) {\n        gdjs.__materialController3D.unregisterContributor(s.root, behavior);\n      }\n      detachAll(s);\n      s.root = null;\n      s.state = 'Uninitialized';\n    }\n\n    return {\n      read: read,\n      stateOf: stateOf,\n      sync: sync,\n      tick: tick,\n      dispose: dispose\n    };\n  })();\n}\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__subsurfaceMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) {\n  var dt = (typeof runtimeScene !== 'undefined' && runtimeScene.getTimeManager)\n    ? (runtimeScene.getTimeManager().getElapsedTime() / 1000)\n    : 0.016666;\n  gdjs.__subsurfaceMaterial3D.tick(b, o[0], dt);\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__subsurfaceMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__subsurfaceMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetEnabled",
+          "fullName": "Set subsurface scattering enabled",
+          "sentence": "Set _PARAM0_ subsurface scattering enabled to _PARAM2_",
+          "description": "Change subsurface scattering enabled.",
+          "functionType": "Action",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "yesorno",
+              "description": "subsurface scattering enabled"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setEnabled(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetSubsurfaceColor",
+          "fullName": "Set subsurface color",
+          "sentence": "Set _PARAM0_ subsurface color to _PARAM2_",
+          "description": "Change subsurface color.",
+          "functionType": "Action",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "color",
+              "description": "subsurface color"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setSubsurfaceColor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetScatteringStrength",
+          "fullName": "Set scattering strength",
+          "sentence": "Set _PARAM0_ scattering strength to _PARAM2_",
+          "description": "Change scattering strength.",
+          "functionType": "Action",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "scattering strength"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setScatteringStrength(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetWrapFactor",
+          "fullName": "Set diffuse wrap factor",
+          "sentence": "Set _PARAM0_ diffuse wrap factor to _PARAM2_",
+          "description": "Change diffuse wrap factor.",
+          "functionType": "Action",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "diffuse wrap factor"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setWrapFactor(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTransmissionPower",
+          "fullName": "Set transmission power",
+          "sentence": "Set _PARAM0_ transmission power to _PARAM2_",
+          "description": "Change transmission power.",
+          "functionType": "Action",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "transmission power"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTransmissionPower(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Change target mode.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Change material index.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Change material name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Change mesh name.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__subsurfaceMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__subsurfaceMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsEnabled",
+          "fullName": "Is enabled",
+          "sentence": "_PARAM0_ subsurface scattering is enabled",
+          "description": "True if subsurface scattering is enabled on this object.",
+          "functionType": "Condition",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getEnabled) r = !!b._getEnabled();\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "ScatteringStrength",
+          "fullName": "Scattering strength",
+          "sentence": "",
+          "description": "Current subsurface scattering intensity multiplier.",
+          "functionType": "Expression",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.7;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getScatteringStrength) r = Number(b._getScatteringStrength());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "WrapFactor",
+          "fullName": "Wrap factor",
+          "sentence": "",
+          "description": "Current diffuse wrap lighting factor (0 to 1).",
+          "functionType": "Expression",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 0.4;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getWrapFactor) r = Number(b._getWrapFactor());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TransmissionPower",
+          "fullName": "Transmission power",
+          "sentence": "",
+          "description": "Current backlight transmission sharpness exponent.",
+          "functionType": "Expression",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = 2.0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getTransmissionPower) r = Number(b._getTransmissionPower());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SubsurfaceColor",
+          "fullName": "Subsurface color",
+          "sentence": "",
+          "description": "Current subsurface scatter tint color (R;G;B).",
+          "functionType": "StringExpression",
+          "group": "Subsurface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"255;80;40\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getSubsurfaceColor) r = String(b._getSubsurfaceColor());\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "State",
+          "sentence": "",
+          "description": "Diagnostic status of the subsurface contributor.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialSubsurface3D::SubsurfaceMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__subsurfaceMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__subsurfaceMaterial3D.stateOf(b).state || \"Uninitialized\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

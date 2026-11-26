@@ -1,7 +1,7 @@
 // Phase 7 item 4, per docs/RENDERER-MODERNIZATION-PLAN.md section 7:
 // "Measure against section 0.1 budgets; compare against SMAA and Phase 2 on scenes 2 and 4."
 //
-// Items 1-3 of section 7 are framebuffer-level and live in 3D/CinematicPostFX3D/test-msaa-webgl.mjs.
+// Items 1-3 of section 7 are framebuffer-level and live in Effects/CinematicPostFX3D/test-msaa-webgl.mjs.
 // This file is the quality-and-cost half, and it exists only because those passed.
 //
 // WHAT SCENE 4 IS FOR. It carries two kinds of edge on purpose:

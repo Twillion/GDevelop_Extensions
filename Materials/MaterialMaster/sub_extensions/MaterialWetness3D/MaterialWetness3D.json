@@ -1,0 +1,751 @@
+{
+  "author": "Christopher Monhollen (Twillion)",
+  "category": "3D",
+  "extensionNamespace": "",
+  "fullName": "Material 3D: Wet Surface",
+  "name": "MaterialWetness3D",
+  "version": "1.0.0",
+  "shortDescription": "Adds dynamic wetness darkening, porosity, and wet surface roughness to Material 3D Core.",
+  "description": "**Material 3D: Wet Surface** adds physical wetness and water films to 3D materials.\n\n### Features\n- **Porous Surface Darkening:** Simulates water filling microscopic pores ($albedo \\times (1 - wetness \\times porosity \\times 0.35)$).\n- **Water Film Gloss:** Drives surface roughness toward smooth water ($0.02$).\n- **Non-Compounding Dry Baseline:** Prevents cumulative darkening across frames or rebuilds.\n- Set **Porosity to 0** for impermeable materials like polished metals (goes glossy without darkening).\n- Requires **Material 3D: Core** on the target object.",
+  "helpPath": "",
+  "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "previewIconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+DQogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3ZGI5ZTgiLz4NCiAgICAgIDxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjMjk4OWQ4Ii8+DQogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNjNzIiLz4NCiAgICA8L2xpbmVhckdyYWRpZW50Pg0KICA8L2RlZnM+DQogIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjI2IiBmaWxsPSJ1cmwoI2cpIi8+DQogIDxlbGxpcHNlIGN4PSIyMyIgY3k9IjIxIiByeD0iOSIgcnk9IjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNTUiIHRyYW5zZm9ybT0icm90YXRlKC0yOCAyMyAyMSkiLz4NCiAgPHBhdGggZD0iTTEwIDQwYTI2IDI2IDAgMCAwIDQ0IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjUiIHN0cm9rZS13aWR0aD0iMyIvPg0KPC9zdmc+DQo=",
+  "tags": [
+    "3D",
+    "material",
+    "wet",
+    "water",
+    "rain",
+    "puddle",
+    "roughness",
+    "PBR"
+  ],
+  "authorIds": [],
+  "dependencies": [],
+  "globalVariables": [],
+  "sceneVariables": [],
+  "eventsFunctions": [
+    {
+      "name": "onFirstSceneLoaded",
+      "fullName": "onFirstSceneLoaded",
+      "description": "",
+      "sentence": "",
+      "functionType": "Action",
+      "private": true,
+      "events": [
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": "// WetMaterial3D.runtime.js — wet-surface contributor for Material 3D Core.\r\n// It modifies the composed dry surface after other surface contributors and never owns materials.\r\n\r\nif (typeof THREE !== 'undefined' && !gdjs.__wetMaterial3D) {\r\n  gdjs.__wetMaterial3D = (function () {\r\n    function finite(value, fallback) {\r\n      var n = Number(value);\r\n      return Number.isFinite(n) ? n : fallback;\r\n    }\r\n    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }\r\n    function rootOf(object) {\r\n      if (!object || typeof object.get3DRendererObject !== 'function') return null;\r\n      try { return object.get3DRendererObject() || null; } catch (e) { return null; }\r\n    }\r\n    function read(behavior) {\r\n      return {\r\n        wetness: clamp(finite(behavior._getWetness(), 0), 0, 1),\r\n        porosity: clamp(finite(behavior._getPorosity(), 0.5), 0, 1),\r\n        roughnessTarget: clamp(finite(behavior._getWetRoughness(), 0.02), 0, 1),\r\n        darkening: clamp(finite(behavior._getDarkeningStrength(), 0.35), 0, 1),\r\n        targetMode: behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials',\r\n        materialIndex: behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0,\r\n        materialName: behavior._getMaterialName ? String(behavior._getMaterialName()) : '',\r\n        meshName: behavior._getMeshName ? String(behavior._getMeshName()) : ''\r\n      };\r\n    }\r\n    function matchesTarget(behavior, mat, context) {\r\n      if (!behavior) return true;\r\n      var mode = behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials';\r\n      if (mode === 'All materials') return true;\r\n      if (mode === 'First material') {\r\n        return context && context.slot !== undefined ? context.slot === 0 : true;\r\n      }\r\n      if (mode === 'Material index') {\r\n        var idx = behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0;\r\n        return context && context.slot !== undefined ? context.slot === idx : true;\r\n      }\r\n      if (mode === 'Material name') {\r\n        var name = behavior._getMaterialName ? String(behavior._getMaterialName()) : '';\r\n        return mat && mat.name === name;\r\n      }\r\n      if (mode === 'Mesh name') {\r\n        var meshName = behavior._getMeshName ? String(behavior._getMeshName()) : '';\r\n        return context && context.mesh && context.mesh.name === meshName;\r\n      }\r\n      return true;\r\n    }\r\n    function hasCore(object, root) {\r\n      if (root && root.__m3dHasCore) return true;\r\n      if (object && typeof object.hasBehavior === 'function') {\r\n        return object.hasBehavior('MaterialCore3D') || object.hasBehavior('MaterialMaster');\r\n      }\r\n      return false;\r\n    }\r\n    function captureDry(mat, generation) {\r\n      var dry = mat.__m3dWetDry;\r\n      if (!dry || dry.generation !== generation) {\r\n        dry = {\r\n          generation: generation,\r\n          r: mat.color ? mat.color.r : 1,\r\n          g: mat.color ? mat.color.g : 1,\r\n          b: mat.color ? mat.color.b : 1,\r\n          roughness: typeof mat.roughness === 'number' ? mat.roughness : 0.5\r\n        };\r\n        mat.__m3dWetDry = dry;\r\n      }\r\n      return dry;\r\n    }\r\n    function apply(mat, params, generation) {\r\n      if (!mat) return false;\r\n      var dry = captureDry(mat, generation);\r\n      var darken = 1 - params.wetness * params.porosity * params.darkening;\r\n      if (mat.color) mat.color.setRGB(dry.r * darken, dry.g * darken, dry.b * darken, THREE.SRGBColorSpace);\r\n      if (typeof mat.roughness === 'number') {\r\n        mat.roughness = dry.roughness + (params.roughnessTarget - dry.roughness) * params.wetness;\r\n      }\r\n      if (mat.__brdfFollowRoughness && mat.__brdfUniforms && mat.__brdfUniforms.uBrdfRoughness) {\r\n        mat.__brdfUniforms.uBrdfRoughness.value = mat.roughness;\r\n      }\r\n      return true;\r\n    }\r\n    function restore(mat) {\r\n      var dry = mat && mat.__m3dWetDry;\r\n      if (!dry) return false;\r\n      if (mat.color) mat.color.setRGB(dry.r, dry.g, dry.b, THREE.SRGBColorSpace);\r\n      if (typeof mat.roughness === 'number') mat.roughness = dry.roughness;\r\n      delete mat.__m3dWetDry;\r\n      return true;\r\n    }\r\n    function stateOf(behavior) {\r\n      if (!behavior.__wetMaterial3DState) {\r\n        behavior.__wetMaterial3DState = {\r\n          params: null, contributor: null, root: null,\r\n          state: 'Uninitialized', error: '', appliedGeneration: -1\r\n        };\r\n      }\r\n      return behavior.__wetMaterial3DState;\r\n    }\r\n    function sync(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || !gdjs.__materialController3D) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\r\n        return false;\r\n      }\r\n      state.params = read(behavior);\r\n      state.root = root;\r\n      if (!state.contributor) {\r\n        state.contributor = {\r\n          id: 'wetness', order: 500,\r\n          requiresPhysical: function () { return false; },\r\n          attach: function (mat, context) {\r\n            if (!matchesTarget(behavior, mat, context)) return;\r\n            if (!isCorePresent && context && context.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n              mat = gdjs.__materialController3D.ensureIsolatedMaterial({ mesh: context.mesh, slot: context.slot, material: mat }, root);\r\n            }\r\n            apply(mat, state.params, context ? context.generation : 0);\r\n          },\r\n          detach: function (mat, context) {\r\n            if (!matchesTarget(behavior, mat, context)) return;\r\n            restore(mat);\r\n          }\r\n        };\r\n      }\r\n      gdjs.__materialController3D.registerContributor(root, behavior, state.contributor);\r\n\r\n      var isCorePresent = hasCore(object, root);\r\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\r\n\r\n      if (isCorePresent && !coreTargets.length) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = '';\r\n        return true;\r\n      }\r\n\r\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\r\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\r\n        : coreTargets;\r\n\r\n      if (!targets.length && !isCorePresent) {\r\n        state.state = 'WaitingForMesh';\r\n        state.error = 'No 3D meshes found on object.';\r\n        return false;\r\n      }\r\n\r\n      var controllerState = gdjs.__materialController3D.getState(root, false);\r\n      var generation = controllerState ? controllerState.generation : 0;\r\n      for (var i = 0; i < targets.length; i++) {\r\n        var tMat = targets[i].material;\r\n        if (!isCorePresent && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n          tMat = gdjs.__materialController3D.ensureIsolatedMaterial(targets[i], root);\r\n        }\r\n        apply(tMat, state.params, generation);\r\n      }\r\n      // Anisotropy managed by Material3DCore\r\n      state.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\r\n      state.error = '';\r\n      state.appliedGeneration = controllerState ? controllerState.generation : 0;\r\n      return true;\r\n    }\r\n    function tick(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || state.state === 'Uninitialized' || state.root !== root) return sync(behavior, object);\r\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\r\n      var generation = controllerState ? controllerState.generation : 0;\r\n      return generation !== state.appliedGeneration ? sync(behavior, object) : true;\r\n    }\r\n    function dispose(behavior) {\r\n      var state = stateOf(behavior);\r\n      if (state.root && gdjs.__materialController3D) {\r\n        var targets = gdjs.__materialController3D.resolveBehaviorTargets\r\n          ? gdjs.__materialController3D.resolveBehaviorTargets(state.root, behavior)\r\n          : gdjs.__materialController3D.getTargets(state.root);\r\n        for (var i = 0; i < targets.length; i++) restore(targets[i].material);\r\n        gdjs.__materialController3D.unregisterContributor(state.root, behavior);\r\n      }\r\n      state.state = 'Uninitialized';\r\n      state.root = null;\r\n    }\r\n    return { read: read, apply: apply, restore: restore, stateOf: stateOf, sync: sync, tick: tick, dispose: dispose };\r\n  })();\r\n}\r\n"
+        }
+      ],
+      "parameters": []
+    }
+  ],
+  "eventsFunctionsFolderStructure": {
+    "folderName": "__ROOT",
+    "children": []
+  },
+  "eventsBasedBehaviors": [
+    {
+      "name": "WetMaterial3D",
+      "fullName": "Wet Material 3D",
+      "description": "Adds non-compounding wet surface darkening and roughness to Material 3D Core.",
+      "objectType": "",
+      "propertyDescriptors": [
+        {
+          "name": "Wetness",
+          "type": "Number",
+          "label": "Wetness",
+          "description": "Wetness amount (0 is dry, 1 is soaked).",
+          "value": "0",
+          "group": "Wet Surface"
+        },
+        {
+          "name": "Porosity",
+          "type": "Number",
+          "label": "Porosity",
+          "description": "How strongly the surface darkens when wet (0 for metal, 0.5-0.9 for stone/concrete).",
+          "value": "0.5",
+          "group": "Wet Surface"
+        },
+        {
+          "name": "WetRoughness",
+          "type": "Number",
+          "label": "Wet roughness",
+          "description": "Roughness target when fully wet (water mirror film is ~0.02).",
+          "value": "0.02",
+          "group": "Wet Surface"
+        },
+        {
+          "name": "DarkeningStrength",
+          "type": "Number",
+          "label": "Darkening strength",
+          "description": "Maximum porous darkening factor (default 0.35).",
+          "value": "0.35",
+          "group": "Wet Surface"
+        },
+        {
+          "name": "TargetMode",
+          "type": "Choice",
+          "label": "Target mode",
+          "description": "Which materials on the object this behavior manages.",
+          "value": "All materials",
+          "extraInformation": [
+            "All materials",
+            "First material",
+            "Material index",
+            "Material name",
+            "Mesh name"
+          ],
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialIndex",
+          "type": "Number",
+          "label": "Material index",
+          "description": "Slot index to target when Target Mode is \"Material index\" (0-based).",
+          "value": "0",
+          "group": "Targeting"
+        },
+        {
+          "name": "MaterialName",
+          "type": "String",
+          "label": "Material name",
+          "description": "Material name to match when Target Mode is \"Material name\".",
+          "value": "",
+          "group": "Targeting"
+        },
+        {
+          "name": "MeshName",
+          "type": "String",
+          "label": "Mesh name",
+          "description": "Mesh name to match when Target Mode is \"Mesh name\".",
+          "value": "",
+          "group": "Targeting"
+        }
+      ],
+      "eventsFunctions": [
+        {
+          "name": "doStepPreEvents",
+          "fullName": "doStepPreEvents",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "// WetMaterial3D.runtime.js — wet-surface contributor for Material 3D Core.\r\n// It modifies the composed dry surface after other surface contributors and never owns materials.\r\n\r\nif (typeof THREE !== 'undefined' && !gdjs.__wetMaterial3D) {\r\n  gdjs.__wetMaterial3D = (function () {\r\n    function finite(value, fallback) {\r\n      var n = Number(value);\r\n      return Number.isFinite(n) ? n : fallback;\r\n    }\r\n    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }\r\n    function rootOf(object) {\r\n      if (!object || typeof object.get3DRendererObject !== 'function') return null;\r\n      try { return object.get3DRendererObject() || null; } catch (e) { return null; }\r\n    }\r\n    function read(behavior) {\r\n      return {\r\n        wetness: clamp(finite(behavior._getWetness(), 0), 0, 1),\r\n        porosity: clamp(finite(behavior._getPorosity(), 0.5), 0, 1),\r\n        roughnessTarget: clamp(finite(behavior._getWetRoughness(), 0.02), 0, 1),\r\n        darkening: clamp(finite(behavior._getDarkeningStrength(), 0.35), 0, 1),\r\n        targetMode: behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials',\r\n        materialIndex: behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0,\r\n        materialName: behavior._getMaterialName ? String(behavior._getMaterialName()) : '',\r\n        meshName: behavior._getMeshName ? String(behavior._getMeshName()) : ''\r\n      };\r\n    }\r\n    function matchesTarget(behavior, mat, context) {\r\n      if (!behavior) return true;\r\n      var mode = behavior._getTargetMode ? String(behavior._getTargetMode()) : 'All materials';\r\n      if (mode === 'All materials') return true;\r\n      if (mode === 'First material') {\r\n        return context && context.slot !== undefined ? context.slot === 0 : true;\r\n      }\r\n      if (mode === 'Material index') {\r\n        var idx = behavior._getMaterialIndex ? Number(behavior._getMaterialIndex()) : 0;\r\n        return context && context.slot !== undefined ? context.slot === idx : true;\r\n      }\r\n      if (mode === 'Material name') {\r\n        var name = behavior._getMaterialName ? String(behavior._getMaterialName()) : '';\r\n        return mat && mat.name === name;\r\n      }\r\n      if (mode === 'Mesh name') {\r\n        var meshName = behavior._getMeshName ? String(behavior._getMeshName()) : '';\r\n        return context && context.mesh && context.mesh.name === meshName;\r\n      }\r\n      return true;\r\n    }\r\n    function hasCore(object, root) {\r\n      if (root && root.__m3dHasCore) return true;\r\n      if (object && typeof object.hasBehavior === 'function') {\r\n        return object.hasBehavior('MaterialCore3D') || object.hasBehavior('MaterialMaster');\r\n      }\r\n      return false;\r\n    }\r\n    function captureDry(mat, generation) {\r\n      var dry = mat.__m3dWetDry;\r\n      if (!dry || dry.generation !== generation) {\r\n        dry = {\r\n          generation: generation,\r\n          r: mat.color ? mat.color.r : 1,\r\n          g: mat.color ? mat.color.g : 1,\r\n          b: mat.color ? mat.color.b : 1,\r\n          roughness: typeof mat.roughness === 'number' ? mat.roughness : 0.5\r\n        };\r\n        mat.__m3dWetDry = dry;\r\n      }\r\n      return dry;\r\n    }\r\n    function apply(mat, params, generation) {\r\n      if (!mat) return false;\r\n      var dry = captureDry(mat, generation);\r\n      var darken = 1 - params.wetness * params.porosity * params.darkening;\r\n      if (mat.color) mat.color.setRGB(dry.r * darken, dry.g * darken, dry.b * darken, THREE.SRGBColorSpace);\r\n      if (typeof mat.roughness === 'number') {\r\n        mat.roughness = dry.roughness + (params.roughnessTarget - dry.roughness) * params.wetness;\r\n      }\r\n      if (mat.__brdfFollowRoughness && mat.__brdfUniforms && mat.__brdfUniforms.uBrdfRoughness) {\r\n        mat.__brdfUniforms.uBrdfRoughness.value = mat.roughness;\r\n      }\r\n      return true;\r\n    }\r\n    function restore(mat) {\r\n      var dry = mat && mat.__m3dWetDry;\r\n      if (!dry) return false;\r\n      if (mat.color) mat.color.setRGB(dry.r, dry.g, dry.b, THREE.SRGBColorSpace);\r\n      if (typeof mat.roughness === 'number') mat.roughness = dry.roughness;\r\n      delete mat.__m3dWetDry;\r\n      return true;\r\n    }\r\n    function stateOf(behavior) {\r\n      if (!behavior.__wetMaterial3DState) {\r\n        behavior.__wetMaterial3DState = {\r\n          params: null, contributor: null, root: null,\r\n          state: 'Uninitialized', error: '', appliedGeneration: -1\r\n        };\r\n      }\r\n      return behavior.__wetMaterial3DState;\r\n    }\r\n    function sync(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || !gdjs.__materialController3D) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = root ? 'Material 3D controller is not loaded.' : 'No 3D renderer is available.';\r\n        return false;\r\n      }\r\n      state.params = read(behavior);\r\n      state.root = root;\r\n      if (!state.contributor) {\r\n        state.contributor = {\r\n          id: 'wetness', order: 500,\r\n          requiresPhysical: function () { return false; },\r\n          attach: function (mat, context) {\r\n            if (!matchesTarget(behavior, mat, context)) return;\r\n            if (!isCorePresent && context && context.mesh && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n              mat = gdjs.__materialController3D.ensureIsolatedMaterial({ mesh: context.mesh, slot: context.slot, material: mat }, root);\r\n            }\r\n            apply(mat, state.params, context ? context.generation : 0);\r\n          },\r\n          detach: function (mat, context) {\r\n            if (!matchesTarget(behavior, mat, context)) return;\r\n            restore(mat);\r\n          }\r\n        };\r\n      }\r\n      gdjs.__materialController3D.registerContributor(root, behavior, state.contributor);\r\n\r\n      var isCorePresent = hasCore(object, root);\r\n      var coreTargets = gdjs.__materialController3D.getTargets(root);\r\n\r\n      if (isCorePresent && !coreTargets.length) {\r\n        state.state = 'WaitingForCore';\r\n        state.error = '';\r\n        return true;\r\n      }\r\n\r\n      var targets = gdjs.__materialController3D.resolveBehaviorTargets\r\n        ? gdjs.__materialController3D.resolveBehaviorTargets(root, behavior)\r\n        : coreTargets;\r\n\r\n      if (!targets.length && !isCorePresent) {\r\n        state.state = 'WaitingForMesh';\r\n        state.error = 'No 3D meshes found on object.';\r\n        return false;\r\n      }\r\n\r\n      var controllerState = gdjs.__materialController3D.getState(root, false);\r\n      var generation = controllerState ? controllerState.generation : 0;\r\n      for (var i = 0; i < targets.length; i++) {\r\n        var tMat = targets[i].material;\r\n        if (!isCorePresent && gdjs.__materialController3D && gdjs.__materialController3D.ensureIsolatedMaterial) {\r\n          tMat = gdjs.__materialController3D.ensureIsolatedMaterial(targets[i], root);\r\n        }\r\n        apply(tMat, state.params, generation);\r\n      }\r\n      // Anisotropy managed by Material3DCore\r\n      state.state = targets.length ? 'Ready' : (isCorePresent ? 'WaitingForCore' : 'WaitingForMesh');\r\n      state.error = '';\r\n      state.appliedGeneration = controllerState ? controllerState.generation : 0;\r\n      return true;\r\n    }\r\n    function tick(behavior, object) {\r\n      var state = stateOf(behavior);\r\n      var root = rootOf(object);\r\n      if (!root || state.state === 'Uninitialized' || state.root !== root) return sync(behavior, object);\r\n      var controllerState = gdjs.__materialController3D && gdjs.__materialController3D.getState(root, false);\r\n      var generation = controllerState ? controllerState.generation : 0;\r\n      return generation !== state.appliedGeneration ? sync(behavior, object) : true;\r\n    }\r\n    function dispose(behavior) {\r\n      var state = stateOf(behavior);\r\n      if (state.root && gdjs.__materialController3D) {\r\n        var targets = gdjs.__materialController3D.resolveBehaviorTargets\r\n          ? gdjs.__materialController3D.resolveBehaviorTargets(state.root, behavior)\r\n          : gdjs.__materialController3D.getTargets(state.root);\r\n        for (var i = 0; i < targets.length; i++) restore(targets[i].material);\r\n        gdjs.__materialController3D.unregisterContributor(state.root, behavior);\r\n      }\r\n      state.state = 'Uninitialized';\r\n      state.root = null;\r\n    }\r\n    return { read: read, apply: apply, restore: restore, stateOf: stateOf, sync: sync, tick: tick, dispose: dispose };\r\n  })();\r\n}\r\n\nvar o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b && gdjs.__wetMaterial3D) gdjs.__wetMaterial3D.tick(b, o[0]);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "onDestroy",
+          "fullName": "onDestroy",
+          "sentence": "",
+          "description": "",
+          "functionType": "Action",
+          "private": true,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\");\nif (!o.length || !gdjs.__wetMaterial3D) return;\nvar b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\nif (b) gdjs.__wetMaterial3D.dispose(b);\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetWetness",
+          "fullName": "Set wetness",
+          "sentence": "Set _PARAM0_ wetness to _PARAM2_",
+          "description": "Change wetness.",
+          "functionType": "Action",
+          "group": "Wet Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "wetness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setWetness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetPorosity",
+          "fullName": "Set porosity",
+          "sentence": "Set _PARAM0_ porosity to _PARAM2_",
+          "description": "Change porosity.",
+          "functionType": "Action",
+          "group": "Wet Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "porosity"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setPorosity(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetWetRoughness",
+          "fullName": "Set wet roughness",
+          "sentence": "Set _PARAM0_ wet roughness to _PARAM2_",
+          "description": "Change wet roughness.",
+          "functionType": "Action",
+          "group": "Wet Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "wet roughness"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setWetRoughness(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetDarkeningStrength",
+          "fullName": "Set darkening strength",
+          "sentence": "Set _PARAM0_ darkening strength to _PARAM2_",
+          "description": "Change darkening strength.",
+          "functionType": "Action",
+          "group": "Wet Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "darkening strength"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    b._setDarkeningStrength(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Wetness",
+          "fullName": "Wetness level",
+          "sentence": "",
+          "description": "Current wetness level (0 to 1).",
+          "functionType": "Expression",
+          "group": "Wet Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0;\nif (o.length && gdjs.__wetMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getWetness) out = Number(b._getWetness());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "Porosity",
+          "fullName": "Porosity level",
+          "sentence": "",
+          "description": "Current porosity level (0 to 1).",
+          "functionType": "Expression",
+          "group": "Wet Surface",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0.5;\nif (o.length && gdjs.__wetMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getPorosity) out = Number(b._getPorosity());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsReady",
+          "fullName": "Wet material is ready",
+          "sentence": "_PARAM0_ wet material is ready",
+          "description": "Contributor is attached to Core.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__wetMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__wetMaterial3D.stateOf(b).state === \"Ready\";\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsWet",
+          "fullName": "Surface is wet",
+          "sentence": "_PARAM0_ surface is wet",
+          "description": "True when wetness is above 0.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length && gdjs.__wetMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  r = !!b && gdjs.__wetMaterial3D.read(b).wetness > 0;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "IsCorePresent",
+          "fullName": "Material 3D Core is present",
+          "sentence": "_PARAM0_ has Material 3D Core active",
+          "description": "True when Material 3D Core is active on this object.",
+          "functionType": "Condition",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = false;\nif (o.length) {\n  var root = (typeof o[0].get3DRendererObject === \"function\") ? o[0].get3DRendererObject() : null;\n  r = !!(root && gdjs.__materialController3D && gdjs.__materialController3D.hasCore(o[0], root));\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "State",
+          "fullName": "Wet material state",
+          "sentence": "",
+          "description": "Ready, WaitingForCore, or Uninitialized.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), r = \"Uninitialized\";\nif (o.length && gdjs.__wetMaterial3D) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b) r = gdjs.__wetMaterial3D.stateOf(b).state;\n}\neventsFunctionContext.returnValue = r;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetTargetMode",
+          "fullName": "Set target mode",
+          "sentence": "Set _PARAM0_ target mode to _PARAM2_",
+          "description": "Which materials to drive.",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "stringWithSelector",
+              "description": "Target mode",
+              "supplementaryInformation": "[\"All materials\",\"First material\",\"Material index\",\"Material name\",\"Mesh name\"]"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setTargetMode) b._setTargetMode(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialIndex",
+          "fullName": "Set material index",
+          "sentence": "Set _PARAM0_ material index to _PARAM2_",
+          "description": "Slot to target when Target Mode is \"Material index\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "expression",
+              "description": "Material index"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialIndex) b._setMaterialIndex(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMaterialName",
+          "fullName": "Set material name",
+          "sentence": "Set _PARAM0_ material name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Material name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Material name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMaterialName) b._setMaterialName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "SetMeshName",
+          "fullName": "Set mesh name",
+          "sentence": "Set _PARAM0_ mesh name to _PARAM2_",
+          "description": "Name to match when Target Mode is \"Mesh name\".",
+          "functionType": "Action",
+          "group": "Targeting",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            },
+            {
+              "name": "Value",
+              "type": "string",
+              "description": "Mesh name"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "if (!gdjs.__wetMaterial3D) return;\nvar o = eventsFunctionContext.getObjects(\"Object\"), n = eventsFunctionContext.getBehaviorName(\"Behavior\");\nfor (var i = 0; i < o.length; i++) {\n  var b = o[i].getBehavior(n);\n  if (b) {\n    if (b._setMeshName) b._setMeshName(eventsFunctionContext.getArgument(\"Value\"));\n    gdjs.__wetMaterial3D.sync(b, o[i]);\n  }\n}\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "TargetMode",
+          "fullName": "Target mode",
+          "sentence": "",
+          "description": "Active targeting mode.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"All materials\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getTargetMode) out = String(b._getTargetMode());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialIndex",
+          "fullName": "Target material index",
+          "sentence": "",
+          "description": "Target slot index.",
+          "functionType": "Expression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = 0;\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialIndex) out = Number(b._getMaterialIndex());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MaterialName",
+          "fullName": "Target material name",
+          "sentence": "",
+          "description": "Target material name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMaterialName) out = String(b._getMaterialName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        },
+        {
+          "name": "MeshName",
+          "fullName": "Target mesh name",
+          "sentence": "",
+          "description": "Target mesh name.",
+          "functionType": "StringExpression",
+          "group": "Diagnostics",
+          "private": false,
+          "parameters": [
+            {
+              "name": "Object",
+              "type": "object",
+              "description": "Object"
+            },
+            {
+              "name": "Behavior",
+              "type": "behavior",
+              "description": "Behavior",
+              "supplementaryInformation": "MaterialWetness3D::WetMaterial3D"
+            }
+          ],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": "var o = eventsFunctionContext.getObjects(\"Object\"), out = \"\";\nif (o.length) {\n  var b = o[0].getBehavior(eventsFunctionContext.getBehaviorName(\"Behavior\"));\n  if (b && b._getMeshName) out = String(b._getMeshName());\n}\neventsFunctionContext.returnValue = out;\n",
+              "parameterObjects": "Object"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventsBasedObjects": []
+}

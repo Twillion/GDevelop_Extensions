@@ -25,13 +25,14 @@ gdjs-harness/
 ├── project.js              # Real gdjs.projectData schema definition with 3D layers & objects
 ├── index.html              # Harness dashboard with scenario picker, canvas, and live diagnostic panel
 ├── test-headless.mjs       # Headless Chrome/CDP runner for single scenario verification
-├── test-all-scenarios.mjs  # Automated test runner testing all 7 scenarios against the real engine
+├── test-all-scenarios.mjs  # Automated test runner testing all 4 scenarios against the real engine
 └── scenarios/
     ├── ocean.js            # OceanFFT3D (Tessendorf GPU FFT spectrum, whitecaps, GL context sharing)
     ├── gerstner.js          # WaterBody3D (Gerstner octaves, Beer-Lambert optics, underwater FX)
     ├── buoyancy.js         # Buoyancy3D (4-probe floating boat hull tracking surface height & pitch/roll)
     ├── sph.js              # PourableLiquid3D (SPH fluid droplets, pouring flow, container fill tracking)
     ├── lighting.js         # AdvancedLighting3D (Clustered lighting, volumetric fog, light probe grid)
+    ├── shadows.js          # AdvancedLighting3D shadow-map checks
     ├── postfx.js           # CinematicPostFX3D (Depth buffer attachments, Bokeh DoF, Bloom pyramid)
     └── material.js         # Material3D (BRDF shaders, sheen, iridescence, anisotropy, wetness)
 ```

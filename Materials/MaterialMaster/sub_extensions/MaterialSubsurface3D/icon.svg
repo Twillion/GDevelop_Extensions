@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="sssGlow" cx="65%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#ff9944"/>
+      <stop offset="70%" stop-color="#cc2200"/>
+      <stop offset="100%" stop-color="#330500"/>
+    </radialGradient>
+    <filter id="sssBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#120c0c" stroke="#2e1a1a" stroke-width="2"/>
+  <!-- Translucent organic membrane shape -->
+  <path d="M 20 48 C 14 36 18 20 30 14 C 42 8 50 18 48 32 C 46 44 32 52 20 48 Z" fill="url(#sssGlow)" filter="url(#sssBlur)"/>
+  <!-- Internal vein / scattering filament -->
+  <path d="M 28 42 Q 32 30 38 24 Q 42 20 44 16" fill="none" stroke="#ff3300" stroke-width="1.5" opacity="0.6"/>
+  <path d="M 34 32 Q 38 28 42 28" fill="none" stroke="#ff5500" stroke-width="1.2" opacity="0.5"/>
+</svg>
