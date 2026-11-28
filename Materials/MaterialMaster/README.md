@@ -1,39 +1,54 @@
+[← Back to All Extensions](../../README.md) · [Materials Category](../README.md) · [Download All Extensions (ZIP)](https://github.com/Twillion/GDevelop_Extensions/releases/latest)
+
 # Material 3D: Micro-Extension Suite
 
-A modular, composable 3D material architecture for GDevelop 5. Built on Three.js, it replaces monolithic inspectors with clean, focused micro-extensions centered on **Material 3D Core**.
-
-> **Developer Guide:** Creating a custom sub-extension? See the [Sub-Extension Developer Guide & API Reference](SUB_EXTENSION_API.md).
+A modular, composable 3D material system for GDevelop 5. Instead of one giant behavior with hundreds of cluttered settings, you start with **Material 3D Core** and only import the specific material effects you want.
 
 ---
 
-## Suite Overview
+## Quick Start (No Coding)
 
-| Extension | Behavior Name | Description | Properties |
+1. **Import `Material3DCore.json` first** into GDevelop (**Project Manager → Extensions → Import an extension**).
+2. **Import only the add-ons you want** from the table below (click any `.json` link → **Download raw file** on GitHub).
+3. **Attach them as Behaviors** to the same 3D object in GDevelop — they automatically combine without breaking each other.
+
+> **Tip:** Every `.json` file is ready to import. Most sub-extensions also work standalone, though **Material 3D Core** is recommended as the base so your `.glb` textures and anisotropic filtering are managed cleanly.
+
+---
+
+## Suite Overview (Core + 19 Add-ons)
+
+| Extension | Behavior Name | What It Does | Properties |
 | --- | --- | --- | :---: |
-| **[Material3DCore](Material3DCore.json)** | `MaterialCore3D` | Base PBR material owner, surface color, roughness/metalness, wireframe/fog, render flags, and **centralized anisotropic filtering**. Preserves authored `.glb` maps. | **30** |
-| **[MaterialBRDF3D](sub_extensions/MaterialBRDF3D/MaterialBRDF3D.json)** | `BRDFMaterial` | 13 custom diffuse lighting models (Lambert, Burley, Oren-Nayar, Minnaert, Toon, Callisto, Velvet, etc.) patched composably via `onBeforeCompile`. | 15 |
-| **[MaterialTextureMaps3D](sub_extensions/MaterialTextureMaps3D/MaterialTextureMaps3D.json)** | `TextureMaps3D` | Dynamic image texture map assignment (Albedo, Normal, Roughness, Metalness, Ambient Occlusion, Emissive). | 13 |
-| **[MaterialPhysical3D](sub_extensions/MaterialPhysical3D/MaterialPhysical3D.json)** | `PhysicalMaterial3D` | Promotes to `MeshPhysicalMaterial`: transmission, glass IOR, thickness, clearcoat, sheen, iridescence, and physical surface reflection anisotropy. | 19 |
-| **[MaterialTriplanar3D](sub_extensions/MaterialTriplanar3D/MaterialTriplanar3D.json)** | `TriplanarMaterial3D` | 3-axis world/mesh-space projection mapping for organic terrains, cliff sides, and seamless geometry without UV unwrapping. | 8 |
-| **[MaterialAnimated3D](sub_extensions/MaterialAnimated3D/MaterialAnimated3D.json)** | `AnimatedMaterial3D` | Texture UV transform animations, scrolling, sprite-sheet flipbook playback, and live video textures. | 21 |
-| **[MaterialDistortion3D](sub_extensions/MaterialDistortion3D/MaterialDistortion3D.json)** | `DistortionMaterial3D` | Procedural UV perturbation (Sine Waves, Ripples, Twists) for heat haze, underwater mirages, and psychic vortex warping. | 10 |
-| **[MaterialRetroPSX3D](sub_extensions/MaterialRetroPSX3D/MaterialRetroPSX3D.json)** | `RetroPSXMaterial3D` | PS1-era geometric vertex snapping, affine texture warping, 4x4 ordered Bayer dithering, and color quantization. | 16 |
-| **[MaterialPatterns3D](sub_extensions/MaterialPatterns3D/MaterialPatterns3D.json)** | `TiledCustomPatternMaterial3D` | Infinite-resolution procedural GLSL patterns (brick, grid, tile, voronoi, wood, hexagons) with seedable weathering and procedural PBR response. | 27 |
-| **[MaterialDecalDamage3D](sub_extensions/MaterialDecalDamage3D/MaterialDecalDamage3D.json)** | `DecalDamageMaterial3D` | Seedable procedural 3D noise damage overlays (blood splatter, rust weathering, surface cracks, fire char) with roughness modulation. | 11 |
-| **[MaterialWetness3D](sub_extensions/MaterialWetness3D/MaterialWetness3D.json)** | `WetMaterial3D` | Dynamic non-compounding wetness darkening, porous surface absorption, and water film gloss. | 8 |
-| **[MaterialMatcap3D](sub_extensions/MaterialMatcap3D/MaterialMatcap3D.json)** | `MatcapMaterial3D` | High-performance spherical environment reflection capturing (ZBrush/clay sculpting, metallic or iridescent spheres) with zero real-time lights. | 8 |
-| **[MaterialToonRamp3D](sub_extensions/MaterialToonRamp3D/MaterialToonRamp3D.json)** | `ToonRampMaterial3D` | Quantized direct cel-shading light bands, customizable shadow stepping smoothness, and anime-style hard specular cutoff. | 8 |
-| **[MaterialEmissivePulse3D](sub_extensions/MaterialEmissivePulse3D/MaterialEmissivePulse3D.json)** | `EmissivePulseMaterial3D` | Animated emissive glowing waveforms (Sine, Triangle, Sawtooth, Pulse, Heartbeat, Flicker, Strobe). | 10 |
+| **[Material3DCore](Material3DCore.json)** | `MaterialCore3D` | **Start here.** Base PBR material owner, surface color, roughness/metalness, wireframe/fog, render flags, and centralized anisotropic filtering. Preserves authored `.glb` maps. | **30** |
+| **[MaterialBRDF3D](sub_extensions/MaterialBRDF3D/MaterialBRDF3D.json)** | `BRDFMaterial` | 13 custom diffuse lighting models (Lambert, Burley, Oren-Nayar, Minnaert, Toon, Callisto, Velvet, etc.). | 15 |
+| **[MaterialTextureMaps3D](sub_extensions/MaterialTextureMaps3D/MaterialTextureMaps3D.json)** | `TextureMaps3D` | Assign custom image texture maps (Albedo, Normal, Roughness, Metalness, Ambient Occlusion, Emissive). | 13 |
+| **[MaterialPhysical3D](sub_extensions/MaterialPhysical3D/MaterialPhysical3D.json)** | `PhysicalMaterial3D` | Glass & physical surfaces: transmission, IOR, thickness, clearcoat, sheen, iridescence, and surface reflection anisotropy. | 19 |
+| **[MaterialTriplanar3D](sub_extensions/MaterialTriplanar3D/MaterialTriplanar3D.json)** | `TriplanarMaterial3D` | 3-axis world/mesh-space projection mapping for terrains, cliff sides, and seamless geometry without UV unwrapping. | 8 |
+| **[MaterialAnimated3D](sub_extensions/MaterialAnimated3D/MaterialAnimated3D.json)** | `AnimatedMaterial3D` | Texture UV scrolling, sprite-sheet flipbook playback, and live video textures. | 21 |
+| **[MaterialDistortion3D](sub_extensions/MaterialDistortion3D/MaterialDistortion3D.json)** | `DistortionMaterial3D` | Procedural UV warping (Sine Waves, Ripples, Twists) for heat haze, underwater mirages, and portals. | 10 |
+| **[MaterialRetroPSX3D](sub_extensions/MaterialRetroPSX3D/MaterialRetroPSX3D.json)** | `RetroPSXMaterial3D` | PS1-era vertex snapping, affine texture warping, 4x4 ordered Bayer dithering, and color quantization. | 16 |
+| **[MaterialPatterns3D](sub_extensions/MaterialPatterns3D/MaterialPatterns3D.json)** | `TiledCustomPatternMaterial3D` | Infinite-resolution procedural patterns (brick, grid, tile, voronoi, wood, hexagons) with seedable weathering. | 27 |
+| **[MaterialDecalDamage3D](sub_extensions/MaterialDecalDamage3D/MaterialDecalDamage3D.json)** | `DecalDamageMaterial3D` | Seedable procedural 3D noise overlays (blood splatter, rust weathering, surface cracks, fire char). | 11 |
+| **[MaterialWetness3D](sub_extensions/MaterialWetness3D/MaterialWetness3D.json)** | `WetMaterial3D` | Dynamic wetness darkening, porous surface absorption, and water-film gloss. | 8 |
+| **[MaterialMatcap3D](sub_extensions/MaterialMatcap3D/MaterialMatcap3D.json)** | `MatcapMaterial3D` | Spherical environment reflection (ZBrush/clay sculpting, metallic or iridescent spheres) with zero real-time lights. | 8 |
+| **[MaterialToonRamp3D](sub_extensions/MaterialToonRamp3D/MaterialToonRamp3D.json)** | `ToonRampMaterial3D` | Quantized cel-shading light bands, customizable shadow stepping smoothness, and anime-style hard specular cutoff. | 8 |
+| **[MaterialEmissivePulse3D](sub_extensions/MaterialEmissivePulse3D/MaterialEmissivePulse3D.json)** | `EmissivePulseMaterial3D` | Animated glowing waveforms (Sine, Triangle, Sawtooth, Pulse, Heartbeat, Flicker, Strobe). | 10 |
 | **[MaterialRimGlow3D](sub_extensions/MaterialRimGlow3D/MaterialRimGlow3D.json)** | `RimGlowMaterial3D` | Additive Fresnel silhouette edge emission for sci-fi shields, auras, and dramatic backlighting. | 8 |
-| **[MaterialSubsurface3D](sub_extensions/MaterialSubsurface3D/MaterialSubsurface3D.json)** | `SubsurfaceMaterial3D` | Wrapped diffuse lighting and transmitted backlight scattering for translucent organic surfaces, skin, wax, and foliage. | 9 |
-| **[MaterialDissolve3D](sub_extensions/MaterialDissolve3D/MaterialDissolve3D.json)** | `DissolveMaterial3D` | Procedural 3D noise disintegration cutouts with high-intensity glowing burn edges for deaths and teleportation. | 11 |
-| **[MaterialPosterize3D](sub_extensions/MaterialPosterize3D/MaterialPosterize3D.json)** | `PosterizeMaterial3D` | Quantizes per-material fragment colors into discrete bands for stylized, cel-shaded, or retro looks. | 7 |
-| **[MaterialHologram3D](sub_extensions/MaterialHologram3D/MaterialHologram3D.json)** | `HologramMaterial3D` | Sci-fi translucent projection with horizontal scanlines, high-frequency glitch flicker, and Fresnel edge alpha. | 12 |
-| **[MaterialSpecularAA3D](sub_extensions/MaterialSpecularAA3D/MaterialSpecularAA3D.json)** | `SpecularAA3D` | Tokuyoshi & Kaplanyan geometric specular anti-aliasing to eliminate specular shimmering at grazing angles. | 4 |
+| **[MaterialSubsurface3D](sub_extensions/MaterialSubsurface3D/MaterialSubsurface3D.json)** | `SubsurfaceMaterial3D` | Translucent backlight scattering for skin, wax, leaves, and organic surfaces. | 9 |
+| **[MaterialDissolve3D](sub_extensions/MaterialDissolve3D/MaterialDissolve3D.json)** | `DissolveMaterial3D` | Procedural 3D noise disintegration cutouts with glowing burn edges for deaths and teleportation. | 11 |
+| **[MaterialPosterize3D](sub_extensions/MaterialPosterize3D/MaterialPosterize3D.json)** | `PosterizeMaterial3D` | Quantizes per-material fragment colors into discrete bands for stylized or retro looks. | 7 |
+| **[MaterialHologram3D](sub_extensions/MaterialHologram3D/MaterialHologram3D.json)** | `HologramMaterial3D` | Sci-fi translucent projection with horizontal scanlines, glitch flicker, and Fresnel edge alpha. | 12 |
+| **[MaterialSpecularAA3D](sub_extensions/MaterialSpecularAA3D/MaterialSpecularAA3D.json)** | `SpecularAA3D` | Geometric specular anti-aliasing to eliminate shimmering highlights at grazing angles. | 4 |
 
 ---
 
-## Architectural Principles
+<details>
+<summary><strong>For Developers</strong> — Architecture, ShaderChain ordering, and build/test commands</summary>
+
+Creating a custom sub-extension? See the [Sub-Extension Developer Guide & API Reference](SUB_EXTENSION_API.md).
+
+### Architectural Principles
 
 1. **Material 3D Core as the Single Authority:**
    - Owns the Three.js material lifecycle, mesh discovery, target filtering, and shader rebuild dispatching.
@@ -54,9 +69,7 @@ A modular, composable 3D material architecture for GDevelop 5. Built on Three.js
      - Band 800: `dissolve` (820), `posterize3d` (850), `hologram` (870)
      - Band 900: `specular-aa` (900)
 
----
-
-## Building and Testing
+### Building and Testing
 
 From the repository root:
 
@@ -90,8 +103,6 @@ node Materials/MaterialMaster/test-material-suite.mjs
 node Materials/MaterialMaster/test-shader-fixture.mjs
 
 # Compile and render the shipped ToonRamp in an isolated headless browser
-# Covers Standard/Physical materials, authored maps, BRDF + Subsurface in both load orders,
-# visible band/specular controls, uniform-only updates, and exact disable/dispose restoration.
 node Materials/MaterialMaster/test-toon-ramp-webgl.mjs
 
 # Run the dedicated headless WebGL Specular AA test (101 assertions)
@@ -103,3 +114,4 @@ original diffuse response. Subsurface adds its tint afterward. Its shader order 
 material-controller contributor order remains 610. The ToonRamp WebGL checks use Three.js r185
 in the current harness and run without interacting with the open editor.
 
+</details>

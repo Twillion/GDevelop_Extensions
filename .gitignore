@@ -12,3 +12,6 @@ desktop.ini
 # GDJS harness: copied from the local GDevelop install by gdjs-harness/setup.mjs
 gdjs-harness/runtime/
 **/gdjs-harness/runtime/
+
+# Generated release pack ZIPs
+Twillion-GDevelop-Extensions-JSON-Pack.zip
